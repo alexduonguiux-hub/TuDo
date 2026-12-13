@@ -345,7 +345,7 @@ def latin(P, G):
     def S_CEDH(x): return sh(C.stroke(*_sc(C.S_CED), SW), x - C.S_CED[0][0], BASE - 9)
     def S_OGOH(x): return sh(C.stroke(*_sc(C.S_OGO), SW), x - C.S_OGO[0][0], BASE - 9)
     def S_ATTACH(h, letter): return I(U(letter, h), U(letter, R(-999, BASE, 999, BASE + 400)))
-    if True:                                          # R23j: Display dùng chung móc dưới Sans
+    if C.STYLE == 'sans':
         for b in 'CcSsTt':
             ch = unicodedata.normalize('NFC', b + '̧'); (x0, x1), xc, sb = body(b)
             bi = ink(G[b].path, BASE - 40, BASE)
@@ -356,11 +356,11 @@ def latin(P, G):
             if b == 'A':
                 fx = I(G['A'].path, R((x0 + x1) / 2, BASE - 2, 1000, BASE)).bounds; rx = (fx[0] + fx[2]) / 2 + 9
             out[ch] = Glyph(S_ATTACH(S_OGOH(rx - 12.62), G[b].path), (x0, x1), sb)
-    for b in '':                                       # (R22f/g cũ, không dùng từ R23j)
+    for b in ('' if C.STYLE == 'sans' else 'CcSsTt'):
         ch = unicodedata.normalize('NFC', b + '̧'); (x0, x1), xc, sb = body(b)
         bi = ink(G[b].path, BASE - 40, BASE)           # tâm vết cắt = tâm mực 40 px chân chữ (khung ţ 2541:14794)
         out[ch] = Glyph(U(G[b].path, fit(HKCc, CED_TOP, (bi[0] + bi[2]) / 2 + CED_DX, G[b].path)), (x0, x1), sb)
-    for b in '':
+    for b in ('' if C.STYLE == 'sans' else 'AaEeIiUu'):
         ch = unicodedata.normalize('NFC', b + '̨'); (x0, x1), xc, sb = body(b)
         rx = ink(G[b].path, BASE - 6, BASE)[2]
         if b == 'A':
@@ -444,7 +444,7 @@ def latin(P, G):
 
     SPACING = {'¨': 'dier', '¯': 'macron', 'ˆ': 'circ', 'ˇ': 'caron', '˘': 'breve', '˙': 'dot', '˚': 'ring', '˜': 'tilde', '˝': 'dblac'}
     for ch, m in SPACING.items(): put(ch, M[m, True], (8, 8))
-    ced0, ogo0 = S_CEDH(0), S_OGOH(10)
+    ced0, ogo0 = (S_CEDH(0), S_OGOH(10)) if C.STYLE == 'sans' else (CED(0), OGO(24))
     put('¸', I(ced0, R(-60, BASE, 60, 400)), (8, 8)); put('˛', I(ogo0, R(-60, BASE, 60, 400)), (8, 8))
     COMBI = {'̀': M['grave', False], '́': M['acute', False], '̂': M['circ', False], '̃': M['tilde', False],
              '̄': M['macron', False], '̆': M['breve', False], '̇': M['dot', False], '̈': M['dier', False],

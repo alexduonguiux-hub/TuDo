@@ -666,7 +666,3 @@ Góp ý: "dấu ô sans chữ thường thấp xuống". Khe mũ thường 10,6 
 ### R23i — Sans: sắc trên trăng sang phải, huyền sang trái 4 px (13/12)
 Góp ý: "dời dấu sắc trên dấu ă qua phải 1 chút, dấu huyền thì qua trái". Ắ ắ: sắc (**22,75**, 0) (trước 18,75);
 Ằ ằ: huyền (**15**, 0) (trước 19). Trăng giữ nguyên.
-
-### R23j — Display dùng cedilla / ogonek của Sans (13/12)
-Góp ý: "cedilla và ogonek của display dùng giống với sans". Ç ç Ş ş Ţ ţ Ą ą Ę ę Į į Ų ų và ¸ ˛ `̧` `̨` của Display
-dựng đúng như Sans (R23: đường tâm nét F(27), đầu cắt bằng, khung 2541:15773 / 2541:15772). R22f / R22g thôi dùng.
