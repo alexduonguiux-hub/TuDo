@@ -13,6 +13,7 @@ Luật đặt dấu (R22a, đo trên khung 2516:10349 và bản Bold đã duyệ
 """
 import math, unicodedata
 import pathops
+from fontTools.pens.areaPen import AreaPen
 import construct as C
 
 CAPY, BASE, LCY = 0, 276, 65              # đường chữ hoa · đường chân · đỉnh vượt x-height (toạ độ chữ hoa)
@@ -231,12 +232,47 @@ def latin(P, G):
             off[i] = (v[0] * k, v[1] * k); off[j] = (-v[0] * k, -v[1] * k)
         for i, j in follow: off[i] = off[j]
         off[-1] = off[0]
-        return C.path(C.remap(cont, off))
-    HKC = _thin2(CED_M, [(0, 7), (1, 6), (2, 3), (8, 9)], [(4, 3), (5, 3)])
-    HKO = _thin2(OGO_M, [(0, 4), (1, 2), (5, 6)], [(3, 2)])
+        return C.remap(cont, off)
+    HKCc = _thin2(CED_M, [(0, 7), (1, 6), (2, 3), (8, 9)], [(4, 3), (5, 3)])
+    HKOc = _thin2(OGO_M, [(0, 4), (1, 2), (5, 6)], [(3, 2)])
+    CED_TOP = [(2, 1, False), (3, 4, False)]        # điểm vết cắt, kéo dài theo hai mép nét
+    OGO_TOP = [(1, None, True), (2, 3, False)]
 
-    def CED(cx): return sh(HKC, cx, BASE)          # ¸ Ç ç Ş ş Ţ ţ, ̧ — tâm vết cắt ở cx
-    def OGO(rx): return sh(HKO, rx, BASE)          # ˛ Ą ą Ę ę Į į Ų ų, ̨ — đầu nét vượt rx OGO_OUT
+    def _hook(cont, tops, e):                       # kéo dài vết cắt lên e px theo đúng hướng hai mép
+        c = [list(sg) for sg in cont]
+        for i, j, cv in tops:
+            p = c[i][-1]; q = c[i][-2] if cv else c[j][-1]
+            d = (p[0] - q[0], p[1] - q[1]); k = e / -d[1]
+            c[i][-1] = (p[0] + d[0] * k, p[1] + d[1] * k)
+        return C.path([tuple(sg) for sg in c])
+
+    def _runs(p):                                   # bounds từng contour
+        rs = []
+        for cn in p.contours:
+            q = pathops.Path(); pen = q.getPen()
+            for op, pts in cn.segments:
+                getattr(pen, op)(*pts)
+            rs.append(q.bounds)
+        return rs
+
+    def _area(p):
+        a = AreaPen(); p.draw(a); return abs(a.value)
+
+    def fit(cont, tops, x, letter):
+        """R22g: móc nối liền vào chữ — vết cắt nằm gọn trong mực (dời ngang nếu lòi khỏi thân),
+        rồi kéo dài hai mép lên tới khi cả vết cắt chìm trong chữ (không hở, không khấc)"""
+        h = sh(_hook(cont, tops, 0), x, BASE); ty = h.bounds[1]
+        row = I(letter, R(-999, ty, 999, ty + 1)).bounds; top = I(h, R(-999, ty, 999, ty + 1)).bounds
+        dx = 0
+        if top[2] > row[2]: dx = row[2] - top[2]
+        if top[0] + dx < row[0]: dx = ((row[0] + row[2]) - (top[0] + top[2])) / 2
+        for e in [i * 0.5 for i in range(61)]:
+            h = sh(_hook(cont, tops, e), x + dx, BASE); ty = h.bounds[1]
+            if _area(D(I(h, R(-999, ty, 999, ty + 1.5)), letter)) < 0.05: break
+        return I(h, U(letter, R(-999, BASE, 999, BASE + 400)))   # không lấn lên trên chân ngoài mực chữ (giữ khấc)
+
+    def CED(cx): return sh(_hook(HKCc, CED_TOP, 0), cx, BASE)   # ¸ / ̧ rời — tâm vết cắt ở cx
+    def OGO(rx): return sh(_hook(HKOc, OGO_TOP, 0), rx, BASE)   # ˛ / ̨ rời — đầu nét vượt rx OGO_OUT
 
     def wedge(qt, qb, qh, ytop):                    # nêm: mép phải đứng, đỉnh ở ytop (y xuống)
         return poly((0, ytop), (qt, ytop), (qt, ytop + qh), (qt - qb, ytop + qh))
@@ -295,14 +331,15 @@ def latin(P, G):
     for b in 'CcSsTt':
         ch = unicodedata.normalize('NFC', b + '̧'); (x0, x1), xc, sb = body(b)
         bi = ink(G[b].path, BASE - 40, BASE)           # tâm vết cắt = tâm mực 40 px chân chữ (khung ţ 2541:14794)
-        out[ch] = Glyph(U(G[b].path, CED((bi[0] + bi[2]) / 2 + CED_DX)), (x0, x1), sb)
+        out[ch] = Glyph(U(G[b].path, fit(HKCc, CED_TOP, (bi[0] + bi[2]) / 2 + CED_DX, G[b].path)), (x0, x1), sb)
     for b in 'AaEeIiUu':
         ch = unicodedata.normalize('NFC', b + '̨'); (x0, x1), xc, sb = body(b)
         rx = ink(G[b].path, BASE - 6, BASE)[2]
         if b == 'A':
             fx = I(G['A'].path, R((x0 + x1) / 2, BASE - 2, 1000, BASE)).bounds; rx = (fx[0] + fx[2]) / 2 + 9
-        og = OGO(rx); over = og.bounds[2] - x1 - OGO_OUT
-        if over > 0: og = sh(og, -over)              # đầu nét ogonek không vượt mép phải thân chữ
+        over = OGO(rx).bounds[2] - x1 - OGO_OUT
+        if over > 0: rx -= over                       # đầu nét ogonek không vượt mép phải thân chữ
+        og = fit(HKOc, OGO_TOP, rx, G[b].path)
         out[ch] = Glyph(U(G[b].path, og), (x0, x1), sb)
     for b in 'GKLNRSTklnrst':
         ch = unicodedata.normalize('NFC', b + ('̦' if b in 'SsTt' else '̧'))

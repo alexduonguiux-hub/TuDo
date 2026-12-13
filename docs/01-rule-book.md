@@ -580,3 +580,11 @@ Móc = dấu hỏi nét 22 (đậm hơn dấu hỏi trên), **xoay ~14,4°** đ�
 - Toạ độ Bold lấy nguyên từ khung (CED_M / OGO_M trong glyphset); weight khác: cặp điểm hai mép nét dời về nhau
   theo F(22) / 22 (cedilla: (0,7) (1,6) (2,3) (8,9), điểm gập trong theo vết cắt; ogonek: (0,4) (1,2) (5,6)).
 - Ở 700: ţ XOR 2,8 px², ų XOR 0,1 px².
+
+### R22g — móc nối liền vào chữ, không hở / khấc (13/12)
+Góp ý: "móc dưới chữ u và U có hở nét", "kiểm tra lại các móc có bị khấc khi nối vào không".
+1. Vết cắt móc phải nằm gọn trong mực chữ ở hàng trên cùng: lòi khỏi thân thì dời ngang vào (Ţ 400: thân hẹp hơn).
+2. Chưa chìm hết thì kéo dài hai mép móc lên (đúng hướng mép) từng 0,5 px tới khi vết cắt chìm trong chữ.
+3. Phần móc nằm **trên đường chân mà ở ngoài mực chữ thì cắt bỏ**: khấc chân thân u / a giữ nguyên, móc bắt đầu
+   ngay đường chân — không còn mẩu móc chen vào khấc (gãy ở 400–600). Ở 700 góc móc trùng chân khấc như khung.
+Kiểm: phóng 14× chỗ nối Ç ç Ş ş Ţ ţ Ą ą Ę ę Į į Ų ų ở 400 / 500 / 700.
