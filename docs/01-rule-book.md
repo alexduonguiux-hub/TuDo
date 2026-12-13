@@ -32,9 +32,9 @@ Mọi số đo dưới đây viết dạng **px Figma → u font** (1 px = 2.5 u
 
 - Mỗi glyph là **union mọi hình trong một nhóm cấp 1** của frame. Hình học Figma giữ nguyên,
   build chỉ đổi đơn vị, lật trục y và gộp chồng hình.
-- Hàng 1 được nhận **theo vị trí từ trái sang phải**: 26 chữ hoa, 10 số, rồi 26 chữ thường.
+- Hàng 1 được nhận **theo vị trí từ trái sang phải**: 26 chữ hoa, Đ, 10 số, rồi 26 chữ thường.
   Build không dựa vào ID layer, nên khi designer vẽ lại một chữ (layer có ID mới) build vẫn đúng.
-  Nếu hàng 1 không đúng 62 nhóm, build dừng và báo lỗi.
+  Nếu hàng 1 không đúng 63 nhóm, build dừng và báo lỗi.
 - Hai chữ T ở cuối hàng 2 là bản thử, build bỏ qua.
 
 ## R3 · Nét
@@ -42,7 +42,8 @@ Mọi số đo dưới đây viết dạng **px Figma → u font** (1 px = 2.5 u
 | Thành phần | px | u |
 |---|---|---|
 | Thân đứng (hoa, thường, số) | **56** | 140 |
-| Nét ngang: thanh A E F H, tay T, chân L Z, thanh f t | **48** | 120 |
+| Nét ngang: thanh A E F H, tay T, chân L Z | **48** | 120 |
+| Thanh f t, thanh Đ đ (vẽ lại 13/12) | **36** | 90 |
 | Lòng tròn trong O C G Q U J 0…9 (rộng) | 38 | 95 |
 | Bo đầu lòng tròn | r 19 | 47.5 (đầu lòng tròn hẳn) |
 | Lòng H (giữa 2 thân) | 32 | 80 |
@@ -87,7 +88,8 @@ Mọi số đo dưới đây viết dạng **px Figma → u font** (1 px = 2.5 u
 - **i j (vẽ lại 13/12):** bỏ cựa trái. i chỉ còn một thân thẳng 56, j là thân 56 kèm móc ở đáy.
   Chấm i j là **thanh 56 × 17** (không phải chấm tròn), canh thẳng trên thân, cách x-height 20 px.
 - **y (vẽ lại 13/12):** đuôi hẹp lại. Mép phải đuôi ở x 105 (trước là 123), đầu móc ở x 1.
-- **t** là f lật dọc (móc ở đáy, thanh ngang 108 × 48 nhô trái 20).
+- **f t (vẽ lại 13/12):** t là f lật dọc. Thanh ngang 108 × 36, nhô trái 20, mặt trên của thanh nằm ở
+  x-height (f) / mặt dưới ở x-height + 36 (t). t cao 256 px (vượt x-height 48 px).
 - **e**: thanh ngang 48 cắt ngang lòng. Vòng hở một khe ở bên phải, ngay dưới thanh.
 - **s**: gai giữa nét chéo bo mềm, hai đầu cắt phẳng ở y 75 / 139.
 
@@ -155,18 +157,27 @@ Lề tính theo **loại cạnh**, đơn vị px Figma (× 2.5 = u):
 - Dấu cách: 180 u (72 px).
 - **Chưa có kerning.** Các cặp cần làm trước: T/A, T/o, V/A, W/A, Y/A, L/T, L/V, L/Y, r/., P/A, F/A.
 
-## R11 · Đ đ (chưa vẽ trong Figma, dựng theo luật, chờ duyệt)
+## R11 · Đ đ
 
-- **Đ**: thêm một thanh 116 × 48 vào D, ở độ cao thanh H (y 108–156 trong khung 276). Thanh
-  nhô trái 20 px.
-- **đ**: thêm một thanh vào d, từ mép trái thân − 22 tới mép phải + 14, ở y 159–191 (dày 32).
-  Thanh mảnh hơn 48 vì vùng từ x-height lên nét lên chỉ cao 68 px. **Cần designer quyết.**
+- **Đ (designer vẽ 13/12, hàng 1 sau Z):** thanh dày **36** ở y 120–156 (trong khung 276), nhô trái
+  20 px và chỉ thò vào lòng D 20 px, nên không chạm bụng. Bản dựng tạm trước đó (thanh 48 dài 116)
+  chạm bụng và đã bỏ.
+- **đ (dựng theo luật của Đ, chờ designer vẽ):** thanh 36 nhô 20 px ra hai phía thân phải của d,
+  nằm giữa x-height và đỉnh nét lên: y 163–199, cách đỉnh nét lên 16 px và cách x-height 16 px
+  (cách đỉnh bụng có overshoot 13 px).
 
 ## R12 · Dấu câu (tạm, chờ vẽ)
 
 `. , : -` được dựng từ module 56: chấm là ô vuông 56 × 56, phẩy là ô vuông có đuôi xiên 44 px,
 gạch nối là 80 × 48 nằm giữa x-height. Phần này chỉ để thử chữ. Còn thiếu ! ? " ' ( ) / & @ % và
 các dấu khác.
+
+## R13 · Chữ ghép ft tt tf (designer vẽ 13/12)
+
+- Ba glyph `f_t`, `t_t`, `t_f` lấy nguyên từ hàng 2 (đường chân y 808). Hai chữ đứng sát nhau, thân
+  chữ trước chạm thân chữ sau, thanh ngang nối liền.
+- Bật bằng tính năng **`liga`** (mặc định bật trong trình duyệt và phần mềm dàn trang). Advance 535 u,
+  hẹp hơn hai chữ rời (600 u) 65 u. Lề trái theo chữ đầu, lề phải theo chữ sau.
 
 ---
 
@@ -186,7 +197,7 @@ trên chữ thường, ơ ư ở cỡ nhỏ, và ỵ.
 ## Việc còn mở
 
 1. Duyệt 134 chữ có dấu dựng theo R9, nhất là dấu chồng trên chữ thường.
-2. Quyết thanh đ (R11) và độ cao f (R8).
+2. Vẽ đ trong Figma (hiện dựng theo R11) và quyết độ cao f (R8).
 3. Vẽ dấu câu (R12) và ký hiệu.
 4. Kerning (R10).
 5. Thêm GPOS mark / ccmp để gõ dấu tổ hợp (NFD) cũng ra chữ dựng sẵn.

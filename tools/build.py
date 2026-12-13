@@ -37,10 +37,13 @@ def _row1():
     tops = [(G.bbox(v), k) for k, v in BY_TOP.items()]
     row = sorted((b[0], k) for b, k in tops if b[1] < 440 and b[3] - b[1] > 150)
     ks = [k for _, k in row]
-    if len(ks) != 62: raise SystemExit(f'hàng 1 có {len(ks)} nhóm, cần 62 (26 hoa + 10 số + 26 thường)')
-    up, dg, lo = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', '0123456789', 'abcdefghijklmnopqrstuvwxyz'
-    return dict(zip(up, ks[:26])), dict(zip(dg, ks[26:36])), dict(zip(lo, ks[36:]))
+    if len(ks) != 63: raise SystemExit(f'hàng 1 có {len(ks)} nhóm, cần 63 (26 hoa + Đ + 10 số + 26 thường)')
+    up, dg, lo = 'ABCDEFGHIJKLMNOPQRSTUVWXYZĐ', '0123456789', 'abcdefghijklmnopqrstuvwxyz'
+    return dict(zip(up, ks[:27])), dict(zip(dg, ks[27:37])), dict(zip(lo, ks[37:]))
 CAPS, DIGITS, LOWER = _row1()
+
+# R13 chữ ghép (designer vẽ ở hàng 2, đường chân y 808): f+t, t+t, t+f liền nét
+LIGA = {'f_t': ['2501:7724', '2501:7727'], 't_t': ['2501:7730', '2501:7733'], 't_f': ['2501:7739', '2501:7736']}
 
 # ---------- R9: mẫu dấu (id hình, tâm chữ A gốc mà designer đặt dấu lên) ----------
 MARK = {  # key: (ids, ref_x_center) — đặt so với đường chữ hoa hàng 2 (y 532)
@@ -73,6 +76,7 @@ SB = dict(A=(D, D), B=(S, R), C=(R, 5), D=(S, R), E=(S, 5), F=(S, 5), G=(R, 8), 
           a=(R, S), b=(S, R), c=(R, 5), d=(R, S), e=(R, 5), f=(3, 3), g=(R, S), h=(S, S), i=(S, S), j=(-28, S),
           k=(S, D), l=(S, S), m=(S, S), n=(S, S), o=(R, R), p=(S, R), q=(R, S), r=(S, 3), s=(6, 6), t=(3, 3),
           u=(S, S), v=(D, D), w=(D, D), x=(D, D), y=(D, D), z=(O, O))
+SB['Đ'] = (O, R)
 SB.update({'0': (R, R), '1': (5, S), '2': (7, 6), '3': (6, 7), '4': (3, O), '5': (6, 7), '6': (R, R), '7': (5, 3),
            '8': (R, R), '9': (R, R)})
 SPACE_U = 180
@@ -145,15 +149,18 @@ def compose(ch):
     if 'dotbelow' in marks: place_dotbelow(d, base)
     return d
 
+BAR_D = 36      # R11: thanh Đ (designer vẽ 13/12) dày 36, nhô ra hai phía thân 20 px
 def d_stroke(ch):
-    """R11 Đ đ (chưa vẽ trong Figma — dựng theo luật, chờ duyệt)"""
-    if ch == 'Đ':
-        d = base_draft('D'); x0 = d.body[0]; top = ROW1_BASE - CAP_PX
-        d.add([rect(x0 - 20, top + 108, x0 + 96, top + 156)]); d.sb = (O, R)
-    else:
-        d = base_draft('d'); x1 = d.body[2]
-        d.add([rect(x1 - 56 - 22, 159, x1 + 14, 191)]); d.sb = (R, O)
+    """R11 đ: dựng theo luật của Đ trong Figma — thanh 36, nhô 20 px hai phía thân phải của d,
+    nằm giữa x-height và đỉnh nét lên (khe 16 px trên / dưới). Chờ designer vẽ."""
+    d = base_draft('d'); x1 = d.body[2]; top = ROW1_BASE - CAP_PX; xh = ROW1_BASE - XH_PX
+    y0 = top + (xh - top - BAR_D) / 2
+    d.add([rect(x1 - 56 - 20, y0, x1 + 20, y0 + BAR_D)]); d.sb = (R, O)
     d.body = G.bbox(d.shapes); return d
+
+def liga(name):
+    sh = shapes_of(LIGA[name]); a, b = name.split('_')
+    return Draft(sh, ROW2_BASE, (SB[a][0], SB[b][1]))
 
 def punct(ch):
     """R12 dấu câu tối thiểu (chưa vẽ trong Figma — dựng theo luật, chờ duyệt)"""
@@ -205,6 +212,7 @@ def vn_chars():
     return out
 
 def gname(c):
+    if c in LIGA: return c
     if c == ' ': return 'space'
     return UV2AGL.get(ord(c)) or 'uni%04X' % ord(c)
 
@@ -213,14 +221,15 @@ def build_all():
     for c in list(CAPS) + list(LOWER) + list(DIGITS): drafts[c] = base_draft(c)
     for c in vn_chars():
         if c not in drafts: drafts[c] = compose(c)
-    for c in 'Đđ': drafts[c] = d_stroke(c)
+    drafts['đ'] = d_stroke('đ')
     for c in '.,:-': drafts[c] = punct(c)
+    for n in LIGA: drafts[n] = liga(n)
     return drafts
 
 def main():
     drafts = build_all()
     order = ['.notdef', 'space'] + [gname(c) for c in drafts]
-    cmap = {32: 'space'}; cmap.update({ord(c): gname(c) for c in drafts})
+    cmap = {32: 'space'}; cmap.update({ord(c): gname(c) for c in drafts if len(c) == 1})
     paths, adv = {}, {'.notdef': 500, 'space': SPACE_U}
     for c, d in drafts.items(): paths[gname(c)], adv[gname(c)] = to_path(d)
     nd = pathops.Path(); p = nd.getPen()
@@ -261,6 +270,8 @@ def main():
         fb.setupOS2(sTypoAscender=880, sTypoDescender=-240, sTypoLineGap=0, usWinAscent=max(880, round(ymax)),
                     usWinDescent=max(240, -round(ymin)), sxHeight=round(XH_PX * K), sCapHeight=round(CAP_PX * K),
                     achVendID=VENDOR, fsType=0, version=4, usWeightClass=400, fsSelection=0x40 | 0x80)
+        fb.addOpenTypeFeatures('languagesystem DFLT dflt; languagesystem latn dflt;\nfeature liga {\n'
+                               + ''.join(f'  sub {n.replace("_", " ")} by {n};\n' for n in LIGA) + '} liga;\n')
         fb.setupPost(); fb.setupHead(unitsPerEm=1000, fontRevision=VERSION[0] + VERSION[1] / 1000, created=TS, modified=TS)
         od = os.path.join(ROOT, 'fonts', flavor); os.makedirs(od, exist_ok=True)
         fn = os.path.join(od, f'{PS}-Regular.{flavor}'); fb.save(fn); print('→', os.path.relpath(fn, ROOT), len(order), 'glyph')
