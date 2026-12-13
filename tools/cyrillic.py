@@ -1,0 +1,174 @@
+"""R24 — Cyrillic (bản dựng thử theo luật của ZenDS, chưa có khung Figma).
+
+Mọi chữ dựng từ cùng bộ nét: thân V, thanh / nóc-đáy vòng B, thanh mảnh E, chéo slant_w, bụng = elip tâm ở mép trong
+thân (như bụng P / R), lòng viên thuốc. Chữ thường Cyrillic phần lớn là chữ hoa thu nhỏ: dựng lại cùng phép dựng với
+nóc ở x-height (y 68, toạ độ chữ hoa) — KHÔNG thu nhỏ hình (nét giữ nguyên độ dày).
+Chữ trùng hình Latin (А В Е К М Н О Р С Т Х Ѕ І Ј, а е о р с у х ѕ і ј) dùng chính chữ Latin.
+Toạ độ: chữ hoa, y 0 = đường chữ hoa, 276 = chân; x-height 68 (overshoot 65 / 279); descender 347.
+"""
+import construct as C
+
+CAP_T, LC_T = 0, 68
+SB_S, SB_R, SB_D = 10, 7, 2.5
+
+# chữ trùng Latin: Cyrillic → Latin
+SAME = {'А': 'A', 'В': 'B', 'Е': 'E', 'К': 'K', 'М': 'M', 'Н': 'H', 'О': 'O', 'Р': 'P', 'С': 'C', 'Т': 'T', 'Х': 'X',
+        'Ѕ': 'S', 'І': 'I', 'Ј': 'J',
+        'а': 'a', 'е': 'e', 'о': 'o', 'р': 'p', 'с': 'c', 'у': 'y', 'х': 'x', 'ѕ': 's', 'і': 'i', 'ј': 'j', 'ћ': 'ħ'}
+# chữ có dấu: (chữ, gốc, dấu)
+ACC = [('Ё', 'Е', 'dier'), ('ё', 'е', 'dier'), ('Й', 'И', 'breve'), ('й', 'и', 'breve'), ('Ѓ', 'Г', 'acute'),
+       ('ѓ', 'г', 'acute'), ('Ќ', 'К', 'acute'), ('ќ', 'к', 'acute'), ('Ў', 'У', 'breve'), ('ў', 'у', 'breve'),
+       ('Ї', 'І', 'dier'), ('ї', 'ı', 'dier'), ('Ѐ', 'Е', 'grave'), ('ѐ', 'е', 'grave'), ('Ѝ', 'И', 'grave'),
+       ('ѝ', 'и', 'grave')]
+
+
+def build(P, G, Glyph):
+    path, rect, poly, U, D = C.path, C.rect, C.poly, C.U, C.D
+    I = lambda a, b: C.T.combine([a, b], 'INTERSECT')
+    R = lambda x0, y0, x1, y1: path(rect(x0, y0, x1, y1))
+    sh = C._shift
+    V, B, E, d, k = P.V, P.B, P.E, P.d, P.k()
+    out = {}
+
+    def put(ch, p, sb, body=None): out[ch] = Glyph(p, body, sb)
+
+    def mirror(p):
+        b = p.bounds; return C._xf(p, a=-1, e=b[0] + b[2])
+
+    def bowl(key, xs, y0, y1, xr, cut=True):
+        """bụng phải: elip tâm ở xs (mép trong thân), mép phải xr, nóc y0, đáy y1; lòng viên thuốc; bỏ nửa trái"""
+        r = C.X(path(C.ell4(2 * xs - xr, y0, xr, y1, C.K2(0.6851, 0.552))),
+                path(rect(2 * xs - (xr - V), y0 + B, xr - V, y1 - B, 60)))
+        return D(r, R(2 * xs - xr - 50, y0 - 50, xs, y1 + 50)) if cut else r
+
+    def soft_sign(key, yt, xr):
+        """Ь: thân + bụng dưới (nóc bụng ở 0.384 chiều cao, như eo B)"""
+        y0 = yt + 0.384 * (276 - yt)
+        return U(R(0, yt, V, 276), bowl(key, V, y0, 276, xr)), y0
+
+    def stems2(yt, W): return U(R(0, yt, V, 276), R(W - V, yt, W, 276))
+
+    def tail(x1, depth=50):                           # đuôi xuống (Ц Щ Д Џ): dày V, sâu 50
+        return R(x1 - V, 276 - 1, x1, 276 + depth)
+
+    for cap, yt in ((True, CAP_T), (False, LC_T)):
+        h = 276 - yt
+        Wh = 88 + V if cap else 94 + V               # bề rộng chữ hai thân (H / n)
+        Wo = 94 + V
+        L = (lambda s: s.upper()) if cap else (lambda s: s.lower())
+        tag = 'C' if cap else 'l'
+        # Г Ґ
+        arm = (V + 66) if cap else (V + 50)
+        g = U(R(0, yt, V, 276), R(0, yt, arm, yt + B))
+        put(L('Г'), g, (SB_S, 5))
+        put(L('Ґ'), U(g, R(arm - P.F(44), yt - 50, arm, yt + B)), (SB_S, 5))
+        # П
+        put(L('П'), U(stems2(yt, Wh), R(0, yt, Wh, yt + B)), (SB_S, SB_S))
+        # Ц Џ Ш Щ
+        put(L('Ц'), U(stems2(yt, Wh), R(0, 276 - B, Wh + 20, 276), tail(Wh + 20)), (SB_S, 3))
+        put(L('Џ'), U(stems2(yt, Wh), R(0, 276 - B, Wh, 276), R(Wh / 2 - V / 2, 276 - 1, Wh / 2 + V / 2, 326)),
+            (SB_S, SB_S))
+        s2, s3 = (88, 176) if cap else (90, 180)
+        sha = U(R(0, yt, V, 276), R(s2, yt, s2 + V, 276), R(s3, yt, s3 + V, 276), R(0, 276 - B, s3 + V, 276))
+        put(L('Ш'), sha, (SB_S, SB_S))
+        put(L('Щ'), U(sha, R(s3, 276 - B, s3 + V + 20, 276), tail(s3 + V + 20)), (SB_S, 3))
+        # Д: thân trái lùi 22, đáy thò hai bên, hai chân xuống
+        xl = 22
+        put(L('Д'), U(R(xl, yt, xl + V, 276), R(Wo + xl - V, yt, Wo + xl, 276), R(xl, yt, Wo + xl, yt + B),
+                      R(0, 276 - B, Wo + 2 * xl, 276), tail(V), tail(Wo + 2 * xl)), (3, 3))
+        # Л: chân trái chéo, thanh trên, thân phải
+        xl = 26; w = C.slant_w(P, 54, xl, h)
+        lam = U(C.para(yt, xl + w / 2, 276, w / 2, w), R(xl, yt, Wo, yt + B), R(Wo - V, yt, Wo, 276))
+        put(L('Л'), lam, (SB_D, SB_S))
+        # И (N lật) — chữ hoa lấy đúng N
+        if cap: ii = mirror(G['N'].path)
+        else:
+            Wn = 153 - 2 * d; w = C.slant_w(P, 36, 64, h)
+            ii = U(stems2(yt, Wn), C.para(yt, Wn - (V + 4 - w / 2), 276, Wn - (Wn - V - 9 + w / 2), w))
+        put(L('И'), ii, (SB_S, SB_S))
+        # Н Т К М chữ thường (chữ hoa = Latin)
+        if not cap:
+            yc = yt + 0.47 * h
+            put('н', U(stems2(yt, Wo), R(V / 2, yc - B / 2, Wo - V / 2, yc + B / 2)), (SB_S, SB_S))
+            c = 68 - d
+            put('т', U(R(c - V / 2, yt, c + V / 2, 276), R(c - V / 2 - 34, yt, c + V / 2 + 34, yt + B)), (3, 3))
+            put('к', I(G['k'].path, R(-20, yt, 400, 400)), (SB_S, SB_D))
+            Wm = 173 - 2 * d; cm = Wm / 2; wm = C.slant_w(P, 32, 46.5, 0.93 * h); lt = V - wm / 2
+            put('м', U(stems2(yt, Wm), C.para(yt, lt, yt + 0.93 * h, cm, wm), C.para(yt, Wm - lt, yt + 0.93 * h, cm, wm)),
+                (SB_S, SB_S))
+        # Ь Ъ Ы Б Љ Њ
+        xr = Wo + 4
+        soft, y0 = soft_sign(tag + 'b', yt, xr)
+        put(L('Ь'), soft, (SB_S, SB_R))
+        put(L('Ъ'), U(sh(soft, 34, 0), R(0, yt, 34 + V, yt + B)), (3, SB_R))
+        softn, _ = soft_sign(tag + 'bn', yt, xr - 24)
+        put(L('Ы'), U(softn, R(xr - 24 + 26, yt, xr - 24 + 26 + V, 276)), (SB_S, SB_S))
+        if cap: put('Б', U(soft, R(0, yt, V + 70, yt + B)), (SB_S, SB_R))
+        wl_ = C.slant_w(P, 54, 26, h)
+        put(L('Љ'), U(C.para(yt, 26 + wl_ / 2, 276, wl_ / 2, wl_), R(26, yt, Wo - V / 2, yt + B), sh(soft, Wo - V, 0)),
+            (SB_D, SB_R))
+        put(L('Њ'), U(R(0, yt, V, 276), R(V / 2, y0, Wh - V / 2, y0 + B), sh(soft, Wh - V, 0)), (SB_S, SB_R))
+        # В chữ thường: thân + hai bụng (bụng trên hẹp hơn 12)
+        if not cap:
+            ym = yt + 0.46 * h
+            put('в', U(R(0, yt, V, 276), bowl('lvu', V, yt, ym + B / 2, Wo - 12), bowl('lvl', V, ym - B / 2, 276, Wo)),
+                (SB_S, SB_R))
+        # З: hai bụng không thân, đầu nét cắt đứng ở xs; thanh giữa ngắn hơn 24
+        xs = 34; ym = yt + 0.46 * h
+        ze = U(bowl(tag + 'zu', xs, yt - 3, ym + B / 2, Wo - 10), bowl(tag + 'zl', xs, ym - B / 2, 279, Wo))
+        put(L('З'), D(ze, R(xs - 1, ym - B / 2 - 40, xs + 24, ym + B / 2 + 40)), (5, SB_R))
+        # Э Є: vòng C / c, miệng cao 2·(B/2 + 22), thanh giữa dày B
+        ring = (C.oring('C', P, lambda Q: (0, -3, 94 + Q.V, 279, C.K2(0.8187),
+                                           path(rect(Q.V, -3 + Q.B, 94, 279 - Q.B, 60)))) if cap else
+                C.oring('c', P, lambda Q: (0, 0, 94 + Q.V, 214, C.K2(0.8187), path(rect(Q.V, Q.B, 94, 214 - Q.B, 60)))))
+        if not cap: ring = sh(ring, 0, 65)
+        yc = 138 if cap else 172; m = B / 2 + 22
+        cc = D(ring, R(75 - d, yc - m, Wo + 40, yc + m))
+        put(L('Є'), U(cc, R(V - 1, yc - B / 2, 0.66 * Wo, yc + B / 2)), (SB_R, 5))
+        put(L('Э'), U(mirror(cc), R(0.34 * Wo, yc - B / 2, Wo - V + 1, yc + B / 2)), (5, SB_R))
+        # Ю: thân + thanh + O
+        oo = G['O' if cap else 'o'].path
+        put(L('Ю'), U(R(0, yt, V, 276), R(V - 1, yc - B / 2, V + 28, yc + B / 2), sh(oo, V + 26, 0)), (SB_S, SB_R))
+        # Ч: u dời lên (đáy vòm ở 0.62 chiều cao) + thân phải suốt
+        yb = yt + 0.62 * h
+        put(L('Ч'), U(I(sh(G['u'].path, 0, yb - 279), R(-20, yt, 400, 276)), R(Wo - V, yt, Wo, 276)), (9, SB_S))
+        # Я: R lật (chữ thường dựng lại: thân + bụng + chân chéo)
+        if cap: put('Я', mirror(G['R'].path), (SB_D, SB_S))
+        else:
+            y1 = yt + 0.58 * h
+            wl = C.slant_w(P, 56, 40, 276 - y1)
+            body = U(R(0, yt, V, 276), bowl('lya', V, yt, y1, Wo - 6),
+                     C.para(y1 - B, V + 30, 276, Wo + 2 - wl / 2, wl))
+            put('я', mirror(body), (SB_D, SB_S))
+        # Ж: K + K lật quanh tâm thân
+        kk = G['K'].path if cap else out['к'].path
+        mk = C._xf(kk, a=-1, e=V); off = -mk.bounds[0]
+        put(L('Ж'), U(sh(kk, off, 0), sh(mk, off, 0)), (SB_D, SB_D))
+        # Ф: thân suốt + vòng hai lòng
+        cw = 30; Wf = 3 * V + 2 * cw
+        fy0, fy1 = (26, 250) if cap else (65, 279)
+        st0, st1 = (0, 276) if cap else (0, 347)
+        ff = D(path(C.ellipse(0, fy0, Wf, fy1)), path(rect(V, fy0 + B, V + cw, fy1 - B, 60)),
+               path(rect(Wf - V - cw, fy0 + B, Wf - V, fy1 - B, 60)))
+        put(L('Ф'), U(ff, R(Wf / 2 - V / 2, st0, Wf / 2 + V / 2, st1)), (SB_R, SB_R))
+    # Б chữ thường: o + nét lên ascender + cờ
+    o = G['o'].path
+    put('б', U(o, R(0, 4, V, 170), R(0, 4, Wo - 4, 4 + B)), (SB_R, SB_R))
+    # Ћ Ђ ђ: h + thanh / móc
+    hh = G['h'].path
+    tsh = U(sh(hh, 30, 0), R(0, 0, 30 + V + 46, B))
+    put('Ћ', tsh, (3, SB_S))
+    j = G['j'].path; jl = I(j, R(-200, 230, 400, 400))
+    put('Ђ', U(D(tsh, R(30 + 94 - 1, 230, 30 + 94 + V + 1, 300)), sh(jl, 30 + 94 - 38, 0)), (3, SB_S))
+    hb = G['ħ'].path
+    put('ђ', U(D(hb, R(94 - 1, 230, 94 + V + 1, 300)), sh(jl, 94 - 38, 0)), (SB_D, SB_S))
+    # У: chéo phải suốt tới chân, chéo trái gặp ở 0.64 chiều cao
+    w = C.slant_w(P, 54, 89, 276); yj = 176
+    xr = lambda y: 129 + (40 - 129) * y / 276
+    ex = lambda y: xr(y) + w / 2                       # mép phải chéo phải: tay trái không lòi qua
+    cutr = path(poly((ex(-20), -20), (999, -20), (999, 300), (ex(300), 300)))
+    put('У', U(C.para(0, 129, 276, 40, w), D(C.para(0, 27, yj + 10, xr(yj + 10) + 4, w), cutr)), (SB_D, SB_D))
+    return out
+
+
+SBMAP = {}

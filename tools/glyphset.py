@@ -442,6 +442,15 @@ def latin(P, G):
     dd = G['đ']; ddb = dd.path.bounds
     put('₫', U(dd.path, R(ddb[0], 322 - E / 2, ddb[2], 322 + E / 2)), (7, 10))
 
+    # R24 Cyrillic (dựng thử theo luật)
+    import cyrillic as CY
+    GA = {**G, **out}
+    cy = CY.build(P, GA, Glyph)
+    for ch, b in CY.SAME.items():
+        if b in GA: cy[ch] = Glyph(GA[b].path, GA[b].body, GA[b].sb)
+    for ch, g in cy.items(): G[ch] = out[ch] = g
+    for ch, b, m in CY.ACC: accent(ch, b, m, cap=b.isupper())
+
     SPACING = {'¨': 'dier', '¯': 'macron', 'ˆ': 'circ', 'ˇ': 'caron', '˘': 'breve', '˙': 'dot', '˚': 'ring', '˜': 'tilde', '˝': 'dblac'}
     for ch, m in SPACING.items(): put(ch, M[m, True], (8, 8))
     ced0, ogo0 = (S_CEDH(0), S_OGOH(10)) if C.STYLE == 'sans' else (CED(0), OGO(24))

@@ -666,3 +666,19 @@ Góp ý: "dấu ô sans chữ thường thấp xuống". Khe mũ thường 10,6 
 ### R23i — Sans: sắc trên trăng sang phải, huyền sang trái 4 px (13/12)
 Góp ý: "dời dấu sắc trên dấu ă qua phải 1 chút, dấu huyền thì qua trái". Ắ ắ: sắc (**22,75**, 0) (trước 18,75);
 Ằ ằ: huyền (**15**, 0) (trước 19). Trăng giữ nguyên.
+
+### R24 — Cyrillic dựng thử theo luật (13/12) — chờ duyệt
+Yêu cầu: "dựng thử toàn bộ Cyrillic theo luật đi". Code: `tools/cyrillic.py`, gọi trong `glyphset.latin()`. Cả hai family,
+mọi weight. Phủ U+0400–045F + Ґ ґ (98 ký tự). Không có nét tay: mọi phần lấy từ module Latin sẵn có.
+- **Dùng lại chữ Latin** (cùng outline): А В Е К М Н О Р С Т Х Ѕ І Ј, а е о р с у х ѕ і ј; ћ = ħ.
+- **Dấu** qua `accent()` như tiếng Việt: Ё Й Ѓ Ќ Ў Ї Ѐ Ѝ (và thường; ї dùng ı).
+- **Thân + thanh** (V, B như H / E): Г Ґ (cờ lên trên ascender / x-height) П Ц Ш Щ Џ Н-họ; Ц Щ Д Џ đuôi xuống dày V, sâu 50.
+- **И** = N lật; **Я** = R lật (thường dựng lại: thân + bụng + chân chéo, chéo theo `slant_w`); **Ж** = K + K lật quanh tâm thân.
+- **Bụng mềm** (Ь Ъ Ы Б Љ Њ в): một module bụng = nửa phải `ell4` κ (0,6851; 0,552) + lòng pill bo 60, thân V; Ы thêm thân V.
+- **З**: hai bụng không thân, đầu nét cắt đứng ở x 34, bụng trên hẹp hơn 10; eo cắt lùi 24 (khe cắt cao B + 80 để không sót mảnh).
+- **Э Є**: vòng C / c, thanh giữa dày B. **Ю**: thân + thanh + O. **Ч**: U cắt + thân.
+- **Ф**: thân suốt (thường lên ascender, xuống descender) + vòng hai lòng (lòng pill rộng 30).
+- **У**: chéo phải suốt tới chân; chéo trái gặp ở 0,64 chiều cao, cắt theo mép phải chéo phải (không lòi gai).
+- **Ћ Ђ ђ**: h / ħ + thanh; Ђ ђ móc = phần dưới j.
+- Spacing: sidebearing theo họ (thẳng / tròn / chéo) như Latin; kerning tự sinh theo R16e (chưa tinh chỉnh riêng Cyrillic).
+- Còn để ngỏ: hình chữ thường kiểu Nga (б в г д к л … đang theo dáng hoa thu nhỏ — kiểu "small-cap" như Latin của bộ), Л dạng Bulgaria hay dạng chéo, locl BGR/SRB.

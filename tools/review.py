@@ -9,6 +9,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FAMS = [('ZenDSDisplay', 'ZenDS Display'), ('ZenDSSans', 'ZenDS Sans')]
 f = TTFont(os.path.join(ROOT, 'fonts', 'ttf', 'ZenDSSans-Bold.ttf')); cmap = f.getBestCmap()
 chars = [chr(u) for u in sorted(cmap) if u > 32 and u not in (0xA0, 0xAD)]
+cyr = [c for c in chars if 0x400 <= ord(c) < 0x530]
+chars = [c for c in chars if c not in cyr]
 groups = [
     ('Chữ hoa', [c for c in chars if c.isupper() and len(unicodedata.normalize('NFD', c)) == 1]),
     ('Chữ thường', [c for c in chars if c.islower() and len(unicodedata.normalize('NFD', c)) == 1]),
@@ -17,6 +19,8 @@ groups = [
     ('Tiếng Việt — thường', [c for c in chars if c.islower() and len(unicodedata.normalize('NFD', c)) > 1 and any(m in unicodedata.normalize('NFD', c) for m in '̛̣̀́̉̃̂̆') or c == 'đ']),
 ]
 used = {c for _, g in groups for c in g}
+groups.append(('Cyrillic (R24, dựng thử)', cyr))
+used |= set(cyr)
 groups.append(('Latin mở rộng', [c for c in chars if c.isalpha() and c not in used]))
 used |= set(groups[-1][1])
 groups.append(('Dấu câu · ký hiệu', [c for c in chars if c not in used and unicodedata.category(c) != 'Mn' and c not in '']))
@@ -52,7 +56,8 @@ extra = ('<h3>Chữ ghép · bản chữ hoa · logo</h3><div class="row">'
 SAMPLE = ('ZenDS — Đìzai Studio\nTrăm năm trong cõi người ta, chữ tài chữ mệnh khéo là ghét nhau.\n'
           'TIẾNG VIỆT CÓ ĐỦ DẤU: HUYỀN, SẮC, HỎI, NGÃ, NẶNG. Ở ỞỢỖ Ư ỨỰỮ Ấ Ặ Ẳ Ỵ ỳ\n'
           'Phở bò Nam Định · Hẻm 47 · Đường Nguyễn Huệ · Ưu đãi 70% · 1974–2026\n'
-          'BAKERY koke kaka · after Matt Butterfly · HAMBURGEFONSTIV hamburgefonstiv')
+          'BAKERY koke kaka · after Matt Butterfly · HAMBURGEFONSTIV hamburgefonstiv\n'
+          'Съешь же ещё этих мягких французских булок · СЪЕШЬ ЖЕ ЕЩЁ ЭТИХ МЯГКИХ ФРАНЦУЗСКИХ БУЛОК')
 CMP = 'ẤẦẨẪẬ ẮẰẲẴẶ ỂỄ Ở Ừ ấầẩẫậ ắằẳẵặ ểễ ở ừ ỹ ţşç ąęųį'
 KERN = ['BA BAKERY BÁ', 'ko ke ka kc kq ks · xo vo yo', '1974 · 47 · 41 · 70 · 07 · 76 · 17 · 11', '7. 7, 1. .1 · -7 -1 (1) (4) 7/4 · 77,4%']
 F0 = FAMS[1][1]
