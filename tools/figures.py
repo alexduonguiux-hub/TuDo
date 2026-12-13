@@ -32,7 +32,8 @@ ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
 def chars():
     """mọi ký tự R25 (cho build / kern / review)"""
     s = set(SUP) | set(INF) | set(FRAC) | set(ROMAN) | set('ªº⁄Ↄↄ')
-    s |= {chr(c) for c in range(0x2460, 0x2500)}
+    # Enclosed Alphanumerics chỉ 0–9 (designer 13/12): ⓪①…⑨ ⓿ ⓵…⓽ ⑴…⑼ ⒈…⒐
+    s |= set('⓪⓿') | {chr(b + i) for b in (0x2460, 0x24F5, 0x2474, 0x2488) for i in range(9)}
     return s
 
 
@@ -54,10 +55,11 @@ def build(P, G, H, Glyph):
 
     def run(text, s, yb=None, cy=None, src=None):
         """chuỗi chữ nguồn ghép theo advance (lề × s), thu s → (path, x1 cuối mực)"""
+        tk = (HEAVY - 1) * P.V if src is None else 0          # R25a: nguồn nét dày → nới mỗi mối ghép đúng phần nét tăng
         src = src or H; x = 0; parts = []
         for i, ch in enumerate(text):
             g = src[ch]; l, r = g.sb
-            if i: x += l
+            if i: x += l + tk
             parts.append(sh(g.path, x - g.body[0], 0))
             x += g.body[1] - g.body[0] + r
         p = U(*parts)
@@ -94,11 +96,18 @@ def build(P, G, H, Glyph):
     out['ↄ'] = Glyph(C._xf(G['c'].path, a=-1, e=0), None, G['c'].sb[::-1])
 
     # --- Enclosed Alphanumerics ---
-    Dm = 306; cx = Dm / 2; ty = MID - Dm / 2
-    tr = SC * HEAVY * P.V * 0.85                               # nét vòng ≈ nét chữ trong vòng
-    disc = lambda d: C.path(C.ellipse(cx - d / 2, MID - d / 2, cx + d / 2, MID + d / 2, 0.5523, 0.5523))   # R25: vòng tròn thật κ 0.5523
-    ring = X(disc(Dm), disc(Dm - 2 * tr))
-
+    # R25a (designer 13/12, mẫu oval đứng): vòng dựng như O — ngoài elip κ fit (oring), lòng stadium thu đúng
+    # một nét đứng hai bên, một nét ngang trên / dưới (tương phản V/B). Số 0,6 cap chiếm 0,55 chiều cao vòng;
+    # lòng rộng 1,07 × cao số; nét vòng 0,9 × nét số.
+    hd = SC * 276                                              # cao số trong vòng
+    tv = 0.9 * SC * HEAVY * P.V; th = tv * P.B / P.V           # nét vòng đứng / ngang
+    Hr = round(hd / 0.55); wi = 1.07 * hd
+    Dm = wi + 2 * tv; cx = Dm / 2; ty = MID - Hr / 2
+    # ngoài: elip κ 0,62 (giữa elip thật 0,5523 và siêu elip O 0,8187 — O nới rộng sẽ thành vai vuông)
+    st = lambda i, r=None: C.path(C.rect(i * tv, ty + i * th, Dm - i * tv, ty + Hr - i * th, Dm / 2 - i * tv))
+    o0 = C.path(C.ellipse(0, ty, Dm, ty + Hr, 0.62, 0.62))
+    ring = X(o0, st(1))
+    disc = lambda d: o0
     def centered_x(p):
         b = p.bounds; return sh(p, cx - (b[0] + b[2]) / 2, 0)
 
@@ -110,24 +119,22 @@ def build(P, G, H, Glyph):
 
     def put(ch, p): out[ch] = Glyph(p, (0, Dm), (8, 8))
 
-    nums = [str(i) for i in range(1, 21)]
+    nums = [str(i) for i in range(1, 10)]                 # chỉ 0–9 (13/12)
     for i, t in enumerate(nums): put(chr(0x2460 + i), U(ring, content(t)))                   # ①…⑳
     put('⓪', U(ring, content('0')))
-    for i, t in enumerate(ABC): put(chr(0x24B6 + i), U(ring, content(t)))                    # Ⓐ…Ⓩ
-    for i, t in enumerate(ABC.lower()): put(chr(0x24D0 + i), U(ring, content(t, True)))      # ⓐ…ⓩ
-    for i, t in enumerate(nums[10:]): put(chr(0x24EB + i), D(disc(Dm), content(t)))          # ⓫…⓴
     put('⓿', D(disc(Dm), content('0')))
-    gap = tr * 0.9; inner = X(disc(Dm - 2 * tr - 2 * gap), disc(Dm - 4 * tr - 2 * gap))
-    for i, t in enumerate(nums[:10]):                                                         # ⓵…⓾
+    q = 0.6                                                    # vòng kép: hai vòng 0,6 nét, khe 0,6 nét
+    s2 = lambda i: C.path(C.rect(i * q * tv, ty + i * q * th, Dm - i * q * tv, ty + Hr - i * q * th, Dm / 2 - i * q * tv))
+    dring = U(X(o0, s2(1)), X(s2(2), s2(3)))
+    for i, t in enumerate(nums):                                                         # ⓵…⓾
         s = 0.46 if len(t) == 1 else 0.40
         c = run(t, s, s * 276); b = c.bounds
         c = sh(c, cx - (b[0] + b[2]) / 2, MID - s * 276 / 2)
-        put(chr(0x24F5 + i), U(ring, inner, c))
+        put(chr(0x24F5 + i), U(dring, c))
     # ngoặc / chấm: cả chuỗi nguồn thu SCP quanh tâm cap
     def wide(ch, text):
         p = run(text, SCP, cy=MID); b = p.bounds
         out[ch] = Glyph(sh(p, -b[0], 0), None, (8, 8))
     for i, t in enumerate(nums): wide(chr(0x2474 + i), '(' + t + ')')                         # ⑴…⒇
     for i, t in enumerate(nums): wide(chr(0x2488 + i), t + '.')                               # ⒈…⒛
-    for i, t in enumerate(ABC.lower()): wide(chr(0x249C + i), '(' + t + ')')                  # ⒜…⒵
     return out

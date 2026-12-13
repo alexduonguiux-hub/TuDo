@@ -754,5 +754,14 @@ Yêu cầu: "làm thêm з ч ь ъ dạng Bulgaria luôn". Thêm vào locl BGR:
 - ª º = a / o nhỏ + gạch dưới dày 0,6·1,15·B, cách 14 u dưới đáy số trên.
 - Phân số (¼ ½ ¾ ⅐…⅞ ⅟ ↉): tử ở vị trí số trên, '/' chồng 30, mẫu trên baseline; ⁄ = '/' với lề −30.
 - Số La Mã (Ⅰ…Ⅿ, ⅰ…ⅿ) ghép từ chữ thật; Ↄ ↄ = C / c lật.
-- Khoanh tròn: vòng tròn thật κ 0,5523, đường kính 306, dày 0,6·1,15·V·0,85, tâm ở 138; ①…⑳ ⓪ Ⓐ…Ⓩ ⓐ…ⓩ. Nền đặc ⓫…⓴ ⓿; vòng kép ⓵…⓾. Ngoặc / chấm (⑴…⒇, ⒈…⒛, ⒜…⒵) tỉ lệ 0,7 quanh 138.
-- 261 ký tự, không đưa vào kerning.
+- Enclosed Alphanumerics chỉ 0–9 (designer 13/12): ⓪①…⑨, nền đặc ⓿, vòng kép ⓵…⓽, ngoặc ⑴…⑼, chấm ⒈…⒐. Không làm chữ khoanh và số 10–20.
+- Ngoặc / chấm tỉ lệ 0,7 quanh 138.
+
+### R25a — vòng khoanh oval đứng (13/12, theo mẫu designer; thay vòng tròn)
+- Số 0,6 cap (≈ 166) chiếm 0,55 chiều cao vòng → vòng cao 302, tâm 138 (vượt cap và baseline mỗi phía 13).
+- Lòng như lòng O: stadium; rộng 1,07 × cao số; thu vào một nét đứng hai bên, một nét ngang trên / dưới.
+- Nét vòng đứng = 0,9 × nét số (0,9·0,6·1,15·V); nét ngang = nét đứng × B/V.
+- Đường ngoài: elip κ 0,62 (κ 0,8187 của O khi nới rộng thành vai vuông; elip thật 0,5523 quá nhọn đầu).
+- Vòng kép ⓵…⓽: hai vòng 0,6 nét, khe 0,6 nét; số 0,46.
+- Chuỗi ghép từ nguồn nét dày (⑴ ⒈, phân số): mỗi mối ghép nới thêm (1,15 − 1)·V, đúng phần nét tăng.
+- 139 ký tự, không đưa vào kerning.

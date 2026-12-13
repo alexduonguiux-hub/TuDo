@@ -135,7 +135,7 @@ for g in f.getGlyphOrder():
         if adv != 0: neg.append(f'{g} dấu tổ hợp adv {adv} ≠ 0')
         continue
     if adv <= 0: neg.append(f'{g} adv {adv}')
-    if b and (b[0] < -30 or adv - b[2] < -30) and not any(k in g for k in ('horn', 'dcroat', 'Dcroat', 'uni1EF5', 'j', 'uni0237', 'uni0458', 'slash')): neg.append(f'{g} lề {b[0]:g}/{adv - b[2]:g}')
+    if b and (b[0] < -30 or adv - b[2] < -30) and not any(k in g for k in ('horn', 'dcroat', 'Dcroat', 'uni1EF5', 'j', 'uni0237', 'uni0458', 'fraction', 'slash')): neg.append(f'{g} lề {b[0]:g}/{adv - b[2]:g}')
 (fails if neg else notes).append('Q5 metrics: ' + (', '.join(neg) if neg else 'advance > 0, không lề âm bất thường'))
 
 # Q13 (R17g): chữ ghép chân chéo (Æ): mép trái mực đi thẳng theo chân — không khối nào thò ra ngoài chân
