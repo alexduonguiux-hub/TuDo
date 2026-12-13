@@ -138,6 +138,20 @@ for g in f.getGlyphOrder():
     if b and (b[0] < -30 or adv - b[2] < -30) and not any(k in g for k in ('horn', 'dcroat', 'Dcroat', 'uni1EF5', 'j', 'uni0237', 'uni0458', 'slash')): neg.append(f'{g} lề {b[0]:g}/{adv - b[2]:g}')
 (fails if neg else notes).append('Q5 metrics: ' + (', '.join(neg) if neg else 'advance > 0, không lề âm bất thường'))
 
+# Q13 (R17g): chữ ghép chân chéo (Æ): mép trái mực đi thẳng theo chân — không khối nào thò ra ngoài chân
+bad13 = []
+for c in 'Æ':
+    if ord(c) not in cmap: continue
+    pth = gpath(cmap[ord(c)]); bx = pth.bounds
+    def left(y):
+        xs = [x for x in range(int(bx[0]) - 2, int(bx[2]) + 2, 2) if pth.contains((x, y))]
+        return xs[0] if xs else None
+    y0, y1 = 20, 670; l0, l1 = left(y0), left(y1)
+    for y in range(y0, y1, 10):
+        lx = left(y); ex = l0 + (l1 - l0) * (y - y0) / (y1 - y0)
+        if lx is not None and lx < ex - 6: bad13.append(f'{c} y{y} lệch {ex - lx:.0f} u'); break
+(fails if bad13 else notes).append('Q13 Æ: mép trái theo chân chéo' + (f' — {bad13}' if bad13 else ' — đúng'))
+
 for n in notes: print('  ✓', n)
 for n in fails: print('  ✗', n)
 print(f'{len(notes)} đạt · {len(fails)} lỗi'); sys.exit(1 if fails else 0)

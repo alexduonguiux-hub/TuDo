@@ -738,3 +738,21 @@ Yêu cầu: "làm thêm з ч ь ъ dạng Bulgaria luôn". Thêm vào locl BGR:
 - **з** = số 3 (= З hoa, R24a) hạ 65: nóc ở x-height, đáy chạm descender (dạng ʒ của chữ viết tay Bulgaria).
 - **ь** = ь thường (R24b: khấc chân, vòng b nóc 0,384 x-height) với **thân lên ascender**; **ъ** = ь đó + cờ ở ascender (dài 34, dày B).
 - **ч**: không có dạng Bulgaria riêng (các bộ locl BGR thông dụng giữ ч như tiếng Nga) → không thêm.
+
+### R21x — k theo Figma 2541:15195 (13/12)
+- Tay k rộng 56 (trước 50) đo ngang ở Bold, tâm tay ở x-height lùi 3: Bold mặt trên tay 101…157, mép dưới gặp thân ở y 123,9, khớp 91…150 — trùng outline Figma.
+- Khớp 150…182, chân và cong bụng giữ nguyên; weight nhẹ suy theo `d` và `F(·)` như cũ.
+
+### R17g — Æ: thanh A theo luật dựng (13/12)
+- Lỗi: Æ Bold có khối lồi ngoài chân A, do dò thanh bằng giao dải, bắt nhầm phần chồng đỉnh A (R21h).
+- Luật: thanh lấy thẳng từ luật g_A (tâm 210, dày B), không dò.
+- QA Q13: mép mực trái của Æ phải chạy tuyến tính theo chân, lệch ≤ 6 u.
+
+### R25 — Số trên / dưới, phân số, Number Forms, Enclosed Alphanumerics (13/12)
+- Bản đậm hơn: dựng ở weight + 1 với nét × 1,15 rồi thu nhỏ, để số nhỏ giữ màu như chữ.
+- Số trên (⁰…⁹ ⁺⁻⁼⁽⁾ ⁱ ⁿ): tỉ lệ 0,6, đỉnh ở cap height. Số dưới / chữ dưới (₀…₉ ₐₑₒₓₕₖₗₘₙₚₛₜ): tỉ lệ 0,6, đáy ở baseline + 55.
+- ª º = a / o nhỏ + gạch dưới dày 0,6·1,15·B, cách 14 u dưới đáy số trên.
+- Phân số (¼ ½ ¾ ⅐…⅞ ⅟ ↉): tử ở vị trí số trên, '/' chồng 30, mẫu trên baseline; ⁄ = '/' với lề −30.
+- Số La Mã (Ⅰ…Ⅿ, ⅰ…ⅿ) ghép từ chữ thật; Ↄ ↄ = C / c lật.
+- Khoanh tròn: vòng tròn thật κ 0,5523, đường kính 306, dày 0,6·1,15·V·0,85, tâm ở 138; ①…⑳ ⓪ Ⓐ…Ⓩ ⓐ…ⓩ. Nền đặc ⓫…⓴ ⓿; vòng kép ⓵…⓾. Ngoặc / chấm (⑴…⒇, ⒈…⒛, ⒜…⒵) tỉ lệ 0,7 quanh 138.
+- 261 ký tự, không đưa vào kerning.

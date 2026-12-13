@@ -388,7 +388,7 @@ def latin(P, G):
     # Æ: chân trái A + thanh A + E (R17f)
     w = C.slant_w(P, 53.6, 59.6, 276)
     leg = C.para(BASE, w / 2, CAPY, 59.6 + w / 2, w)
-    Ab = I(A, R((G['A'].body[0] + G['A'].body[1]) / 2 - 3, 100, (G['A'].body[0] + G['A'].body[1]) / 2 + 3, 270)).bounds
+    Ab = (0, 210 - P.B / 2, 0, 210 + P.B / 2)              # thanh A theo luật dựng (g_A: tâm 210, dày B) — R17g
     sE = 95.6 - 2 * d
     put('Æ', U(leg, R(20, Ab[1], sE + 11, Ab[3]), sh(Ep, sE)), (D_, 5))
     put('Œ', U(I(O, R(-10, -10, 94.5, 300)), sh(Ep, 94)), (R_, 5))
@@ -478,6 +478,11 @@ def glyphs(wght):
     for n in LIGA:
         a, b = n.split('_'); p = C.LIGS[n](P)
         G[n] = Glyph(p if n == 'T_T' else sh(p, 0, LCY), None, (SB[a][0], SB[b][1]))
+    # R25 chữ nhỏ / Enclosed / Number Forms / Super-Subscripts: nguồn = bộ glyph dựng ở thân × HEAVY
+    if wght in C.WEIGHTS_REAL:
+        import figures as FG
+        fw = wght + 1; C.STEMS[fw] = C.STEMS[wght] * FG.HEAVY
+        G.update(FG.build(P, G, glyphs(fw), Glyph))
     q = G['?'].path.bounds
     for ch, dy in CASE.items():
         g = G[ch]; b = g.path.bounds

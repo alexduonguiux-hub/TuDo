@@ -17,6 +17,7 @@ import tree as T
 
 K = 2.5
 STEMS = {400: 87, 500: 105, 600: 122, 700: 140}   # thân (u) theo weight — R19
+WEIGHTS_REAL = tuple(STEMS)                        # R25: STEMS có thể thêm weight nguồn (chữ nhỏ)
 
 
 class P:
@@ -252,8 +253,8 @@ def g_e(P):
 def g_k(P):
     V = P.V; d = P.d
     dirx = (157 - 91) / (150 - 68)                        # tay: dx / dy (đi xuống trái)
-    aw = 50 * P.F(50 * 0.779) / (50 * 0.779)              # bề ngang tay (vuông góc 0.779·ngang)
-    xc = 132 - d                                          # tâm tay ở x-height (y 68)
+    aw = 56 * P.F(56 * 0.779) / (56 * 0.779)              # R21x (2541:15195): bề ngang tay 56 (trước 50), vuông góc 0.779·ngang
+    xc = 129 - d                                          # tâm tay ở x-height (y 68): Bold 101…157, gặp thân ở 123,9
     xa_l, xa_r = xc - aw / 2, xc + aw / 2
     jc, jh = 166, 32 * P.B / 48                           # khối nối: tâm y 166, cao 32 ở Bold
     j0, j1 = jc - jh / 2, jc + jh / 2

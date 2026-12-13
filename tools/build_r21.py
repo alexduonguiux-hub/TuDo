@@ -167,9 +167,11 @@ def main():
     # gộp về cùng một bộ cặp để nội suy được
     print('kern…')
     KW = {}
+    import figures as FG
+    R25 = set(FG.chars())                                  # R25: số trên/dưới, phân số, khoanh tròn… không kern
     for w in WEIGHTS:
         kin = {c: (gname(c), as_path(tt_clean(U[w][gname(c)])), ADV[w][gname(c)])
-               for c in chars if (len(c) == 1 and unicodedata.category(c) != 'Mn') or (c.endswith('.case') and len(c) == 6)}
+               for c in chars if c not in R25 and ((len(c) == 1 and unicodedata.category(c) != 'Mn') or (c.endswith('.case') and len(c) == 6))}
         KW[w], kst = KR.compute(kin)
         print('  %d: %d cặp theo lớp, %d ngoại lệ' % (w, kst['base_pairs'], kst['exceptions']))
     gl = KW[700][2]
