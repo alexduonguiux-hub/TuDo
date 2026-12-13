@@ -17,7 +17,7 @@ STEM = dict(zip(NAMES, (87, 105, 122, 140)))
 fails, notes = [], []
 area = {}
 for nm in NAMES:
-    f = TTFont(os.path.join(ROOT, 'fonts', 'ttf', f'TUDO-{nm}.ttf')); gs = f.getGlyphSet(); cm = f.getBestCmap()
+    f = TTFont(os.path.join(ROOT, 'fonts', 'ttf', f'{os.environ.get("ZEN", "ZenDSDisplay")}-{nm}.ttf')); gs = f.getGlyphSet(); cm = f.getBestCmap()
     bad1, bad2 = [], []
     for g in f.getGlyphOrder():
         p = pathops.Path(); gs[g].draw(p.getPen())

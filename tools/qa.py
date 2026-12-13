@@ -18,7 +18,7 @@ import build as B, figma_geo as G
 
 fails, notes = [], []
 STYLE = sys.argv[1] if len(sys.argv) > 1 else 'Bold'
-f = TTFont(os.path.join(ROOT, 'fonts', 'ttf', f'TUDO-{STYLE}.ttf')); cmap = f.getBestCmap(); gs = f.getGlyphSet()
+f = TTFont(os.path.join(ROOT, 'fonts', 'ttf', f'{os.environ.get("ZEN", "ZenDSDisplay")}-{STYLE}.ttf')); cmap = f.getBestCmap(); gs = f.getGlyphSet()
 
 # Q1
 need = set(B.vn_chars()) | set('ĐđABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789')

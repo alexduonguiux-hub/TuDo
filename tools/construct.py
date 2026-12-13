@@ -793,10 +793,11 @@ def g_6(P):
 
 
 def g_7(P):
-    """7: thanh trên (cao B) + chéo: tâm (118, B) → (68, 276), góc trên-phải chéo trùng đầu phải thanh"""
+    """7: thanh trên (cao B) + chéo: tâm (118, B) → (58, 276), góc trên-phải chéo trùng đầu phải thanh
+    (R23b: khung 2541:15059 — chân chéo dời trái 10, chéo dốc hơn)"""
     w = slant_w(P, 60, 50, 228); d = P.d
     ct = 118 - d
-    return U(path(rect(0, 0, ct + w / 2, P.B)), para(P.B, ct, 276, 68 - d, w))
+    return U(path(rect(0, 0, ct + w / 2, P.B)), para(P.B, ct, 276, 58 - d, w))
 
 
 def g_8(P):
@@ -1461,11 +1462,11 @@ def horn_place(ch, P, glyph):
     return dx, dy
 
 
-# tổ hợp: (dấu thanh, vị trí), (dấu mũ / trăng, vị trí) — khung (ầ ấ ắ) và mẫu cũ (các tổ hợp còn lại)
+# tổ hợp: (dấu thanh, vị trí), (dấu mũ / trăng, vị trí) — khung 2516:10349 (R23c: Ẩ Ẫ Ẳ Ẵ đo lại theo khung)
 MARK_COMBO = {'circ+grave': (('grave', 26, 0), ('circ', 0, 35)), 'circ+acute': (('acute', 0, 0), ('circ', 0, 35)),
-              'circ+hook': (('hook', 49, 0), ('circ', 0, 35)), 'circ+tilde': (('tilde', 1.75, 0), ('circ', 0, 30.6)),
+              'circ+hook': (('hook', 49, 0), ('circ', 0, 35)), 'circ+tilde': (('tilde', 1, 0), ('circ', 0, 32)),
               'breve+grave': (('grave', 0, 0), ('breve', 3, 31)), 'breve+acute': (('acute', 25, 0), ('breve', 0, 31)),
-              'breve+hook': (('hook', 15.55, 0), ('breve', 0, 34)), 'breve+tilde': (('tilde', 0, 0), ('breve', 3, 29.6))}
+              'breve+hook': (('hook', 9, 0), ('breve', 0, 34)), 'breve+tilde': (('tilde', 0, 0), ('breve', 3, 31))}
 MARKS = {'grave': m_grave, 'acute': m_acute, 'circ': m_circ, 'hook': m_hook, 'tilde': m_tilde, 'breve': m_breve,
          'dotbelow': m_dotbelow, 'horn': m_horn}
 for _k, _v in MARK_COMBO.items():
@@ -1560,3 +1561,116 @@ def _shift(p, dx, dy):
             elif op == 'qCurveTo': pen.qCurveTo(*pts)
             elif op == 'closePath': pen.closePath()
     return q
+
+
+# =====================================================================================================
+# ZenDS Sans (R23): bộ dấu khung 2541:14824 — nét dày 27 (vuông góc) ở Bold → F(27); chữ dùng chung với Display.
+# Toạ độ: hộp dấu Bold Figma, gốc trên-trái. STYLE = 'display' | 'sans' (build đặt trước khi dựng).
+# =====================================================================================================
+STYLE = 'display'
+S_GRAVE = [('M', (57, 20.895)), ('L', (57, 48.001)), ('L', (0, 27.106)), ('L', (0, 0)), ('L', (57, 20.895))]
+S_CIRC = [('M', (0, 15.112)), ('L', (0, 42.313)), ('L', (41, 27.201)), ('L', (83, 42.385)), ('L', (83, 15.184)),
+          ('L', (41, 0)), ('L', (0, 15.112))]
+S_BREVE = [('M', (94.5, 23.383)), ('L', (86, 28.29)), ('C', (62.021, 42.134), (32.479, 42.134), (8.5, 28.29)),
+           ('L', (0, 23.383)), ('L', (13.5, 0)), ('L', (22, 4.907)), ('C', (37.625, 13.928), (56.875, 13.928), (72.5, 4.907)),
+           ('L', (81, 0)), ('L', (94.5, 23.383))]
+S_TILDE = [('M', (100.273, 22.92)), ('L', (85.489, 32.126)), ('C', (72.407, 40.273), (54.152, 39.653), (41.866, 30.13)),
+           ('C', (38.802, 27.755), (32.867, 27.34), (29.057, 29.713)), ('L', (14.273, 38.92)), ('L', (0, 16)),
+           ('L', (14.784, 6.794)), ('C', (27.867, -1.353), (46.121, -0.733), (58.407, 8.79)),
+           ('C', (61.471, 11.165), (67.406, 11.58), (71.217, 9.207)), ('L', (86, 0)), ('L', (100.273, 22.92))]
+S_HOOK = [('M', (21.56, 0.723)), ('C', (33.043, -1.913), (44.964, 2.795), (51.549, 12.565)),
+          ('C', (58.055, 22.22), (58.031, 34.862), (51.487, 44.491)), ('L', (42.593, 57.578)), ('L', (9.948, 57.578)),
+          ('L', (29.156, 29.314)), ('C', (29.496, 28.814), (29.497, 28.157), (29.159, 27.655)),
+          ('C', (28.817, 27.147), (28.198, 26.902), (27.601, 27.039)), ('L', (6.041, 31.988)), ('L', (0, 5.672)),
+          ('L', (21.56, 0.723))]
+# móc dưới: đường tâm nét 27, đầu nét cắt bằng (2541:15773 ţ · 2541:15772 ų), gốc = đầu nét trên (trong chữ)
+S_CED = [(28.5, 0), ('L', (18, 20.5)), ('L', (41.705, 36.494)), ('C', (45.713, 39.199), (47.598, 44.124), (46.42, 48.813)),
+         ('C', (45.137, 53.92), (40.546, 57.5), (35.281, 57.5)), ('L', (0, 57.5))]
+S_OGO = [(22.398, 0), ('L', (1.924, 35.463)), ('C', (0.059, 38.694), (-0.476, 42.523), (0.433, 46.14)),
+         ('C', (2.036, 52.524), (7.776, 57), (14.358, 57)), ('L', (41.399, 57))]
+
+
+def s_grave(P): return path(_thin(S_GRAVE, [(0, 1), (3, 2)], 25.45, P))
+def s_acute(P): return _xf(s_grave(P), a=-1, e=57)
+def s_circ(P): return path(_thin(S_CIRC, [(0, 1), (5, 2), (4, 3)], 25.5, P))
+def s_breve(P): return path(_thin(S_BREVE, [(0, 7), (1, 6), (2, 5), (3, 4)], 27, P))
+def s_tilde(P): return path(_thin(S_TILDE, [(0, 9), (1, 8), (2, 7), (3, 6), (4, 5)], 27, P))
+def s_hook(P): return path(_thin(S_HOOK, [(0, 7), (1, 6), (2, 5), (3, 4), (9, 8)], 27, P))
+def s_dotbelow(P): return path(rect(0, 0, P.V, P.F(27)))
+
+
+def _isect(p, d, q, e):
+    den = d[0] * e[1] - d[1] * e[0]
+    if abs(den) < 1e-9: return None
+    t = ((q[0] - p[0]) * e[1] - (q[1] - p[1]) * e[0]) / den
+    return (p[0] + d[0] * t, p[1] + d[1] * t)
+
+
+def _offset_side(start, segs, h):
+    """dời đường tâm sang trái h (Tiller–Hanson: dời từng cạnh của đa giác điều khiển); nối góc = vát nhọn (miter)"""
+    out = []; p0 = start
+    for s in segs:
+        pts = [p0] + list(s[1:])
+        edges = [(pts[i], pts[i + 1]) for i in range(len(pts) - 1) if math.dist(pts[i], pts[i + 1]) > 1e-6]
+        def off(e):
+            (a, b) = e; L = math.dist(a, b); n = (-(b[1] - a[1]) / L * h, (b[0] - a[0]) / L * h)
+            return (a[0] + n[0], a[1] + n[1]), (b[0] - a[0], b[1] - a[1])
+        oe = [off(e) for e in edges]
+        first = oe[0][0]; last = (edges[-1][1][0] + oe[-1][0][0] - edges[-1][0][0], edges[-1][1][1] + oe[-1][0][1] - edges[-1][0][1])
+        if s[0] == 'L': seg = ['L', first, last]
+        else:
+            if len(oe) == 3:
+                c1 = _isect(*oe[0], *oe[1]) or (s[1][0] + first[0] - p0[0], s[1][1] + first[1] - p0[1])
+                c2 = _isect(*oe[1], *oe[2]) or (s[2][0] + last[0] - s[3][0], s[2][1] + last[1] - s[3][1])
+            else:
+                c1 = (s[1][0] + first[0] - p0[0], s[1][1] + first[1] - p0[1]); c2 = (s[2][0] + last[0] - s[3][0], s[2][1] + last[1] - s[3][1])
+            seg = ['C', first, c1, c2, last]
+        out.append((seg, oe[0], oe[-1])); p0 = s[-1]
+    for i in range(1, len(out)):                          # góc không trơn → miter
+        a, b = out[i - 1], out[i]
+        if math.dist(a[0][-1], b[0][1]) > 1e-3:
+            m = _isect(a[2][0], a[2][1], b[1][0], b[1][1])
+            if m: a[0][-1] = m; b[0][1] = m
+    return out
+
+
+def stroke(start, segs, w):
+    """đường tâm → contour khép kín nét dày w, hai đầu cắt bằng"""
+    L = _offset_side(start, segs, w / 2)
+    pts = [start] + [s[-1] for s in segs]                 # đường tâm đảo chiều
+    rsegs = []
+    for i in range(len(segs) - 1, -1, -1):
+        s = segs[i]; rsegs.append(('L', pts[i]) if s[0] == 'L' else ('C', s[2], s[1], pts[i]))
+    Rr = _offset_side(pts[-1], rsegs, w / 2)
+    c = [('M', L[0][0][1])]
+    for seg, _, _ in L: c.append(('L', seg[-1]) if seg[0] == 'L' else ('C', seg[2], seg[3], seg[-1]))
+    c.append(('L', Rr[0][0][1]))
+    for seg, _, _ in Rr: c.append(('L', seg[-1]) if seg[0] == 'L' else ('C', seg[2], seg[3], seg[-1]))
+    c.append(('L', L[0][0][1]))
+    return path(c)
+
+
+S_MARK_COMBO = {'circ+acute': (('acute', 0, 0), ('circ', 0, 43)), 'circ+grave': (('grave', 26, 0), ('circ', 0, 43)),
+                'circ+hook': (('hook', 61, 0), ('circ', 0, 48)), 'circ+tilde': (('tilde', 0, 0), ('circ', 9, 40)),
+                'breve+acute': (('acute', 18.75, 0), ('breve', 0, 46)), 'breve+grave': (('grave', 19, 0), ('breve', 0, 46)),
+                'breve+hook': (('hook', 19, 0), ('breve', 0, 51)), 'breve+tilde': (('tilde', 0, 0), ('breve', 3, 43))}
+# khe dấu–chữ (px, đo ở khung 2541:14824): hoa sát kiểu măng-sét, thường thoáng hơn
+S_GAP = {True: {'grave': 4, 'acute': 4, 'circ': 4.6, 'breve': 5.3, 'tilde': 11.5, 'hook': 12.4, None: 4.6},
+         False: {'circ': 10.6, 'hook': 10.4, 'tilde': 14.1, None: 10.6}}
+_DISPLAY = None
+
+
+def set_style(st):
+    """đổi bộ dấu: 'display' (R21t) | 'sans' (R23)"""
+    global STYLE, _DISPLAY, MARK_COMBO
+    if _DISPLAY is None: _DISPLAY = (dict(MARKS), dict(MARK_COMBO))
+    STYLE = st
+    MARKS.clear(); MARK_COMBO = {}
+    if st == 'sans':
+        MARKS.update(grave=s_grave, acute=s_acute, circ=s_circ, hook=s_hook, tilde=s_tilde, breve=s_breve,
+                     dotbelow=s_dotbelow, horn=m_horn)
+        MARK_COMBO = dict(S_MARK_COMBO)
+        for k, v in MARK_COMBO.items():
+            MARKS[k] = (lambda v: (lambda P: U(*(_shift(MARKS[n](P), x, y) for n, x, y in v))))(v)
+    else:
+        MARKS.update(_DISPLAY[0]); MARK_COMBO = dict(_DISPLAY[1])

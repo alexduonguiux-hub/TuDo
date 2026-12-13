@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""TUDO — build R22: font tĩnh 400 / 500 / 600 / 700 và font variable TUDO[wght] 400–700,
+"""ZenDS Display / ZenDS Sans (trước là TUDO) — build R23: font tĩnh 400 / 500 / 600 / 700 và font variable {PS}[wght] 400–700,
 dựng thẳng từ phép dựng có tham số (construct.py, R21) — mỗi weight vẽ lại từ luật, không gọt từ Bold.
 
     python3 tools/build_r21.py
 
-Ra: fonts/ttf, fonts/otf, fonts/woff2 (TUDO-Regular / Medium / SemiBold / Bold),
-    fonts/variable/TUDO[wght].ttf + .woff2 (mặc định Regular 400; bốn master 400 / 500 / 600 / 700).
+Ra: fonts/ttf, fonts/otf, fonts/woff2 ({PS}-Regular / Medium / SemiBold / Bold),
+    fonts/variable/{PS}[wght].ttf + .woff2 (mặc định Regular 400; bốn master 400 / 500 / 600 / 700).
 Kerning (R16) đo trên Bold, dùng chung cho mọi weight (weight nhẹ thưa hơn nên không va).
 """
 import os, sys, unicodedata
@@ -24,7 +24,12 @@ from fontTools.ttLib.tables._g_l_y_f import Glyph as TTGlyph, GlyphCoordinates
 from fontTools.misc.timeTools import timestampFromString
 import glyphset as GS, compat as CP, kern as KR
 
-FAMILY, PS, VENDOR, VERSION = 'TUDO', 'TUDO', 'DZAI', (0, 200)
+# R23: hai family dùng chung chữ, khác bộ dấu — python3 tools/build_r21.py [display|sans]
+STYLE = (sys.argv[1] if len(sys.argv) > 1 else 'display').lower()
+assert STYLE in ('display', 'sans'), STYLE
+import construct as _C; _C.set_style(STYLE)
+FAMILY, PS = {'display': ('ZenDS Display', 'ZenDSDisplay'), 'sans': ('ZenDS Sans', 'ZenDSSans')}[STYLE]
+VENDOR, VERSION = 'DZAI', (0, 300)
 K = 2.5
 WEIGHTS = {400: 'Regular', 500: 'Medium', 600: 'SemiBold', 700: 'Bold'}
 ASC, DESC = 880, -240
@@ -156,7 +161,7 @@ def main():
     KW = {}
     for w in WEIGHTS:
         kin = {c: (gname(c), as_path(tt_clean(U[w][gname(c)])), ADV[w][gname(c)])
-               for c in chars if len(c) == 1 and unicodedata.category(c) != 'Mn'}
+               for c in chars if (len(c) == 1 and unicodedata.category(c) != 'Mn') or (c.endswith('.case') and len(c) == 6)}
         KW[w], kst = KR.compute(kin)
         print('  %d: %d cặp theo lớp, %d ngoại lệ' % (w, kst['base_pairs'], kst['exceptions']))
     gl = KW[700][2]
@@ -289,11 +294,11 @@ def main():
     n.setName(FAMILY, 1, 3, 1, 0x409); n.setName('Regular', 2, 3, 1, 0x409)
     n.setName(f'{PS}-Variable', 6, 3, 1, 0x409); n.setName(f'{FAMILY} Variable', 4, 3, 1, 0x409)
     vd = os.path.join(ROOT, 'fonts', 'variable'); os.makedirs(vd, exist_ok=True)
-    vf.save(os.path.join(vd, 'TUDO[wght].ttf'))
-    vf.flavor = 'woff2'; vf.save(os.path.join(vd, 'TUDO[wght].woff2'))
-    print('→ fonts/variable/TUDO[wght].ttf / .woff2 (master 400 / 500 / 600 / 700)')
+    vf.save(os.path.join(vd, f'{PS}[wght].ttf'))
+    vf.flavor = 'woff2'; vf.save(os.path.join(vd, f'{PS}[wght].woff2'))
+    print(f'→ fonts/variable/{PS}[wght].ttf / .woff2 (master 400 / 500 / 600 / 700)')
     import json
-    json.dump(dict(glyphs=len(order), variable_fallback=fails), open(os.path.join(ROOT, 'out', 'build_r21.json'), 'w'), ensure_ascii=False)
+    json.dump(dict(glyphs=len(order), variable_fallback=fails), open(os.path.join(ROOT, 'out', f'build_{PS}.json'), 'w'), ensure_ascii=False)
 
 
 if __name__ == '__main__':

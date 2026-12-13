@@ -599,3 +599,41 @@ Góp ý: "kerning ư ơ với chữ sau hơi xa — giữ như u và o". Mọi c
 kern = kern(gốc, sau) + (advance gốc − advance chữ râu) → khoảng thân → chữ sau bằng u / o. Chỉ nới khi râu / dấu cách
 mực chữ sau < 20 u (HORN_GAP, như R16b ươ). Còn nới (râu chạm đầu thân): ưn ưm ưi ưl ưh ưk ưb ưr +20 (400) … +40 (700);
 ưt ưy ưv ưx +35…55; ƯT ƯV ƯY ƯỪ+dấu câu +40…70. ơ / Ơ gần như trùng o / O (trừ ơ? ơ) ƠY).
+
+## R23 — hai family: ZenDS Display · ZenDS Sans (13/12)
+Góp ý: "thử thêm bộ dấu mới. Đặt tên là ZenDS Sans. Bộ hiện tại đặt tên là ZenDS Display" (khung **2541:14824**).
+- Chữ dùng chung; chỉ khác bộ dấu. `python3 tools/build_r21.py display|sans` → `ZenDSDisplay-*` / `ZenDSSans-*`,
+  `ZenDSDisplay[wght]` / `ZenDSSans[wght]` (version 0.300). Tên cũ TUDO bỏ. `construct.set_style()` đổi bộ dấu.
+- Dấu Sans: nét **27** (vuông góc) ở Bold → F(27); hai mép mỗi nét dời đối xứng về đường tâm như R21t.
+  Sắc / huyền: thanh dốc 20,1°, cắt đứng, hộp 57 × 48. Mũ: chữ V ngược 83 × 42,4, hai đầu cắt đứng. Trăng: cung
+  94,5 × 38,7, đầu cắt vuông góc. Ngã: sóng 100,3 × 38,9. Hỏi: móc 56,4 × 57,6 cắt ngang chân. Nặng: V × F(27).
+  Râu giữ như Display. Ngang ¯ / ˝: nét F(27). ¨ ˚ ˙ giữ như Display.
+- Tổ hợp (theo khung, gốc trên-trái hộp dấu): Ấ sắc (0, 0) mũ (0, 43) · Ầ huyền (26, 0) mũ (0, 43) · Ẩ hỏi (61, 0)
+  mũ (0, 48) · Ẫ ngã (0, 0) mũ (9, 40) · Ắ sắc (18,75, 0) trăng (0, 46) · Ằ huyền (19, 0) trăng (0, 46) ·
+  Ẳ hỏi (19, 0) trăng (0, 51) · Ẵ ngã (0, 0) trăng (3, 43). Chữ thường dùng cùng tổ hợp.
+- Khe dấu–chữ theo từng dấu (px, khung): hoa sắc / huyền 4 · mũ 4,6 · trăng 5,3 · ngã 11,5 · hỏi 12,4;
+  thường mũ (và sắc / huyền / trăng) 10,6 · hỏi 10,4 · ngã 14,1.
+- Móc dưới Sans: đường tâm nét F(27), hai đầu cắt bằng, nối góc vát nhọn (khung 2541:15773 ţ · 2541:15772 ų).
+  Đầu trên chìm trong chữ, tâm 9 px trên đường chân; cedilla x = tâm mực 40 px chân + 5,46; ogonek x = mép phải mực
+  ở chân − 12,62 (Ą: giữa chân phải + 9 − 12,62). Phần trên đường chân ngoài mực chữ cắt bỏ (như R22g).
+- R14: dấu thò ra lề tối đa 11,8 px (trước 12) để làm tròn không vượt 30 u (Ể Sans: hỏi lệch phải).
+
+### R23b — số 7 theo khung 2541:15059 (13/12)
+Chéo 7: tâm (118, B) → **(58, 276)** (trước 68): chân chéo dời trái 10 px, chéo dốc hơn; góc trên-phải chéo vẫn
+trùng đầu phải thanh. Áp cho cả hai family. Ở 700 trùng khít khung.
+
+### R23c — tổ hợp dấu Display đo lại theo khung 2516:10349 (13/12)
+Góp ý: "ở dấu ẳ, dấu hỏi nên dời qua trái 1 chút" → "phải giống với figma". Ẳ ẳ: hỏi (9, 0) trăng (0, 34)
+(trước 15,55 — mẫu cũ). Ẫ ẫ: ngã (1, 0) mũ (0, 32) (trước 1,75 / 30,6). Ẵ ẵ: trăng (3, 31) (trước 29,6).
+Sans giữ đúng khung 2541:14824 (Ẳ hỏi 19).
+
+### R16e — kerning: chữ thường, số, dấu câu bản hoa, khe 26 u (13/12)
+Góp ý: "QA QC lại hết kerning số, tham khảo kerning số các font khác", "kerning BA hơi xa", "ko, ke, ka… hơi xa".
+Đo 6 font tham chiếu (Inter Display, Big Shoulders, Bricolage Grotesque, Instrument Sans, Work Sans, Outfit — Bold,
+đơn vị /1000): BA 0…−25 · ko −10…−38 · xo −13…−43 · vo 0…−18 · 74 −32…−95 · 47 −18…−50 · 41 −18…−52 · 70 −9…−26 ·
+7. −60…−142 · .1 −20…−108 · -7 −28…−129 · 7/ −70…−117. Big Shoulders (hẹp như ZenDS) gần như không kern số.
+1. Thường + thường và số + số được kern như mọi cặp (β 0,6, chỉ kéo vào) — trước đây bỏ hẳn.
+2. Dấu câu bản hoa (- – — ( ) [ ] / : ; « » … .case, do calt đổi cạnh chữ hoa / số) có profile riêng → -7 (1) 7/4
+   được kern (trước đây 0 vì kerning chỉ có cho bản thường, không bao giờ gặp cạnh số).
+3. Khe mực tối thiểu sau kern 36 → **26 u** (tiền lệ ≥ 26); BA bị chặn ở 36 → giờ kéo vào được.
+4. Font chưa có tnum: số mặc định là số tỉ lệ nên kern số không làm lệch cột (nếu cần bảng số thì thêm tnum sau).

@@ -1,14 +1,16 @@
-# TUDO
+# ZenDS Display · ZenDS Sans (trước là TUDO)
 
-Chữ display sans rất hẹp, dựng hình học, có đủ tiếng Việt. Đìzai Studio.
+Chữ display sans rất hẹp, dựng hình học, có đủ tiếng Việt. Đìzai Studio. Hai family dùng chung chữ, khác bộ dấu:
+**ZenDS Display** (dấu mảnh, khung 2516:10349) và **ZenDS Sans** (dấu nét dày, khung 2541:14824).
 
-- Nguồn thiết kế: Figma `Đìzai Serif - WIP`, frame **2496:1892**
-- Font: variable `fonts/variable/TUDO[wght].ttf` / `.woff2` (wght 300–700); static Light, Regular, Medium,
-  SemiBold, Bold trong `fonts/ttf`, `fonts/woff2` (Bold thêm `fonts/otf`)
-- Bản: v0.100. Latin đầy đủ, tiếng Việt, số, dấu câu, ký hiệu
-- Build weight: `python3 tools/build.py && python3 tools/variable.py && python3 tools/qa_weight.py`
-- Rule book và QA: [`docs/01-rule-book.md`](docs/01-rule-book.md)
-- Specimen: `proof/specimen.png`
+- Nguồn thiết kế: Figma `Đìzai Serif - WIP`, frame dựng **2516:10349** (Bold 700)
+- Font: `fonts/variable/ZenDSDisplay[wght]` / `ZenDSSans[wght]` (.ttf / .woff2, wght 400–700); static Regular, Medium,
+  SemiBold, Bold trong `fonts/ttf`, `fonts/otf`, `fonts/woff2`
+- Bản: v0.300. Latin mở rộng, tiếng Việt, số, dấu câu, ký hiệu; locl Romania
+- Build: `python3 tools/build_r21.py display && python3 tools/build_r21.py sans`
+- QA: `ZEN=ZenDSSans python3 tools/qa.py Bold`, `ZEN=ZenDSSans python3 tools/qa_weight.py` (mặc định ZenDSDisplay)
+- Proof chung hai family: `python3 tools/review.py` → `proof/review.html`
+- Rule book: [`docs/01-rule-book.md`](docs/01-rule-book.md)
 
 ## Quy trình cập nhật từ Figma
 

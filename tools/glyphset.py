@@ -18,6 +18,13 @@ import construct as C
 
 CAPY, BASE, LCY = 0, 276, 65              # đường chữ hoa · đường chân · đỉnh vượt x-height (toạ độ chữ hoa)
 CAP_GAP, LC_GAP = 13, 8                   # R22a + R22h (+4 px, designer 13/12)
+
+
+def gap(cap, mark=None):
+    """khe dấu–chữ: Display một số cho mọi dấu (R22h); Sans theo từng dấu (R23, khung 2541:14824)"""
+    if C.STYLE == 'sans':
+        t = C.S_GAP[cap]; return t.get(mark, t[None])
+    return CAP_GAP if cap else LC_GAP
 DOT_TOP = 16                              # dấu nặng: đỉnh dưới đường chân 16
 
 # ---------- R10: lề (px) — bảng của build.py ----------
@@ -124,8 +131,8 @@ def mark_place(key, P, xc, cap):
         bm = C.MARKS[bn](P).bounds
         cx, bottom = bx + (bm[0] + bm[2]) / 2, by + bm[3]
     else:
-        b = m.bounds; cx, bottom = (b[0] + b[2]) / 2, b[3]
-    target = (CAPY - CAP_GAP) if cap else (LCY - LC_GAP)
+        b = m.bounds; cx, bottom = (b[0] + b[2]) / 2, b[3]; bn = key
+    target = (CAPY - gap(cap, bn)) if cap else (LCY - gap(cap, bn))
     return sh(m, xc - cx, target - bottom)
 
 
@@ -172,7 +179,7 @@ def compose(ch, P, G):
     return Glyph(q, body, sb)
 
 
-MARK_OVER = 12            # R14: dấu được thò ra ngoài lề tối đa 12 px (30 u)
+MARK_OVER = 11.8          # R14 (R23: 11.8 để làm tròn không vượt 30 u): dấu được thò ra ngoài lề tối đa 12 px (30 u)
 
 
 def open_sb(sb, body, marks):
@@ -188,18 +195,18 @@ def open_sb(sb, body, marks):
 def latin(P, G):
     out = {}
     V, E, d = P.V, P.E, P.d
-    MT = P.F(17)
+    MT = P.F(27) if C.STYLE == 'sans' else P.F(17)     # R23: ngang / dblac cùng nét dấu Sans
     circ = C.MARKS['circ'](P); cb = circ.bounds; W = cb[2] - cb[0]
     DOT = P.F(36)
 
-    def at(p, cap):                                   # đặt đáy dấu lên đường đáy dấu, tâm x = 0
+    def at(p, cap, nm=None):                          # đặt đáy dấu lên đường đáy dấu, tâm x = 0
         b = p.bounds
-        return sh(p, -(b[0] + b[2]) / 2, ((CAPY - CAP_GAP) if cap else (LCY - LC_GAP)) - b[3])
+        return sh(p, -(b[0] + b[2]) / 2, ((CAPY - gap(cap, nm)) if cap else (LCY - gap(cap, nm))) - b[3])
 
     M = {}
     for cap in (True, False):
         for nm in ('grave', 'acute', 'hook', 'tilde', 'circ', 'breve'):
-            M[nm, cap] = at(C.MARKS[nm](P), cap)
+            M[nm, cap] = at(C.MARKS[nm](P), cap, nm)
         M['caron', cap] = at(C._xf(circ, d=-1, f=cb[1] + cb[3]), cap)
         M['macron', cap] = at(R(-W / 2, 0, W / 2, MT), cap)
         M['dier', cap] = at(U(R(-8 - DOT, 0, -8, DOT), R(8, 0, 8 + DOT, DOT)), cap)
@@ -271,6 +278,8 @@ def latin(P, G):
             if _area(D(I(h, R(-999, ty, 999, ty + 1.5)), letter)) < 0.05: break
         return I(h, U(letter, R(-999, BASE, 999, BASE + 400)))   # không lấn lên trên chân ngoài mực chữ (giữ khấc)
 
+    def _sc(seq): return seq[0], seq[1:]
+
     def CED(cx): return sh(_hook(HKCc, CED_TOP, 0), cx, BASE)   # ¸ / ̧ rời — tâm vết cắt ở cx
     def OGO(rx): return sh(_hook(HKOc, OGO_TOP, 0), rx, BASE)   # ˛ / ̨ rời — đầu nét vượt rx OGO_OUT
 
@@ -328,11 +337,29 @@ def latin(P, G):
             x0, _, x1, _ = ink(G[b].path, 200, 215) if b == 't' else ink(G[b].path, 150, 170)
             return (x0 + x1) / 2
         return body(b)[1]
-    for b in 'CcSsTt':
+    # R23 (ZenDS Sans): móc dưới = đường tâm nét F(27), hai đầu cắt bằng (khung 2541:15773 ţ · 2541:15772 ų).
+    # Đầu nét trên chìm trong chữ, tâm ở 9 px trên đường chân; x theo cùng mốc với Display:
+    # cedilla = tâm mực 40 px chân + 5.46 · ogonek = mép phải mực ở chân − 12.62 (đo trên t, u Bold).
+    SW = P.F(27)
+    def S_CEDH(x): return sh(C.stroke(*_sc(C.S_CED), SW), x - C.S_CED[0][0], BASE - 9)
+    def S_OGOH(x): return sh(C.stroke(*_sc(C.S_OGO), SW), x - C.S_OGO[0][0], BASE - 9)
+    def S_ATTACH(h, letter): return I(U(letter, h), U(letter, R(-999, BASE, 999, BASE + 400)))
+    if C.STYLE == 'sans':
+        for b in 'CcSsTt':
+            ch = unicodedata.normalize('NFC', b + '̧'); (x0, x1), xc, sb = body(b)
+            bi = ink(G[b].path, BASE - 40, BASE)
+            out[ch] = Glyph(S_ATTACH(S_CEDH((bi[0] + bi[2]) / 2 + 5.46), G[b].path), (x0, x1), sb)
+        for b in 'AaEeIiUu':
+            ch = unicodedata.normalize('NFC', b + '̨'); (x0, x1), xc, sb = body(b)
+            rx = ink(G[b].path, BASE - 6, BASE)[2]
+            if b == 'A':
+                fx = I(G['A'].path, R((x0 + x1) / 2, BASE - 2, 1000, BASE)).bounds; rx = (fx[0] + fx[2]) / 2 + 9
+            out[ch] = Glyph(S_ATTACH(S_OGOH(rx - 12.62), G[b].path), (x0, x1), sb)
+    for b in ('' if C.STYLE == 'sans' else 'CcSsTt'):
         ch = unicodedata.normalize('NFC', b + '̧'); (x0, x1), xc, sb = body(b)
         bi = ink(G[b].path, BASE - 40, BASE)           # tâm vết cắt = tâm mực 40 px chân chữ (khung ţ 2541:14794)
         out[ch] = Glyph(U(G[b].path, fit(HKCc, CED_TOP, (bi[0] + bi[2]) / 2 + CED_DX, G[b].path)), (x0, x1), sb)
-    for b in 'AaEeIiUu':
+    for b in ('' if C.STYLE == 'sans' else 'AaEeIiUu'):
         ch = unicodedata.normalize('NFC', b + '̨'); (x0, x1), xc, sb = body(b)
         rx = ink(G[b].path, BASE - 6, BASE)[2]
         if b == 'A':
@@ -348,7 +375,7 @@ def latin(P, G):
     gb = G['g']
     tc = C._xf(COMMA, a=-1, d=-1)                     # phẩy ngược trên ģ: dấu phẩy xoay 180°, chấm canh giữa thân
     tb = tc.bounds
-    out['ģ'] = Glyph(U(gb.path, sh(tc, (gb.body[0] + gb.body[1]) / 2 + P.F(36) / 2, LCY - LC_GAP - tb[3])), gb.body, gb.sb)
+    out['ģ'] = Glyph(U(gb.path, sh(tc, (gb.body[0] + gb.body[1]) / 2 + P.F(36) / 2, LCY - gap(False) - tb[3])), gb.body, gb.sb)
     for ch, b in (('ď', 'd'), ('ľ', 'l'), ('ť', 't'), ('Ľ', 'L')):
         g = G[b]; (x0, x1), xc, sb = body(b)
         sx = {'d': x1, 'l': x1, 't': stem_c('t') + V / 2, 'L': V}[b]
@@ -416,7 +443,7 @@ def latin(P, G):
 
     SPACING = {'¨': 'dier', '¯': 'macron', 'ˆ': 'circ', 'ˇ': 'caron', '˘': 'breve', '˙': 'dot', '˚': 'ring', '˜': 'tilde', '˝': 'dblac'}
     for ch, m in SPACING.items(): put(ch, M[m, True], (8, 8))
-    ced0, ogo0 = CED(0), OGO(24)
+    ced0, ogo0 = (S_CEDH(0), S_OGOH(10)) if C.STYLE == 'sans' else (CED(0), OGO(24))
     put('¸', I(ced0, R(-60, BASE, 60, 400)), (8, 8)); put('˛', I(ogo0, R(-60, BASE, 60, 400)), (8, 8))
     COMBI = {'̀': M['grave', False], '́': M['acute', False], '̂': M['circ', False], '̃': M['tilde', False],
              '̄': M['macron', False], '̆': M['breve', False], '̇': M['dot', False], '̈': M['dier', False],

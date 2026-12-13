@@ -10,16 +10,16 @@
   display hẹp trên Google Fonts (Anton, Bebas Neue, Oswald, League Gothic, Fjalla One, Barlow / Saira / Sofia Sans
   Condensed …): trung vị β ở cặp chữ hoa 0.55–0.66, ở "A 0.31, ‘A 0.70.
 - Chỉ giữ phần KÉO VÀO (âm), |kern| ≥ 10; làm tròn về phía rộng (bội số 5).
-- Không kern chữ thường + chữ thường (font tham chiếu: ov vo ry ty ky yy β ≈ 0) và số + số (74 β ≈ 0.1).
+- R16e: kern cả chữ thường + chữ thường và số + số (trước đây bỏ); dấu câu .case (calt) có profile riêng.
 - Bỏ cặp chữ thường đứng trước chữ hoa / số (aT, nY…): gần như không gặp trong văn bản.
-- Chặn va chạm: khoảng cách mực nhỏ nhất (đo 2D, gồm cả dấu, râu, đuôi) sau kern ≥ 36 u giữa thân chữ, ≥ 60 u nếu một bên là dấu.
+- Chặn va chạm: khoảng cách mực nhỏ nhất (đo 2D, gồm cả dấu, râu, đuôi) sau kern ≥ 26 u (R16e) giữa thân chữ, ≥ 60 u nếu một bên là dấu.
 - Kern tính trên chữ gốc (bỏ dấu), rồi áp cho mọi chữ có dấu cùng gốc; chặn va chạm tính lại trên từng chữ thật.
   Ơ Ư ơ ư là gốc riêng (râu đổi viền phải).
 """
 import unicodedata
 import pathops
 
-STEP, DEPTH, MIN_K, GAP_MIN, GAP_MARK, MAX_K = 10, 60, 10, 36, 60, 120
+STEP, DEPTH, MIN_K, GAP_MIN, GAP_MARK, MAX_K = 10, 60, 10, 26, 60, 120   # R16e: khe mực tối thiểu 36 → 26 u
 BETA, BETA_Q = 0.6, 0.5
 HORN_GAP = 20
 TT_OPEN = 15             # TT: kern dương, hai thanh cách 30 u            # ươ: râu ư chỉ cần không chạm ơ     # phần trắng thừa được xoá: chữ / dấu chấm phẩy · nháy (đo từ 12 font display hẹp)
@@ -102,15 +102,18 @@ def compute(glyphs):
         accented = len(c) == 1 and len(unicodedata.normalize('NFD', c)) > 1 and c not in 'Đđ'
         d['mark'] = (540 if c.islower() else 700) if accented else 10 ** 6
     ref = {X_ZONE: area(info['n'], info['n'], X_ZONE), C_ZONE: area(info['H'], info['H'], C_ZONE)}
-    bases = sorted({base_of(c) for c in info if base_of(c) in info and (base_of(c).isalnum() or base_of(c) in PUNCT)})
+    pun = lambda c: c in PUNCT or (c.endswith('.case') and c[:-5] in PUNCT)     # R16e: dấu câu bản hoa (calt cạnh hoa / số)
+    bases = sorted({base_of(c) for c in info if base_of(c) in info and (base_of(c).isalnum() or pun(base_of(c)))})
     base_k = {}
     for L in bases:
         for Rr in bases:
             zone = X_ZONE if (is_lc(L) and is_lc(Rr)) else C_ZONE
             if not (L.isalnum() or Rr.isalnum()): continue          # dấu câu + dấu câu: bỏ
-            if L.islower() and (Rr.isupper() or Rr.isdigit()): continue   # thường → hoa / số: hiếm gặp, bỏ
-            if L.islower() and Rr.islower(): continue                      # thường + thường: font display không kern
-            if L.isdigit() and Rr.isdigit(): continue                      # số + số: không kern (để số đều nhịp)
+            if is_lc(L) and len(Rr) == 1 and (Rr.isupper() or Rr.isdigit()): continue   # thường → hoa / số: hiếm gặp, bỏ
+            if (L.endswith('.case') and is_lc(Rr)) or (Rr.endswith('.case') and is_lc(L)): continue  # .case chỉ cạnh hoa / số
+            # R16e (designer 13/12: "ko ke ka hơi xa", "QA lại kerning số"): thường + thường và số + số được kern như
+            # mọi cặp (β 0.6) — 5 font tham chiếu (Inter Display, Bricolage, Instrument Sans, Work Sans, Outfit) đều kern
+            # ko −10…−38, xo −13…−43, 74 −32…−95, 47 −18…−50, 41 −18…−52, 70 −9…−26.
             m = area(info[L], info[Rr], zone)
             if m is None: continue
             quote = L in '\'"‘’“”‚„' or Rr in '\'"‘’“”‚„'
@@ -156,7 +159,7 @@ def compute(glyphs):
         dadv = info[u]['adv'] - info[hu]['adv']
         for Rr in bases:
             if (hu, Rr) in (('ư', 'ơ'), ('Ư', 'Ơ')): continue          # R16b giữ riêng
-            if not (Rr.isalnum() or Rr in PUNCT): continue
+            if not (Rr.isalnum() or pun(Rr)): continue
             k0 = rnd(cls.get((u, Rr), 0) + dadv)
             lim = need_gap(dict(info[hu], mark=10 ** 6), dict(info[Rr], mark=10 ** 6), HORN_GAP)
             if lim is not None and k0 < lim: k0 = rnd(min(0, lim))
