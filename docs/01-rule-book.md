@@ -549,12 +549,13 @@ hình bình hành dốc 22/44 từ góc phải chấm xuống −44, nhưng bề
 (½ V)**, các weight khác theo `slant_w`. Dày vuông góc ≈ 0,45 V (trước 0,67 V).
 Dấu phẩy dưới (Ș Ț Ģ Ķ…) vẫn dựng từ nêm `’` thu 0,56 — không đổi.
 
-### R22c — cedilla / ogonek dựng từ dấu hỏi + đoạn nối (13/12, khung 2541:14794)
-Góp ý: "Nó phải giống dấu hỏi chứ ta?" → "dấu hỏi có thêm đoạn nối như này". Bỏ móc cũ (thân + hộp bo, giống số 5).
-- Móc = dấu hỏi (HOOK_M, nét 17 theo weight), **đoạn chéo kéo dài** tới y 48 (toạ độ dấu hỏi, cắt ở 39 → 48),
-  rồi **đoạn nối gập ngược**: hai mép song song, dốc dx/dy 0,371 (~20° so với phương đứng), cao 19 → tổng cao 67.
-  Vết cắt ngang cắm vào chữ 3 px. Ở 700 khớp khung (XOR 16,6 px² ≈ lệch 0,1 px).
-- `¸` Ç ç Ş ş Ţ ţ, `̧`: dấu hỏi **lật dọc** (bụng phải, đầu nét trái); tâm vết cắt = tâm mực 40 px chân chữ.
-- `˛` Ą ą Ę ę Į į Ų ų, `̨`: dấu hỏi **xoay 180°** (bụng trái, đầu nét phải); mép phải vết cắt = mép phải
-  mực ở đường chân (Ą: giữa chân phải + 9); đầu nét không vượt mép phải thân chữ (Ę dời trái).
-- interp_qa còn báo ˛ / ̨ (tỉ lệ 3–4,7) — đã render 400…700 từng 50: nội suy mượt; cờ giả do hình mảnh dời chỗ.
+### R22c — cedilla / ogonek dựng từ dấu hỏi (13/12, khung 2541:14794 ţ · 2541:14805 ų)
+Góp ý: "Nó phải giống dấu hỏi chứ ta?" → "dấu hỏi có thêm đoạn nối" → "2 mẩu mới". Bỏ móc cũ (giống số 5).
+Gốc chung: dấu hỏi (HOOK_M, nét 17 theo weight), đoạn chéo kéo dài từ vết cắt y 39 tới **y 48**.
+- `¸` Ç ç Ş ş Ţ ţ, `̧` — **lật dọc** + **đoạn nối gập chữ V**: hai mép song song, dốc dx/dy 0,87
+  (≈ đối xứng đoạn chéo), cao 20,4 → tổng cao 68,4. Vết cắt ngang **dưới đường chân 2,67 px** (đúng khung).
+  Tâm vết cắt = tâm mực 40 px chân chữ + 2,9. Ở 700: ţ XOR 7,0 px².
+- `˛` Ą ą Ę ę Į į Ų ų, `̨` — **xoay 180°**, không gập: vết cắt ngang ở y 48, cắm vào chữ 2 px.
+  Đầu nét vượt mép phải mực ở đường chân 4,15 (Ą: giữa chân phải + 9), không vượt mép phải thân chữ
+  quá 4,15 (Ę dời trái). Ở 700: ų XOR 4,3 px².
+- interp_qa còn báo ˛ / ̨ (tỉ lệ 3–4) — render 400…700 từng 50: nội suy mượt; cờ giả do hình mảnh dời chỗ.
