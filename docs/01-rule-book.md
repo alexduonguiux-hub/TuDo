@@ -649,3 +649,7 @@ Góp ý: "cho dấu hỏi xa dấu ă ra một chút, nâng dấu hỏi ở dấ
 (lệch ≤ 0,4 px: khe hoa trăng 9,3 / mũ 8,6).
 "Dời cho cả sans và display" — Display: Ẳ ẳ trăng (0, **38**) (trước 34, +4 px); Ẩ ẩ Ổ ổ Ể ể mũ (0, **37,45**)
 (trước 35) → đỉnh hỏi trên mũ bằng đỉnh hỏi trên trăng (trăng cao 31,83, mũ 32,38).
+
+### R23f — dấu Sans: +4 → +2 px (13/12)
+Góp ý: "giờ dấu của sans lại xa chữ quá". R23d ghi đè: khe dấu trên Sans = khung + **2 px**: hoa sắc / huyền 6 ·
+mũ 6,6 · trăng 7,3 · ngã 13,5 · hỏi 14,4; thường mũ / sắc / huyền / trăng 12,6 · hỏi 12,4 · ngã 16,1.
