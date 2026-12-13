@@ -996,6 +996,147 @@ LOWER = {'a': g_a, 'b': g_b, 'c': g_c, 'd': g_d, 'e': g_e, 'f': g_f, 'g': g_g, '
          'u': g_u, 'v': g_v, 'w': g_w, 'x': g_x, 'y': g_y, 'z': g_z}
 
 
+# =====================================================================================================
+# KÝ HIỆU (R21p). Toạ độ như chữ hoa: y 0 = đường chữ hoa, −3 / 279 overshoot, 276 chân. Khung dựng hình 2516:10349.
+# Cùng luật: đường tâm nét đứng yên, cả hình dời −d; mép trong nét ngang dời theo F; vòng chỉnh tay nắm (R21j);
+# thanh / gạch đều theo F; khe và phần thò cố định.
+# =====================================================================================================
+def _arc(c, r, a0, a1):
+    """cung tròn tâm c bán kính r từ góc a0 tới a1 (độ, trục y xuống), mỗi đoạn ≤ 90°"""
+    n = max(1, int(math.ceil(abs(a1 - a0) / 90 - 1e-9))); da = (a1 - a0) / n; out = []
+    for i in range(n):
+        t0, t1 = math.radians(a0 + i * da), math.radians(a0 + (i + 1) * da)
+        h = 4 / 3 * math.tan((t1 - t0) / 4) * r
+        p0 = (c[0] + r * math.cos(t0), c[1] + r * math.sin(t0)); p1 = (c[0] + r * math.cos(t1), c[1] + r * math.sin(t1))
+        out.append(('C', (p0[0] - h * math.sin(t0), p0[1] + h * math.cos(t0)),
+                    (p1[0] + h * math.sin(t1), p1[1] - h * math.cos(t1)), p1))
+    return out
+
+
+def g_dollar(P):
+    """$: S + hai mẩu thanh dọc rộng F(31) ở tâm lòng, thò 20 ngoài overshoot"""
+    w, c = P.F(31), 74.5 - P.d
+    return U(g_S(P), path(rect(c - w / 2, -23, c + w / 2, 13)), path(rect(c - w / 2, 263, c + w / 2, 299)))
+
+
+def g_cent(P):
+    """¢: c (chữ thường, nằm trên chân) + hai mẩu thanh dọc F(31), thò 20"""
+    w, c = P.F(31), 73.5 - P.d
+    return U(_shift(g_c(P), 0, 65), path(rect(c - w / 2, 45, c + w / 2, 81)), path(rect(c - w / 2, 263, c + w / 2, 299)))
+
+
+def g_euro(P):
+    """€: vòng C rộng (28..268) cắt ở 192 (−d); hai thanh dày E, khe 20 cố định quanh trục 138,
+    thò 28 về trái, chạy vào lòng 63 tính từ mép trong thân"""
+    V, d, E = P.V, P.d, P.E
+    ring_ = oring('€', P, lambda Q: (28, -3, 268 - 2 * Q.d, 279, K2(0.8187),
+                                     path(rect(28 + Q.V, -3 + Q.B, 212, 279 - Q.B, 60))))
+    body = D(ring_, path(rect(192 - d, -30, 320, 300)))
+    y1, y2 = 138 - 10 - E / 2, 138 + 10 + E / 2
+    return U(body, path(rect(0, y1 - E / 2, 147 - 2 * d, y1 + E / 2)), path(rect(0, y2 - E / 2, 147 - 2 * d, y2 + E / 2)))
+
+
+def g_pound(P):
+    """£: móc trên = vòng tròn (30..186, κ compa) cắt ngang ở 76, lòng viên thuốc; thân 56 xuống tới 264;
+    thanh giữa dày E tâm 138 thò 30 trái; chân dày B, rộng 211"""
+    V, d, E, B = P.V, P.d, P.E, P.B
+    hook = D(oring('£', P, lambda Q: (30, -3, 130 + Q.V, 153.2, K2(0.5523, 0.5523),
+                                      path(rect(30 + Q.V, -3 + Q.B, 130, 140, 60)))),
+             path(rect(-10, 76, 300, 300)))
+    return U(hook, path(rect(30, 70, 30 + V, 264)), path(rect(0, 138 - E / 2, 158 - 2 * d, 138 + E / 2)),
+             path(rect(0, 276 - B, 211 - 2 * d, 276)))
+
+
+def g_quest(P):
+    """?: vòng (0..150 × −3..187, như 8) bỏ góc dưới-trái (dưới 90, trái mép cắt); thân V từ đáy lòng tới khe 20
+    trên chấm V × V. Mép cắt ở tâm lòng (75 − d): nóc thân gặp đáy lòng không bậc; vết cắt nằm trong thân"""
+    V = P.V
+    ring_ = oring('?', P, lambda Q: (0, -3, 94 + Q.V, 187, K2(0.6853, 0.541), path(rect(Q.V, -3 + Q.B, 94, 187 - Q.B, 60))))
+    body = D(ring_, path(rect(-41, 90, 75 - P.d, 233)))
+    return U(body, path(rect(31, 187 - P.B, 31 + V, 276 - V - 20)), path(rect(31, 276 - V, 31 + V, 276)))
+
+
+SEC_TOP = [('M', (144, 57.3)), ('C', (144, 70.2), (144, 80), (144, 80)), ('L', (96, 80)),
+           ('C', (96, 80), (96, 67.9), (96, 56.5)), ('C', (96, 46), (87.5, 37), (77, 37)),
+           ('C', (66.5, 37), (58, 46), (58, 56.5)), ('C', (58, 58.5), (58, 60.5), (58, 62.5)),
+           ('C', (58, 73.3), (64, 84.2), (72.9, 90.4)), ('C', (86.6, 100.1), (105, 113), (105, 113)), ('L', (55, 113)),
+           ('C', (55, 113), (44.4, 105.3), (33.6, 97.3)), ('C', (19.4, 86.9), (10, 71.3), (10, 53.7)),
+           ('C', (10, 23.3), (37.2, -3), (67.6, -3)), ('C', (72.8, -3), (78.1, -3), (83.3, -3)),
+           ('C', (115.7, -3), (144, 24.9), (144, 57.3))]                 # khung 2516:11212
+
+
+def g_section(P):
+    """§: vòng giữa (0..154 × 104..242, nét cạnh 48, đỉnh / đáy 40, lòng tròn) + móc trên (nét 48 / 40, eo chéo 28.8
+    cắm vào nóc vòng) + móc dưới = móc trên xoay 180° quanh tâm vòng"""
+    d = P.d; l48, r40 = _dl(P, 48), 40 - P.F(40)
+    h = _dl(P, 28.8) / 0.576                              # nửa phần co ngang của eo chéo (dốc 0.576)
+    W = 154 - 2 * d
+    ring_ = oring('§', P, lambda Q: (-Q.d + _dl(Q, 48), 104, 154 - Q.d - _dl(Q, 48), 242, K2(0.6857, 0.5406),
+                                     path(rect(48 - Q.d - _dl(Q, 48), 104 + Q.F(40), 106 - Q.d + _dl(Q, 48), 242 - Q.F(40), 60))))
+    ty = -r40 + l48                                       # tiếp điểm cung lòng: nóc lòng lên r40, bán kính lòng tăng l48
+    o = [(-d - l48, 0), (-d - l48, 0), (-d + l48, 0), (-d + l48, ty), (-d, -r40), (-d - l48, ty), (-d - l48, ty),
+         (-d - h, 0), (-d - h, 0), (-d + h, 0), (-d + h, 0), (-d + l48, 0), (-d, 0), (-d, 0), (-d - l48, 0)]
+    top = path(remap(SEC_TOP, o))
+    return U(top, _rot180(top, W, 347), ring_)
+
+
+AMP_LO = [('M', (107, 134)), ('C', (107, 134), (87.3, 145.1), (70.6, 154.4)), ('C', (56.9, 162.1), (48, 176.2), (48, 192)),
+          ('C', (48, 216), (67.8, 236), (91.8, 236)), ('C', (92.3, 236), (92.8, 236), (93.4, 236)),
+          ('C', (108.8, 236), (125.1, 226.9), (133.8, 214.1)), ('C', (149.7, 190.5), (173, 156), (173, 156)),
+          ('L', (221, 156)), ('C', (221, 156), (189.8, 200.6), (165.4, 235.4)),
+          ('C', (148.6, 259.5), (116.9, 276), (87.5, 276)), ('C', (84.4, 276), (81.3, 276), (78.1, 276)),
+          ('C', (35.6, 276), (0, 243.3), (0, 200.8)), ('C', (0, 173), (16.8, 144.6), (41.1, 131)),
+          ('C', (71.2, 114.1), (107, 94), (107, 94)), ('L', (107, 134))]   # khung 2516:11204
+
+
+def g_amp(P):
+    """&: vòng trên (28..162 × −3..134, nét cạnh 48, đỉnh / đáy 40) · chéo \\ ngang 52 từ đáy vòng xuống chân phải
+    · bụng dưới: cạnh trái 48, đáy 40, tay trên mọc từ đáy vòng (mép trên tay = đáy lòng vòng), tay phải ngang 48"""
+    d, l48, r40 = P.d, _dl(P, 48), 40 - P.F(40)
+    ring_ = oring('&', P, lambda Q: (28 - Q.d + _dl(Q, 48), -3, 162 - Q.d - _dl(Q, 48), 134, K2(0.6851, 0.5401),
+                                     path(rect(76 - Q.d - _dl(Q, 48), -3 + Q.F(40), 114 - Q.d + _dl(Q, 48), 134 - Q.F(40), 60))))
+    w = slant_w(P, 52, 120, 163); hw = (52 - w) / 2
+    diag = path(poly((52 - d + hw, 113), (104 - d - hw, 113), (224 - d - hw, 276), (172 - d + hw, 276)))
+    wr = slant_w(P, 48, 55.6, 79.4); hr = (48 - wr) / 2
+    N = (0.490, 0.872)                                    # pháp tuyến tay trên, từ mép ngoài vào mép trong
+    o = [(-d, 0), (-d, 0), (-d - l48, 0), (-d, r40), (-d, r40), (-d + hr, 0), (-d + hr, 0), (-d - hr, 0), (-d - hr, 0),
+         (-d, 0), (-d, 0), (-d + l48, 0), (-d + N[0] * r40 * 0.872, N[1] * r40 * 0.872), (-d, r40), (-d, 0)]
+    return U(ring_, diag, path(remap(AMP_LO, o)))
+
+
+def g_at(P):
+    """@: vòng tròn ngoài cố định (r 141, tâm (141, 138)), nét F(32) vào trong; a nhỏ giữa vòng (đường tâm nét
+    đứng yên, cạnh trái 40, đỉnh / đáy / thân 28); đuôi: vòng ngoài rẽ thành thanh ngang đáy 209 dày F(32) chạy vào thân;
+    vết cắt vòng dưới-phải cố định (qua (229.4, 247.9), dốc 15.9 / 33.2)"""
+    k, c = P.k(), (141, 138)
+    ri = 141 - P.F(32); yt = 209 - P.F(32)
+    f28 = P.F(28); l40, l28 = _dl(P, 40), _dl(P, 28)
+    yi = yt - 8.7 * k                                       # điểm vòng trong nơi đuôi rẽ (Bold 168.3)
+    ai = math.degrees(math.asin((yi - 138) / ri)); pi = (141 + ri * math.cos(math.radians(ai)), yi)
+    xs = pi[0] - 12.2 * k
+    co = (229.4, 247.9); u = (33.2, 15.9); L = math.hypot(*u); u = (u[0] / L, u[1] / L)
+    bx, by = co[0] - c[0], co[1] - c[1]; bb = bx * u[0] + by * u[1]; cc = bx * bx + by * by - ri * ri
+    s = -bb + math.sqrt(bb * bb - cc)
+    s = min(s, -bb - math.sqrt(bb * bb - cc), key=lambda v: abs(v - (-36.8)))
+    ci = (co[0] + s * u[0], co[1] + s * u[1]); ac = math.degrees(math.atan2(ci[1] - 138, ci[0] - 141))
+    tg = (-math.sin(math.radians(ai)), math.cos(math.radians(ai)))
+    cont = [('M', co), ('C', (205.2, 267.3), (174.5, 279), (141, 279)), ('C', (63.1, 279), (0, 215.9), (0, 138)),
+            ('C', (0, 60.1), (63.1, -3), (141, -3)), ('C', (218.9, -3), (282, 60.1), (282, 138)),
+            ('C', (282, 151.3), (280.1, 164.3), (276.7, 176.5)), ('C', (271.1, 196.1), (247, 209), (226.7, 209)),
+            ('L', (183, 209)), ('L', (183, yt)), ('L', (xs, yt)),
+            ('C', (xs + 5.3 * k, yt), (pi[0] + tg[0] * 5.3 * k, pi[1] + tg[1] * 5.3 * k), pi)]
+    cont += _arc(c, ri, ai, ac - 360) + [('L', co)]
+    a_ = oring('@a', P, lambda Q: (82 + _dl(Q, 40), 71, 188 - _dl(Q, 28), 211, K2(0.8453, 0.54),
+                                   path(rect(122 - _dl(Q, 40), 71 + Q.F(28), 160 + _dl(Q, 28), 211 - Q.F(28), 60))))
+    sl, sr, n = 186 - f28 / 2, 186 + f28 / 2, 9.6 * f28 / 28
+    st1 = path(poly((sr, 179), (sr, 73), (sl + n, 73), (sl, 71 + f28 + 0.1), (sl, 179)))
+    st2 = path(poly((sr, 103), (sr, 209), (sl + n, 209), (sl, 211 - f28 - 0.1), (sl, 103)))
+    return U(path(cont), a_, st1, st2)
+
+
+SYMS = {'$': g_dollar, '¢': g_cent, '€': g_euro, '£': g_pound, '?': g_quest, '§': g_section, '&': g_amp, '@': g_at}
+
+
 GLYPHS = {'H': g_H, 'O': g_O, 'o': g_o, 'n': g_n, 'a': g_a, 'e': g_e, 'k': g_k, 's': g_s, '2': g_2}
 
 
