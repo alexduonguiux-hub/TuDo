@@ -184,7 +184,7 @@ Code: `tools/symbols.py`. Mọi số đo dưới đây là px, tính từ đư�
 | Phẩy `,` | ô chấm + đuôi xiên xuống 44 px, lệch trái 8 px |
 | Khe chấm – nét (`! ?`) và chấm – chấm (`…`) | **32** |
 | `: ;` | chấm dưới ở đường chân, chấm trên có đỉnh ở x-height (152–208) |
-| `?` | nửa trên số 2 cắt ngang ở y 139 (cùng vòng, cùng đầu nét với 2), thêm thân 56 (88–145) và chấm |
+| `?` | **R12c** (13/12): vòng + chéo số 2 (cùng vòng, cùng đầu nét với 2) — giữ nguyên trên y 186; dưới đó chỉ giữ phần chéo nằm phải mép trái thân (x ≥ 47) → chéo chạy liền vào thân 56 (x 47–103, y 88–118), mép trái thân là một đường đứng liền tới mép trên chéo, mép phải gặp mép dưới chéo thành góc trong. Không cắt ngang (bản cũ cắt ngang ở y 139 để lại bậc thò ra phải 35 u và khấc trái 18 u). Chấm 56 cách thân 32. ¿ = ? xoay 180° |
 | `¡ ¿` | `! ?` xoay 180°, đỉnh ở x-height, thò xuống dưới đường chân 68–71 px |
 | `' " ’ ”` | **nêm** (R12b, designer vẽ 13/12, Figma 2501:8116 / 8118): mép phải đứng, mép trái vát; **cao 92** (1/3 chữ hoa; bản vẽ 120 dài quá), **đầu trên 64, đáy 48**: dày trung bình bằng nét thân 56, đáy bằng thanh ngang 48 (bản 68 / 53 nặng hơn thân 8–21%). Cặp đôi cách nhau 19, đỉnh ở đường chữ hoa |
 | `‘ “` | nêm `’` xoay 180° |

@@ -145,8 +145,12 @@ def make(B):
     g['…'] = union(*(move(period, k * (DOT + 32)) for k in range(3)))
     g['!'] = union(period, rect(0, DOT + 32, ST, CAP))
     g['¡'] = move(rot180(g['!']), 0, XH - CAP)                          # đỉnh ở x-height, thò xuống dưới
-    # ? = nửa trên số 2 (cắt ngang ở y 139) + thân 56 + chấm — cùng đầu nét, cùng vòng với 2
-    q = union(inter(two, rect(-10, 139, 200, 400)), rect(47, DOT + 32, 103, 145), rect(47, 0, 103, DOT))
+    # ? = vòng + chéo số 2 + thân 56 + chấm — cùng đầu nét, cùng vòng với 2
+    # R12c (13/12, sửa bậc / khấc ở chỗ nối): giữ nguyên vòng 2 trên y 186 (đầu nét trái); dưới đó chỉ giữ phần chéo
+    # nằm bên phải mép trái thân (x ≥ 47) → chéo chạy thẳng vào thân, mép trái thân là một đường đứng liền tới đỉnh chéo,
+    # mép phải thân gặp mép dưới chéo thành góc trong. Không cắt ngang (cắt ngang để lại bậc + khấc).
+    q = union(inter(two, union(rect(-10, 186, 300, 400), rect(47, DOT + 32, 300, 400))),
+              rect(47, DOT + 32, 103, 118), rect(47, 0, 103, DOT))   # đỉnh thân 118: dưới mép trên chéo (124), trên mép dưới (102)
     g['?'] = q
     g['¿'] = move(rot180(q), 0, XH - q.bounds[3])
 
