@@ -765,3 +765,11 @@ Yêu cầu: "làm thêm з ч ь ъ dạng Bulgaria luôn". Thêm vào locl BGR:
 - Vòng kép ⓵…⓽: hai vòng 0,6 nét, khe 0,6 nét; số 0,46.
 - Chuỗi ghép từ nguồn nét dày (⑴ ⒈, phân số): mỗi mối ghép nới thêm (1,15 − 1)·V, đúng phần nét tăng.
 - 139 ký tự, không đưa vào kerning.
+
+### R25b — vòng khoanh nét đều (13/12, designer: "dùng nét đều bình thường")
+- Ghi đè phần tương phản V/B và lòng stadium của R25a; giữ kích thước, tỉ lệ số : vòng, độ dày 0,9 × nét số.
+- Ngoài: elip κ 0,62. Mọi biên trong (lòng, vòng kép) là elip thu đúng t với κ = 0,62 + 0,00058·t, dò sao cho khoảng cách tới đường ngoài bằng t ở mọi điểm (lệch < 0,2 u ở Regular và Bold).
+- Vòng kép ⓵…⓽: biên ở t = 0,6 / 1,2 / 1,8 nét.
+
+### R25c — gạch phân số mảnh theo số (13/12, designer: "thanh chéo dày hơn số")
+- Gạch trong ¼ ½ ¾ ⅐…⅞ ⅟ ↉ và ⁄ giữ hình '/' (cao 308, dốc 92 / 308), nhưng độ dày đo vuông góc = nét số nhỏ SC·HEAVY·V (trước: '/' cỡ thường).

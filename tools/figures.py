@@ -77,8 +77,12 @@ def build(P, G, H, Glyph):
         out[ch] = Glyph(U(g.path, R(b[0], SUP_BASE + 14, b[2], SUP_BASE + 14 + t)), None, g.sb)
 
     # --- phân số: tử (superior) / gạch phân số / mẫu (số nhỏ trên chân) ---
-    sl = G['/']; slw = sl.body[1] - sl.body[0]
-    out['⁄'] = Glyph(sl.path, sl.body, (-30, -30))
+    # R25c: gạch phân số = hình '/' (cao 308, dốc 92 / 308) nhưng dày vuông góc = nét số nhỏ (SC·HEAVY·V)
+    import math
+    tf = SC * HEAVY * P.V; wf = tf / math.cos(math.atan2(92, 308))
+    slp = C.path(C.poly((0, 300), (wf, 300), (92 + wf, -8), (92, -8)))
+    sl = Glyph(slp, (0, 92 + wf), (0, 0)); slw = 92 + wf
+    out['⁄'] = Glyph(slp, sl.body, (-30, -30))
     for ch, (n, d) in FRAC.items():
         num = run(n, SC, SUP_BASE); nb = num.bounds
         xs = nb[2] - 30                                       # gạch bắt đầu chồng 30 dưới tử
@@ -100,13 +104,14 @@ def build(P, G, H, Glyph):
     # một nét đứng hai bên, một nét ngang trên / dưới (tương phản V/B). Số 0,6 cap chiếm 0,55 chiều cao vòng;
     # lòng rộng 1,07 × cao số; nét vòng 0,9 × nét số.
     hd = SC * 276                                              # cao số trong vòng
-    tv = 0.9 * SC * HEAVY * P.V; th = tv * P.B / P.V           # nét vòng đứng / ngang
+    tv = 0.9 * SC * HEAVY * P.V                                # R25b: nét vòng đều (đứng = ngang)
     Hr = round(hd / 0.55); wi = 1.07 * hd
     Dm = wi + 2 * tv; cx = Dm / 2; ty = MID - Hr / 2
-    # ngoài: elip κ 0,62 (giữa elip thật 0,5523 và siêu elip O 0,8187 — O nới rộng sẽ thành vai vuông)
-    st = lambda i, r=None: C.path(C.rect(i * tv, ty + i * th, Dm - i * tv, ty + Hr - i * th, Dm / 2 - i * tv))
-    o0 = C.path(C.ellipse(0, ty, Dm, ty + Hr, 0.62, 0.62))
-    ring = X(o0, st(1))
+    # R25b: vòng nét đều — ngoài elip κ 0,62; mọi biên trong là elip thu đúng t, κ = 0,62 + 0,00058·t
+    # (dò sao cho khoảng cách tới đường ngoài = t mọi điểm, lệch < 0,2 u)
+    el = lambda t: C.path(C.ellipse(t, ty + t, Dm - t, ty + Hr - t, 0.62 + 0.00058 * t, 0.62 + 0.00058 * t))
+    o0 = el(0)
+    ring = X(o0, el(tv))
     disc = lambda d: o0
     def centered_x(p):
         b = p.bounds; return sh(p, cx - (b[0] + b[2]) / 2, 0)
@@ -123,9 +128,8 @@ def build(P, G, H, Glyph):
     for i, t in enumerate(nums): put(chr(0x2460 + i), U(ring, content(t)))                   # ①…⑳
     put('⓪', U(ring, content('0')))
     put('⓿', D(disc(Dm), content('0')))
-    q = 0.6                                                    # vòng kép: hai vòng 0,6 nét, khe 0,6 nét
-    s2 = lambda i: C.path(C.rect(i * q * tv, ty + i * q * th, Dm - i * q * tv, ty + Hr - i * q * th, Dm / 2 - i * q * tv))
-    dring = U(X(o0, s2(1)), X(s2(2), s2(3)))
+    q = 0.6 * tv                                               # vòng kép: hai vòng 0,6 nét, khe 0,6 nét
+    dring = U(X(o0, el(q)), X(el(2 * q), el(3 * q)))
     for i, t in enumerate(nums):                                                         # ⓵…⓾
         s = 0.46 if len(t) == 1 else 0.40
         c = run(t, s, s * 276); b = c.bounds
