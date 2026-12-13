@@ -553,9 +553,15 @@ Dấu phẩy dưới (Ș Ț Ģ Ķ…) vẫn dựng từ nêm `’` thu 0,56 — 
 Góp ý: "Nó phải giống dấu hỏi chứ ta?" → "dấu hỏi có thêm đoạn nối" → "2 mẩu mới". Bỏ móc cũ (giống số 5).
 Gốc chung: dấu hỏi (HOOK_M, nét 17 theo weight), đoạn chéo kéo dài từ vết cắt y 39 tới **y 48**.
 - `¸` Ç ç Ş ş Ţ ţ, `̧` — **lật dọc** + **đoạn nối gập chữ V**: hai mép song song, dốc dx/dy 0,87
-  (≈ đối xứng đoạn chéo), cao 20,4 → tổng cao 68,4. Vết cắt ngang **dưới đường chân 2,67 px** (đúng khung).
+  (≈ đối xứng đoạn chéo), cao 20,4 → tổng cao 68,4. Vết cắt ngang **cắm vào chữ 2 px** như ogonek (khung đặt dưới chân 2,67 — designer: "cho móc dính vào chữ").
   Tâm vết cắt = tâm mực 40 px chân chữ + 2,9. Ở 700: ţ XOR 7,0 px².
 - `˛` Ą ą Ę ę Į į Ų ų, `̨` — **xoay 180°**, không gập: vết cắt ngang ở y 48, cắm vào chữ 2 px.
   Đầu nét vượt mép phải mực ở đường chân 4,15 (Ą: giữa chân phải + 9), không vượt mép phải thân chữ
   quá 4,15 (Ę dời trái). Ở 700: ų XOR 4,3 px².
 - interp_qa còn báo ˛ / ̨ (tỉ lệ 3–4) — render 400…700 từng 50: nội suy mượt; cờ giả do hình mảnh dời chỗ.
+
+### R22d — phẩy dưới / phẩy ngược = dấu phẩy mới (13/12)
+Góp ý: "Chưa đổi dấu mới?". Ș ș Ț ț Ģ Ķ ķ Ļ ļ Ņ ņ Ŗ ŗ và `̦` dùng **chính dấu `,` (R22b: chấm vuông + đuôi
+½ V)** thu nhỏ đều theo tỉ lệ F(36) / V (chấm rộng F(36)), đỉnh chấm dưới đường chân 16 px, chấm canh tâm thân.
+ģ: dấu phẩy đó xoay 180° trên đầu. (Thay cho nêm `’` thu 0,56 trước đây; ď ľ ť Ľ vẫn dùng nêm `’`.)
+Cedilla R22c: vết cắt cắm vào chữ 2 px (designer: "cho móc dính vào chữ").

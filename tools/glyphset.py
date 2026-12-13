@@ -217,7 +217,7 @@ def latin(P, G):
     # - cedilla: thêm đoạn nối gập chữ V, dốc dx/dy 0.87 (≈ đối xứng đoạn chéo), cao 20.4; lật dọc
     # - ogonek: không đoạn gập, cắt ngang ở KINK; xoay 180°
     KINK, KH, KSL = 48, 20.4, 0.87
-    CED_GAP, OGO_OVL, OGO_OUT, CED_DX = 2.67, 2, 4.15, 2.9
+    CED_GAP, OGO_OVL, OGO_OUT, CED_DX = -2, 2, 4.15, 2.9      # cedilla cắm vào chữ 2 px như ogonek (designer 13/12)
     _hc = C._thin(C.HOOK_M, [(0, 5), (1, 4), (2, 3), (6, 7)], 17, P)   # dấu hỏi chưa cắt chân
     def _at(p, q, y):                                 # x của đường p→q tại tung độ y
         return p[0] + (q[0] - p[0]) * (y - p[1]) / (q[1] - p[1])
@@ -239,7 +239,9 @@ def latin(P, G):
 
     def wedge(qt, qb, qh, ytop):                    # nêm: mép phải đứng, đỉnh ở ytop (y xuống)
         return poly((0, ytop), (qt, ytop), (qt, ytop + qh), (qt - qb, ytop + qh))
-    COM = lambda cx: sh(wedge(P.F(36), P.F(27), 52, BASE + 16), cx - P.F(36) / 2)
+    _cs = P.F(36) / V                                 # R22d: phẩy dưới = dấu phẩy `,` (R22b) thu nhỏ, chấm rộng F(36)
+    COMMA = C._xf(C._comma(P), a=_cs, d=_cs, e=0, f=-(276 - V) * _cs)   # đỉnh chấm ở y 0, mép trái chấm ở x 0
+    COM = lambda cx: sh(COMMA, cx - P.F(36) / 2, BASE + 16)
     APOS = wedge(P.F(40), P.F(30), 58, CAPY)
 
     def ink(p, y0, y1):
@@ -306,9 +308,9 @@ def latin(P, G):
         x = 28 - d if b == 'r' else stem_c(b)
         accent(ch, b, None, below=COM(x))
     gb = G['g']
-    tc = sh(C._rot(wedge(P.F(36), P.F(27), 52, 0)), 0, 0)
+    tc = C._xf(COMMA, a=-1, d=-1)                     # phẩy ngược trên ģ: dấu phẩy xoay 180°, chấm canh giữa thân
     tb = tc.bounds
-    out['ģ'] = Glyph(U(gb.path, sh(tc, (gb.body[0] + gb.body[1]) / 2 - (tb[0] + tb[2]) / 2, LCY - LC_GAP - tb[3])), gb.body, gb.sb)
+    out['ģ'] = Glyph(U(gb.path, sh(tc, (gb.body[0] + gb.body[1]) / 2 + P.F(36) / 2, LCY - LC_GAP - tb[3])), gb.body, gb.sb)
     for ch, b in (('ď', 'd'), ('ľ', 'l'), ('ť', 't'), ('Ľ', 'L')):
         g = G[b]; (x0, x1), xc, sb = body(b)
         sx = {'d': x1, 'l': x1, 't': stem_c('t') + V / 2, 'L': V}[b]
