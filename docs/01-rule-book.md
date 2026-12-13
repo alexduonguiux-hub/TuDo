@@ -472,3 +472,25 @@ mỗi weight được DỰNG LẠI từ phép dựng có tham số (`tools/const
 - Thanh: dày E, tâm y −31 (cố định, khe 13 tới nóc bụng ở Bold).
 - Thanh chỉ thò sang trái thân: từ x 46 tới mép trái thân x 94, dài 48. Chôn thêm 1 vào thân để không có cạnh trùng khít.
 - Khung 2516:11496 lệch 92 px² ở khấc chân, vì bản đ trong khung chưa cập nhật theo d. Lấy d làm chuẩn.
+
+### R21t — dấu tiếng Việt theo khung dựng hình (hàng 2)
+- **Một bộ hình dấu** dùng chung cho chữ hoa và chữ thường; khung vẽ dấu hai loại giống hệt nhau.
+- **Nét dấu:** dày 17 đo vuông góc ở Bold (sắc / huyền / mũ đo được 16.1–16.2), co theo F(17).
+  - Hai mép mỗi nét dời đối xứng về đường tâm.
+  - Vết cắt cố định: huyền / sắc cắt đứng ở x 0 / 57; mũ ở x 0 / 83; hỏi cắt ngang ở y 39.
+- **Kích thước ở Bold:**
+  - huyền / sắc 57 × 38, dốc 20°;
+  - mũ 83 × 32.4, đỉnh ở x 42;
+  - hỏi 48 × 39;
+  - ngã 79.5 × 28.5;
+  - trăng 79.2 × 31.8;
+  - nặng V × F(17), Bold 56 × 17.
+- **Móc ơ / ư:** thân F(28), đường tâm 44; tay F(20). Mép dưới 48 cố định, là chỗ chôn vào chữ.
+- **Dấu chồng (vị trí cố định ở mọi weight):**
+  - Dấu thanh nằm trên dấu mũ / trăng.
+  - Huyền và hỏi trên mũ lệch phải (x 26 / 49); sắc trên mũ lệch trái (x 0); ngã giữa.
+  - Mũ đặt ở y 35 dưới huyền / sắc / hỏi, ở y 30.6 dưới ngã.
+  - Trên trăng: sắc ở x 25, huyền ở x −3 (so với trăng), hỏi giữa, ngã ở x −3.
+  - Nguồn vị trí: ầ ấ ắ lấy từ khung; các tổ hợp còn lại lấy từ mẫu cũ, đổi theo kích thước dấu mới.
+- **Kiểm ở 700:** XOR với khung 0–6 px² cho dấu đơn. Tổ hợp ấ lệch 36 px² vì đỉnh mũ trong khung ở x 41; chuẩn giữ x 42.
+- **Ký hiệu ASCII:** ` ´ dùng chính dấu huyền / sắc. ~ là sóng dấu ngã phóng 1.9 lần, nét F(32.3), tâm ở trục toán 138.

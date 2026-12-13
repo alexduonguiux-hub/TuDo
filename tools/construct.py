@@ -1379,6 +1379,102 @@ for _c in PUNCT_CHARS:
     SYMS[_c] = (lambda c: (lambda P: punct(c, P)))(_c)
 
 
+# =====================================================================================================
+# DẤU (R21t). Khung 2516:10349 hàng 2. Toạ độ: hộp dấu Bold, gốc trên-trái. Nét dấu dày 17 (vuông góc) → F(17);
+# hai mép của mỗi nét dời đối xứng về đường tâm; vết cắt và vị trí trong tổ hợp cố định. Dùng chung chữ hoa / thường.
+# =====================================================================================================
+def _thin(contour, pairs, t, P):
+    """dời từng cặp điểm đối diện (hai mép một nét) về nhau: khoảng cách × F(t) / t"""
+    A = [s[-1] for s in contour]; off = [(0.0, 0.0)] * len(A); f = P.F(t) / t
+    for i, j in pairs:
+        v = (A[j][0] - A[i][0], A[j][1] - A[i][1]); s = (1 - f) / 2
+        off[i] = (v[0] * s, v[1] * s); off[j] = (-v[0] * s, -v[1] * s)
+    off[-1] = off[0]
+    return remap(contour, off)
+
+
+GRAVE_BAND = [('M', (57, 20.9)), ('L', (-56.4, -20.7)), ('L', (-56.4, -3.6)), ('L', (57, 38)), ('L', (57, 20.9))]
+CIRC_BAND = [('M', (-10, 18.8)), ('L', (42, 0)), ('L', (42, 17.2)), ('L', (-10, 36)), ('L', (-10, 18.8))]
+HOOK_M = [('M', (17.2, 1.2)), ('C', (39.9, -6.1), (58.0, 21.1), (42.2, 39.2)), ('L', (24.6, 59.1)), ('L', (11.9, 47.9)),
+          ('L', (29.4, 28.0)), ('C', (33.7, 23.0), (28.8, 15.3), (22.4, 17.4)), ('L', (5.2, 22.9)), ('L', (0, 6.7)),
+          ('L', (17.2, 1.2))]
+TILDE_M = [('M', (79.5, 14.1)), ('L', (64.6, 24.1)), ('C', (56.0, 29.9), (44.3, 29.9), (35.7, 24.1)), ('L', (30.5, 20.6)),
+           ('C', (27.7, 18.7), (23.4, 18.7), (20.6, 20.6)), ('L', (9.5, 28.1)), ('L', (0, 14.0)), ('L', (11.1, 6.5)),
+           ('C', (19.7, 0.8), (31.4, 0.8), (40.0, 6.5)), ('L', (45.2, 10.0)), ('C', (48.0, 11.9), (52.3, 11.9), (55.1, 10.0)),
+           ('L', (70.0, 0)), ('L', (79.5, 14.1))]
+BREVE_M = [('M', (79.2, 10.7)), ('L', (76.4, 14.2)), ('C', (67.4, 25.4), (53.9, 31.8), (39.6, 31.8)),
+           ('C', (25.3, 31.8), (11.8, 25.4), (2.9, 14.2)), ('L', (0, 10.7)), ('L', (13.2, 0)), ('L', (16.1, 3.6)),
+           ('C', (21.8, 10.7), (30.5, 14.8), (39.6, 14.8)), ('C', (48.8, 14.8), (57.4, 10.7), (63.1, 3.6)), ('L', (66, 0)),
+           ('L', (79.2, 10.7))]
+HORN_M = [('M', (27.6, 48)), ('C', (13.6, 48), (0, 48), (0, 48)), ('L', (0, 28)), ('L', (30, 28)), ('L', (30, 0)),
+          ('L', (58, 0)), ('C', (58, 0), (58, 7.9), (58, 17.3)), ('C', (58, 33.9), (44.2, 48), (27.6, 48))]
+
+
+def m_grave(P):
+    """huyền: thanh dốc 20.1°, dày 16.1, cắt đứng ở x 0 (hộp 57 × 38)"""
+    return D(path(_thin(GRAVE_BAND, [(0, 3), (1, 2)], 16.1, P)), path(rect(-84, -62, 0, 45)))
+
+
+def m_acute(P): return _xf(m_grave(P), a=-1, e=57)
+
+
+def m_circ(P):
+    """mũ: hai thanh dốc 19.9°, dày 16.2, gặp nhau ở đỉnh x 42; hai đầu cắt đứng ở x 0 / 83"""
+    l = path(_thin(CIRC_BAND, [(0, 3), (1, 2)], 16.2, P))
+    r = path(_thin([(s[0],) + tuple((83 - x if x != 42 else 42, y) for x, y in s[1:]) for s in CIRC_BAND], [(0, 3), (1, 2)], 16.2, P))
+    return D(U(l, r), path(rect(-34, -29, 0, 61)), path(rect(83, -29, 117, 61)))
+
+
+def m_hook(P):
+    """hỏi: móc ? thu nhỏ, nét 17, chân cắt ngang ở y 39"""
+    return D(path(_thin(HOOK_M, [(0, 5), (1, 4), (2, 3), (6, 7)], 17, P)), path(rect(-3.2, 39, 47.3, 77)))
+
+
+def m_tilde(P):
+    """ngã: sóng nét đều 17, hai đầu cắt vuông góc"""
+    return path(_thin(TILDE_M, [(0, 11), (1, 10), (2, 9), (3, 8), (4, 7), (5, 6)], 17, P))
+
+
+def m_breve(P):
+    """trăng: nửa elip nét đều 17, hai đầu cắt vuông góc"""
+    return path(_thin(BREVE_M, [(0, 9), (1, 8), (2, 7), (3, 6), (4, 5)], 17, P))
+
+
+def m_dotbelow(P):
+    """nặng: V × F(17)"""
+    return path(rect(0, 0, P.V, P.F(17)))
+
+
+def m_horn(P):
+    """móc ơ / ư: thân F(28) đường tâm 44, tay F(20) (mép dưới 48 cố định — chỗ chôn vào chữ)"""
+    r28, r20 = 28 - P.F(28), 20 - P.F(20)
+    o = [(0, 0), (0, 0), (0, r20), (r28 / 2, r20), (r28 / 2, 0), (-r28 / 2, 0), (-r28 / 2, 0), (0, 0)]
+    return path(remap(HORN_M, o))
+
+
+# tổ hợp: (dấu thanh, vị trí), (dấu mũ / trăng, vị trí) — khung (ầ ấ ắ) và mẫu cũ (các tổ hợp còn lại)
+MARK_COMBO = {'circ+grave': (('grave', 26, 0), ('circ', 0, 35)), 'circ+acute': (('acute', 0, 0), ('circ', 0, 35)),
+              'circ+hook': (('hook', 49, 0), ('circ', 0, 35)), 'circ+tilde': (('tilde', 1.75, 0), ('circ', 0, 30.6)),
+              'breve+grave': (('grave', 0, 0), ('breve', 3, 31)), 'breve+acute': (('acute', 25, 0), ('breve', 0, 31)),
+              'breve+hook': (('hook', 15.55, 0), ('breve', 0, 34)), 'breve+tilde': (('tilde', 0, 0), ('breve', 3, 29.6))}
+MARKS = {'grave': m_grave, 'acute': m_acute, 'circ': m_circ, 'hook': m_hook, 'tilde': m_tilde, 'breve': m_breve,
+         'dotbelow': m_dotbelow, 'horn': m_horn}
+for _k, _v in MARK_COMBO.items():
+    MARKS[_k] = (lambda v: (lambda P: U(*(_shift(MARKS[n](P), x, y) for n, x, y in v))))(_v)
+
+
+def g_asciitilde(P):
+    """~: sóng dấu ngã phóng 1.9 lần, nét 32.3 → F(32.3), tâm ở trục toán 138"""
+    c = [(s[0],) + tuple((x * 1.9, y * 1.9) for x, y in s[1:]) for s in TILDE_M]
+    p = path(_thin(c, [(0, 11), (1, 10), (2, 9), (3, 8), (4, 7), (5, 6)], 32.3, P)); b = p.bounds
+    return _shift(p, -b[0], 138 - (b[1] + b[3]) / 2)
+
+
+SYMS['~'] = g_asciitilde
+SYMS['`'] = m_grave
+SYMS['´'] = m_acute
+
+
 GLYPHS = {'H': g_H, 'O': g_O, 'o': g_o, 'n': g_n, 'a': g_a, 'e': g_e, 'k': g_k, 's': g_s, '2': g_2}
 
 
