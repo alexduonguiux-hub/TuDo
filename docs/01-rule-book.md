@@ -413,3 +413,7 @@ mỗi weight được DỰNG LẠI từ phép dựng có tham số (`tools/const
   - Lý do: cách cũ giữ elip Bold làm vai vòng thắt lại khi chữ mảnh (O ở 300: vai 19 so với nóc 25 và thân 28).
 - **R21k — Khớp giữa của 3:** eo nét phải (từ mép lòng x 94 ra ngoài) = F(33). Đáy vòng trên và nóc vòng dưới chồng thêm cho tới khi đủ eo. Đầu phải thanh = 94 + 0.85 eo.
 - **R21l — Chéo 4:** chéo chạm mép trên thanh ở mọi weight. Đầu trái thanh bằng góc dưới-trái của chéo (như Z).
+- **R21m — Góc bo co theo độ dày nét:** bán kính mọi góc bo (fillet) = bán kính Bold × V/56.
+  - Bụng cong nối khối tay với chân k / K: 34 × 33. Góc bo trong ở nách chân: 3.3–4.2.
+  - Góc bo bụng số 5: ngoài 70, trong 20.
+  - Ở weight mảnh, nóc khối nối có thêm đoạn phẳng giữa tay và bụng cong.

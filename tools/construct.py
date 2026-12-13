@@ -267,13 +267,17 @@ def g_k(P):
     xl_b, xr_b = lc - V / 2, lc + V / 2
     ox = lambda y: xr_b - so * (276 - y)                  # mép ngoài chân
     ix = lambda y: xl_b - si * (276 - y)                  # mép trong chân
-    yo = j0 + (183.1 - 150) * jh / 32                     # điểm vai ngoài tiếp chân
-    rf = 3.3 * jh / 32
-    leg = [('M', (xr_j - 0.4, j0)),
-           ('C', (xr_j + 19.4 * P.k(), j0), (ox(yo) - 3.4 * P.k(), yo - 19.1 * jh / 32), (ox(yo), yo)),
+    # R21m: bụng cong (góc bo ngoài tay → chân) và góc bo trong co theo độ dày nét: s = V/56
+    sc = P.k()
+    cx = ox(j0)                                           # góc nhọn giả định: nóc khối nối × mép ngoài chân
+    xs = max(cx - 34.0 * sc, xr_j)
+    yo = j0 + 33.1 * sc
+    rf = 3.3 * sc
+    leg = [('M', (xr_j - 0.4, j0)), ('L', (xs, j0)),
+           ('C', (xs + 19.4 * sc, j0), (ox(yo) - 3.4 * sc, yo - 19.1 * sc), (ox(yo), yo)),
            ('L', (xr_b, 276)), ('L', (xl_b, 276)), ('L', (ix(j1 + rf), j1 + rf)),
-           ('C', (ix(j1 + rf) - 0.4 * rf / 3.3, j1 + rf * 0.42), (ix(j1 + rf) - 2.0 * rf / 3.3, j1),
-            (ix(j1 + rf) - 4.0 * rf / 3.3, j1)),
+           ('C', (ix(j1 + rf) - 0.4 * sc, j1 + rf * 0.42), (ix(j1 + rf) - 2.0 * sc, j1),
+            (ix(j1 + rf) - 4.0 * sc, j1)),
            ('L', (0, j1)), ('L', (0, j0)), ('L', (xr_j - 0.4, j0))]
     return U(path(rect(0, 0, V, 276)), arm, path(leg))
 
@@ -511,11 +515,20 @@ def g_K(P):
     wl = slant_w(P, 56, 25.2, 124.5); hw = (56 - wl) / 2   # chân
     j = _dl(P, 32)                                        # khối nối cao 32
     so, si = 25.2 / 124.5, 26.6 / 121.8
-    o = [(-d - hw, 0), (-d - hw, 0), (-d + hw, 0), (-d + hw - si * j, -j), (-d + hw - si * j, -j),
-         (-2 * d, -j), (-2 * d, j), (-d - hw, j), (-d - hw, 0)]
+    # R21m: chân K dựng theo tham số; bụng cong và góc bo trong co theo độ dày nét (s = V/56)
+    sc = k
+    yT, yB = 118 + j, 150 - j                             # nóc / đáy khối nối
+    xo = lambda y: 164 - d - hw - so * (276 - y)          # mép ngoài chân
+    xi = lambda y: 108 - d + hw - si * (276 - y)          # mép trong chân
+    xs = xo(yT) - 33.8 * sc; ye = yT + 33.5 * sc
+    y1 = yB + 4.2 * sc; xe = xi(yB) - 3.4 * sc
+    leg = [('M', (xs, yT)), ('C', (xs + 19.1 * sc, yT), (xo(ye) - 3.8 * sc, ye - 18.6 * sc), (xo(ye), ye)),
+           ('L', (xo(276), 276)), ('L', (xi(276), 276)), ('L', (xi(y1), y1)),
+           ('C', (xi(y1) - 0.4 * sc, y1 - 1.8 * sc), (xe + 1.9 * sc, yB), (xe, yB)),
+           ('L', (49 - 2 * d, yB)), ('L', (49 - 2 * d, yT)), ('L', (xs, yT))]
     wa = slant_w(P, 56, 66, 130)                          # tay
     arm = para(0, 136 - d, 130, (56 - 2 * d) - 14 * k + wa / 2, wa)
-    return U(path(rect(0, 0, V, 276)), path(remap(K_LEG, o)), arm)
+    return U(path(rect(0, 0, V, 276)), path(leg), arm)
 
 
 def g_L(P):
@@ -750,9 +763,10 @@ FIVE_BOLD = [('M', (56, 0)), ('L', (56, 90)), ('L', (80, 90)), ('C', (118.7, 90)
 
 def g_5(P):
     """5: thân trái 0..138, nóc bụng tâm 114 (dày B), bụng dưới như S; thanh trên dài tới 148"""
-    d, h = P.d, _hB(P)
-    o = [(-2 * d, 0), (-2 * d, h / 2), (-2 * d, h / 2), (-2 * d, h / 2), (-2 * d, 0), (-d, 0), (0, 0), (-2 * d, 0),
-         (-2 * d, h - d), (-d, h), (0, h - d), (0, -h / 2), (0, -h / 2), (0, -h / 2), (0, 0), (-2 * d, 0)]
+    d, h, q = P.d, _hB(P), 1 - P.k()                      # R21m: góc bo bụng (ngoài 70, trong 20) co theo V/56
+    o = [(-2 * d, 0), (-2 * d, h / 2), (-2 * d + 70 * q, h / 2), (-2 * d, h / 2 - 70 * q), (-2 * d, 0), (-d, 0), (0, 0),
+         (-2 * d, 0), (-2 * d, h - d), (-d, h), (0, h - d), (0, -h / 2 - 20 * q), (20 * q, -h / 2), (0, -h / 2),
+         (0, 0), (-2 * d, 0)]
     return U(path(remap(FIVE_BOLD, o)), path(rect(0, 0, 148 - 2 * d, P.B)))
 
 
