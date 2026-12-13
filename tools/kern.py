@@ -20,7 +20,8 @@ import unicodedata
 import pathops
 
 STEP, DEPTH, MIN_K, GAP_MIN, GAP_MARK, MAX_K = 10, 60, 10, 36, 60, 120
-BETA, BETA_Q = 0.6, 0.5     # phần trắng thừa được xoá: chữ / dấu chấm phẩy · nháy (đo từ 12 font display hẹp)
+BETA, BETA_Q = 0.6, 0.5
+HORN_GAP = 20            # ươ: râu ư chỉ cần không chạm ơ     # phần trắng thừa được xoá: chữ / dấu chấm phẩy · nháy (đo từ 12 font display hẹp)
 PUNCT = set('.,:;…!?\'"‘’“”‚„-–—()[]{}/\\«»‹›')
 X_ZONE, C_ZONE = (0, 520), (0, 690)
 Y0, Y1 = -320, 1000
@@ -57,6 +58,18 @@ def area(a, b, zone):
     if len(g) < 4: return None
     cap = min(g) + DEPTH
     return sum(min(v, cap) for v in g) / len(g)
+
+
+def need_gap(a, b, gap):
+    """như need() nhưng một ngưỡng khoảng cách chung."""
+    lim = None
+    for y, (x0, x1) in a['pr'].items():
+        for dy in range(-gap // STEP * STEP, gap // STEP * STEP + 1, STEP):
+            q = b['pr'].get(y + dy)
+            if q is None or abs(dy) >= gap: continue
+            kmin = (gap * gap - dy * dy) ** 0.5 - ((a['adv'] - x1) + q[0])
+            lim = kmin if lim is None else max(lim, kmin)
+    return lim
 
 
 def need(a, b, k):
@@ -123,6 +136,17 @@ def compute(glyphs):
                 lim = need(info[cl], info[cr], 0)
                 if lim is not None and k0 < lim:
                     exc[(info[cl]['g'], info[cr]['g'])] = rnd(min(0, lim))
+    # R16b ươ / ƯƠ: râu không được đẩy chữ sau ra xa — khoảng thân ư → ơ bằng u → o (designer 13/12).
+    # kern = advance u − advance ư (phần râu thò ra); chỉ nới lại nếu mực thật sự chạm (< HORN_GAP).
+    for hu, u, ho in (('ư', 'u', 'ơ'), ('Ư', 'U', 'Ơ')):
+        if hu not in groups or ho not in groups: continue
+        k0 = rnd(info[u]['adv'] - info[hu]['adv'])
+        cls[(hu, ho)] = k0
+        for cl in groups[hu]:
+            for cr in groups[ho]:
+                a, b = dict(info[cl], mark=10 ** 6), dict(info[cr], mark=10 ** 6)
+                lim = need_gap(a, b, HORN_GAP)
+                if lim is not None and k0 < lim: exc[(a['g'], b['g'])] = rnd(min(0, lim))
     gl = {b: [info[c]['g'] for c in cs] for b, cs in groups.items()}
     st = dict(base={f'{L}{R}': v for (L, R), v in sorted(cls.items(), key=lambda x: x[1])},
               base_pairs=len(cls), exceptions=len(exc), ref=ref)

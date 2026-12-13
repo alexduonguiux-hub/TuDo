@@ -77,6 +77,7 @@ Mọi số đo dưới đây viết dạng **px Figma → u font** (1 px = 2.5 u
 
 ## R6 · Chữ hoa đặc biệt
 
+- **T (vẽ lại 13/12):** rộng 136 (trước là 152), thanh 136 × 48, thân 56 nằm giữa (40–96), tay mỗi bên 40.
 - **M**: hai thân 56 và chữ V ở giữa xuống tới y 256.7 (gần đường chân), rộng 173.
 - **N**: nét chéo đi từ đỉnh trái, gặp thân phải ở y 159.6 (trên 276).
 - **K**: tay trên chéo thẳng, chân dưới chéo thẳng, hai nét nối nhau bằng một vai cong.
@@ -185,9 +186,9 @@ Code: `tools/symbols.py`. Mọi số đo dưới đây là px, tính từ đư�
 | `: ;` | chấm dưới ở đường chân, chấm trên có đỉnh ở x-height (152–208) |
 | `?` | nửa trên số 2 cắt ngang ở y 139 (cùng vòng, cùng đầu nét với 2), thêm thân 56 (88–145) và chấm |
 | `¡ ¿` | `! ?` xoay 180°, đỉnh ở x-height, thò xuống dưới đường chân 68–71 px |
-| `' " ’ ”` | **nêm** (R12b, designer chỉ mẫu 13/12): mép phải đứng, mép trái vát; đầu trên 56, đáy 40, cao 96, đỉnh ở đường chữ hoa. Cặp đôi cách nhau 16 |
+| `' " ’ ”` | **nêm** (R12b, designer vẽ 13/12, Figma 2501:8116 / 8118): mép phải đứng, mép trái vát; đầu trên 68, đáy 48, cao 120, đỉnh ở đường chữ hoa. Cặp đôi cách nhau 19 |
 | `‘ “` | nêm `’` xoay 180° |
-| `‚ „` | nêm `’` hạ xuống, đỉnh ở 56 như dấu phẩy, đáy −40 |
+| `‚ „` | nêm `’` hạ xuống, đáy −44 như dấu phẩy |
 | `- – —` | dày 48, **tâm ở giữa x-height (104)**, dài 80 / 150 / 300 |
 | `_` | 150 × 48 ở đường nét xuống (−72) |
 | `( ) [ ] { }` | cao −48 … 284 (tâm 118), nét 56, tay 48. `(` là nửa vòng O (R4), rộng 92, đầu cắt đứng 48. `{` là `[` thêm mấu nhọn vát 45° |
@@ -251,10 +252,12 @@ Mặc định, dấu câu canh theo **chữ thường** (tâm x-height 104). Khi
   cạnh là một dấu `.case` khác. Ví dụ `(XIN-CHÀO):` và `10:30` tự nâng, còn `(ghi chú)` và `a – b` giữ nguyên.
   `¡ ¿` không tự đổi vì chúng thường đứng đầu câu viết thường.
 
-## R13 · Chữ ghép ft tt tf (designer vẽ 13/12)
+## R13 · Chữ ghép ft tt tf TT (designer vẽ 13/12)
 
 - Ba glyph `f_t`, `t_t`, `t_f` lấy nguyên từ hàng 2 (đường chân y 808). Hai chữ đứng sát nhau, thân
   chữ trước chạm thân chữ sau, thanh ngang nối liền.
+- **`T_T`** lấy từ chữ mẫu LATTE ở hàng 2: hai T cách nhau 96 nên hai thanh nối thành một thanh 232,
+  hai thân cách nhau 40. Lề trái và phải theo T.
 - Bật bằng tính năng **`liga`** (mặc định bật trong trình duyệt và phần mềm dàn trang). Advance 535 u,
   hẹp hơn hai chữ rời (600 u) 65 u. Lề trái theo chữ đầu, lề phải theo chữ sau.
 
@@ -273,6 +276,8 @@ Code: `tools/kern.py`, chạy trong `build.py`. Kết quả: `out/kern.json`, `o
 - Chỉ kéo vào, |kern| ≥ 10 u, tối đa 120 u, làm tròn bội số 5 về phía rộng.
 - **Chặn va chạm (đo 2D):** sau kern, mực cách nhau ≥ 36 u, và ≥ 60 u nếu một bên là dấu thanh / dấu mũ.
   Vì vậy Tố −45 trong khi To −70.
+- **R16b ươ / ƯƠ (designer 13/12):** râu không đẩy chữ sau ra xa. kern ư→ơ = advance u − advance ư (−70 u), nên
+  khoảng thân ư → ơ bằng u → o. Chỉ nới lại nếu mực chạm nhau (< 20 u); hiện không cặp nào phải nới.
 - **Lớp:** theo chữ gốc (À Á … chung lớp A); Ơ Ư ơ ư, Đ đ là lớp riêng; ngoại lệ glyph–glyph cho chữ có dấu.
 - Hiện có **2059 cặp theo lớp, 339 ngoại lệ**. Ví dụ (u), so với dải của font tham chiếu (chuẩn hoá về cap 690):
 
@@ -300,7 +305,7 @@ Code: `tools/kern.py`, chạy trong `build.py`. Kết quả: `out/kern.json`, `o
 | Q3 | Dấu không chạm chữ gốc, các dấu chồng không chạm nhau (giao diện tích = 0) |
 | Q4 | Contour đúng chiều TrueType, đã gộp hết chồng hình |
 | Q6 | Đủ 68 dấu câu và ký hiệu của R12 R14, có U+00A0 U+00AD |
-| Q7 | Mọi bản `.case` có trong `case`; `liga` có f_t t_t t_f; có `calt` |
+| Q7 | Mọi bản `.case` có trong `case`; `liga` có f_t t_t t_f T_T; có `calt` |
 | Q8 | Kerning: 14 cặp kinh điển có kern; chữ có dấu sau T Y V W P F L A " ‘ “ ( [ / không chạm (R16) |
 | Q5 | Advance > 0, không glyph nào có lề âm quá 30 u (trừ râu, thanh Đ đ, dấu nặng ỵ và móc j) |
 

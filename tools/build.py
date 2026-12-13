@@ -50,7 +50,8 @@ def _row1():
 CAPS, DIGITS, LOWER = _row1()
 
 # R13 chữ ghép (designer vẽ ở hàng 2, đường chân y 808): f+t, t+t, t+f liền nét
-LIGA = {'f_t': ['2501:7724', '2501:7727'], 't_t': ['2501:7730', '2501:7733'], 't_f': ['2501:7739', '2501:7736']}
+LIGA = {'f_t': ['2501:7724', '2501:7727'], 't_t': ['2501:7730', '2501:7733'], 't_f': ['2501:7739', '2501:7736'],
+        'T_T': ['2501:8142', '2501:8147']}   # TT designer vẽ trong chữ mẫu LATTE (hàng 2): hai T cách 96, thanh nối liền
 
 # ---------- R9: mẫu dấu (id hình, tâm chữ A gốc mà designer đặt dấu lên) ----------
 MARK = {  # key: (ids, ref_x_center) — đặt so với đường chữ hoa hàng 2 (y 532)

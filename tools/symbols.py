@@ -150,16 +150,16 @@ def make(B):
     g['?'] = q
     g['¿'] = move(rot180(q), 0, XH - q.bounds[3])
 
-    # nháy (R12b, designer chỉ mẫu 13/12): hình NÊM — mép phải đứng, mép trái vát vào; đầu trên 56 (= nét thân),
-    # đáy 40 (= nét đứng nhỏ), cao 96, cặp đôi cách nhau 16 (= khoảng chữ trong Figma).
-    QT, QB, QH, QG = 56, 40, 96, 16
+    # nháy (R12b, designer vẽ 13/12, Figma 2501:8116 / 8118): NÊM — mép phải đứng, mép trái vát vào;
+    # đầu trên 68, đáy 48, cao 120, cặp đôi cách nhau 19. Đỉnh ở đường chữ hoa.
+    QT, QB, QH, QG = 68, 48, 120, 19
     wedge = lambda y1: poly((0, y1), (QT, y1), (QT, y1 - QH), (QT - QB, y1 - QH))
     pair = lambda w: union(w, move(w, QT + QG))
-    rq = wedge(CAP)                                                    # ’ ' : nêm nhọn xuống-trái, đỉnh ở đường chữ hoa
+    rq = wedge(CAP)                                                    # ’ ' : nêm nhọn xuống-trái
     lq = rot180(rq)                                                    # ‘ : xoay 180°
     g["'"], g['’'], g['‘'] = rq, rq, lq
     g['"'], g['”'], g['“'] = pair(rq), pair(rq), pair(lq)
-    lo = wedge(DOT)                                                    # ‚ „ : nêm hạ xuống như dấu phẩy (đỉnh 56, đáy −40)
+    lo = wedge(QH - 44)                                                # ‚ „ : nêm hạ xuống, đáy −44 như dấu phẩy
     g['‚'] = lo; g['„'] = pair(lo)
 
     # gạch: dày 48, tâm ở giữa x-height (104)
