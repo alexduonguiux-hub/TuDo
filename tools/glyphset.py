@@ -17,7 +17,7 @@ from fontTools.pens.areaPen import AreaPen
 import construct as C
 
 CAPY, BASE, LCY = 0, 276, 65              # đường chữ hoa · đường chân · đỉnh vượt x-height (toạ độ chữ hoa)
-CAP_GAP, LC_GAP = 9, 4                    # R22a
+CAP_GAP, LC_GAP = 13, 8                   # R22a + R22h (+4 px, designer 13/12)
 DOT_TOP = 16                              # dấu nặng: đỉnh dưới đường chân 16
 
 # ---------- R10: lề (px) — bảng của build.py ----------

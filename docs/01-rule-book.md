@@ -588,3 +588,8 @@ Góp ý: "móc dưới chữ u và U có hở nét", "kiểm tra lại các móc
 3. Phần móc nằm **trên đường chân mà ở ngoài mực chữ thì cắt bỏ**: khấc chân thân u / a giữ nguyên, móc bắt đầu
    ngay đường chân — không còn mẩu móc chen vào khấc (gãy ở 400–600). Ở 700 góc móc trùng chân khấc như khung.
 Kiểm: phóng 14× chỗ nối Ç ç Ş ş Ţ ţ Ą ą Ę ę Į į Ų ų ở 400 / 500 / 700.
+
+### R22h — dấu xa chữ thêm 4 px (13/12)
+Góp ý: "cho dấu xa chữ thêm 1 chút". R22a ghi đè: dấu hoa cách đường hoa **13 px** (trước 9), dấu thường cách
+đỉnh vượt x **8 px** (trước 4). Áp cho mọi dấu trên (Việt + Latin: ¨ ˚ ˇ ¯ ˝ ˙, ģ). Dấu dưới không đổi.
+usWin tính lại từ chồng dấu cao nhất sau build.
