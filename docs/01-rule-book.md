@@ -662,3 +662,7 @@ Display không đổi.
 ### R23h — Sans: dấu mũ chữ thường thấp thêm 2 px (13/12)
 Góp ý: "dấu ô sans chữ thường thấp xuống". Khe mũ thường 10,6 → **8,6** px (hoa giữ 4,6). ấ ầ ẫ thấp theo.
 ẩ ổ ể: tổ hợp riêng cho chữ thường `circ+hook.lc` mũ (0, **55,65**) → hỏi giữ độ cao, vẫn bằng hỏi trên trăng.
+
+### R23i — Sans: sắc trên trăng sang phải, huyền sang trái 4 px (13/12)
+Góp ý: "dời dấu sắc trên dấu ă qua phải 1 chút, dấu huyền thì qua trái". Ắ ắ: sắc (**22,75**, 0) (trước 18,75);
+Ằ ằ: huyền (**15**, 0) (trước 19). Trăng giữ nguyên.

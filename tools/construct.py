@@ -1652,7 +1652,7 @@ def stroke(start, segs, w):
 
 S_MARK_COMBO = {'circ+acute': (('acute', 0, 0), ('circ', 0, 43)), 'circ+grave': (('grave', 26, 0), ('circ', 0, 43)),
                 'circ+hook': (('hook', 61, 0), ('circ', 0, 53.65)), 'circ+hook.lc': (('hook', 61, 0), ('circ', 0, 55.65)), 'circ+tilde': (('tilde', 0, 0), ('circ', 9, 40)),
-                'breve+acute': (('acute', 18.75, 0), ('breve', 0, 46)), 'breve+grave': (('grave', 19, 0), ('breve', 0, 46)),
+                'breve+acute': (('acute', 22.75, 0), ('breve', 0, 46)), 'breve+grave': (('grave', 15, 0), ('breve', 0, 46)),
                 'breve+hook': (('hook', 19, 0), ('breve', 0, 55)), 'breve+tilde': (('tilde', 0, 0), ('breve', 3, 43))}
 # khe dấu–chữ (px, đo ở khung 2541:14824): hoa sát kiểu măng-sét, thường thoáng hơn
 S_GAP_ADD = 2                                       # R23d: dấu Sans xa chữ thêm 2 px (giữ chênh lệch giữa các dấu)
