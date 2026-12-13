@@ -1516,6 +1516,36 @@ SYMS['\ue000'] = g_logo      # bản thường (khung trước khi đổi cỡ: 
 SYMS['\ue001'] = g_logo_cap
 
 
+# ---------- R21w: chữ ghép ft tt tf TT (khung 2516:10349 hàng 2 · TT trong LATTE 11376 / 11380) ----------
+def _lig_off(P):
+    """ft tt tf: mép trái thân chữ sau = mũi cờ chữ trước (114 − 2d), thân bắt đầu ở 20 → gốc cách 94 − 2d"""
+    return 94 - 2 * P.d
+
+
+def g_lig_ft(P):
+    """ft: cờ f chạm thân t. Ở weight nhẹ đáy cờ (−86 + F(52)) cao hơn đỉnh t (−45): thân t vươn lên để giữ
+    đoạn chồng 11 như Bold (đỉnh thân t = đáy cờ − 11)"""
+    off = _lig_off(P); top = min(-45, -86 + P.F(52) - 11)
+    stem = path(rect(off + 20, top, off + 76 - 2 * P.d, 100))
+    return U(g_f(P), _shift(g_t(P), off, 0), stem)
+
+
+def g_lig_tt(P):
+    return U(g_t(P), _shift(g_t(P), _lig_off(P), 0))
+
+
+def g_lig_tf(P):
+    return U(g_t(P), _shift(g_f(P), _lig_off(P), 0))
+
+
+def g_lig_TT(P):
+    """TT: mép trái thanh T2 = mép phải thân T1 → gốc cách V + 40, khe hai thân 40 cố định, thanh liền"""
+    return U(g_T(P), _shift(g_T(P), P.V + 40, 0))
+
+
+LIGS = {'f_t': g_lig_ft, 't_t': g_lig_tt, 't_f': g_lig_tf, 'T_T': g_lig_TT}
+
+
 GLYPHS = {'H': g_H, 'O': g_O, 'o': g_o, 'n': g_n, 'a': g_a, 'e': g_e, 'k': g_k, 's': g_s, '2': g_2}
 
 

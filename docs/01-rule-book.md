@@ -517,3 +517,28 @@ mỗi weight được DỰNG LẠI từ phép dựng có tham số (`tools/const
   - XOR 12.1: vai được giữ thẳng đứng ở x 150, khung lệch 0.54.
 - **§:** góc ngoài hai móc là cung compa κ 0.5523 (r 58.6 bên phải, r 55 bên trái). Lòng móc là nửa vòng r 19, đỉnh 37. XOR 0.4.
 - **Sừng ơ ư Ư:** góc ngoài là cung tròn r 30 (κ 0.5523). XOR 0.
+
+### R21w — Chữ ghép ft tt tf TT
+
+Nguồn: khung 2516:10349. ft tt tf ở hàng 2; TT ở chữ mẫu LATTE, nút 11376 / 11380. XOR ở 700 = 0 cho cả bốn chữ.
+
+- **ft, tt, tf: hai chữ đơn, không vẽ lại.**
+  - Mép trái thân chữ sau trùng mũi cờ chữ trước, gốc cách nhau 94 − 2d.
+  - Hai thanh ngang chồng nhau 14, liền thành một dải.
+  - ft và tf có một lòng kín nhỏ giữa hai thân, giống khung.
+- **ft ở weight nhẹ:**
+  - Cờ f mỏng đi (dày F(52)), nên đáy cờ lên cao hơn đỉnh t (−45).
+  - Thân t vươn lên cho đoạn chồng với cờ giữ 11 như Bold: đỉnh thân t = min(−45, −86 + F(52) − 11).
+- **TT:**
+  - Mép trái thanh T2 trùng mép phải thân T1, gốc cách V + 40.
+  - Khe giữa hai thân cố định 40; thanh liền một dải.
+  - TT là chữ ghép tuỳ chọn (dlig), theo R13.
+
+### R21s (bổ sung) — đ
+
+Trong khung, đ (11496) nay cùng cấu trúc với d (10876): cùng thân, cùng nhóm bụng, thêm thanh 48 × 36 ở x 46..94.
+
+- **Luật dựng:** đ = d ∪ thanh (rộng 48, dày E, tâm ở −31).
+- **Kiểm tra:**
+  - Ở 400–700, đ − d đúng bằng diện tích thanh, còn d − đ = 0.
+  - XOR với khung = 0.
