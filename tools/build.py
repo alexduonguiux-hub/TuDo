@@ -34,7 +34,8 @@ BY_TOP, BY_ID = G.load(SRC)
 # R14 ký hiệu designer đã vẽ (cuối hàng 1, 13/12) — build lấy nguyên hình, thay bản dựng theo luật
 FIGMA_SYM = {'$': ['2501:7977'], '¢': ['2501:7978', '2501:7985', '2501:7987'], '&': ['2501:8034', '2501:8052'],
              '§': ['2501:8071', '2501:8044', '2501:8072'], '@': ['2501:8097'],
-             '£': ['2501:8098', '2501:8102'], '€': ['2501:8104', '2501:8115']}
+             '£': ['2501:8098', '2501:8102'], '€': ['2501:8104', '2501:8115'],
+             '?': ['2516:9086', '2516:9087', '2516:9088']}   # R12c ? designer vẽ (frame mới 2501:8157, 13/12)
 SYM_TOPS = {i for v in FIGMA_SYM.values() for i in v}
 
 def _row1():
@@ -114,7 +115,7 @@ def base_draft(ch):
 
 def dotless_i():
     d = base_draft('i'); sh = d.shapes[0]
-    keep = [c for c in sh.contours if G.bbox([G.Shape('NONZERO', [c])])[3] - G.bbox([G.Shape('NONZERO', [c])])[1] > 30]
+    keep = [c for c in sh.contours if G.bbox([G.Shape('NONZERO', [c])])[3] - G.bbox([G.Shape('NONZERO', [c])])[1] > 100]   # bỏ chấm (cao 36)
     d.shapes = [G.Shape(sh.wind, keep)]; return d
 
 def rect(x0, y0, x1, y1):

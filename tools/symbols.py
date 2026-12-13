@@ -275,6 +275,7 @@ def make(B):
     # ký hiệu designer đã vẽ: lấy nguyên hình (thay bản dựng theo luật ở trên)
     for ch, ids in B.FIGMA_SYM.items():
         g[ch] = from_draft(B.Draft(B.shapes_of(ids), B.ROW1_BASE, (0, 0)))
+    q = g['?']; g['¿'] = move(rot180(q), 0, XH - q.bounds[3])          # ¿ = ? designer xoay 180°, đỉnh ở x-height
 
     # lề (px): mặc định 10 / 10
     SBX = {'(': (10, 4), ')': (4, 10), '[': (10, 4), ']': (4, 10), '{': (8, 4), '}': (4, 8),

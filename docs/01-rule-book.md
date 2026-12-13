@@ -1,6 +1,6 @@
 # TUDO — rule book v0.1
 
-Nguồn: Figma `Đìzai Serif - WIP`, frame **2496:1892** (Frame 10). Bản dựng: v0.100 Regular, 13/12/2026.
+Nguồn: Figma `Đìzai Serif - WIP`, frame **2496:1892** (Frame 10); từ 13/12 theo bản sao mới **2501:8157** (ID mới — source giữ ID cũ cho nhóm không đổi, nhóm đổi giữ khoá cũ: i 2499:3078 ← 2501:8923, j 2499:3122 ← 2501:8926, v 2501:3985 ← 2501:8342, & 2501:8034 ← 2501:9003; ? mới 2516:9086–9088). Bản dựng: v0.100 Regular, 13/12/2026.
 
 TUDO là chữ display sans **rất hẹp**, dựng hoàn toàn bằng hình học: thân đứng chữ nhật, vòng là elip
 có lòng chữ nhật bo tròn, nét chéo là hình bình hành. Tương phản thấp: nét ngang chỉ mảnh hơn nét
@@ -90,7 +90,7 @@ Mọi số đo dưới đây viết dạng **px Figma → u font** (1 px = 2.5 u
 - Vai n m r: đỉnh thân trái phẳng ở x-height (rộng 32), sau đó vát lên vai vòng. Vai cao hơn x-height
   3 px (overshoot). **u** là n xoay 180°, chỗ vát nằm ở đáy phải.
 - **i j (vẽ lại 13/12):** bỏ cựa trái. i chỉ còn một thân thẳng 56, j là thân 56 kèm móc ở đáy.
-  Chấm i j là **thanh 56 × 17** (không phải chấm tròn), canh thẳng trên thân, cách x-height 20 px.
+  Chấm i j là **thanh 56 × 36** (designer vẽ lại 13/12; bản đầu 56 × 17), canh thẳng trên thân, cách x-height 20 px (đỉnh chấm 264 px trên chân = 660 u, dưới cap). Chữ có dấu trên dùng ı (bỏ contour cao < 100 px).
 - **y (vẽ lại 13/12, lần 2):** đuôi thẳng. y rộng 166 như v (chéo 54, đáy chữ V phẳng 80), đuôi là
   thanh đứng 54 từ đáy V xuống 71 px dưới đường chân, mép trái đuôi lệch phải 14 px so với mép trái đáy V.
 - **x (vẽ lại 13/12):** hai nửa chữ V đối đỉnh, gặp nhau ở thanh ngang phẳng 58 tại giữa x-height.
@@ -184,7 +184,7 @@ Code: `tools/symbols.py`. Mọi số đo dưới đây là px, tính từ đư�
 | Phẩy `,` | ô chấm + đuôi xiên xuống 44 px, lệch trái 8 px |
 | Khe chấm – nét (`! ?`) và chấm – chấm (`…`) | **32** |
 | `: ;` | chấm dưới ở đường chân, chấm trên có đỉnh ở x-height (152–208) |
-| `?` | **R12c** (13/12): vòng + chéo số 2 (cùng vòng, cùng đầu nét với 2) — giữ nguyên trên y 186; dưới đó chỉ giữ phần chéo nằm phải mép trái thân (x ≥ 47) → chéo chạy liền vào thân 56 (x 47–103, y 88–118), mép trái thân là một đường đứng liền tới mép trên chéo, mép phải gặp mép dưới chéo thành góc trong. Không cắt ngang (bản cũ cắt ngang ở y 139 để lại bậc thò ra phải 35 u và khấc trái 18 u). Chấm 56 cách thân 32. ¿ = ? xoay 180° |
+| `?` | **R12c** (designer vẽ 13/12, Figma 2516:9086–9088): vòng 150 × 190 (đầu nét trái cắt ngang ở y 93 như 2), lòng con nhộng 38 rộng; đuôi vòng dừng ở **đường đứng tại tâm** (x 75) và cắm vào đỉnh thân 56 × 61 → mép trái thân gặp lòng thành góc vuông, mép phải gặp viền ngoài gần vuông góc: không bậc, không khấc. Chấm 56 × 56 cách thân 20 (như chấm i). ¿ = ? xoay 180°, đỉnh ở x-height. (Bản dựng theo luật trước đó lấy vòng + chéo số 2 — thay bằng bản vẽ.) |
 | `¡ ¿` | `! ?` xoay 180°, đỉnh ở x-height, thò xuống dưới đường chân 68–71 px |
 | `' " ’ ”` | **nêm** (R12b, designer vẽ 13/12, Figma 2501:8116 / 8118): mép phải đứng, mép trái vát; **cao 92** (1/3 chữ hoa; bản vẽ 120 dài quá), **đầu trên 64, đáy 48**: dày trung bình bằng nét thân 56, đáy bằng thanh ngang 48 (bản 68 / 53 nặng hơn thân 8–21%). Cặp đôi cách nhau 19, đỉnh ở đường chữ hoa |
 | `‘ “` | nêm `’` xoay 180° |
