@@ -111,6 +111,7 @@ def compute(glyphs):
             if not (L.isalnum() or Rr.isalnum()): continue          # dấu câu + dấu câu: bỏ
             if is_lc(L) and len(Rr) == 1 and (Rr.isupper() or Rr.isdigit()): continue   # thường → hoa / số: hiếm gặp, bỏ
             if (L.endswith('.case') and is_lc(Rr)) or (Rr.endswith('.case') and is_lc(L)): continue  # .case chỉ cạnh hoa / số
+            if L in ('E', 'Е') and Rr.isalnum(): continue                  # R16f (designer 13/12: "chữ sau E hơi sát"): E + chữ không kern
             # R16e (designer 13/12: "ko ke ka hơi xa", "QA lại kerning số"): thường + thường và số + số được kern như
             # mọi cặp (β 0.6) — 5 font tham chiếu (Inter Display, Bricolage, Instrument Sans, Work Sans, Outfit) đều kern
             # ko −10…−38, xo −13…−43, 74 −32…−95, 47 −18…−50, 41 −18…−52, 70 −9…−26.

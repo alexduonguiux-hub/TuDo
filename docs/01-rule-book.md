@@ -706,3 +706,8 @@ Góp ý: "làm л và д kiểu chữ thường Nga luôn".
 - **д**: chân trái **chéo** (chéo của л hoa thu về x-height, `slant_w`), thanh trên, thân phải; đứng trên **đáy dày B thò 20 hai bên**,
   hai đuôi xuống dày V sâu 50 ở hai đầu đáy. (Thử chân móc j cho д: đáy che mất móc, chỉ còn gai đầu móc → bỏ.)
 - Chữ hoa Л Д không đổi (Д thẳng hai thân, Л chéo).
+
+### R16f — chữ sau E (13/12)
+Góp ý: "kerning của các chữ sau E hơi sát". Lề phải E 5 → **7 px** (bằng lề chữ tròn; H 10, F giữ 5).
+E (và Е Cyrillic, mọi chữ có dấu gốc E) + chữ / số: **không kern** (trước: En Er Eu Em Ev Ey −10, EJ −15).
+E + dấu câu giữ kern cũ.
