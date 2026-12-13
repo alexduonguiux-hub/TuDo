@@ -157,13 +157,11 @@ def compose(ch):
     return d
 
 BAR_D = 36      # R11: thanh Đ (designer vẽ 13/12) dày 36, nhô ra hai phía thân 20 px
+D_FIGMA = ['2501:7742']   # đ designer vẽ ở hàng 2 (đường chân y 808)
 def d_stroke(ch):
-    """R11 đ: dựng theo luật của Đ trong Figma — thanh 36, nhô 20 px hai phía thân phải của d,
-    nằm giữa x-height và đỉnh nét lên (khe 16 px trên / dưới). Chờ designer vẽ."""
-    d = base_draft('d'); x1 = d.body[2]; top = ROW1_BASE - CAP_PX; xh = ROW1_BASE - XH_PX
-    y0 = top + (xh - top - BAR_D) / 2
-    d.add([rect(x1 - 56 - 20, y0, x1 + 20, y0 + BAR_D)]); d.sb = (R, O)
-    d.body = G.bbox(d.shapes); return d
+    """R11 đ (designer vẽ 13/12): lấy nguyên hình hàng 2 — thanh 48 × 36 chỉ nhô sang TRÁI thân, mép trên
+    cách đỉnh thân 16 px. Lề như d: trái tròn, phải thẳng."""
+    return Draft(shapes_of(D_FIGMA), ROW2_BASE, SB['d'])
 
 def liga(name):
     sh = shapes_of(LIGA[name]); a, b = name.split('_')

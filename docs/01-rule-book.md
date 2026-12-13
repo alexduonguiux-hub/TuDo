@@ -168,9 +168,10 @@ Lề tính theo **loại cạnh**, đơn vị px Figma (× 2.5 = u):
 - **Đ (designer vẽ 13/12, hàng 1 sau Z):** thanh dày **36** ở y 120–156 (trong khung 276), nhô trái
   20 px và chỉ thò vào lòng D 20 px, nên không chạm bụng. Bản dựng tạm trước đó (thanh 48 dài 116)
   chạm bụng và đã bỏ.
-- **đ (dựng theo luật của Đ, chờ designer vẽ):** thanh 36 nhô 20 px ra hai phía thân phải của d,
-  nằm giữa x-height và đỉnh nét lên: y 163–199, cách đỉnh nét lên 16 px và cách x-height 16 px
-  (cách đỉnh bụng có overshoot 13 px).
+- **đ (designer vẽ 13/12, hàng 2, nhóm 2501:7742):** lấy nguyên hình. Thanh **48 × 36** chỉ nhô sang
+  **trái** thân (nằm trên bụng, không thò ra phải), mép trên cách đỉnh thân 16 px. Lề như d.
+  Bản dựng theo luật trước đó (thanh nhô 20 px hai phía) đã bỏ.
+- **₫ (R14):** đ mới + gạch dưới 36 px, dài đúng bề ngang đ, cách đường chân 28 px. Lề trái 7, phải 10.
 
 ## R12 · Dấu câu (dựng theo luật, chờ designer vẽ)
 
@@ -222,7 +223,7 @@ Các ký hiệu còn lại dựng theo luật, chờ designer vẽ:
 - `% ‰`: vòng nhỏ 84 × 128 (hai bên 28, đỉnh / đáy 30, lòng con nhộng), xiên rộng ngang 46.
 - **Ghép từ chữ có sẵn**: `$` = S + thanh đứng 32; `¢` = c + thanh 32; `€` = C + hai thanh 36 nhô trái 24, khe 24,
   chạy vào lòng C; `£` = f hạ 21 px (đỉnh móc ở đường chữ hoa) + chân 150 × 48; `¥` = Y + hai thanh 36;
-  `₫` = đ + gạch dưới 36 cách đường chân 28.
+  `₫` = đ (designer vẽ) + gạch dưới 36 cách đường chân 28, xem R11.
 - `¶`: bụng đặc (nửa siêu elip) + hai thân 40, xuống −48.
 - Ký tự không hình: U+00A0 (dấu cách không ngắt) dùng glyph `space`, U+00AD (gạch mềm) dùng `hyphen`.
 
