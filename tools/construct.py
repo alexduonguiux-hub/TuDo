@@ -1384,9 +1384,9 @@ for _c in PUNCT_CHARS:
 # DẤU (R21t). Khung 2516:10349 hàng 2. Toạ độ: hộp dấu Bold, gốc trên-trái. Nét dấu dày 17 (vuông góc) → F(17);
 # hai mép của mỗi nét dời đối xứng về đường tâm; vết cắt và vị trí trong tổ hợp cố định. Dùng chung chữ hoa / thường.
 # =====================================================================================================
-def _thin(contour, pairs, t, P):
-    """dời từng cặp điểm đối diện (hai mép một nét) về nhau: khoảng cách × F(t) / t"""
-    A = [s[-1] for s in contour]; off = [(0.0, 0.0)] * len(A); f = P.F(t) / t
+def _thin(contour, pairs, t, P, k=1.0):
+    """dời từng cặp điểm đối diện (hai mép một nét) về nhau: khoảng cách × k · F(t) / t"""
+    A = [s[-1] for s in contour]; off = [(0.0, 0.0)] * len(A); f = k * P.F(t) / t
     for i, j in pairs:
         v = (A[j][0] - A[i][0], A[j][1] - A[i][1]); s = (1 - f) / 2
         off[i] = (v[0] * s, v[1] * s); off[j] = (-v[0] * s, -v[1] * s)
@@ -1590,13 +1590,14 @@ S_OGO = [(22.398, 0), ('L', (1.924, 35.463)), ('C', (0.059, 38.694), (-0.476, 42
          ('C', (2.036, 52.524), (7.776, 57), (14.358, 57)), ('L', (41.399, 57))]
 
 
-def s_grave(P): return path(_thin(S_GRAVE, [(0, 1), (3, 2)], 25.45, P))
+S_MK = 24 / 27                                      # R23k: nét dấu Sans mỏng đi (Bold 27 → 24 px), trừ râu ư ơ
+def s_grave(P): return path(_thin(S_GRAVE, [(0, 1), (3, 2)], 25.45, P, S_MK))
 def s_acute(P): return _xf(s_grave(P), a=-1, e=57)
-def s_circ(P): return path(_thin(S_CIRC, [(0, 1), (5, 2), (4, 3)], 25.5, P))
-def s_breve(P): return path(_thin(S_BREVE, [(0, 7), (1, 6), (2, 5), (3, 4)], 27, P))
-def s_tilde(P): return path(_thin(S_TILDE, [(0, 9), (1, 8), (2, 7), (3, 6), (4, 5)], 27, P))
-def s_hook(P): return path(_thin(S_HOOK, [(0, 7), (1, 6), (2, 5), (3, 4), (9, 8)], 27, P))
-def s_dotbelow(P): return path(rect(0, 0, P.V, P.F(27)))
+def s_circ(P): return path(_thin(S_CIRC, [(0, 1), (5, 2), (4, 3)], 25.5, P, S_MK))
+def s_breve(P): return path(_thin(S_BREVE, [(0, 7), (1, 6), (2, 5), (3, 4)], 27, P, S_MK))
+def s_tilde(P): return path(_thin(S_TILDE, [(0, 9), (1, 8), (2, 7), (3, 6), (4, 5)], 27, P, S_MK))
+def s_hook(P): return path(_thin(S_HOOK, [(0, 7), (1, 6), (2, 5), (3, 4), (9, 8)], 27, P, S_MK))
+def s_dotbelow(P): return path(rect(0, 0, P.V, S_MK * P.F(27)))
 
 
 def _isect(p, d, q, e):

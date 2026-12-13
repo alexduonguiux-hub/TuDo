@@ -196,7 +196,7 @@ def open_sb(sb, body, marks):
 def latin(P, G):
     out = {}
     V, E, d = P.V, P.E, P.d
-    MT = P.F(27) if C.STYLE == 'sans' else P.F(17)     # R23: ngang / dblac cùng nét dấu Sans
+    MT = C.S_MK * P.F(27) if C.STYLE == 'sans' else P.F(17)     # R23: ngang / dblac cùng nét dấu Sans
     circ = C.MARKS['circ'](P); cb = circ.bounds; W = cb[2] - cb[0]
     DOT = P.F(36)
 
@@ -341,7 +341,7 @@ def latin(P, G):
     # R23 (ZenDS Sans): móc dưới = đường tâm nét F(27), hai đầu cắt bằng (khung 2541:15773 ţ · 2541:15772 ų).
     # Đầu nét trên chìm trong chữ, tâm ở 9 px trên đường chân; x theo cùng mốc với Display:
     # cedilla = tâm mực 40 px chân + 5.46 · ogonek = mép phải mực ở chân − 12.62 (đo trên t, u Bold).
-    SW = P.F(27)
+    SW = C.S_MK * P.F(27)                                # R23k
     def S_CEDH(x): return sh(C.stroke(*_sc(C.S_CED), SW), x - C.S_CED[0][0], BASE - 9)
     def S_OGOH(x): return sh(C.stroke(*_sc(C.S_OGO), SW), x - C.S_OGO[0][0], BASE - 9)
     def S_ATTACH(h, letter): return I(U(letter, h), U(letter, R(-999, BASE, 999, BASE + 400)))

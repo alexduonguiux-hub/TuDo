@@ -721,3 +721,14 @@ glyph `uniXXXX.loclBGR`. Chữ thường Bulgaria theo nét viết tay → mư�
 - Hoa: **Л** = Λ (A bỏ thanh, cùng chéo / đỉnh R21h) · **Д** = Λ trên đáy thò 20 + hai đuôi (dày V sâu 50).
 - Chưa làm (chờ duyệt / tư liệu): в г з ч ь ъ ю dạng Bulgaria. Glyph locl chưa có kerning riêng (dùng lề của glyph Latin gốc).
 - **Serbia / Macedonia (SRB / MKD)**: khác biệt chủ yếu ở chữ nghiêng (б г д п т); bộ chữ chưa có nghiêng nên chưa thêm locl SRB / MKD.
+
+### R24e — в г ю dạng Bulgaria (13/12)
+Yêu cầu: "làm thêm в г ю dạng Bulgaria luôn". Thêm vào locl BGR:
+- **в** = b (thân lên ascender + khấc chân + vòng b) + **tầng trên** vòng b từ ascender (overshoot −68) xuống nóc vòng dưới, hẹp hơn 16 (ϐ).
+- **г** = s lật ngang (ƨ), cùng lề s.
+- **ю** = thân lên ascender + thanh B + o (như ю thường, thân cao).
+Chưa đối chiếu được tư liệu ảnh (mạng chặn localfonts.eu / myfonts / type.today / ảnh Wikimedia) → chờ designer duyệt hình.
+
+### R23k — nét dấu Sans mỏng đi (13/12)
+Góp ý: "giảm độ dày của các dấu sans lại 1 chút (trừ ư ơ)". Mọi dấu Sans (sắc huyền mũ trăng ngã hỏi, nặng, móc dưới
+cedilla / ogonek, ngang / dblac) × **24/27** (Bold 27 → 24 px, các weight theo F). Râu ư ơ giữ nguyên. Vị trí / khe dấu giữ nguyên.
