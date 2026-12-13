@@ -498,3 +498,9 @@ mỗi weight được DỰNG LẠI từ phép dựng có tham số (`tools/const
   - Ư / ư: mép trái thân móc trùng mép phải chữ ở mọi weight.
   - Ơ / ơ: mép phải thân móc cách mép phải chữ 1.
   - Đáy móc = đường chữ hoa / x-height + 20, cố định ở mọi weight, nên móc của ơ và ư (Ơ và Ư) luôn cao bằng nhau.
+
+### R21u — logomark (khung 2516:14769) → U+E000
+- **Hình:** hai cung vành khăn đối xứng (nửa dưới = nửa trên xoay 180°).
+  - Nét ở giữa dày 56.6, xấp xỉ thân V Bold; khe giữa hai cung 11.3; tổng 193.5 × 172.
+- **Vị trí:** đỉnh 82.5 dưới đường chữ hoa, đáy 21.5 trên chân, tức tâm ≈ tâm x-height.
+- **Tạm thời:** một hình cho mọi weight; kích thước chữ hoa / chữ thường chờ designer quyết.

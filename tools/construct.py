@@ -1484,6 +1484,23 @@ SYMS['`'] = m_grave
 SYMS['´'] = m_acute
 
 
+# ---------- R21u: logomark (khung 2516:14769) → U+E000 (vùng dùng riêng). Một hình cho mọi weight (nhận diện thương hiệu);
+# đặt như trong khung: đỉnh 82.5 dưới đường chữ hoa, đáy 21.5 trên chân (tâm ≈ tâm x-height). ----------
+LOGO_UP = [('M', (193.5, 32.908)), ('C', (171.921, 61.616), (136.613, 80.338), (96.75, 80.338)),
+           ('C', (56.887, 80.338), (21.579, 61.616), (0, 32.908)), ('L', (48.375, 0)),
+           ('C', (59.164, 14.354), (76.818, 23.715), (96.75, 23.715)),
+           ('C', (116.682, 23.715), (134.336, 14.354), (145.125, 0)), ('L', (193.5, 32.908))]
+
+
+def g_logo(P):
+    up = [(s[0],) + tuple((x, y + 82.5) for x, y in s[1:]) for s in LOGO_UP]
+    lo = [(s[0],) + tuple((193.5 - x, 172 - y + 82.5) for x, y in s[1:]) for s in LOGO_UP]   # nửa dưới = xoay 180°
+    return U(path(up), path(lo))
+
+
+SYMS[''] = g_logo
+
+
 GLYPHS = {'H': g_H, 'O': g_O, 'o': g_o, 'n': g_n, 'a': g_a, 'e': g_e, 'k': g_k, 's': g_s, '2': g_2}
 
 
