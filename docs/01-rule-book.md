@@ -380,3 +380,25 @@ trên chữ thường, ơ ư ở cỡ nhỏ, và ỵ.
 4. Duyệt kerning (R16) bằng mắt, nhất là T / Y / V / W với chữ thường có dấu.
 5. Thêm GPOS mark / ccmp để gõ dấu tổ hợp (NFD) cũng ra chữ dựng sẵn.
 6. Họ chữ (weight khác) nếu cần. Hiện chỉ có Regular.
+
+## R21 — Weight dựng lại theo luật (13/12, thay R19 gọt viền / R20 co cây)
+
+Designer: "nếu tìm ra [nguyên lý vẽ] thì vẽ lại các weight khác sẽ chính xác hơn". Cách làm như Dinh Tuong:
+mỗi weight được DỰNG LẠI từ phép dựng có tham số (`tools/construct.py`), không gọt từ Bold.
+
+| Bảng nét (u) | 300 | 400 | 500 | 600 | 700 |
+|---|---|---|---|---|---|
+| Thân V | 70 | 87 | 105 | 122 | 140 |
+| Thanh / nóc–đáy vòng B (Bold 120) | 63 | 77 | 92 | 106 | 120 |
+| Thanh e E (Bold 90) | 52 | 61 | 71 | 81 | 90 |
+
+- R21a: mọi nét t → F(t) = t·(thân/140)^√(t/140); thân giảm đúng tỉ lệ, nét mảnh giảm chậm hơn, mọi nét giảm đơn điệu.
+- R21b: phép dựng Bold (từ cây Figma 2516:10349): thân 56 px; vòng = elip (kx 0.819, o 0.685, vòm n/a 0.845;
+  ky 0.540) LOẠI TRỪ viên thuốc thụt V hai bên, B trên dưới; khấc = mảnh thân rộng 0.73 V, đầu vát 0.57 V → 0.73 V
+  sau 0.47 V.
+- R21c: đường tâm nét đứng yên, nên chữ hẹp lại đúng phần nét mất đi (chữ hai thân rộng 94 + V px).
+  Cạnh trên đường kẻ đứng yên. Khoảng mở e (24 px) cố định.
+- R21d: chữ nét cong tự do (s, 2): mỗi điểm neo dời theo nét nó thuộc về: (−d, 0) + (t − F(t))/2 · pháp tuyến vào trong.
+  Chỗ nối trơn của Bold giữ trơn.
+- Kiểm: ở 700 phép dựng trùng bản Figma (lệch ≤ 12 px² do làm tròn). Bộ chữ kiểm tra n o H O a e s 2 k ×
+  5 weight: `proof/control_set.png`.
