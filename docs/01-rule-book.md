@@ -1,6 +1,6 @@
 # TUDO — rule book v0.1
 
-Nguồn: Figma `Đìzai Serif - WIP`, frame **2496:1892** (Frame 10); từ 13/12 theo bản sao mới **2501:8157** (ID mới — source giữ ID cũ cho nhóm không đổi, nhóm đổi giữ khoá cũ: i 2499:3078 ← 2501:8923, j 2499:3122 ← 2501:8926, v 2501:3985 ← 2501:8342, & 2501:8034 ← 2501:9003; ? mới 2516:9086–9088. Lần 2 (13/12): h 2499:3081 ← 2501:8770, m 2499:3199 ← 2501:8780, n 2499:3200 ← 2501:8797, u 2500:3287 ← 2501:8807 — vai vòm đầy hơn; ù ú ủ ũ ụ ư ừ ứ ử ữ ự dựng lại theo). Lần 3 (13/12, frame **2516:9090**): a b d e g h m n p q u, đ, mẫu dấu chữ thường hàng 2 theo bản vẽ mới (râu giữ bản cũ — R9h) (khoá / leaf cũ giữ nguyên, ghép theo vị trí). Lần 4 (13/12): **g** — lòng dưới đuôi khoét sâu hơn (viền ngoài, bề rộng 418 giữ nguyên). Lần 5 (13/12, frame 2496:1892): **r** — lấy hình cuối của Subtract 2516:11775 (r 2499:3221 trừ khối 68 × 164): đầu nét cắt dọc ở x 111, vòm trong r 37.5, bề rộng 149.5 → 111 px. Đồng bộ bằng `tools/figma_sync.py <export> --only g --apply`. Bản dựng: v0.100 Regular, 13/12/2026.
+Nguồn: Figma `Đìzai Serif - WIP`, frame **2496:1892** (Frame 10); từ 13/12 theo bản sao mới **2501:8157** (ID mới — source giữ ID cũ cho nhóm không đổi, nhóm đổi giữ khoá cũ: i 2499:3078 ← 2501:8923, j 2499:3122 ← 2501:8926, v 2501:3985 ← 2501:8342, & 2501:8034 ← 2501:9003; ? mới 2516:9086–9088. Lần 2 (13/12): h 2499:3081 ← 2501:8770, m 2499:3199 ← 2501:8780, n 2499:3200 ← 2501:8797, u 2500:3287 ← 2501:8807 — vai vòm đầy hơn; ù ú ủ ũ ụ ư ừ ứ ử ữ ự dựng lại theo). Lần 3 (13/12, frame **2516:9090**): a b d e g h m n p q u, đ, mẫu dấu chữ thường hàng 2 theo bản vẽ mới (râu giữ bản cũ — R9h) (khoá / leaf cũ giữ nguyên, ghép theo vị trí). Lần 4 (13/12): **g** — lòng dưới đuôi khoét sâu hơn (viền ngoài, bề rộng 418 giữ nguyên). Lần 5 (13/12, frame 2496:1892): **r** — lấy hình cuối của Subtract 2516:11775 (r 2499:3221 trừ khối 68 × 164): đầu nét cắt dọc ở x 111, vòm trong r 37.5, bề rộng 149.5 → 111 px. Đồng bộ bằng `tools/figma_sync.py <export> --only g --apply`. Bản dựng: v0.100, Figma = Bold 700, variable 300–700 (R19), 13/12/2026.
 
 TUDO là chữ display sans **rất hẹp**, dựng hoàn toàn bằng hình học: thân đứng chữ nhật, vòng là elip
 có lòng chữ nhật bo tròn, nét chéo là hình bình hành. Tương phản thấp: nét ngang chỉ mảnh hơn nét
@@ -328,6 +328,31 @@ variable tương thích và nội suy không gãy.
 
 Kết quả lần đầu: 12 474 → 12 049 điểm; 0 đoạn < 4 u, 0 cong phẳng, 0 điểm thẳng hàng, 0 tự cắt;
 sai lệch hình lớn nhất 143 u² (bậc 1–2 u cũ ở J £ e được làm phẳng). Proof: `proof/simplify-r18.png`.
+
+---
+
+## R19 — Variable weight Light 300 → Bold 700 (tools/weight.py, tools/variable.py, 13/12)
+
+Bản vẽ Figma là **Bold 700** (đổi tên từ Regular). Master **Light 300** sinh từ chính outline Bold, giữ
+nguyên cấu trúc điểm (master tương thích). Mẫu của designer: à Light ≈ nét bụng 65 u, thân 70 u.
+
+| Luật | Số đo |
+|---|---|
+| Độ dày đích | F(t) = min(t, 70·√(t/140)): thân 140 → 70, thanh 120 → 65, chéo 182 → 80, dấu 42.5 → 39 |
+| Đo nét | đĩa nội tiếp (EDT trên lưới 1 u), trung vị 5 mẫu mỗi đoạn |
+| Chiều cao | cap 690, x 520, chân 0, overshoot, descender cố định: viền nằm trên đường kẻ không dời; nét ngang có đối diện là đường kẻ thì lùi cả phần t − F |
+| Dời viền | mỗi phía (t − F)/2, theo pháp tuyến; chỉ dời điểm trên đường, tay cầm giữ hướng, co giãn theo hộp đoạn |
+| Nhát cắt đầu nét | đoạn thẳng hai đầu góc lồi, t ≥ 0.6 L, cạnh kề dài hơn → đứng yên (tầm với đuôi / tay / dấu cố định) |
+| Khấc | đoạn < 70 u có một đầu lõm → giữ nguyên vectơ khấc Bold (sâu cố định mọi weight), neo ở đầu nằm trên cạnh ghim |
+| Góc lõm nhọn (nách R K, đỉnh lòng A V) | chỉ đi tới khi còn cách viền khác độ lùi của viền đó + 36 u; mọi góc ≤ 3·d |
+| Chống tự cắt | đoạn cắt nhau (không kề) → đỉnh hai đầu kéo về Bold × 0.6 mỗi vòng, tối đa 8 vòng (mũi { }, lòng f_t) |
+| Spacing | sidebearing Light = Bold + 8; chữ ghép lấy dịch / advance của chữ gốc NFD; dấu rộng 0 căn giữa |
+| Trục | wght 300–700, mặc định 700; avar theo thân H: 300 → 70, 400 → 87, 500 → 105, 600 → 122, 700 → 140 |
+| Static | Light, Regular, Medium, SemiBold (instancer) + Bold (build.py) |
+
+QA `tools/qa_weight.py` (W1 tự cắt, W2 chiều contour, W3 diện tích mực tăng đơn điệu, W4 chiều cao, W5 thân H
+theo bảng): 21 đạt · 0 lỗi. Proof: `proof/weights.png`. Còn để ngỏ: N V W ở Light còn hơi nặng (nách giới
+hạn), master Light chưa đưa lên Figma để designer chỉnh tay.
 
 ---
 

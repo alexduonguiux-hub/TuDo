@@ -3,8 +3,10 @@
 Chữ display sans rất hẹp, dựng hình học, có đủ tiếng Việt. Đìzai Studio.
 
 - Nguồn thiết kế: Figma `Đìzai Serif - WIP`, frame **2496:1892**
-- Font: `fonts/otf/TUDO-Regular.otf`, `fonts/ttf/TUDO-Regular.ttf`, `fonts/woff2/TUDO-Regular.woff2`
-- Bản: v0.100 Regular. Có A–Z, a–z, 0–9, 134 nguyên âm có dấu, Đ đ và `. , : -`
+- Font: variable `fonts/variable/TUDO[wght].ttf` / `.woff2` (wght 300–700); static Light, Regular, Medium,
+  SemiBold, Bold trong `fonts/ttf`, `fonts/woff2` (Bold thêm `fonts/otf`)
+- Bản: v0.100. Latin đầy đủ, tiếng Việt, số, dấu câu, ký hiệu
+- Build weight: `python3 tools/build.py && python3 tools/variable.py && python3 tools/qa_weight.py`
 - Rule book và QA: [`docs/01-rule-book.md`](docs/01-rule-book.md)
 - Specimen: `proof/specimen.png`
 

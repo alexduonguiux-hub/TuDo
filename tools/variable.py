@@ -3,7 +3,7 @@
 
     python3 tools/variable.py        (chạy sau tools/build.py)
 
-Master Bold = fonts/otf/TUDO-Bold.otf (bậc ba). Master Thin = tools/weight.py dựng từ chính outline đó,
+Master Bold = fonts/otf/TUDO-Bold.otf (bậc ba). Master Light = tools/weight.py dựng từ chính outline đó,
 cùng cấu trúc điểm. Hai master đổi sang bậc hai CÙNG LÚC (cu2qu curves_to_quadratic cho từng cặp đoạn) để
 số điểm khớp nhau. Bảng GSUB / GPOS / GDEF / cmap lấy từ TUDO-Bold.ttf (kerning dùng chung).
 avar: nét thân theo weight 100:40 200:54 300:70 400:86 500:104 600:122 700:140 (đậm dần không tuyến tính).
@@ -20,8 +20,8 @@ from fontTools import varLib
 from fontTools.varLib import instancer
 import weight as W
 
-STEMS = {100: 40, 200: 54, 300: 70, 400: 86, 500: 104, 600: 122, 700: 140}
-NAMES = {100: 'Thin', 200: 'ExtraLight', 300: 'Light', 400: 'Regular', 500: 'Medium', 600: 'SemiBold', 700: 'Bold'}
+STEMS = {300: 70, 400: 87, 500: 105, 600: 122, 700: 140}
+NAMES = {300: 'Light', 400: 'Regular', 500: 'Medium', 600: 'SemiBold', 700: 'Bold'}
 
 
 def masters():
@@ -94,15 +94,15 @@ def main():
         for f_, a in ((fb, adv_b[g]), (ft, adv_t[g])):
             gl = f_['glyf'][g]; gl.recalcBounds(f_['glyf'])
             f_['hmtx'][g] = (a, getattr(gl, 'xMin', 0) if gl.numberOfContours else 0)
-    ft['OS/2'].usWeightClass = 100
+    ft['OS/2'].usWeightClass = 300
     for f_ in (fb, ft):
         f_['maxp'].recalc(f_); f_['head'].recalc = True
     ds = DesignSpaceDocument()
-    ax = AxisDescriptor(); ax.tag = 'wght'; ax.name = 'Weight'; ax.minimum, ax.default, ax.maximum = 100, 700, 700
-    lo, hi = STEMS[100], STEMS[700]
-    ax.map = [(w, 100 + (s - lo) / (hi - lo) * 600) for w, s in sorted(STEMS.items())]
+    ax = AxisDescriptor(); ax.tag = 'wght'; ax.name = 'Weight'; ax.minimum, ax.default, ax.maximum = 300, 700, 700
+    lo, hi = STEMS[300], STEMS[700]
+    ax.map = [(w, 300 + (s - lo) / (hi - lo) * 400) for w, s in sorted(STEMS.items())]
     ds.addAxis(ax)
-    for f_, w, nm in ((ft, 100, 'Thin'), (fb, 700, 'Bold')):
+    for f_, w, nm in ((ft, 300, 'Light'), (fb, 700, 'Bold')):
         src = SourceDescriptor(); src.font = f_; src.location = {'Weight': w}; src.styleName = nm; src.name = nm
         ds.addSource(src)
     for w, nm in NAMES.items():

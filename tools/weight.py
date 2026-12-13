@@ -20,8 +20,8 @@ import math
 import numpy as np
 
 ZONES = (-185, -178, -170, -8, 0, 520, 528, 690, 698)
-F = lambda t: 0.26 * t + 4
-SB_ADD = 15
+F = lambda t: min(t, 70.0 * math.sqrt(max(t, 0.0) / 140.0))   # master Light 300 (ví dụ à của designer): thân 140 → 70, thanh 120 → 65, chéo 182 → 80, nét dấu 42.5 → 39
+SB_ADD = 8
 
 
 def contours(rec):
@@ -199,7 +199,7 @@ def _tout(p0, s):                                         # hướng tiếp tuy�
         if u: return u
 
 
-def thin_contour(start, segs, meas, disk, ci=0):
+def thin_contour(start, segs, meas, disk, ci=0, shrink=None):
     n = len(segs); P = [start] + [s[-1] for s in segs[:-1]]   # điểm đầu của đoạn i (P[i]); điểm cuối = segs[i][-1]
     TI = [_tin(P[i], segs[i]) or (1, 0) for i in range(n)]
     TO = [_tout(P[i], segs[i]) or (1, 0) for i in range(n)]
@@ -275,11 +275,20 @@ def thin_contour(start, segs, meas, disk, ci=0):
                 r = lim / math.dist(q, v); q = (v[0] + (q[0] - v[0]) * r, v[1] + (q[1] - v[1]) * r)
         newP.append(q)
     for i, which in notch.items():
+        # neo = đầu khấc nằm trên cạnh ghim (đường chân / x-height: góc thân); không có thì neo ở đỉnh lõm.
+        # đầu kia = neo + vectơ khấc Bold (khấc giữ nguyên hình, đi theo thân)
         a0, a1 = P[i], segs[i][1]
-        if which == 'end':                                    # đỉnh lõm = cuối đoạn i → kéo đầu đoạn (newP[i-1])
-            N = newP[i]; newP[i - 1] = (N[0] + (a0[0] - a1[0]), N[1] + (a0[1] - a1[1]))
+        pin0 = leg_d(i - 1, True) == 0 and _pinned_leg(P[i - 1] if segs[i - 1][0] == 'L' else segs[i - 1][2], a0)
+        pin1 = _pinned_leg(a1, segs[(i + 1) % n][1] if segs[(i + 1) % n][0] == 'L' else segs[(i + 1) % n][1])
+        anchor_start = pin0 or (not pin1 and which == 'start')
+        if anchor_start:
+            N = newP[i - 1]; newP[i] = (N[0] + a1[0] - a0[0], N[1] + a1[1] - a0[1])
         else:
-            N = newP[i - 1]; newP[i] = (N[0] + (a1[0] - a0[0]), N[1] + (a1[1] - a0[1]))
+            N = newP[i]; newP[i - 1] = (N[0] + a0[0] - a1[0], N[1] + a0[1] - a1[1])
+    if shrink:
+        # sửa tự cắt (thin_glyph): kéo đỉnh về lại vị trí Bold theo hệ số
+        for k, f in shrink.items():
+            v = segs[k][-1]; q = newP[k]; newP[k] = (v[0] + (q[0] - v[0]) * f, v[1] + (q[1] - v[1]) * f)
     # dựng lại: tay cầm giữ hướng, co giãn theo tỉ lệ hộp của đoạn (riêng x, y) → cong giữ tính chất, nối trơn vẫn trơn
     out = []
     for i, s in enumerate(segs):
@@ -304,9 +313,47 @@ def thin_glyph(rec):
     for ci, ((start, segs), mrow) in enumerate(zip(cs, meas)):       # lượt 1: độ lùi của mọi đoạn
         thin_contour(start, segs, mrow, disk, ci)
         for si, d in enumerate(thin_contour.last_d): disk.dmap[(ci, si)] = d
-    for ci, ((start, segs), mrow) in enumerate(zip(cs, meas)):
-        out.append(thin_contour(start, segs, mrow, disk, ci))
+    # lượt 2 + sửa tự cắt: đỉnh của hai đoạn cắt nhau (không kề) bị kéo dần về Bold, tối đa 8 vòng
+    shrink = [dict() for _ in cs]
+    for _ in range(9):
+        out = [thin_contour(start, segs, mrow, disk, ci, shrink[ci]) for ci, ((start, segs), mrow) in enumerate(zip(cs, meas))]
+        bad = _crossings(out)
+        if not bad: break
+        for ci, k in bad: shrink[ci][k] = shrink[ci].get(k, 1.0) * 0.6
     return out
+
+
+def _flat(start, segs):
+    """polyline của từng đoạn: [(đoạn i, p, q)]"""
+    res = []; p = start
+    for i, s in enumerate(segs):
+        if s[0] == 'L': pts = [s[1]]
+        else: pts = [_bez(p, s, t / 8) for t in range(1, 9)]
+        for q in pts:
+            res.append((i, p, q)); p = q
+    return res
+
+
+def _crossings(cs):
+    """đỉnh (contour, đỉnh) ở hai đầu các đoạn cắt nhau (khác đoạn, không kề)"""
+    F_ = [_flat(st, sg) for st, sg in cs]
+    def cross(a, b, c, d):
+        def o(p, q, r): return (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0])
+        d1, d2, d3, d4 = o(c, d, a), o(c, d, b), o(a, b, c), o(a, b, d)
+        return d1 * d2 < -1e-6 and d3 * d4 < -1e-6
+    bad = set()
+    for c1 in range(len(cs)):
+        for c2 in range(c1, len(cs)):
+            n1 = len(cs[c1][1])
+            for x, (i, a, b) in enumerate(F_[c1]):
+                for y, (j, c, d) in enumerate(F_[c2]):
+                    if c1 == c2 and (y <= x or i == j or (i - j) % n1 in (1, n1 - 1)): continue
+                    if max(a[0], b[0]) < min(c[0], d[0]) or max(c[0], d[0]) < min(a[0], b[0]): continue
+                    if max(a[1], b[1]) < min(c[1], d[1]) or max(c[1], d[1]) < min(a[1], b[1]): continue
+                    if cross(a, b, c, d):
+                        for cc, ii in ((c1, i), (c2, j)):
+                            nn = len(cs[cc][1]); bad.add((cc, ii)); bad.add((cc, (ii - 1) % nn))
+    return bad
 
 
 def draw(cs, pen, dx=0.0):
