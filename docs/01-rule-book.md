@@ -466,3 +466,9 @@ mỗi weight được DỰNG LẠI từ phép dựng có tham số (`tools/const
   - Mép phải ở trục 158 là góc nhọn chủ ý, nơi hai cung ngoài gặp nhau.
 - **#:** hai nét đứng nghiêng 13.3° (lệch 56 trên cao 236), dày vuông góc F(40).
   - Thanh ngang F(40), tâm 96 / 180, thò 22 ra ngoài mép nét nghiêng.
+
+### R21s — đ dựng từ d
+- đ = g_d giữ nguyên vẹn, cộng thêm một thanh ngang. Mọi thay đổi của d tự đi theo vào đ.
+- Thanh: dày E, tâm y −31 (cố định, khe 13 tới nóc bụng ở Bold).
+- Thanh chỉ thò sang trái thân: từ x 46 tới mép trái thân x 94, dài 48. Chôn thêm 1 vào thân để không có cạnh trùng khít.
+- Khung 2516:11496 lệch 92 px² ở khấc chân, vì bản đ trong khung chưa cập nhật theo d. Lấy d làm chuẩn.

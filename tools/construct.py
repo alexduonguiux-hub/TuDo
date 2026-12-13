@@ -847,6 +847,12 @@ def g_d(P):
     return U(path(rect(W - V, -65, W, 183)), _bowl_r('d', P), notch(P, W, 211, -1, -1), notch(P, W, 3, -1, +1))
 
 
+def g_dcroat(P):
+    """đ (R21s) = d nguyên vẹn + thanh ngang dày E, tâm y −31 (cố định: khe 13 tới nóc bụng), thò 48 sang trái mép
+    trái thân (x 46 → 94), chôn 1 vào thân để không có cạnh trùng"""
+    return U(g_d(P), path(rect(46, -31 - P.E / 2, 95, -31 + P.E / 2)))
+
+
 def g_q(P):
     V, W = P.V, 94 + P.V
     return U(path(rect(W - V, 31, W, 282)), _bowl_r('q', P), notch(P, W, 211, -1, -1), notch(P, W, 3, -1, +1))
@@ -993,7 +999,7 @@ def g_z(P):
 
 LOWER = {'a': g_a, 'b': g_b, 'c': g_c, 'd': g_d, 'e': g_e, 'f': g_f, 'g': g_g, 'h': g_h, 'i': g_i, 'j': g_j,
          'k': g_k, 'l': g_l, 'm': g_m, 'n': g_n, 'o': g_o, 'p': g_p, 'q': g_q, 'r': g_r, 's': g_s, 't': g_t,
-         'u': g_u, 'v': g_v, 'w': g_w, 'x': g_x, 'y': g_y, 'z': g_z}
+         'u': g_u, 'v': g_v, 'w': g_w, 'x': g_x, 'y': g_y, 'z': g_z, 'đ': g_dcroat}
 
 
 # =====================================================================================================
