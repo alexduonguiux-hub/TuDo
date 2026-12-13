@@ -212,30 +212,31 @@ def latin(P, G):
 
 
     # R22c: móc dưới dựng từ dấu hỏi + đoạn nối = nối dài đoạn chéo của chính dấu hỏi
-    # khung 2541:14794 (ţ) + 2541:14805 (ų): móc dưới dựng từ dấu hỏi (HOOK_M, nét 17 theo weight)
-    # - đoạn chéo dấu hỏi kéo dài tới y KINK (toạ độ dấu hỏi; dấu hỏi cắt ở 39)
-    # - cedilla: thêm đoạn nối gập chữ V, dốc dx/dy 0.87 (≈ đối xứng đoạn chéo), cao 20.4; lật dọc
-    # - ogonek: không đoạn gập, cắt ngang ở KINK; xoay 180°
-    KINK, KH, KSL = 48, 20.4, 0.87
-    CED_GAP, OGO_OVL, OGO_OUT, CED_DX = -2, 2, 4.15, 2.9      # cedilla cắm vào chữ 2 px như ogonek (designer 13/12)
-    _hc = C._thin(C.HOOK_M, [(0, 5), (1, 4), (2, 3), (6, 7)], 17, P)   # dấu hỏi chưa cắt chân
-    def _at(p, q, y):                                 # x của đường p→q tại tung độ y
-        return p[0] + (q[0] - p[0]) * (y - p[1]) / (q[1] - p[1])
-    p1, p4 = _hc[1][-1], _hc[4][-1]
-    o48 = (_at(p1, _hc[2][-1], KINK), KINK); i48 = (_at(p4, _hc[3][-1], KINK), KINK)
-    HKH = KINK + KH; dk = KSL * KH
-    HKC = C.path(_hc[:2] + [('L', o48), ('L', (o48[0] + dk, HKH)), ('L', (i48[0] + dk, HKH)), ('L', i48)] + _hc[4:])
-    HKO = C.path(_hc[:2] + [('L', o48), ('L', i48)] + _hc[4:])
-    CUTC = (i48[0] + o48[0]) / 2 + dk                 # tâm vết cắt cedilla
+    # R22f: móc dưới theo khung cập nhật 2541:14794 (ţ) · 2541:14812 (ų) — dấu hỏi nét 22 xoay ~14,4°
+    # để đầu nét cắt đứng, đáy ngang. Toạ độ Bold, gốc (tâm vết cắt | mép phải mực, đường chân);
+    # weight khác: từng cặp điểm hai mép nét dời về nhau theo F(22) / 22.
+    CED_M = [('M', (-11.552, 64.621)), ('C', (17.395, 64.621), (37.192, 39.905), (6.259, 15.47)), ('L', (15.395, -6.719)),
+             ('L', (-15.391, -6.719)), ('L', (-25.322, 20.079)), ('L', (-25.361, 20.136)), ('L', (-7.285, 32.48)),
+             ('C', (-2.803, 35.541), (-5.118, 42.704), (-10.726, 42.374)), ('L', (-25.581, 41.497)),
+             ('L', (-26.407, 63.745)), ('L', (-11.552, 64.621))]
+    OGO_M = [('M', (-14.414, 56.093)), ('C', (-45.234, 56.093), (-64.555, 24.508), (-31.622, -1.508)), ('L', (-4.166, -1.507)),
+             ('L', (-20.85, 22.141)), ('C', (-24.802, 28.288), (-21.265, 32.758), (-15.294, 32.406)), ('L', (0.521, 31.473)),
+             ('L', (1.401, 55.16)), ('L', (-14.414, 56.093))]
+    CED_DX, OGO_OUT = 7.7, 1.4
 
-    def CED(cx):          # ¸ = dấu hỏi lật dọc + đoạn nối; tâm vết cắt ở cx, đỉnh dưới đường chân CED_GAP
-        f = C._xf(HKC, d=-1, f=HKH)
-        return C._xf(f, e=cx - CUTC, f=BASE + CED_GAP)
+    def _thin2(cont, pairs, follow, t=22):
+        A = [sg[-1] for sg in cont]; off = [(0.0, 0.0)] * len(A); f = P.F(t) / t
+        for i, j in pairs:
+            v = (A[j][0] - A[i][0], A[j][1] - A[i][1]); k = (1 - f) / 2
+            off[i] = (v[0] * k, v[1] * k); off[j] = (-v[0] * k, -v[1] * k)
+        for i, j in follow: off[i] = off[j]
+        off[-1] = off[0]
+        return C.path(C.remap(cont, off))
+    HKC = _thin2(CED_M, [(0, 7), (1, 6), (2, 3), (8, 9)], [(4, 3), (5, 3)])
+    HKO = _thin2(OGO_M, [(0, 4), (1, 2), (5, 6)], [(3, 2)])
 
-    def OGO(rx):          # ˛ = dấu hỏi xoay 180°; đầu nét vượt mép phải thân OGO_OUT; cắm vào chữ OGO_OVL
-        x0, _, x1, _ = HKO.bounds
-        r = C._xf(HKO, a=-1, d=-1, e=0, f=KINK)       # vết cắt lên y 0, đầu nét ở x = -x0
-        return C._xf(r, e=rx + OGO_OUT + x0, f=BASE - OGO_OVL)
+    def CED(cx): return sh(HKC, cx, BASE)          # ¸ Ç ç Ş ş Ţ ţ, ̧ — tâm vết cắt ở cx
+    def OGO(rx): return sh(HKO, rx, BASE)          # ˛ Ą ą Ę ę Į į Ų ų, ̨ — đầu nét vượt rx OGO_OUT
 
     def wedge(qt, qb, qh, ytop):                    # nêm: mép phải đứng, đỉnh ở ytop (y xuống)
         return poly((0, ytop), (qt, ytop), (qt, ytop + qh), (qt - qb, ytop + qh))

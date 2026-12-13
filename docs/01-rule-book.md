@@ -571,3 +571,12 @@ Cedilla R22c: vết cắt cắm vào chữ 2 px (designer: "cho móc dính vào 
 S / T + U+0327 được HarfBuzz ghép NFC thành Ş Ţ rồi đổi theo luật trên. Tiếng Thổ (tr), Gagauz và mặc định giữ móc.
 Kiểm: HarfBuzz ro / mo → uni0218 uni0219 uni021A uni021B; tr / dflt → Scedilla scedilla uni0162 uni0163
 (TTF tĩnh và variable); trang review có dòng so `lang="tr"` / `lang="ro"`.
+
+### R22f — cedilla / ogonek cập nhật (13/12, khung 2541:14794 ţ · 2541:14812 ų) — ghi đè hình R22c
+Móc = dấu hỏi nét 22 (đậm hơn dấu hỏi trên), **xoay ~14,4°** để đầu nét cắt đứng, đáy ngang.
+- `¸` (Ç ç Ş ş Ţ ţ, `̧`): có đoạn nối; vết cắt ngang cắm vào chữ 6,7 px; tâm vết cắt = tâm mực 40 px chân + 7,7.
+- `˛` (Ą ą Ę ę Į į Ų ų, `̨`): không đoạn nối; vết cắt ngang cắm 1,5 px; đầu nét vượt mép phải mực ở chân 1,4
+  (Ą: giữa chân phải + 9); không vượt mép phải thân quá 1,4 (Ę dời trái).
+- Toạ độ Bold lấy nguyên từ khung (CED_M / OGO_M trong glyphset); weight khác: cặp điểm hai mép nét dời về nhau
+  theo F(22) / 22 (cedilla: (0,7) (1,6) (2,3) (8,9), điểm gập trong theo vết cắt; ogonek: (0,4) (1,2) (5,6)).
+- Ở 700: ţ XOR 2,8 px², ų XOR 0,1 px².
