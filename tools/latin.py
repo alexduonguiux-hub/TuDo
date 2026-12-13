@@ -191,7 +191,10 @@ def make(B, S, drafts):
     put('Æ', union(poly((0, 0), (54, 0), (84, 276), (30, 276)), rect(30, 276 - 48, sE + 1, 276),
                    rect(20, Ab[1], sE + 1, Ab[3]), move(E, sE)), (D_, 5))
     put('Œ', union(inter(O, rect(-10, -10, 94.5, 300)), move(E, 94)), (R_, 5))      # O mở phải + E: thân E thay vách phải O
-    put('æ', union(a, move(e, 94)), (R_, 5))                                         # ɑ giữ thân, e chồng lên thân
+    # æ: các font có a một tầng (Montserrat Alternates, Urbanist, Didact Gothic, Fredoka) không ghép ɑ + e (đọc thành œ)
+    #    mà dùng e xoay 180° (ə: lòng kín dưới, nhát cắt trên trái) cho nửa trái → bỏ thân phải của a.
+    #    Nửa trái cắt ở 94.5 như œ, e chồng ở 94.
+    put('æ', union(inter(S.rot180(e), rect(-10, -10, 94.5, 300)), move(e, 94)), (R_, 5))
     put('œ', union(inter(o, rect(-10, -10, 94.5, 300)), move(e, 94)), (R_, 5))
     import math
     def slash(x0, y0, x1, y1, t):                                                     # nét chéo dày t (đo vuông góc)

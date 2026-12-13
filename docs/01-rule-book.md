@@ -307,6 +307,7 @@ Code: `tools/kern.py`, chạy trong `build.py`. Kết quả: `out/kern.json`, `o
   Ogonek: mép phải = mép mực phải của chữ ở chân (A: giữa chân phải), đuôi quẹo trái. Cedilla: dưới tâm thân t / T
   (đo ở y 90–110), không thì tâm chữ. Phẩy dưới cùng chỗ. ď ľ ť Ľ: phẩy trên cách thân 14 px.
 - Æ: chân trái A, thanh ngang phần A đúng độ cao thanh A (105–225 u, khe chân như A), thân E ở x 110 px.
+- æ: nửa trái là e xoay 180° (ə) cắt ở 94.5 px như œ, e ở 94 px — bỏ thân phải của a (theo Montserrat Alternates, Urbanist, Didact Gothic, Fredoka: font a một tầng không ghép ɑ + e vì đọc thành œ). Proof: `proof/ae-research.png`, `proof/ae-lc.png`.
 - Chữ mới: ı ȷ Æ Œ æ œ Ø ø Ł ł Ħ ħ Ŧ ŧ Ŋ ŋ ĸ Þ þ ð Ð Ŀ ŀ Ĳ ĳ ſ µ ß ¤, dấu rời ¨ ¯ ˆ ˇ ˘ ˙ ˚ ˜ ˝ ¸ ˛,
   dấu tổ hợp U+0300–030C, 0323 0326 0327 0328 (rộng 0, lớp mark trong GDEF).
 
