@@ -148,6 +148,25 @@ def compute(glyphs):
                 a, b = dict(info[cl], mark=10 ** 6), dict(info[cr], mark=10 ** 6)
                 lim = need_gap(a, b, HORN_GAP)
                 if lim is not None and k0 < lim: exc[(a['g'], b['g'])] = rnd(min(0, lim))
+    # R16d (designer 13/12: "kerning ư ơ với chữ sau hơi xa — giữ như u và o"): chữ có râu + mọi chữ sau
+    # = kern của chữ gốc (u / o / U / O) + (advance gốc − advance chữ râu), tức khoảng thân → chữ sau bằng u / o.
+    # Chỉ nới lại khi mực (râu, dấu) cách nhau < HORN_GAP (như R16b ươ).
+    for hu, u in (('ư', 'u'), ('ơ', 'o'), ('Ư', 'U'), ('Ơ', 'O')):
+        if hu not in groups or u not in info: continue
+        dadv = info[u]['adv'] - info[hu]['adv']
+        for Rr in bases:
+            if (hu, Rr) in (('ư', 'ơ'), ('Ư', 'Ơ')): continue          # R16b giữ riêng
+            if not (Rr.isalnum() or Rr in PUNCT): continue
+            k0 = rnd(cls.get((u, Rr), 0) + dadv)
+            lim = need_gap(dict(info[hu], mark=10 ** 6), dict(info[Rr], mark=10 ** 6), HORN_GAP)
+            if lim is not None and k0 < lim: k0 = rnd(min(0, lim))
+            if k0 == 0: cls.pop((hu, Rr), None); continue
+            cls[(hu, Rr)] = k0
+            for cl in groups[hu]:
+                for cr in groups[Rr]:
+                    if (cl, cr) == (hu, Rr): continue
+                    lim = need_gap(dict(info[cl], mark=10 ** 6), dict(info[cr], mark=10 ** 6), HORN_GAP)
+                    if lim is not None and k0 < lim: exc[(info[cl]['g'], info[cr]['g'])] = rnd(min(0, lim))
     # R16c TT (designer 13/12): hai thanh T chỉ cách 15 u (lề T 3 px) → nới thêm TT_OPEN để hai thanh không dính
     if 'T' in groups: cls[('T', 'T')] = TT_OPEN
     gl = {b: [info[c]['g'] for c in cs] for b, cs in groups.items()}

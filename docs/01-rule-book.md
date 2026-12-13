@@ -593,3 +593,9 @@ Kiểm: phóng 14× chỗ nối Ç ç Ş ş Ţ ţ Ą ą Ę ę Į į Ų ų ở 40
 Góp ý: "cho dấu xa chữ thêm 1 chút". R22a ghi đè: dấu hoa cách đường hoa **13 px** (trước 9), dấu thường cách
 đỉnh vượt x **8 px** (trước 4). Áp cho mọi dấu trên (Việt + Latin: ¨ ˚ ˇ ¯ ˝ ˙, ģ). Dấu dưới không đổi.
 usWin tính lại từ chồng dấu cao nhất sau build.
+
+### R16d — ư ơ Ư Ơ + chữ sau = như u o U O (13/12)
+Góp ý: "kerning ư ơ với chữ sau hơi xa — giữ như u và o". Mọi chữ có râu (kể cả có dấu) + mọi chữ / dấu câu sau:
+kern = kern(gốc, sau) + (advance gốc − advance chữ râu) → khoảng thân → chữ sau bằng u / o. Chỉ nới khi râu / dấu cách
+mực chữ sau < 20 u (HORN_GAP, như R16b ươ). Còn nới (râu chạm đầu thân): ưn ưm ưi ưl ưh ưk ưb ưr +20 (400) … +40 (700);
+ưt ưy ưv ưx +35…55; ƯT ƯV ƯY ƯỪ+dấu câu +40…70. ơ / Ơ gần như trùng o / O (trừ ơ? ơ) ƠY).
