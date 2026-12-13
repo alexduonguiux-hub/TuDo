@@ -126,7 +126,8 @@ def compose(ch):
     """chữ tiếng Việt từ NFD: chữ gốc + dấu phụ (râu / mũ / trăng) + dấu thanh"""
     nfd = unicodedata.normalize('NFD', ch); base, marks = nfd[0], [COMB[m] for m in nfd[1:]]
     lower = base.islower()
-    d = dotless_i() if base == 'i' and marks else base_draft(base)
+    above = [m for m in marks if m != 'dotbelow']
+    d = dotless_i() if base == 'i' and above else base_draft(base)   # R9c: ị giữ chấm, chỉ bỏ chấm khi có dấu trên
     xc0 = d.xc
     if 'horn' in marks: place_horn(d, 'O' if base in 'Oo' else 'U', lower); d.xc = xc0
     mod = next((m for m in marks if m in ('circ', 'breve')), None)

@@ -51,7 +51,7 @@ touch = []
 for c in B.vn_chars():
     nfd = unicodedata.normalize('NFD', c)
     if len(nfd) == 1: continue
-    base = (B.dotless_i() if nfd[0] == 'i' else B.base_draft(nfd[0])).shapes
+    base = (B.dotless_i() if nfd[0] == 'i' and nfd[1:] != '\u0323' else B.base_draft(nfd[0])).shapes
     d = B.compose(c); extra = d.shapes[len(base):]
     pb = path_of(base); horn = any(m == '̛' for m in nfd)
     parts = extra[1:] if horn else extra          # râu được phép dính thân
