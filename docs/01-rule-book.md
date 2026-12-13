@@ -507,4 +507,4 @@ mỗi weight được DỰNG LẠI từ phép dựng có tham số (`tools/const
 - **Bản hoa U+E001:** 265 × 235 = bản thường × 1.366 (khung 2516:14769 sau khi đổi cỡ).
   - Canh giữa chữ hoa: đỉnh 21 dưới đường chữ hoa, đáy 20 trên chân.
   - Tính năng `case` đổi E000 → E001.
-- **Weight:** một hình cho mọi weight, chờ designer quyết có cho mỏng theo weight hay không.
+- **Weight:** logo KHÔNG mỏng theo weight; giữ một hình ở 400–700 để giữ nhận diện thương hiệu (designer quyết, 13/12).
