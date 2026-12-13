@@ -22,7 +22,7 @@ ACC = [('Ё', 'Е', 'dier'), ('ё', 'е', 'dier'), ('Й', 'И', 'breve'), ('й',
        ('ѝ', 'и', 'grave')]
 
 
-LOCL = {'BGR': 'вгийѝптшщцлжкюдЛД'}
+LOCL = {'BGR': 'вгзийѝптшщцлжкьъюдЛД'}
 
 
 def alt(ch, lang): return 'uni%04X.locl%s' % (ord(ch), lang)
@@ -252,6 +252,12 @@ def build(P, G, Glyph):
     LC('г', mirror(G['s'].path), G['s'].sb)
     yc_ = 172
     LC('ю', U(R(0, 0, V, 276), R(V - 1, yc_ - B / 2, V + 28, yc_ + B / 2), sh(G['o'].path, V + 26, 0)), (SB_S, SB_R))
+    # R24f: з = số 3 hạ xuống (nóc ở x-height, đáy ở descender — ʒ) · ь ъ = thân lên ascender
+    LC('з', sh(G['3'].path, 0, 65), G['3'].sb)
+    yb0_ = 3 + 0.384 * 208
+    sfb = sh(U(R(0, -65, V, 183), C.notch(P, 0, 211, +1, -1), lcb('cyb', yb0_, 214, 0)), 0, 65)
+    LC('ь', sfb, (SB_S, SB_R))
+    LC('ъ', U(sh(sfb, 34, 0), R(0, 0, 34 + V, B)), (3, SB_R))
     # chữ hoa: Л = Λ (A bỏ thanh), Д = Λ trên đáy thò 20 + hai đuôi
     w = C.slant_w(P, 54, 30, 276); ov = 18 * P.k()
     lam_ = U(C.para(0, 75 + ov / 2 - w / 2, 276, 27, w), C.para(0, 75 - ov / 2 + w / 2, 276, 123, w))

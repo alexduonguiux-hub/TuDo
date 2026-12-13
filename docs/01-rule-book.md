@@ -732,3 +732,9 @@ Chưa đối chiếu được tư liệu ảnh (mạng chặn localfonts.eu / my
 ### R23k — nét dấu Sans mỏng đi (13/12)
 Góp ý: "giảm độ dày của các dấu sans lại 1 chút (trừ ư ơ)". Mọi dấu Sans (sắc huyền mũ trăng ngã hỏi, nặng, móc dưới
 cedilla / ogonek, ngang / dblac) × **24/27** (Bold 27 → 24 px, các weight theo F). Râu ư ơ giữ nguyên. Vị trí / khe dấu giữ nguyên.
+
+### R24f — з ь ъ dạng Bulgaria (13/12)
+Yêu cầu: "làm thêm з ч ь ъ dạng Bulgaria luôn". Thêm vào locl BGR:
+- **з** = số 3 (= З hoa, R24a) hạ 65: nóc ở x-height, đáy chạm descender (dạng ʒ của chữ viết tay Bulgaria).
+- **ь** = ь thường (R24b: khấc chân, vòng b nóc 0,384 x-height) với **thân lên ascender**; **ъ** = ь đó + cờ ở ascender (dài 34, dày B).
+- **ч**: không có dạng Bulgaria riêng (các bộ locl BGR thông dụng giữ ч như tiếng Nga) → không thêm.
