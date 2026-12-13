@@ -76,8 +76,6 @@ LC_MARK_LIFT = 3                 # R9b: dấu chữ thường chưa có mẫu = 
 YDOT = (['2501:7949'], ['2501:7940'])  # R9d: ỵ — dấu đặt như mẫu designer (dấu, chữ y mẫu ở hàng 2)
 DOTBELOW = (['2501:7965'], 3641, ROW2_BASE)          # Ệ: tâm E, đỉnh dấu = đường chân + 16 px
 HORN = {'O': (['2496:2070'], 3384), 'U': (['2496:2064'], 4037)}   # mép phải thân chữ gốc (Ơ, Ư)
-# R9h (13/12): râu CHỮ THƯỜNG có mẫu riêng ở hàng 2 (47 × 45) — đặt theo mép phải o (7653) / u (7821) mẫu, đường chân 808
-HORN_LC = {'O': (['2501:7675'], 7653), 'U': (['2501:7687'], 7821)}
 COMB = {'̀': 'grave', '́': 'acute', '̉': 'hook', '̃': 'tilde', '̣': 'dotbelow',
         '̂': 'circ', '̆': 'breve', '̛': 'horn'}
 
@@ -143,10 +141,9 @@ def place_dotbelow(d, base_ch):
         d.add([s.moved(d.xc - ref, d.base_y - base) for s in sh])
 
 def place_horn(d, kind, lower):
-    if lower:                                            # R9h: mẫu râu chữ thường, giữ đúng vị trí so với o / u mẫu
-        ids, ref_right = HORN_LC[kind]; dy = d.base_y - ROW2_BASE
-    else:
-        ids, ref_right = HORN[kind]; dy = (ROW1_BASE - CAP_PX) - ROW2_CAP
+    """R9h (13/12, designer chọn lại): râu bản cũ 58 × 48 — chữ thường dùng râu chữ hoa hạ chênh lệch cap → x-height"""
+    ids, ref_right = HORN[kind]
+    dy = (ROW1_BASE - CAP_PX) - ROW2_CAP + ((CAP_PX - XH_PX) if lower else 0)
     hs = [s.moved(d.body[2] - ref_right, dy) for s in shapes_of(ids)]
     d.add(hs); d.body = G.bbox(d.shapes)                 # spacing tính cả râu (râu thò ra phải)
 
