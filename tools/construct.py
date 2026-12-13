@@ -71,12 +71,12 @@ def ring(x0, y0, x1, y1, P, kx=0.8187, side=None):
     return X(path(ellipse(x0, y0, x1, y1, kx)), path(rect(x0 + l, y0 + P.B, x1 - r, y1 - P.B, 60)))
 
 
-def notch(P, x_out, y_zone, inward, down):
+def notch(P, x_out, y_zone, inward, down, w=41, w0=32, c=26.1, L=126):
     """mảnh khấc: dải thân rộng 0.73 V áp mép ngoài x_out, đầu chạm đường kẻ y_zone, dài 126 về phía 'down'
     (+1 xuống / −1 lên); đầu vát: 0.57 V ở đường kẻ → 0.73 V sau 0.47 V. inward = +1 nếu thân nằm bên phải x_out."""
-    k = P.k(); w, w0, c = 41 * k, 32 * k, 26.1 * k
+    k = P.k(); w, w0, c = w * k, w0 * k, c * k
     xo = x_out; xi = lambda a: x_out + inward * a
-    y1 = y_zone + down * 126
+    y1 = y_zone + down * L
     return path(poly((xo, y_zone), (xi(w0), y_zone), (xi(w), y_zone + down * c), (xi(w), y1), (xo, y1)))
 
 
@@ -252,4 +252,271 @@ def g_2(P):
     return path(remap(TWO_BOLD, o))
 
 
+
+# =====================================================================================================
+# CHỮ HOA (R21g). Toạ độ: y 0 = đường chữ hoa, −3 = overshoot, 276 = chân chữ. Đường tâm nét đứng yên; cả chữ
+# dời −d (mép trái thân trái đứng yên). Kí hiệu: L(t) cạnh trái của nét đứng dày t (mực bên phải), R(t) cạnh phải.
+# =====================================================================================================
+def _dl(P, t): return (t - P.F(t)) / 2
+def _hB(P): return 48 - P.B
+
+
+def slant_w(P, w, dx, dy):
+    """bề ngang mới của nét chéo bề ngang w, dốc dx / dy (độ dày vuông góc co theo F)"""
+    t = w * math.cos(math.atan2(abs(dx), abs(dy)))
+    return w * P.F(t) / t
+
+
+def para(y0, c0, y1, c1, w):
+    """nét chéo: hai đầu nằm ngang ở y0 / y1, tâm c0 / c1, bề ngang w"""
+    return path(poly((c0 - w / 2, y0), (c0 + w / 2, y0), (c1 + w / 2, y1), (c1 - w / 2, y1)))
+
+
+def g_A(P):
+    """R21h: đỉnh A — hai chéo chồng nhau 18 px (× V/56) quanh tâm chữ; chân giữ đường tâm"""
+    w = slant_w(P, 54, 30, 276); ov = 18 * P.k()
+    bar = path(rect(37, 210 - P.B / 2, 112, 210 + P.B / 2))
+    return U(para(0, 75 + ov / 2 - w / 2, 276, 27, w), para(0, 75 - ov / 2 + w / 2, 276, 123, w), bar)
+
+
+B_OUT = [('M', (56, 0)), ('C', (120.4, 0), (150, 32.7), (150, 73)), ('C', (150, 95.3), (141, 115.3), (122, 128.7)),
+         ('C', (146.4, 143.3), (158, 167.6), (158, 195)), ('C', (158, 239.7), (127.2, 276), (60, 276)),
+         ('C', (58.7, 276), (57.3, 276), (56, 276)), ('L', (0, 276)), ('L', (0, 0)), ('L', (56, 0))]
+B_LO = [('M', (60, 154)), ('C', (58.7, 154), (57.3, 154.1), (56, 154.2)), ('L', (56, 227.8)),
+        ('C', (57.3, 227.9), (58.7, 228), (60, 228)), ('C', (83.2, 228), (102, 216.2), (102, 193)), ('L', (102, 191)),
+        ('C', (102, 167.8), (83.2, 154), (60, 154))]
+B_UP = [('M', (56, 106)), ('C', (77, 106), (94, 92), (94, 79)), ('L', (94, 76)), ('C', (94, 61), (77, 48), (56, 48)),
+        ('L', (56, 106))]
+
+
+def g_B(P):
+    d, h = P.d, _hB(P)
+    o = [(-2 * d, 0)] * 6 + [(0, 0), (0, 0), (-2 * d, 0)]
+    lo = [(-2 * d, -h / 2), (-2 * d, -h / 2), (-2 * d, h), (-2 * d, h), (0, h / 4), (0, h / 4), (-2 * d, -h / 2)]
+    up = [(-2 * d, h / 2), (0, -h / 4), (0, -h / 4), (-2 * d, -h), (-2 * d, h / 2)]
+    return D(path(remap(B_OUT, o)), path(remap(B_LO, lo)), path(remap(B_UP, up)))
+
+
+def g_C(P):
+    W = 94 + P.V
+    return D(X(path(ellipse(0, -3, W, 279)), path(rect(P.V, -3 + P.B, W - P.V, 279 - P.B, 60))),
+             path(rect(75 - P.d, 114, W + 40, 162)))
+
+
+D_OUT = [('M', (56, 0)), ('C', (120.4, 0), (150, 61.8), (150, 138)), ('C', (150, 214.2), (120.4, 276), (56, 276)),
+         ('L', (0, 276)), ('L', (0, 0)), ('L', (56, 0))]
+D_IN = [('M', (56, 228)), ('C', (77, 228), (94, 211), (94, 190)), ('L', (94, 86)), ('C', (94, 65), (77, 48), (56, 48)),
+        ('L', (56, 228))]
+
+
+def g_D(P, dx=0):
+    d, h = P.d, _hB(P)
+    o = [(-2 * d, 0)] * 3 + [(0, 0), (0, 0), (-2 * d, 0)]
+    i = [(-2 * d, h), (0, h - 2 * d), (0, -h + 2 * d), (-2 * d, -h), (-2 * d, h)]
+    sh = lambda c: [(s[0],) + tuple((q[0] + dx, q[1]) for q in s[1:]) for s in c]
+    return D(path(remap(sh(D_OUT), o)), path(remap(sh(D_IN), i)))
+
+
+def g_Dcroat(P):
+    """Đ = D (dời 60 sang phải để thanh thò ra trái) + thanh 36 xuyên thân: thò 20 mỗi phía"""
+    V = P.V
+    bar = path(rect(-20, 138 - P.E / 2, V + 20, 138 + P.E / 2))
+    return U(g_D(P), bar)
+
+
+def _EF(P, mid=True, bottom=True):
+    V, B = P.V, P.B; xr = V + 66                          # tay: dài 66 tính từ mép trong thân
+    ps = [path(rect(0, 0, V, 276)), path(rect(0, 0, xr, B))]
+    if mid: ps.append(path(rect(V / 2, 132 - B / 2, xr, 132 + B / 2)))
+    if bottom: ps.append(path(rect(0, 276 - B, xr, 276)))
+    return U(*ps)
+
+
+def g_E(P): return _EF(P)
+def g_F(P): return _EF(P, bottom=False)
+
+
+def g_G(P):
+    V, W, d = P.V, 94 + P.V, P.d
+    top, bot = P.F(49), P.F(47)
+    ring_ = X(path(ellipse(0, -3, W, 279)), path(rect(V, -3 + top, W - V, 279 - bot, 60)))
+    body = D(ring_, path(rect(75 - d, 114, W + 40, 150)))
+    bar = path(rect(76, 150, W - V + (132 - 94) * P.k(), 150 + P.B))   # thanh: phần thò vào lòng giữ 18
+    spur = notch(P, W, 276, -1, -1, w=42, w0=22, c=26.1, L=126)
+    return U(body, bar, spur)
+
+
+def g_I(P): return path(rect(0, 0, P.V, 276))
+
+
+def g_J(P):
+    V, d = P.V, P.d
+    W = 150 + (V - 56)                                   # −2.3 … 147.7 → mép trái vòng −2.3 đứng yên
+    x0 = -2.3
+    ring_ = X(path(ellipse(x0, -3, x0 + W, 279)), path(rect(x0 + V, 13, x0 + W - V, 279 - P.B, 60)))
+    body = D(ring_, path(rect(-30, -70, W + 30, 137)), path(rect(-11.5, 113, x0 + V + 6.8, 186)))
+    return U(body, path(rect(x0 + W - V, 0, x0 + W, 137)))
+
+
+K_LEG = [('M', (138.8, 151.5)), ('C', (148.2, 197.9), (164, 276), (164, 276)), ('L', (108, 276)),
+         ('C', (108, 276), (86.2, 176.1), (81.4, 154.2)), ('C', (81, 152.4), (79, 150), (77.1, 150)),
+         ('C', (69, 150), (49, 150), (49, 150)), ('L', (49, 118)), ('C', (49, 118), (75.3, 118), (98.2, 118)),
+         ('C', (117.3, 118), (135, 132.9), (138.8, 151.5))]
+
+
+def g_K(P):
+    V, d, k = P.V, P.d, P.k()
+    wl = slant_w(P, 56, 25.2, 124.5); hw = (56 - wl) / 2   # chân
+    j = _dl(P, 32)                                        # khối nối cao 32
+    so, si = 25.2 / 124.5, 26.6 / 121.8
+    o = [(-d - hw, 0), (-d - hw, 0), (-d + hw, 0), (-d + hw - si * j, -j), (-d + hw - si * j, -j),
+         (-2 * d, -j), (-2 * d, j), (-d - hw, j), (-d - hw, 0)]
+    wa = slant_w(P, 56, 66, 130)                          # tay
+    arm = para(0, 136 - d, 130, (56 - 2 * d) - 14 * k + wa / 2, wa)
+    return U(path(rect(0, 0, V, 276)), path(remap(K_LEG, o)), arm)
+
+
+def g_L(P):
+    V = P.V
+    return U(path(rect(0, 0, V, 276)), path(rect(0, 276 - P.B, V + 66, 276)))
+
+
+def g_M(P):
+    V, d = P.V, P.d
+    W = 173 - 2 * d; c = W / 2
+    w = slant_w(P, 32, 46.5, 256.7)
+    lt = V - w / 2                                        # tâm đầu trên: mép phải chéo = mép trong thân
+    k = P.k(); sl = (c - lt) / 256.7                      # dốc đường tâm chéo trái
+    def trap(side):
+        # khấc thân dưới khớp: mép trong thân thu vào 4.5 px (× V/56) ở chỗ mép trái chéo chạm thân
+        xa = V - 4.5 * k; x0 = lt - w / 2
+        ya = (xa - x0) / sl; yb = (V - x0) / sl
+        tri = [(xa, ya), (V + 0.01, yb), (V + 0.01, 276), (V, 276.5)]
+        tri = [(q[0], q[1]) if side > 0 else (W - q[0], q[1]) for q in tri]
+        return path(poly(*tri))
+    body = U(path(rect(0, 0, V, 276)), path(rect(W - V, 0, W, 276)),
+             para(0, lt, 256.7, c, w), para(0, W - lt, 256.7, c, w))   # hai chéo gặp nhau ở đáy, tâm chữ
+    return D(body, trap(1), trap(-1))
+
+
+def g_N(P):
+    V, d = P.V, P.d
+    W = 153 - 2 * d
+    w = slant_w(P, 36, 64, 276)
+    return U(path(rect(0, 0, V, 276)), path(rect(W - V, 0, W, 276)),
+             para(0, V + 4 - w / 2, 276, W - V - 9 + w / 2, w))
+
+
+def _bowlP(P):
+    """bụng P / R: elip tâm ở mép trong thân, nóc 48 (neo cap), đáy 48 (tâm 126), cạnh phải 56"""
+    V, d, h = P.V, P.d, _hB(P)
+    xc = V; xr = 150 - 2 * d; rx = xr - xc
+    bot = 150 - h / 2
+    e = path(ellipse(xc - rx, 0, xr, bot, kx=0.6851, ky=0.552))
+    cin = path(rect(xc - (94 - xc), P.B, 94, 126 - P.B / 2, 60))
+    return D(X(e, cin), path(rect(xc - rx - 50, -50, V, 330)))
+
+
+def g_P(P): return U(path(rect(0, 0, P.V, 276)), _bowlP(P))
+
+
+def g_Q(P):
+    d = P.d
+    w = slant_w(P, 48, 66, 120)
+    return U(g_O(P), para(156 + 3, 80 - d, 276 + 3, 146 - 2 * d, w))
+
+
+R_LEG = [('M', (103, 118)), ('L', (155, 276)), ('L', (99, 276)), ('L', (55.5, 150)), ('L', (20, 150)), ('L', (20, 118)),
+         ('L', (103, 118))]
+
+
+def g_R(P):
+    V, d, h = P.V, P.d, _hB(P)
+    wl = slant_w(P, 56, 52, 158); hw = (56 - wl) / 2
+    j = _dl(P, 32); so, si = 52 / 158, 43.5 / 126
+    yb = -h / 2                                          # đáy khối nối theo đáy bụng
+    yt = yb + 2 * j
+    xj = 20 * P.k() - 20                                 # đầu khối nối chìm trong thân: 20 × V/56 từ mép trái
+    o = [(-d - hw, yt), (-d - hw, 0), (-d + hw, 0), (-d + hw + si * yb, yb), (xj, yb), (xj, yt), (-d - hw, yt)]
+    o[0] = (-d - hw + so * yt, yt); o[6] = o[0]
+    return U(path(rect(0, 0, V, 276)), _bowlP(P), path(remap(R_LEG, o)))
+
+
+S_CAP = [('M', (75, -3)), ('C', (112.5, -3), (150, 13.8), (150, 90)), ('L', (94, 90)), ('L', (94, 64)),
+         ('C', (94, 53.5), (85.5, 45), (75, 45)), ('C', (64.5, 45), (56, 53.5), (56, 64)), ('L', (56, 95.8)),
+         ('C', (56, 105.2), (62.6, 113.4), (71.8, 115.4)), ('L', (97.2, 120.8)),
+         ('C', (128, 127.3), (150, 154.5), (150, 186)), ('C', (150, 262.2), (122.5, 279), (75, 279)),
+         ('C', (37.5, 279), (0, 262.2), (0, 186)), ('L', (56, 186)), ('L', (56, 212)),
+         ('C', (56, 222.5), (64.5, 231), (75, 231)), ('C', (85.5, 231), (94, 222.5), (94, 212)), ('L', (94, 180.2)),
+         ('C', (94, 170.8), (87.4, 162.6), (78.2, 160.6)), ('L', (52.8, 155.2)),
+         ('C', (22, 148.7), (0, 121.5), (0, 90)), ('C', (0, 13.8), (27.5, -3), (75, -3))]
+S_CAP_N = (-0.208, 0.978)
+
+
+def g_S(P):
+    d, h = P.d, _hB(P)
+    su = _add((-d, 0), _mul(S_CAP_N, _dl(P, 42.9))); sl = _add((-d, 0), _mul(S_CAP_N, -_dl(P, 42.9)))
+    o = [(-d, 0), (-2 * d, 0), (0, 0), (0, -h + d), (-d, -h), (-2 * d, -h + d), (-2 * d, 0), su, su, (-2 * d, 0),
+         (-d, 0), (0, 0), (-2 * d, 0), (-2 * d, h - d), (-d, h), (0, h - d), (0, 0), sl, sl, (0, 0), (-d, 0)]
+    return path(remap(S_CAP, o))
+
+
+def g_T(P):
+    V = P.V; c = 68 - P.d                                 # tâm thân (mép trái tay đứng yên − d)
+    return U(path(rect(c - V / 2, 0, c + V / 2, 276)), path(rect(c - V / 2 - 40, 0, c + V / 2 + 40, P.B)))
+
+
+def g_U(P):
+    V, W = P.V, 94 + P.V
+    ring_ = X(path(ellipse(0, -3, W, 279)), path(rect(V, 13, W - V, 279 - P.B, 60)))
+    return U(D(ring_, path(rect(-30, -30, W + 80, 138))), path(rect(0, 0, V, 138)), path(rect(W - V, 0, W, 138)))
+
+
+def g_V(P):
+    w = slant_w(P, 54, 33, 276); ov = 18 * P.k()            # R21h: đáy V chồng 18 quanh tâm 78
+    return U(para(0, 27, 276, 78 + ov / 2 - w / 2, w), para(0, 129, 276, 78 - ov / 2 + w / 2, w))
+
+
+def g_W(P):
+    w = slant_w(P, 54, 40, 276); wi = slant_w(P, 32, 34, 276)
+    # R21h: đáy hai chéo chung mép (94 bên trái, 130 bên phải) — giữ mép chung, phần chồng co theo V/56
+    return U(para(0, 27, 276, 94 - w / 2, w), para(0, 112, 276, 94 - wi / 2, wi),
+             para(0, 112, 276, 130 + wi / 2, wi), para(0, 197, 276, 130 + w / 2, w))
+
+
+def g_X(P):
+    w = slant_w(P, 54, 49, 138)
+    return U(para(0, 27, 138, 76, w), para(0, 129, 138, 80, w), para(138, 76, 276, 27, w), para(138, 80, 276, 129, w))
+
+
+def g_Y(P):
+    w = slant_w(P, 54, 50, 186)
+    return U(para(0, 27, 186, 77, w), para(0, 129, 186, 79, w), path(rect(77 - w / 2, 186, 79 + w / 2, 276)))   # thân = hai chéo
+
+
+def g_Z(P):
+    w = slant_w(P, 60, 72, 180)
+    return U(path(rect(30 - w / 2, 0, 102 + w / 2, P.B)), path(rect(30 - w / 2, 276 - P.B, 102 + w / 2, 276)),
+             para(P.B, 102, 276 - P.B, 30, w))
+
+
+CAPS = {'A': g_A, 'B': g_B, 'C': g_C, 'D': g_D, 'E': g_E, 'F': g_F, 'G': g_G, 'H': g_H, 'I': g_I, 'J': g_J,
+        'K': g_K, 'L': g_L, 'M': g_M, 'N': g_N, 'O': g_O, 'P': g_P, 'Q': g_Q, 'R': g_R, 'S': g_S, 'T': g_T,
+        'U': g_U, 'V': g_V, 'W': g_W, 'X': g_X, 'Y': g_Y, 'Z': g_Z, 'Đ': g_Dcroat}
+CAP_ORIGIN = {c for c in CAPS if c not in ('H', 'O')}   # gốc y = đường chữ hoa (H, O cũ: H cũng vậy; O gốc overshoot)
+
+
 GLYPHS = {'H': g_H, 'O': g_O, 'o': g_o, 'n': g_n, 'a': g_a, 'e': g_e, 'k': g_k, 's': g_s, '2': g_2}
+
+
+def _shift(p, dx, dy):
+    q = pathops.Path(); pen = q.getPen()
+    for c in p.contours:
+        for op, pts in c.segments:
+            pts = [(x + dx, y + dy) for x, y in pts]
+            if op == 'moveTo': pen.moveTo(pts[0])
+            elif op == 'lineTo': pen.lineTo(pts[0])
+            elif op == 'curveTo': pen.curveTo(*pts)
+            elif op == 'qCurveTo': pen.qCurveTo(*pts)
+            elif op == 'closePath': pen.closePath()
+    return q
