@@ -548,3 +548,13 @@ Góp ý: "đoạn nét mỏng hơi dày làm không nhìn rõ được nét". Đ
 hình bình hành dốc 22/44 từ góc phải chấm xuống −44, nhưng bề ngang ở Bold 42 → **28 px
 (½ V)**, các weight khác theo `slant_w`. Dày vuông góc ≈ 0,45 V (trước 0,67 V).
 Dấu phẩy dưới (Ș Ț Ģ Ķ…) vẫn dựng từ nêm `’` thu 0,56 — không đổi.
+
+### R22c — cedilla / ogonek dựng từ dấu hỏi + đoạn nối (13/12, khung 2541:14794)
+Góp ý: "Nó phải giống dấu hỏi chứ ta?" → "dấu hỏi có thêm đoạn nối như này". Bỏ móc cũ (thân + hộp bo, giống số 5).
+- Móc = dấu hỏi (HOOK_M, nét 17 theo weight), **đoạn chéo kéo dài** tới y 48 (toạ độ dấu hỏi, cắt ở 39 → 48),
+  rồi **đoạn nối gập ngược**: hai mép song song, dốc dx/dy 0,371 (~20° so với phương đứng), cao 19 → tổng cao 67.
+  Vết cắt ngang cắm vào chữ 3 px. Ở 700 khớp khung (XOR 16,6 px² ≈ lệch 0,1 px).
+- `¸` Ç ç Ş ş Ţ ţ, `̧`: dấu hỏi **lật dọc** (bụng phải, đầu nét trái); tâm vết cắt = tâm mực 40 px chân chữ.
+- `˛` Ą ą Ę ę Į į Ų ų, `̨`: dấu hỏi **xoay 180°** (bụng trái, đầu nét phải); mép phải vết cắt = mép phải
+  mực ở đường chân (Ą: giữa chân phải + 9); đầu nét không vượt mép phải thân chữ (Ę dời trái).
+- interp_qa còn báo ˛ / ̨ (tỉ lệ 3–4,7) — đã render 400…700 từng 50: nội suy mượt; cờ giả do hình mảnh dời chỗ.
