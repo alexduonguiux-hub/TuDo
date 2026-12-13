@@ -122,7 +122,9 @@ Luật đặt dấu:
   Râu ơ ư và dấu nặng giữ nguyên.
 - **R9c i:** dấu đặt lên ı (i bỏ chấm) và canh tâm thân (x 24–80), không canh theo khung có cựa.
   Riêng ị giữ chấm và thêm dấu nặng.
-- **R9d nặng:** đỉnh dấu cách đường chân 16 px. Với **ỵ**, dấu nằm dưới đuôi y, cách đuôi 16 px.
+- **R9d nặng:** đỉnh dấu cách đường chân 16 px với mọi chữ. Riêng **ỵ** (designer 13/12): dấu nằm
+  **bên phải đuôi y**, mép trái cách mép phải đuôi 5 px (x 128–184 trong khung y rộng 156), nên thò ra
+  ngoài khung 28 px ở dưới đường chân. Advance của ỵ vẫn bằng y. Ỵ hoa không có đuôi nên dấu vẫn canh giữa.
 - **R9e râu:** ơ ư dùng luật của Ơ Ư, đặt theo x-height. Râu được phép dính thân. Khi tính spacing,
   khung chữ gồm cả râu.
 
@@ -169,7 +171,7 @@ các dấu khác.
 | Q2 | Cap 690, x-height 520, đường chân 0, overshoot tròn trong khoảng 0–8 u |
 | Q3 | Dấu không chạm chữ gốc, các dấu chồng không chạm nhau (giao diện tích = 0) |
 | Q4 | Contour đúng chiều TrueType, đã gộp hết chồng hình |
-| Q5 | Advance > 0, không glyph nào có lề âm quá 30 u (trừ râu và thanh Đ đ) |
+| Q5 | Advance > 0, không glyph nào có lề âm quá 30 u (trừ râu, thanh Đ đ và dấu nặng ỵ) |
 
 Ngoài các kiểm tra tự động, cần nhìn tận mắt `proof/specimen.png`: nhịp HOH / non, cụm dấu chồng
 trên chữ thường, ơ ư ở cỡ nhỏ, và ỵ.

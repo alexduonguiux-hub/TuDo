@@ -105,10 +105,16 @@ def place_mark(d, key, lower):
     dy = (CAP_PX - XH_PX - LC_MARK_LIFT) if lower else 0   # chữ thường: hạ 68 − 2 = 66 px (R9b)
     d.add([s.moved(d.xc - ref, (ROW1_BASE - CAP_PX) - ROW2_CAP + dy) for s in shapes_of(ids)])
 
-def place_dotbelow(d):
+YDOT_GAP = 5                     # R9d: ỵ — mép trái dấu nặng cách mép phải đuôi y 5 px (designer 13/12)
+
+def place_dotbelow(d, base_ch):
     ids, ref, base = DOTBELOW
-    bottom = max(d.base_y, d.body[3]) if d.body[3] > d.base_y + 10 else d.base_y   # ỵ: dưới đuôi y
-    d.add([s.moved(d.xc - ref, bottom - base) for s in shapes_of(ids)])
+    sh = shapes_of(ids); x0 = G.bbox(sh)[0]
+    if base_ch == 'y':               # ỵ: dấu nặng nằm bên phải đuôi, cùng độ cao với dấu nặng chữ khác
+        tail_right = d.body[0] + 123                     # mép phải đuôi y (x 123 trong khung y)
+        d.add([s.moved(tail_right + YDOT_GAP - x0, d.base_y - base) for s in sh])
+    else:
+        d.add([s.moved(d.xc - ref, d.base_y - base) for s in sh])
 
 def place_horn(d, kind, lower):
     ids, ref_right = HORN[kind]
@@ -127,7 +133,7 @@ def compose(ch):
     tone = next((m for m in marks if m in ('grave', 'acute', 'hook', 'tilde')), None)
     key = '+'.join(x for x in (mod, tone) if x)
     if key: place_mark(d, key, lower)
-    if 'dotbelow' in marks: place_dotbelow(d)
+    if 'dotbelow' in marks: place_dotbelow(d, base)
     return d
 
 def d_stroke(ch):

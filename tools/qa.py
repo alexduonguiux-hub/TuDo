@@ -5,7 +5,7 @@ Q1 đủ bộ chữ tiếng Việt (134 nguyên âm có dấu + Đđ) và A–Z 
 Q2 số đo khung: cap 690, x-height 520, overshoot tròn ≤ 8 u, đường chân đúng 0
 Q3 dấu không chạm chữ gốc, dấu chồng không chạm nhau (giao diện tích = 0)
 Q4 chiều contour TrueType (ngoài thuận chiều kim đồng hồ) và không còn chồng hình
-Q5 advance > 0, lề không âm quá 30 u (trừ râu ơ ư, gạch Đ đ)
+Q5 advance > 0, lề không âm quá 30 u (trừ râu ơ ư, gạch Đ đ, dấu nặng ỵ — R9d)
 """
 import os, sys, unicodedata
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); sys.path.insert(0, HERE)
@@ -73,7 +73,7 @@ neg = []
 for g in f.getGlyphOrder():
     adv, lsb = f['hmtx'][g]; b = bb(g)
     if adv <= 0: neg.append(f'{g} adv {adv}')
-    if b and (b[0] < -30 or adv - b[2] < -30) and not any(k in g for k in ('horn', 'dcroat', 'Dcroat')): neg.append(f'{g} lề {b[0]:g}/{adv - b[2]:g}')
+    if b and (b[0] < -30 or adv - b[2] < -30) and not any(k in g for k in ('horn', 'dcroat', 'Dcroat', 'uni1EF5')): neg.append(f'{g} lề {b[0]:g}/{adv - b[2]:g}')
 (fails if neg else notes).append('Q5 metrics: ' + (', '.join(neg) if neg else 'advance > 0, không lề âm bất thường'))
 
 for n in notes: print('  ✓', n)
