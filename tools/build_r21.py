@@ -1,0 +1,293 @@
+#!/usr/bin/env python3
+"""TUDO — build R22: font tĩnh 400 / 500 / 600 / 700 và font variable TUDO[wght] 400–700,
+dựng thẳng từ phép dựng có tham số (construct.py, R21) — mỗi weight vẽ lại từ luật, không gọt từ Bold.
+
+    python3 tools/build_r21.py
+
+Ra: fonts/ttf, fonts/otf, fonts/woff2 (TUDO-Regular / Medium / SemiBold / Bold),
+    fonts/variable/TUDO[wght].ttf + .woff2 (mặc định Regular 400; bốn master 400 / 500 / 600 / 700).
+Kerning (R16) đo trên Bold, dùng chung cho mọi weight (weight nhẹ thưa hơn nên không va).
+"""
+import os, sys, unicodedata
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); sys.path.insert(0, HERE)
+import pathops
+from fontTools.fontBuilder import FontBuilder
+from fontTools.pens.t2CharStringPen import T2CharStringPen
+from fontTools.pens.ttGlyphPen import TTGlyphPen
+from fontTools.pens.cu2quPen import Cu2QuPen
+from fontTools.pens.reverseContourPen import ReverseContourPen
+from fontTools.pens.boundsPen import BoundsPen
+from fontTools.cu2qu import curves_to_quadratic
+from fontTools.agl import UV2AGL
+from fontTools.ttLib import TTFont
+from fontTools.ttLib.tables._g_l_y_f import Glyph as TTGlyph, GlyphCoordinates
+from fontTools.misc.timeTools import timestampFromString
+import glyphset as GS, compat as CP, kern as KR
+
+FAMILY, PS, VENDOR, VERSION = 'TUDO', 'TUDO', 'DZAI', (0, 200)
+K = 2.5
+WEIGHTS = {400: 'Regular', 500: 'Medium', 600: 'SemiBold', 700: 'Bold'}
+ASC, DESC = 880, -240
+TS = timestampFromString('Sun Dec 13 00:00:00 2026')
+SPACE_U = 180
+
+
+def gname(c):
+    if len(c) > 1: return c if not c.endswith('.case') else gname(c[:-5]) + '.case'
+    if c == ' ': return 'space'
+    return UV2AGL.get(ord(c)) or 'uni%04X' % ord(c)
+
+
+def to_units(g):
+    """Glyph (px, y xuống) → (contours đơn vị font y lên, advance)"""
+    x0, x1 = g.body; l, r = g.sb
+    f = lambda p: ((p[0] - x0 + l) * K, (276 - p[1]) * K)
+    cs = []
+    for st, segs in CP.contours(g.path):
+        cs.append((f(st), [(s[0],) + tuple(f(q) for q in s[1:]) for s in segs]))
+    adv = round((x1 - x0 + l + r) * K)
+    return cs, adv
+
+
+def draw(cs, pen, rnd=True):
+    R = (lambda p: (round(p[0]), round(p[1]))) if rnd else (lambda p: p)
+    for st, segs in cs:
+        pen.moveTo(R(st))
+        for s in segs:
+            if s[0] == 'L': pen.lineTo(R(s[1]))
+            else: pen.curveTo(R(s[1]), R(s[2]), R(s[3]))
+        pen.closePath()
+
+
+def as_path(cs):
+    p = pathops.Path(); draw(cs, p.getPen(), rnd=False); return p
+
+
+def tt_clean(cs):
+    """chiều contour TrueType (ngoài cùng chiều kim đồng hồ) + làm tròn, qua pathops"""
+    p = pathops.simplify(as_path(cs), fix_winding=True, clockwise=True)
+    out = pathops.Path(); pen = out.getPen(); draw(CP.contours(p), pen)
+    return CP.contours(pathops.simplify(out, fix_winding=True, clockwise=True))
+
+
+def depth_flags(cs):
+    """mỗi contour: True nếu là viền ngoài (lồng chẵn lần)"""
+    def inside(pt, c):
+        st, segs = c; poly = [st] + [s[-1] for s in segs]; x, y = pt; n = 0
+        for i in range(len(poly)):
+            (x1, y1), (x2, y2) = poly[i - 1], poly[i]
+            if (y1 > y) != (y2 > y) and x < x1 + (y - y1) * (x2 - x1) / (y2 - y1): n += 1
+        return n % 2 == 1
+    out = []
+    for i, c in enumerate(cs):
+        mids = [c[1][0][-1]] if c[1] else [c[0]]
+        dep = sum(1 for j, o in enumerate(cs) if j != i and inside(mids[0], o) and abs(CP.area(o)) > abs(CP.area(c)))
+        out.append(dep % 2 == 0)
+    return out
+
+
+def features(names, has):
+    uc = [gname(c) for c in has if len(c) == 1 and (c.isupper() or c.isdigit())]
+    fea = 'languagesystem DFLT dflt;\nlanguagesystem latn dflt;\n'
+    fea += '@UC = [%s];\n' % ' '.join(uc)
+    calt = [c for c in GS.CALT if c + '.case' in has]
+    fea += '@P = [%s];\n@PC = [%s];\n' % (' '.join(gname(c) for c in calt), ' '.join(gname(c) + '.case' for c in calt))
+    fea += 'feature liga {\n' + ''.join(f'  sub {n.replace("_", " ")} by {n};\n' for n in GS.LIGA if n not in GS.DLIG) + '} liga;\n'
+    fea += 'feature dlig {\n' + ''.join(f'  sub {n.replace("_", " ")} by {n};\n' for n in GS.DLIG) + '} dlig;\n'
+    fea += 'feature case {\n' + ''.join(f'  sub {gname(c)} by {gname(c)}.case;\n' for c in GS.CASE if c + '.case' in has)
+    fea += '  sub uniE000 by uniE001;\n} case;\n'
+    marks = [gname(c) for c in has if len(c) == 1 and unicodedata.category(c) == 'Mn']
+    if marks: fea += 'table GDEF {\n  GlyphClassDef , , [%s], ;\n} GDEF;\n' % ' '.join(marks)
+    fea += 'feature calt {\n  sub [@UC @PC] @P\' by @PC;\n  sub @P\' [@UC @PC] by @PC;\n} calt;\n'
+    return fea
+
+
+def notdef():
+    return [((50, 0), [('L', (50, 690)), ('L', (450, 690)), ('L', (450, 0)), ('L', (50, 0))]),
+            ((100, 50), [('L', (400, 50)), ('L', (400, 640)), ('L', (100, 640)), ('L', (100, 50))])]
+
+
+def setup_common(fb, w, order, cmap, adv, bounds, fea, ymax, ymin, variable=False):
+    style = WEIGHTS[w]; ribbi = style in ('Regular', 'Bold')
+    fb.setupHorizontalMetrics({g: (adv[g], bounds[g][0] if bounds[g] else 0) for g in order})
+    fb.setupHorizontalHeader(ascent=ASC, descent=DESC)
+    ver = '%d.%03d' % VERSION
+    names = dict(familyName=FAMILY if ribbi else f'{FAMILY} {style}', styleName=style if ribbi else 'Regular',
+                 uniqueFontIdentifier=f'{ver};{VENDOR};{PS}-{style}', fullName=f'{FAMILY} {style}',
+                 psName=f'{PS}-{style}', version='Version ' + ver, copyright='© 2026 Đìzai Studio',
+                 manufacturer='Đìzai Studio', designer='Đìzai Studio')
+    if not ribbi: names.update(typographicFamily=FAMILY, typographicSubfamily=style)
+    fb.setupNameTable(names)
+    fsel = (0x20 if style == 'Bold' else 0x40) | 0x80
+    fb.setupOS2(sTypoAscender=ASC, sTypoDescender=DESC, sTypoLineGap=0, usWinAscent=max(ASC, round(ymax)),
+                usWinDescent=max(-DESC, -round(ymin)), sxHeight=round(208 * K), sCapHeight=round(276 * K),
+                achVendID=VENDOR, fsType=0, version=4, usWeightClass=w, fsSelection=fsel)
+    fb.addOpenTypeFeatures(fea)
+    fb.setupPost()
+    fb.setupHead(unitsPerEm=1000, fontRevision=VERSION[0] + VERSION[1] / 1000, created=TS, modified=TS,
+                 macStyle=1 if style == 'Bold' else 0)
+
+
+def main():
+    print('dựng glyph…')
+    GG = {w: GS.glyphs(w) for w in WEIGHTS}
+    chars = list(GG[700])
+    order = ['.notdef', 'space'] + [gname(c) for c in chars]
+    cmap = {32: 'space', 0xA0: 'space'}
+    cmap.update({ord(c): gname(c) for c in chars if len(c) == 1})
+    cmap[0xAD] = gname('-')
+    U = {w: {} for w in WEIGHTS}; ADV = {w: {} for w in WEIGHTS}
+    for w in WEIGHTS:
+        for c in chars:
+            U[w][gname(c)], ADV[w][gname(c)] = to_units(GG[w][c])
+        U[w]['.notdef'] = notdef(); ADV[w]['.notdef'] = 500
+        U[w]['space'] = []; ADV[w]['space'] = SPACE_U
+
+    # R16 kerning đo trên TỪNG master (dấu giữ bề ngang, chữ hẹp lại → weight nhẹ cần kern nông hơn),
+    # gộp về cùng một bộ cặp để nội suy được
+    print('kern…')
+    KW = {}
+    for w in WEIGHTS:
+        kin = {c: (gname(c), as_path(tt_clean(U[w][gname(c)])), ADV[w][gname(c)])
+               for c in chars if len(c) == 1 and unicodedata.category(c) != 'Mn'}
+        KW[w], kst = KR.compute(kin)
+        print('  %d: %d cặp theo lớp, %d ngoại lệ' % (w, kst['base_pairs'], kst['exceptions']))
+    gl = KW[700][2]
+    base_of = {g: b for b, gs in gl.items() for g in gs}
+    cls_keys = sorted(set().union(*(set(KW[w][0]) for w in WEIGHTS)))
+    exc_keys = sorted(set().union(*(set(KW[w][1]) for w in WEIGHTS)))
+    FEA = {}
+    for w in WEIGHTS:
+        cls, exc, _ = KW[w]
+        c2 = {k: cls.get(k, 0) for k in cls_keys}
+        e2 = {k: exc.get(k, cls.get((base_of.get(k[0]), base_of.get(k[1])), 0)) for k in exc_keys}
+        FEA[w] = features(order, chars) + KR.fea((c2, e2, gl))
+    fea = None
+
+    # metrics dọc chung cho cả họ
+    ymax = ymin = 0
+    for w in WEIGHTS:
+        for g in order:
+            for st, segs in U[w][g]:
+                for s in segs:
+                    for q in s[1:]: ymax = max(ymax, q[1]); ymin = min(ymin, q[1])
+    os.makedirs(os.path.join(ROOT, 'out'), exist_ok=True)
+
+    # ---------- font tĩnh ----------
+    for w, style in WEIGHTS.items():
+        clean = {g: tt_clean(U[w][g]) if U[w][g] else [] for g in order}
+        bounds = {}
+        for g in order:
+            bp = BoundsPen(None); draw(clean[g], bp); bounds[g] = bp.bounds
+        for flavor in ('ttf', 'otf'):
+            fb = FontBuilder(1000, isTTF=(flavor == 'ttf'))
+            fb.setupGlyphOrder(order); fb.setupCharacterMap(cmap)
+            if flavor == 'ttf':
+                glyphs = {}
+                for g in order:
+                    pen = TTGlyphPen(None); draw(clean[g], Cu2QuPen(pen, max_err=1.0, reverse_direction=False)); glyphs[g] = pen.glyph()
+                fb.setupGlyf(glyphs)
+            else:
+                cs = {}
+                for g in order:
+                    pen = T2CharStringPen(ADV[w][g], None); draw(clean[g], ReverseContourPen(pen)); cs[g] = pen.getCharString()
+                fb.setupCFF(f'{PS}-{style}', {'FullName': f'{FAMILY} {style}', 'Weight': style}, cs, {})
+            setup_common(fb, w, order, cmap, ADV[w], bounds, FEA[w], ymax, ymin)
+            od = os.path.join(ROOT, 'fonts', flavor); os.makedirs(od, exist_ok=True)
+            fn = os.path.join(od, f'{PS}-{style}.{flavor}'); fb.save(fn)
+            if flavor == 'ttf':
+                f = TTFont(fn); f.flavor = 'woff2'; wd = os.path.join(ROOT, 'fonts', 'woff2'); os.makedirs(wd, exist_ok=True)
+                f.save(os.path.join(wd, f'{PS}-{style}.woff2'))
+        print('→', style, len(order), 'glyph')
+
+    # ---------- variable ----------
+    print('variable…')
+    masters = {w: {} for w in WEIGHTS}; fails = []
+    for g in order:
+        ms = {w: U[w][g] for w in WEIGHTS}
+        if not U[700][g]:
+            for w in WEIGHTS: masters[w][g] = []
+            continue
+        r = CP.make_compatible(ms, 700)
+        if r is None:                      # số contour lệch: dùng hình Bold co theo bề rộng (ghi lại để sửa phép dựng)
+            fails.append(g); r = {w: U[700][g] for w in WEIGHTS}
+        # chiều contour theo master Bold
+        outer = depth_flags(r[700])
+        for i, c in enumerate(r[700]):
+            cw = CP.area(c) < 0
+            if cw != outer[i]:
+                for w in WEIGHTS: r[w][i] = CP.reverse(r[w][i])
+        for w in WEIGHTS: masters[w][g] = r[w]
+    if fails: print('  ⚠ glyph không khớp contour giữa các weight:', fails)
+
+    # đổi sang bậc hai cùng lúc cho mọi master
+    def quad_all(g):
+        out = {w: [] for w in WEIGHTS}
+        for ci in range(len(masters[700][g])):
+            for w in WEIGHTS: out[w].append([])
+            starts = {w: masters[w][g][ci][0] for w in WEIGHTS}
+            prev = dict(starts)
+            for si in range(len(masters[700][g][ci][1])):
+                segs = {w: masters[w][g][ci][1][si] for w in WEIGHTS}
+                if segs[700][0] == 'L':
+                    for w in WEIGHTS: out[w][-1].append(('L', [segs[w][1]])); prev[w] = segs[w][1]
+                else:
+                    curves = [[prev[w], segs[w][1], segs[w][2], segs[w][3]] for w in WEIGHTS]
+                    qs = curves_to_quadratic(curves, [1.0] * len(curves))
+                    for w, q in zip(WEIGHTS, qs):
+                        out[w][-1].append(('Q', [tuple(p) for p in q[1:]])); prev[w] = segs[w][3]
+            for w in WEIGHTS: out[w][-1] = (starts[w], out[w][-1])
+        return out
+
+    from fontTools.designspaceLib import DesignSpaceDocument, AxisDescriptor, SourceDescriptor, InstanceDescriptor
+    from fontTools import varLib
+    tmp = os.path.join(ROOT, 'out', 'masters'); os.makedirs(tmp, exist_ok=True)
+    Q = {g: quad_all(g) for g in order}
+    for w, style in WEIGHTS.items():
+        glyphs = {}; bounds = {}
+        for g in order:
+            pen = TTGlyphPen(None)
+            for st, segs in Q[g][w]:
+                pen.moveTo((round(st[0]), round(st[1])))
+                for kind, pts in segs:
+                    pts = [(round(p[0]), round(p[1])) for p in pts]
+                    if kind == 'L': pen.lineTo(pts[0])
+                    else: pen.qCurveTo(*pts)
+                pen.closePath()
+            glyphs[g] = pen.glyph()
+            bp = BoundsPen(None); pen2 = bp
+            bounds[g] = None
+        fb = FontBuilder(1000, isTTF=True)
+        fb.setupGlyphOrder(order); fb.setupCharacterMap(cmap); fb.setupGlyf(glyphs)
+        gl = fb.font['glyf']
+        for g in order:
+            gg = gl[g]; gg.recalcBounds(gl) if gg.numberOfContours else None
+            bounds[g] = (gg.xMin, gg.yMin, gg.xMax, gg.yMax) if gg.numberOfContours else None
+        setup_common(fb, w, order, cmap, ADV[w], bounds, FEA[w], ymax, ymin, variable=True)
+        fb.save(os.path.join(tmp, f'{PS}-{style}.ttf'))
+    ds = DesignSpaceDocument()
+    ax = AxisDescriptor(); ax.tag, ax.name, ax.minimum, ax.default, ax.maximum = 'wght', 'Weight', 400, 400, 700
+    ds.addAxis(ax)
+    for w, style in WEIGHTS.items():
+        s = SourceDescriptor(); s.path = os.path.join(tmp, f'{PS}-{style}.ttf'); s.location = {'Weight': w}
+        if w == 400: s.copyInfo = s.copyLib = s.copyGroups = s.copyFeatures = True
+        ds.addSource(s)
+        i = InstanceDescriptor(); i.familyName = FAMILY; i.styleName = style; i.location = {'Weight': w}
+        i.postScriptFontName = f'{PS}-{style}'; ds.addInstance(i)
+    vf, _, _ = varLib.build(ds, exclude=['MVAR'])
+    from fontTools.otlLib.builder import buildStatTable
+    buildStatTable(vf, [dict(tag='wght', name='Weight', values=[
+        dict(value=w, name=s, flags=(2 if w == 400 else 0), **({'linkedValue': 700} if w == 400 else {})) for w, s in WEIGHTS.items()])])
+    n = vf['name']
+    n.setName(FAMILY, 1, 3, 1, 0x409); n.setName('Regular', 2, 3, 1, 0x409)
+    n.setName(f'{PS}-Variable', 6, 3, 1, 0x409); n.setName(f'{FAMILY} Variable', 4, 3, 1, 0x409)
+    vd = os.path.join(ROOT, 'fonts', 'variable'); os.makedirs(vd, exist_ok=True)
+    vf.save(os.path.join(vd, 'TUDO[wght].ttf'))
+    vf.flavor = 'woff2'; vf.save(os.path.join(vd, 'TUDO[wght].woff2'))
+    print('→ fonts/variable/TUDO[wght].ttf / .woff2 (master 400 / 500 / 600 / 700)')
+    import json
+    json.dump(dict(glyphs=len(order), variable_fallback=fails), open(os.path.join(ROOT, 'out', 'build_r21.json'), 'w'), ensure_ascii=False)
+
+
+if __name__ == '__main__':
+    main()

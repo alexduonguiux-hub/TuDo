@@ -17,7 +17,8 @@ from fontTools.pens.boundsPen import BoundsPen
 import build as B, figma_geo as G
 
 fails, notes = [], []
-f = TTFont(os.path.join(ROOT, 'fonts', 'ttf', 'TUDO-Bold.ttf')); cmap = f.getBestCmap(); gs = f.getGlyphSet()
+STYLE = sys.argv[1] if len(sys.argv) > 1 else 'Bold'
+f = TTFont(os.path.join(ROOT, 'fonts', 'ttf', f'TUDO-{STYLE}.ttf')); cmap = f.getBestCmap(); gs = f.getGlyphSet()
 
 # Q1
 need = set(B.vn_chars()) | set('ĐđABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789')

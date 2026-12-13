@@ -12,8 +12,8 @@ from fontTools.ttLib import TTFont
 from fontTools.pens.areaPen import AreaPen
 from fontTools.pens.boundsPen import BoundsPen
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-NAMES = ['Light', 'Regular', 'Medium', 'SemiBold', 'Bold']
-STEM = dict(zip(NAMES, (70, 87, 105, 122, 140)))
+NAMES = ['Regular', 'Medium', 'SemiBold', 'Bold']
+STEM = dict(zip(NAMES, (87, 105, 122, 140)))
 fails, notes = [], []
 area = {}
 for nm in NAMES:

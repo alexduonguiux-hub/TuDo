@@ -1,0 +1,397 @@
+"""R22 — bộ glyph đầy đủ của một weight, dựng từ construct.py (R21).
+
+Mỗi glyph: Glyph(path, body, sb) — path trong toạ độ chữ hoa (px Figma, y xuống: 0 = đường chữ hoa,
+276 = đường chân, 65 = đỉnh vượt x-height), body = (x0, x1) thân chữ gốc (dấu được phép thò ra ngoài),
+sb = lề trái / phải (px). Đổi sang đơn vị font: x = (x − x0 + lề trái) · 2.5, y = (276 − y) · 2.5.
+
+Luật đặt dấu (R22a, đo trên khung 2516:10349 và bản Bold đã duyệt):
+  • dấu trên chữ hoa: đáy dấu cách đường chữ hoa 9 (4 của khung + 5 nâng theo R9g)
+  • dấu trên chữ thường: đáy dấu cách đỉnh vượt x-height 4 (đúng khung)
+  • dấu thanh đơn canh giữa thân; tổ hợp: canh dấu mũ / trăng vào giữa thân, dấu thanh giữ vị trí như MARK_COMBO
+  • dấu nặng: đỉnh cách đường chân 16, canh giữa thân; ỵ: mép trái dấu = mép phải y − 31
+  • móc ơ ư: construct.horn_place (R21t)
+"""
+import math, unicodedata
+import pathops
+import construct as C
+
+CAPY, BASE, LCY = 0, 276, 65              # đường chữ hoa · đường chân · đỉnh vượt x-height (toạ độ chữ hoa)
+CAP_GAP, LC_GAP = 9, 4                    # R22a
+DOT_TOP = 16                              # dấu nặng: đỉnh dưới đường chân 16
+
+# ---------- R10: lề (px) — bảng của build.py ----------
+S_, R_, D_, O_ = 10, 7, 2.5, 4
+SB = dict(A=(D_, D_), B=(S_, R_), C=(R_, 5), D=(S_, R_), E=(S_, 5), F=(S_, 5), G=(R_, 8), H=(S_, S_), I=(S_, S_),
+          J=(5, S_), K=(S_, D_), L=(S_, O_), M=(S_, S_), N=(S_, S_), O=(R_, R_), P=(S_, R_), Q=(R_, D_), R=(S_, D_),
+          S=(6, 6), T=(3, 3), U=(9, 9), V=(D_, D_), W=(D_, D_), X=(D_, D_), Y=(D_, D_), Z=(O_, O_),
+          a=(R_, S_), b=(S_, R_), c=(R_, 5), d=(R_, S_), e=(R_, 5), f=(3, 3), g=(R_, S_), h=(S_, S_), i=(S_, S_),
+          j=(-28, S_), k=(S_, D_), l=(S_, S_), m=(S_, S_), n=(S_, S_), o=(R_, R_), p=(S_, R_), q=(R_, S_), r=(S_, 3),
+          s=(6, 6), t=(3, 3), u=(S_, S_), v=(D_, D_), w=(D_, D_), x=(D_, D_), y=(D_, D_), z=(O_, O_))
+SB['Đ'] = (O_, R_); SB['đ'] = SB['d']
+SB.update({'0': (R_, R_), '1': (5, S_), '2': (7, 6), '3': (6, 7), '4': (3, O_), '5': (6, 7), '6': (R_, R_),
+           '7': (5, 3), '8': (R_, R_), '9': (R_, R_)})
+SBX = {'(': (10, 4), ')': (4, 10), '[': (10, 4), ']': (4, 10), '{': (8, 4), '}': (4, 8),
+       '/': (2, 2), '\\': (2, 2), '-': (6, 6), '–': (4, 4), '—': (4, 4), '_': (0, 0),
+       '‹': (6, 6), '›': (6, 6), '«': (6, 6), '»': (6, 6), '%': (6, 6), '‰': (6, 6), '*': (6, 6),
+       '$': (7, 7), '¢': (7, 7), '€': (4, 7), '£': (7, 7), '¥': (3, 3), '₫': (7, 10), '#': (6, 6),
+       '+': (8, 8), '−': (8, 8), '=': (8, 8), '×': (8, 8), '÷': (8, 8), '±': (8, 8), '<': (8, 8), '>': (8, 8),
+       '¬': (8, 8), '^': (6, 6), '~': (8, 8), '@': (8, 8), '©': (8, 8), '®': (8, 8), '"': (8, 8), "'": (8, 8),
+       '‘': (8, 8), '’': (8, 8), '“': (8, 8), '”': (8, 8), '&': (7, 4), '¶': (8, 8), '§': (7, 7),
+       '': (12, 12), '': (12, 12)}
+
+# R15 bản chữ hoa (.case): độ nâng px (dương = lên)
+CASE_X, CASE_B = 34, 20
+CASE = {':': CASE_X, ';': CASE_X, '-': CASE_X, '–': CASE_X, '—': CASE_X, '·': CASE_X, '•': CASE_X,
+        '‹': CASE_X, '›': CASE_X, '«': CASE_X, '»': CASE_X,
+        '(': CASE_B, ')': CASE_B, '[': CASE_B, ']': CASE_B, '{': CASE_B, '}': CASE_B, '/': CASE_B, '\\': CASE_B,
+        '|': CASE_B + 12, '¦': CASE_B + 12, '¡': None, '¿': None}
+CALT = [c for c in CASE if c not in '¡¿']
+LIGA = ['f_t', 't_t', 't_f', 'T_T']
+DLIG = {'T_T'}
+
+
+def drop_slivers(p, amin=2.0):
+    """bỏ contour vụn (|diện tích| < amin px²) — mảnh sinh ra khi hai cạnh gần trùng sau boolean"""
+    from fontTools.pens.areaPen import AreaPen
+    keep = []
+    for c in p.contours:
+        q = pathops.Path(); pen = q.getPen(); c.draw(pen)
+        a = AreaPen(); q.draw(a)
+        if abs(a.value) >= amin: keep.append(q)
+    if len(keep) == len(list(p.contours)): return p
+    out = pathops.Path()
+    for q in keep: out.addPath(q)
+    return out
+
+
+class Glyph:
+    def __init__(self, path, body=None, sb=(10, 10)):
+        path = drop_slivers(path)
+        self.path = path
+        b = path.bounds if len(list(path.contours)) else (0, 0, 0, 0)
+        self.body = body if body is not None else (b[0], b[2])
+        self.sb = sb
+
+
+# ---------- hình học ----------
+def sh(p, dx=0, dy=0): return C._shift(p, dx, dy)
+def U(*ps): return C.U(*ps)
+def D(a, *bs): return C.D(a, *bs)
+def I(a, b): return C.T.combine([a, b], 'INTERSECT')
+def R(x0, y0, x1, y1): return C.path(C.rect(x0, y0, x1, y1))
+def poly(*pts): return C.path(C.poly(*pts))
+def bounds(p): return p.bounds
+
+
+def bez(*ops):
+    p = pathops.Path(); pen = p.getPen()
+    for o in ops:
+        if o[0] == 'M': pen.moveTo(o[1])
+        elif o[0] == 'L': pen.lineTo(o[1])
+        else: pen.curveTo(*o[1:])
+    pen.closePath()
+    return pathops.simplify(p, fix_winding=True)
+
+
+# ---------- chữ gốc trong toạ độ chữ hoa ----------
+CAP_DY = {'O': -3, 'Q': -3, '2': -3}       # các hàm dựng này đặt đỉnh vượt ở 0 (đúng ra −3)
+
+
+def base(ch, P):
+    if ch in C.CAPS: return sh(C.CAPS[ch](P), 0, CAP_DY.get(ch, 0))
+    if ch in C.DIGS: return sh(C.DIGS[ch](P), 0, CAP_DY.get(ch, 0))
+    if ch in C.LOWER:
+        p = C.LOWER[ch](P)
+        return p if ch == 'k' else sh(p, 0, LCY)  # k dựng sẵn ở toạ độ chữ hoa
+    raise KeyError(ch)
+
+
+def dotless_i(P): return sh(C.path(C.rect(0, 3, P.V, 211)), 0, LCY)
+
+
+def dotless_j(P):
+    j = base('j', P)
+    return I(j, R(-200, LCY + 3, 400, 400))
+
+
+# ---------- dấu ----------
+def mark_place(key, P, xc, cap):
+    """dấu (đơn hoặc tổ hợp) đặt lên thân có tâm xc"""
+    m = C.MARKS[key](P)
+    if key in C.MARK_COMBO:
+        (_, _, _), (bn, bx, by) = C.MARK_COMBO[key]
+        bm = C.MARKS[bn](P).bounds
+        cx, bottom = bx + (bm[0] + bm[2]) / 2, by + bm[3]
+    else:
+        b = m.bounds; cx, bottom = (b[0] + b[2]) / 2, b[3]
+    target = (CAPY - CAP_GAP) if cap else (LCY - LC_GAP)
+    return sh(m, xc - cx, target - bottom)
+
+
+def dot_below(P, xc=None, left=None):
+    m = C.MARKS['dotbelow'](P); b = m.bounds
+    dx = (xc - (b[0] + b[2]) / 2) if left is None else left - b[0]
+    return sh(m, dx, BASE + DOT_TOP - b[1])
+
+
+COMB = {'̀': 'grave', '́': 'acute', '̉': 'hook', '̃': 'tilde', '̣': 'dotbelow', '̂': 'circ', '̆': 'breve', '̛': 'horn'}
+
+
+def vn_chars():
+    out = []
+    for b in 'AĂÂEÊIOÔƠUƯYaăâeêioôơuưy':
+        for t in ('', '̀', '́', '̉', '̃', '̣'):
+            c = unicodedata.normalize('NFC', unicodedata.normalize('NFD', b) + t)
+            if len(c) == 1 and c not in out: out.append(c)
+    return out
+
+
+def compose(ch, P, G):
+    nfd = unicodedata.normalize('NFD', ch); b, marks = nfd[0], [COMB[m] for m in nfd[1:]]
+    cap = b.isupper()
+    above = [m for m in marks if m not in ('dotbelow', 'horn')]
+    g = G[b]
+    p = dotless_i(P) if (b == 'i' and above) else g.path
+    x0, x1 = g.body; xc = (x0 + x1) / 2
+    parts = [p]
+    if 'horn' in marks:
+        raw = C.CAPS[b](P) if cap else C.LOWER[b](P)          # horn_place đo theo toạ độ của hàm dựng
+        dx, dy = C.horn_place(b, P, raw)
+        parts.append(sh(C.MARKS['horn'](P), dx, dy + (0 if cap else LCY)))
+    mod = next((m for m in marks if m in ('circ', 'breve')), None)
+    tone = next((m for m in marks if m in ('grave', 'acute', 'hook', 'tilde')), None)
+    key = '+'.join(x for x in (mod, tone) if x)
+    if key: parts.append(mark_place(key, P, xc, cap))
+    if 'dotbelow' in marks:
+        if b == 'y': parts.append(dot_below(P, left=g.path.bounds[2] - 31))
+        else: parts.append(dot_below(P, xc=xc))
+    q = U(*parts)
+    body = (x0, max(x1, q.bounds[2])) if 'horn' in marks else g.body   # râu tính vào bề rộng (R9h)
+    sb = open_sb(g.sb, body, [m for m in parts[1:]] if 'horn' not in marks else parts[2:])
+    return Glyph(q, body, sb)
+
+
+MARK_OVER = 12            # R14: dấu được thò ra ngoài lề tối đa 12 px (30 u)
+
+
+def open_sb(sb, body, marks):
+    """R14: chữ hẹp mang dấu rộng (Î Ī Ĵ ì ĩ ở weight nhẹ) — mở lề cho dấu không lấn quá MARK_OVER"""
+    if not marks: return sb
+    x0 = min(m.bounds[0] for m in marks); x1 = max(m.bounds[2] for m in marks)
+    l, r = sb
+    l = max(l, (body[0] - x0) - MARK_OVER); r = max(r, (x1 - body[1]) - MARK_OVER)
+    return (l, r)
+
+
+# ---------- R17 Latin mở rộng (dựng lại theo bảng nét) ----------
+def latin(P, G):
+    out = {}
+    V, E, d = P.V, P.E, P.d
+    MT = P.F(17)
+    circ = C.MARKS['circ'](P); cb = circ.bounds; W = cb[2] - cb[0]
+    DOT = P.F(36)
+
+    def at(p, cap):                                   # đặt đáy dấu lên đường đáy dấu, tâm x = 0
+        b = p.bounds
+        return sh(p, -(b[0] + b[2]) / 2, ((CAPY - CAP_GAP) if cap else (LCY - LC_GAP)) - b[3])
+
+    M = {}
+    for cap in (True, False):
+        for nm in ('grave', 'acute', 'hook', 'tilde', 'circ', 'breve'):
+            M[nm, cap] = at(C.MARKS[nm](P), cap)
+        M['caron', cap] = at(C._xf(circ, d=-1, f=cb[1] + cb[3]), cap)
+        M['macron', cap] = at(R(-W / 2, 0, W / 2, MT), cap)
+        M['dier', cap] = at(U(R(-8 - DOT, 0, -8, DOT), R(8, 0, 8 + DOT, DOT)), cap)
+        ring = C.X(C.path(C.ellipse(-28, 0, 28, 52, 0.5523, 0.5523)),
+                   C.path(C.ellipse(-28 + P.F(18), P.F(17), 28 - P.F(18), 52 - P.F(17), 0.5523, 0.5523)))
+        M['ring', cap] = at(ring, cap)
+        par = lambda x: poly((x, 0), (x, -MT), (x + 28, -MT - 24), (x + 28, -24))
+        M['dblac', cap] = at(U(par(-34), par(6)), cap)
+        M['dot', cap] = at(R(-V / 2, 0, V / 2, E), cap)
+    M['dot', False] = R(-V / 2, LCY - 17 - E, V / 2, LCY - 17)      # ˙ chữ thường = đúng chấm i
+
+    k = 0.5523
+    t1, t2 = P.F(18), P.F(17)
+
+    def CED(cx):          # ¸ (R17c) — toạ độ chữ hoa, gắn ở đường chân
+        y = lambda v: BASE - v
+        return bez(('M', (cx - t1 / 2, y(20))), ('L', (cx + t1 / 2, y(20))), ('L', (cx + t1 / 2, y(-24))),
+                   ('L', (cx + 13, y(-24))), ('C', (cx + 13 + k * 17, y(-24)), (cx + 30, y(-41 + k * 17)), (cx + 30, y(-41))),
+                   ('L', (cx + 30, y(-57))), ('C', (cx + 30, y(-57 - k * 17)), (cx + 13 + k * 17, y(-74)), (cx + 13, y(-74))),
+                   ('L', (cx - 26, y(-74))), ('L', (cx - 26, y(-74 + t2))), ('L', (cx + 30 - t2, y(-74 + t2))),
+                   ('L', (cx + 30 - t2, y(-24 - t2))), ('L', (cx - t1 / 2, y(-24 - t2))))
+
+    def OGO(rx):          # ˛ — mép phải thân móc = rx
+        y = lambda v: BASE - v
+        return bez(('M', (rx - t1, y(20))), ('L', (rx, y(20))), ('L', (rx, y(-52))),
+                   ('C', (rx, y(-52 - k * 18)), (rx - 18 + k * 18, y(-70)), (rx - 18, y(-70))),
+                   ('L', (rx - 48, y(-70))), ('L', (rx - 48, y(-70 + t2))), ('L', (rx - t1, y(-70 + t2))))
+
+    def wedge(qt, qb, qh, ytop):                    # nêm: mép phải đứng, đỉnh ở ytop (y xuống)
+        return poly((0, ytop), (qt, ytop), (qt, ytop + qh), (qt - qb, ytop + qh))
+    COM = lambda cx: sh(wedge(P.F(36), P.F(27), 52, BASE + 16), cx - P.F(36) / 2)
+    APOS = wedge(P.F(40), P.F(30), 58, CAPY)
+
+    def ink(p, y0, y1):
+        return I(p, R(-400, y0, 1200, y1)).bounds
+
+    def body(ch):
+        g = G[ch]; return g.body, (g.body[0] + g.body[1]) / 2, g.sb
+
+    def accent(ch, b, mark, cap=None, x=None, below=None):
+        (x0, x1), xc, sb = body(b)
+        if x is None: x = xc
+        if cap is None: cap = b.isupper() or b in 'hkldbſ'
+        parts = [G[b].path]
+        if mark: parts.append(sh(M[mark, cap], x))
+        if below is not None: parts.append(below)
+        out[ch] = Glyph(U(*parts), (x0, x1), open_sb(sb, (x0, x1), parts[1:2] if mark else []))
+
+    G = dict(G)
+    G['ı'] = out['ı'] = Glyph(dotless_i(P), None, SB['i'])
+    G['ȷ'] = out['ȷ'] = Glyph(dotless_j(P), G['j'].body, SB['j'])
+
+    T = []
+    for b in 'AEIOUaeiouyYWw': T.append((unicodedata.normalize('NFC', b + '̈'), b, 'dier'))
+    for b, m in (('AÅ', 'ring'), ('aå', 'ring'), ('UŮ', 'ring'), ('uů', 'ring')): T.append((b[1], b[0], m))
+    for b in 'EIOUeiou': T.append((unicodedata.normalize('NFC', b + '̂'), b, 'circ'))
+    for b in 'NnAaOo': T.append((unicodedata.normalize('NFC', b + '̃'), b, 'tilde'))
+    for b in 'AaEeIiOoUu': T.append((unicodedata.normalize('NFC', b + '̄'), b, 'macron'))
+    for b in 'EeGgIiOoUu': T.append((unicodedata.normalize('NFC', b + '̆'), b, 'breve'))
+    for b in 'CcEeGgZz': T.append((unicodedata.normalize('NFC', b + '̇'), b, 'dot'))
+    T.append(('İ', 'I', 'dot'))
+    for b in 'CcDEeNnRrSsTZz': T.append((unicodedata.normalize('NFC', b + '̌'), b, 'caron'))
+    for b in 'CcGgHhJSsWwYy': T.append((unicodedata.normalize('NFC', b + '̂'), b, 'circ'))
+    for b in 'CcLlNnRrSsZzEIOUeiouYyWw': T.append((unicodedata.normalize('NFC', b + '́'), b, 'acute'))
+    for b in 'Ww': T.append((unicodedata.normalize('NFC', b + '̀'), b, 'grave'))
+    for b in 'OoUu': T.append((unicodedata.normalize('NFC', b + '̋'), b, 'dblac'))
+    seen = set()
+    for ch, b, m in T:
+        if ch in G or ch in seen or len(ch) != 1: continue
+        seen.add(ch)
+        bb = {'i': 'ı', 'j': 'ȷ'}.get(b, b)
+        if b == 'J': accent(ch, 'J', m, x=G['J'].body[1] - V / 2); continue
+        accent(ch, bb, m, cap=b.isupper() or b in 'hl')
+    accent('ĵ', 'ȷ', 'circ', cap=False, x=38 + V / 2)
+
+    def stem_c(b):
+        if b in 'tT':
+            x0, _, x1, _ = ink(G[b].path, 200, 215) if b == 't' else ink(G[b].path, 150, 170)
+            return (x0 + x1) / 2
+        return body(b)[1]
+    for b in 'CcSsTt':
+        ch = unicodedata.normalize('NFC', b + '̧'); (x0, x1), xc, sb = body(b)
+        out[ch] = Glyph(U(G[b].path, CED(stem_c(b))), (x0, x1), sb)
+    for b in 'AaEeIiUu':
+        ch = unicodedata.normalize('NFC', b + '̨'); (x0, x1), xc, sb = body(b)
+        rx = ink(G[b].path, BASE - 6, BASE)[2]
+        if b == 'A':
+            fx = I(G['A'].path, R((x0 + x1) / 2, BASE - 2, 1000, BASE)).bounds; rx = (fx[0] + fx[2]) / 2 + 9
+        out[ch] = Glyph(U(G[b].path, OGO(rx)), (x0, x1), sb)
+    for b in 'GKLNRSTklnrst':
+        ch = unicodedata.normalize('NFC', b + ('̦' if b in 'SsTt' else '̧'))
+        x = 28 - d if b == 'r' else stem_c(b)
+        accent(ch, b, None, below=COM(x))
+    gb = G['g']
+    tc = sh(C._rot(wedge(P.F(36), P.F(27), 52, 0)), 0, 0)
+    tb = tc.bounds
+    out['ģ'] = Glyph(U(gb.path, sh(tc, (gb.body[0] + gb.body[1]) / 2 - (tb[0] + tb[2]) / 2, LCY - LC_GAP - tb[3])), gb.body, gb.sb)
+    for ch, b in (('ď', 'd'), ('ľ', 'l'), ('ť', 't'), ('Ľ', 'L')):
+        g = G[b]; (x0, x1), xc, sb = body(b)
+        sx = {'d': x1, 'l': x1, 't': stem_c('t') + V / 2, 'L': V}[b]
+        p = U(g.path, sh(APOS, sx + 14))
+        out[ch] = Glyph(p, (x0, p.bounds[2]), (sb[0], 6))
+
+    def put(ch, p, sb): out[ch] = Glyph(p, None, sb)
+    A, Ep, O, o, e, a = (G[c].path for c in 'AEOoea')
+    # Æ: chân trái A + thanh A + E (R17f)
+    w = C.slant_w(P, 53.6, 59.6, 276)
+    leg = C.para(BASE, w / 2, CAPY, 59.6 + w / 2, w)
+    Ab = I(A, R((G['A'].body[0] + G['A'].body[1]) / 2 - 3, 100, (G['A'].body[0] + G['A'].body[1]) / 2 + 3, 270)).bounds
+    sE = 95.6 - 2 * d
+    put('Æ', U(leg, R(20, Ab[1], sE + 11, Ab[3]), sh(Ep, sE)), (D_, 5))
+    put('Œ', U(I(O, R(-10, -10, 94.5, 300)), sh(Ep, 94)), (R_, 5))
+    aw = G['a'].body[1]
+    put('æ', U(a, sh(e, aw - V / 2)), (R_, 5))
+    put('œ', U(o, sh(e, 94)), (R_, 5))
+
+    def slash(x0, y0, x1, y1, t):
+        L = math.hypot(x1 - x0, y1 - y0); nx, ny = -(y1 - y0) / L * t / 2, (x1 - x0) / L * t / 2
+        return poly((x0 + nx, y0 + ny), (x1 + nx, y1 + ny), (x1 - nx, y1 - ny), (x0 - nx, y0 - ny))
+    Ow, ow = G['O'].body[1], G['o'].body[1]
+    out['Ø'] = Glyph(U(O, slash(-6, BASE + 14, Ow + 6, -14, P.F(34))), G['O'].body, (R_, R_))
+    out['ø'] = Glyph(U(o, slash(-6, BASE + 14, ow + 6, LCY - 11, P.F(34))), G['o'].body, (R_, R_))
+    out['Ł'] = Glyph(U(G['L'].path, C._rbar(V / 2, 146, 100, E, -25)), None, (D_, 4))
+    out['ł'] = Glyph(U(G['l'].path, C._rbar(V / 2, 126, 100, E, -25)), None, (D_, D_))
+    Hw = G['H'].body[1]
+    put('Ħ', U(G['H'].path, R(-14, 62 - E / 2, Hw + 14, 62 + E / 2)), (D_, D_))
+    put('ħ', U(G['h'].path, R(-16, 34 - E / 2, V + 44, 34 + E / 2)), (D_, S_))
+    tx = stem_c('T')
+    put('Ŧ', U(G['T'].path, R(tx - 50, 148 - E / 2, tx + 50, 148 + E / 2)), (3, 3))
+    tb_ = I(G['t'].path, R(-50, LCY + 2, 400, LCY + 4)).bounds
+    put('ŧ', U(G['t'].path, R(tb_[0], 172 - E / 2, tb_[2], 172 + E / 2)), (3, 3))
+    jt = I(base('j', P), R(-200, BASE, 400, 500))
+    nw = G['n'].body[1]
+    put('ŋ', U(G['n'].path, sh(jt, nw - V - 38)), (S_, S_))
+    Nw = G['N'].body[1]
+    put('Ŋ', U(G['N'].path, R(Nw - V, 266, Nw, 300), sh(jt, Nw - V - 38)), (S_, S_))
+    put('ĸ', I(G['k'].path, R(-10, LCY + 3, 400, BASE + 1)), (S_, D_))
+    put('Þ', U(R(0, 0, V, BASE), sh(I(G['P'].path, R(V - 26, -10, 400, 176)), 0, 52)), (S_, R_))
+    put('þ', U(G['p'].path, R(0, 0, V, 180)), (S_, R_))
+    W_o = ow
+    put('ð', U(o, C.para(116, W_o - V / 2, 0, 60 - d, C.slant_w(P, 56, 62, 116)),
+               C._rbar(96 - d, 44, 88, E, -20)), (R_, R_))
+    out['Ð'] = G['Đ']
+    put('Ŀ', U(G['L'].path, R(V + 20, 138 - V / 2, 2 * V + 20, 138 + V / 2)), (S_, 4))
+    put('ŀ', U(G['l'].path, R(V + 20, 172 - V / 2, 2 * V + 20, 172 + V / 2)), (S_, S_))
+    put('Ĳ', U(G['I'].path, sh(G['J'].path, V + 15)), (S_, S_))
+    put('ĳ', U(G['i'].path, sh(G['j'].path, V - 18)), (S_, S_))
+    f = G['f'].path
+    put('ſ', D(f, R(-50, LCY + 2, 20, LCY + 4 + E), R(76 - 2 * d, LCY + 2, 200, LCY + 4 + E)), (3, 3))
+    put('µ', U(G['u'].path, R(0, 200, V, 347)), (S_, S_))
+    rx, ry = 70, 76
+    top_round = U(R(-10, ry, 400, 400), R(rx, -10, 400, 400), C.path(C.ellipse(0, 0, 2 * rx, 2 * ry, 0.5523, 0.5523)))
+    put('ß', D(I(G['B'].path, top_round), R(V, BASE - 60, V + 24, BASE + 10)), (S_, R_))
+    cx, cy = 70, 156
+    rr = C.X(C.path(C.ellipse(cx - 50, cy - 50, cx + 50, cy + 50, 0.5523, 0.5523)),
+             C.path(C.ellipse(cx - 50 + P.F(26), cy - 50 + P.F(26), cx + 50 - P.F(26), cy + 50 - P.F(26), 0.5523, 0.5523)))
+    spokes = [slash(cx + 44 * math.cos(t), cy + 44 * math.sin(t), cx + 70 * math.cos(t), cy + 70 * math.sin(t), P.F(26))
+              for t in (math.pi / 4, 3 * math.pi / 4, 5 * math.pi / 4, 7 * math.pi / 4)]
+    put('¤', U(rr, *spokes), (8, 8))
+    dd = G['đ']; ddb = dd.path.bounds
+    put('₫', U(dd.path, R(ddb[0], 322 - E / 2, ddb[2], 322 + E / 2)), (7, 10))
+
+    SPACING = {'¨': 'dier', '¯': 'macron', 'ˆ': 'circ', 'ˇ': 'caron', '˘': 'breve', '˙': 'dot', '˚': 'ring', '˜': 'tilde', '˝': 'dblac'}
+    for ch, m in SPACING.items(): put(ch, M[m, True], (8, 8))
+    ced0, ogo0 = CED(0), OGO(24)
+    put('¸', I(ced0, R(-60, BASE, 60, 400)), (8, 8)); put('˛', I(ogo0, R(-60, BASE, 60, 400)), (8, 8))
+    COMBI = {'̀': M['grave', False], '́': M['acute', False], '̂': M['circ', False], '̃': M['tilde', False],
+             '̄': M['macron', False], '̆': M['breve', False], '̇': M['dot', False], '̈': M['dier', False],
+             '̉': M['hook', False], '̊': M['ring', False], '̋': M['dblac', False], '̌': M['caron', False],
+             '̣': dot_below(P, xc=0), '̦': COM(0), '̧': I(ced0, R(-60, BASE, 60, 400)), '̨': I(ogo0, R(-60, BASE, 60, 400))}
+    for ch, p in COMBI.items():
+        b = p.bounds; w_ = b[2] - b[0]
+        out[ch] = Glyph(p, (b[0], b[2]), (-34 - w_ / 2, 34 - w_ / 2))      # rộng 0, tâm dấu ở −34 px
+    return out
+
+
+def glyphs(wght):
+    """→ dict tên-ký tự (ký tự, 'x.case', 'f_t') → Glyph"""
+    P = C.P(wght); G = {}
+    for ch in list(C.CAPS) + list(C.LOWER) + list(C.DIGS):
+        G[ch] = Glyph(base(ch, P), None, SB[ch])
+    for ch, f in C.SYMS.items():
+        G[ch] = Glyph(f(P), None, SBX.get(ch, (10, 10)))
+    for c in vn_chars():
+        if c not in G: G[c] = compose(c, P, G)
+    G.update(latin(P, G))
+    for n in LIGA:
+        a, b = n.split('_'); p = C.LIGS[n](P)
+        G[n] = Glyph(p if n == 'T_T' else sh(p, 0, LCY), None, (SB[a][0], SB[b][1]))
+    q = G['?'].path.bounds
+    for ch, dy in CASE.items():
+        g = G[ch]; b = g.path.bounds
+        if ch == '¡': dy = b[3] - BASE                 # nằm trọn trên đường chân
+        elif ch == '¿': dy = b[1] - q[1]              # đỉnh bằng đỉnh ?
+        G[ch + '.case'] = Glyph(sh(g.path, 0, -dy), g.body, g.sb)
+    return G
