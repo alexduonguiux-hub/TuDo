@@ -88,10 +88,17 @@ def depth_flags(cs):
 
 def features(names, has):
     uc = [gname(c) for c in has if len(c) == 1 and (c.isupper() or c.isdigit())]
-    fea = 'languagesystem DFLT dflt;\nlanguagesystem latn dflt;\n'
+    fea = 'languagesystem DFLT dflt;\nlanguagesystem latn dflt;\nlanguagesystem latn ROM;\nlanguagesystem latn MOL;\n'
     fea += '@UC = [%s];\n' % ' '.join(uc)
     calt = [c for c in GS.CALT if c + '.case' in has]
     fea += '@P = [%s];\n@PC = [%s];\n' % (' '.join(gname(c) for c in calt), ' '.join(gname(c) + '.case' for c in calt))
+    # R22e locl Romania / Moldova: Ş ş Ţ ţ (móc) → Ș ș Ț ț (phẩy dưới); S/T + U+0327 qua NFC
+    ro = [(a, b) for a, b in zip('ŞşŢţ', 'ȘșȚț') if a in has and b in has]
+    if ro:
+        body = ''.join(f'    sub {gname(a)} by {gname(b)};\n' for a, b in ro)
+        # S/T + U+0327: HarfBuzz ghép NFC thành Ş Ţ (cmap có) → luật trên lo luôn
+        fea += 'feature locl {\n  script latn;\n' + ''.join(
+            f'  language {l} exclude_dflt;\n  lookup locl_{l} {{\n{body}  }} locl_{l};\n' for l in ('ROM', 'MOL')) + '} locl;\n'
     fea += 'feature liga {\n' + ''.join(f'  sub {n.replace("_", " ")} by {n};\n' for n in GS.LIGA if n not in GS.DLIG) + '} liga;\n'
     fea += 'feature dlig {\n' + ''.join(f'  sub {n.replace("_", " ")} by {n};\n' for n in GS.DLIG) + '} dlig;\n'
     fea += 'feature case {\n' + ''.join(f'  sub {gname(c)} by {gname(c)}.case;\n' for c in GS.CASE if c + '.case' in has)

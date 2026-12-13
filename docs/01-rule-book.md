@@ -565,3 +565,9 @@ Góp ý: "Chưa đổi dấu mới?". Ș ș Ț ț Ģ Ķ ķ Ļ ļ Ņ ņ Ŗ ŗ và
 ½ V)** thu nhỏ đều theo tỉ lệ F(36) / V (chấm rộng F(36)), đỉnh chấm dưới đường chân 16 px, chấm canh tâm thân.
 ģ: dấu phẩy đó xoay 180° trên đầu. (Thay cho nêm `’` thu 0,56 trước đây; ď ľ ť Ľ vẫn dùng nêm `’`.)
 Cedilla R22c: vết cắt cắm vào chữ 2 px (designer: "cho móc dính vào chữ").
+
+### R22e — locl Romania / Moldova (13/12)
+`languagesystem latn ROM / MOL`, `feature locl`: Ş ş Ţ ţ (móc, kiểu cũ) → **Ș ș Ț ț** (phẩy dưới).
+S / T + U+0327 được HarfBuzz ghép NFC thành Ş Ţ rồi đổi theo luật trên. Tiếng Thổ (tr), Gagauz và mặc định giữ móc.
+Kiểm: HarfBuzz ro / mo → uni0218 uni0219 uni021A uni021B; tr / dflt → Scedilla scedilla uni0162 uni0163
+(TTF tĩnh và variable); trang review có dòng so `lang="tr"` / `lang="ro"`.

@@ -80,6 +80,8 @@ h3{{font-size:13px;color:#555;margin:22px 0 6px}} h3 small{{color:#aaa;font-weig
 <textarea id="t" spellcheck="false">{html.escape(SAMPLE)}</textarea>
 <h2>So weight (font tĩnh)</h2>
 <div class="ws">{''.join(f'<div class="l">{w} {s}</div><div class="t" style="font-family:\'TUDO {s}\'" data-k>Hamburgefonstiv ĐÌZAI Sài Gòn ỨỚẶ ft &amp; 2026 @€</div>' for w, s in WEIGHTS)}</div>
+<h2>locl Romania (cùng chuỗi Ş ş Ţ ţ gõ kiểu cũ)</h2>
+<div class="ws"><div class="l">mặc định / tr</div><div class="t" lang="tr" style="font-family:'TUDO Bold'">ŞTIINŢĂ · ştiinţă · Türkçe şeker</div><div class="l">lang="ro"</div><div class="t" lang="ro" style="font-family:'TUDO Bold'">ŞTIINŢĂ · ştiinţă · Bucureşti, Timişoara</div></div>
 <h2>Bảng ký tự <span id="fam">· 700 Bold</span></h2>
 <div id="grid" style="--fam:'TUDO Bold'">
 <div class="big">Rứa Ổn Đậm</div>
