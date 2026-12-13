@@ -1182,7 +1182,7 @@ def _period(P): return path(rect(0, 276 - P.V, P.V, 276))
 
 
 def _comma(P):
-    V = P.V; w = slant_w(P, 42, 22, 44)
+    V = P.V; w = slant_w(P, 28, 22, 44)          # R22b: đuôi = ½ V (ngang), đọc rõ nét
     return U(_period(P), path(poly((V - w, 276), (V, 276), (V - 22, 320), (V - 22 - w, 320))))
 
 

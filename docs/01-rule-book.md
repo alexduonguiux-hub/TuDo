@@ -542,3 +542,9 @@ Trong khung, đ (11496) nay cùng cấu trúc với d (10876): cùng thân, cùn
 - **Kiểm tra:**
   - Ở 400–700, đ − d đúng bằng diện tích thanh, còn d − đ = 0.
   - XOR với khung = 0.
+
+### R22b — dấu phẩy: đuôi mỏng (13/12)
+Góp ý: "đoạn nét mỏng hơi dày làm không nhìn rõ được nét". Đuôi `,` (và `;`) vẫn là
+hình bình hành dốc 22/44 từ góc phải chấm xuống −44, nhưng bề ngang ở Bold 42 → **28 px
+(½ V)**, các weight khác theo `slant_w`. Dày vuông góc ≈ 0,45 V (trước 0,67 V).
+Dấu phẩy dưới (Ș Ț Ģ Ķ…) vẫn dựng từ nêm `’` thu 0,56 — không đổi.
