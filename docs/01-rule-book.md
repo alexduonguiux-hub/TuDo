@@ -1,6 +1,6 @@
 # TUDO — rule book v0.1
 
-Nguồn: Figma `Đìzai Serif - WIP`, frame **2496:1892** (Frame 10); từ 13/12 theo bản sao mới **2501:8157** (ID mới — source giữ ID cũ cho nhóm không đổi, nhóm đổi giữ khoá cũ: i 2499:3078 ← 2501:8923, j 2499:3122 ← 2501:8926, v 2501:3985 ← 2501:8342, & 2501:8034 ← 2501:9003; ? mới 2516:9086–9088). Bản dựng: v0.100 Regular, 13/12/2026.
+Nguồn: Figma `Đìzai Serif - WIP`, frame **2496:1892** (Frame 10); từ 13/12 theo bản sao mới **2501:8157** (ID mới — source giữ ID cũ cho nhóm không đổi, nhóm đổi giữ khoá cũ: i 2499:3078 ← 2501:8923, j 2499:3122 ← 2501:8926, v 2501:3985 ← 2501:8342, & 2501:8034 ← 2501:9003; ? mới 2516:9086–9088. Lần 2 (13/12): h 2499:3081 ← 2501:8770, m 2499:3199 ← 2501:8780, n 2499:3200 ← 2501:8797, u 2500:3287 ← 2501:8807 — vai vòm đầy hơn; ù ú ủ ũ ụ ư ừ ứ ử ữ ự dựng lại theo). Bản dựng: v0.100 Regular, 13/12/2026.
 
 TUDO là chữ display sans **rất hẹp**, dựng hoàn toàn bằng hình học: thân đứng chữ nhật, vòng là elip
 có lòng chữ nhật bo tròn, nét chéo là hình bình hành. Tương phản thấp: nét ngang chỉ mảnh hơn nét
