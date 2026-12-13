@@ -71,7 +71,7 @@ def fam_rows(txt, size=44):
 page = f"""<!doctype html><html lang="vi"><meta charset="utf-8"><title>ZenDS Display · ZenDS Sans — review</title>
 <style>{faces}
 :root{{--w:700;--s:72px;--F:'{F0}'}}
-*{{box-sizing:border-box}} body{{margin:0;font:14px/1.4 system-ui,sans-serif;color:#111;background:#fff}}
+*{{box-sizing:border-box;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:geometricPrecision;font-kerning:normal}} body{{margin:0;font:14px/1.4 system-ui,sans-serif;color:#111;background:#fff}}
 header{{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #ddd;padding:12px 24px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}}
 header b{{font-size:16px}} label{{display:flex;gap:8px;align-items:center;color:#555}} input[type=range]{{width:180px}}
 .out{{font-variant-numeric:tabular-nums;min-width:3ch;color:#111}}

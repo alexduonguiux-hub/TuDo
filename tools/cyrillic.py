@@ -65,6 +65,16 @@ def build(P, G, Glyph):
         bar = R(56, f(137) - B / 2, 94 + 0.85 * need, f(137) + B / 2)
         return U(up, lo, bar, R(0, tu, V, cu), R(0, cl, V, tl))
 
+
+    def lcb(key, y0, y1, dx):
+        """bụng mở trái theo b (_bowl_l): elip 20k..W+dx, y0..y1 (toạ độ chữ thường), lòng viên thuốc"""
+        return C.oring(key, P, lambda Q: (20 * Q.k(), y0, 94 + Q.V + dx, y1, C.K2(0.8446, 0.5402),
+                                          path(rect(Q.V, y0 + Q.B, 94 + dx, y1 - Q.B, 60))))
+
+    def lcsoft(key, y0, dx):
+        """ь: thân từ x-height tới 183 + khấc chân (như b) + bụng b thấp (nóc ở y0)"""
+        return sh(U(R(0, 3, V, 183), C.notch(P, 0, 211, +1, -1), lcb(key, y0, 214, dx)), 0, 65)
+
     def mirror(p):
         b = p.bounds; return C._xf(p, a=-1, e=b[0] + b[2])
 
@@ -113,6 +123,15 @@ def build(P, G, Glyph):
         xl = 26; w = C.slant_w(P, 54, xl, h)
         lam = U(C.para(yt, xl + w / 2, 276, w / 2, w), R(xl, yt, Wo, yt + B), R(Wo - V, yt, Wo, 276))
         put(L('Л'), lam, (SB_D, SB_S))
+        if not cap:                                   # R24c: л д kiểu thường Nga — chân trái = móc j hạ lên baseline
+            jj = G['j'].path; jb = jj.bounds[3]
+            leg = I(sh(jj, 0, 279 - jb), R(-50, yt, 999, 300))
+            xr2 = 188                                 # lòng như n (94 − V)
+            lam2 = U(leg, R(94 - V, yt, xr2, yt + B), R(xr2 - V, yt, xr2, 276))
+            put('л', lam2, (SB_D, SB_S))
+            # д: chân trái chéo (Л thường) đứng trên đáy thò 20 hai bên + hai đuôi xuống
+            Wd = Wo + 20 + 20
+            put('д', U(sh(lam, 20, 0), R(0, 276 - B, Wd, 276), tail(V), tail(Wd)), (3, 3))
         # И (N lật) — chữ hoa lấy đúng N
         if cap: ii = mirror(G['N'].path)
         else:
@@ -132,10 +151,14 @@ def build(P, G, Glyph):
         # Ь Ъ Ы Б Љ Њ
         xr = Wo + 4
         soft, y0 = soft_sign(tag + 'b', yt, xr)
+        if not cap:                                   # R24b: ь ы theo module b (vòng b, thân tới 183 + khấc chân)
+            yb0 = 3 + 0.384 * 208
+            soft = lcsoft('cyb', yb0, 0); softn = lcsoft('cybn', yb0, -12); y0 = 65 + yb0
         put(L('Ь'), soft, (SB_S, SB_R))
         put(L('Ъ'), U(sh(soft, 34, 0), R(0, yt, 34 + V, yt + B)), (3, SB_R))
-        softn, _ = soft_sign(tag + 'bn', yt, xr - 24)
-        put(L('Ы'), U(softn, R(xr - 24 + 26, yt, xr - 24 + 26 + V, 276)), (SB_S, SB_S))
+        if cap: softn, _ = soft_sign(tag + 'bn', yt, xr - 24)
+        xy = softn.bounds[2] + 26                     # thân ы cách bụng 26
+        put(L('Ы'), U(softn, R(xy, yt, xy + V, 276)), (SB_S, SB_S))
         if cap: put('Б', U(soft, R(0, yt, V + 70, yt + B)), (SB_S, SB_R))
         wl_ = C.slant_w(P, 54, 26, h)
         put(L('Љ'), U(C.para(yt, 26 + wl_ / 2, 276, wl_ / 2, wl_), R(26, yt, Wo - V / 2, yt + B), sh(soft, Wo - V, 0)),
@@ -144,8 +167,10 @@ def build(P, G, Glyph):
         # В chữ thường: thân + hai bụng (bụng trên hẹp hơn 12)
         if not cap:
             ym = yt + 0.46 * h
-            put('в', U(R(0, yt, V, 276), bowl('lvu', V, yt, ym + B / 2, Wo - 12), bowl('lvl', V, ym - B / 2, 276, Wo)),
-                (SB_S, SB_R))
+            ym = 3 + 0.46 * 208                       # R24b: в = b hai tầng (khấc nóc + khấc chân như b / p)
+            vv = U(R(0, 53, V, 183), C.notch(P, 0, 3, +1, +1), C.notch(P, 0, 211, +1, -1),
+                   lcb('cyvu', 0, ym + B / 2, -12), lcb('cyvl', ym - B / 2, 214, 0))
+            put('в', sh(vv, 0, 65), (SB_S, SB_R))
         # З (R24a): hoa = số 3 (SAME); thường = công thức số 3 (g_3) hạ xuống x-height:
         # vị trí (vòng, nhát cắt ngang 74/90 · 186/199, thanh 137) co theo chiều cao; nét V, B giữ bảng nét
         if not cap: put('з', three(65), (6, 7))
@@ -167,11 +192,11 @@ def build(P, G, Glyph):
         # Я: R lật (chữ thường dựng lại: thân + bụng + chân chéo)
         if cap: put('Я', mirror(G['R'].path), (SB_D, SB_S))
         else:
-            y1 = yt + 0.58 * h
-            wl = C.slant_w(P, 56, 40, 276 - y1)
-            body = U(R(0, yt, V, 276), bowl('lya', V, yt, y1, Wo - 6),
-                     C.para(y1 - B, V + 30, 276, Wo + 2 - wl / 2, wl))
-            put('я', mirror(body), (SB_D, SB_S))
+            y1 = 3 + 0.58 * 208                       # R24b: я = p lật (thân từ 31 + khấc nóc) + bụng b + chân chéo
+            wl = C.slant_w(P, 56, 40, 211 - y1)
+            body = U(R(0, 31, V, 211), C.notch(P, 0, 3, +1, +1), lcb('cyya', 0, y1, -6),
+                     C.para(y1 - B, V + 30, 211, Wo + 2 - wl / 2, wl))
+            put('я', mirror(sh(body, 0, 65)), (SB_D, SB_S))
         # Ж: K + K lật quanh tâm thân
         kk = G['K'].path if cap else out['к'].path
         mk = C._xf(kk, a=-1, e=V); off = -mk.bounds[0]

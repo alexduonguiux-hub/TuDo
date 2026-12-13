@@ -688,3 +688,21 @@ Góp ý: "sao không dùng số 3 đang có". **З = số 3** (cùng outline). *
 vị trí vòng / thanh co theo chiều cao, nét V B và eo F(33) giữ bảng nét; nhát cắt đầu nét neo theo lòng
 (trên = tâm lòng − 0,35 r, dưới = tâm lòng + 0,34 r — đúng tỉ lệ ở số 3) để không có bậc ở lòng nhỏ.
 У: tay trái cắt theo mép phải chéo phải (bỏ gai ở khớp). ј nằm trong ngoại lệ Q5 như j.
+
+### R24b — Chữ thường Cyrillic theo module chữ thường (13/12)
+Góp ý: "làm chữ thường kiểu Nga đi". Chữ thường Nga đứng (không phải dạng Bulgaria / nghiêng) giữ cấu trúc
+б в г д ж з и к л м н п т ш щ ь…, nhưng nay dựng bằng **module chữ thường Latin** thay vì hoa thu nhỏ:
+- **ь ъ ы љ њ**: thân từ x-height tới 183 + **khấc chân** (như b); bụng = vòng b (`_bowl_l`: elip 20k…W, κ 0,8446 / 0,5402,
+  lòng viên thuốc) hạ nóc xuống 0,384 x-height. ы: bụng hẹp hơn 12, thân thứ hai cách bụng 26.
+- **в**: b hai tầng: thân 53…183 + khấc nóc + khấc chân; tầng trên hẹp hơn 12, eo ở 0,46 x-height, nét giữa dày B.
+- **я** = p lật: thân từ 31 + khấc nóc, bụng vòng b tới 0,58 x-height, chân chéo theo `slant_w`.
+- Đã theo module từ trước: **ч** (u dời lên), **к ж** (k), **з** (số 3, R24a), **є э** (c), **ю** (o), **б** (o), **у** (y), **ћ ђ** (h).
+- Chữ hoa không đổi.
+
+### R24c — л д kiểu chữ thường Nga (13/12)
+Góp ý: "làm л và д kiểu chữ thường Nga luôn".
+- **л**: chân trái = **j** (thân + móc + đầu cắt) hạ lên cho đáy móc ở overshoot 279, cắt ở x-height; thanh trên dày B;
+  thân phải cách chân một lòng n (94 − V), mép phải 188.
+- **д**: chân trái **chéo** (chéo của л hoa thu về x-height, `slant_w`), thanh trên, thân phải; đứng trên **đáy dày B thò 20 hai bên**,
+  hai đuôi xuống dày V sâu 50 ở hai đầu đáy. (Thử chân móc j cho д: đáy che mất móc, chỉ còn gai đầu móc → bỏ.)
+- Chữ hoa Л Д không đổi (Д thẳng hai thân, Л chéo).
