@@ -193,15 +193,10 @@ def to_path(d):
         acc.addPath(p)
     acc.fillType = pathops.FillType.WINDING
     acc = pathops.simplify(acc, fix_winding=True, clockwise=True)
-    # làm tròn toạ độ về lưới 1 u
+    # R18 làm gọn outline rồi làm tròn toạ độ về lưới 1 u
+    import simplify
     out = pathops.Path(); pen = out.getPen()
-    r = lambda q: (round(q[0]), round(q[1]))
-    for verb, pts in acc.segments:
-        if verb == 'moveTo': pen.moveTo(r(pts[0]))
-        elif verb == 'lineTo': pen.lineTo(r(pts[0]))
-        elif verb == 'curveTo': pen.curveTo(*(r(q) for q in pts))
-        elif verb == 'qCurveTo': pen.qCurveTo(*(r(q) for q in pts))
-        elif verb == 'closePath': pen.closePath()
+    simplify.draw(simplify.simplify(acc.segments), pen, lambda q: (round(q[0]), round(q[1])))
     adv = round((d.body[2] - d.body[0]) * K + (d.sb[0] + d.sb[1]) * K)
     return out, adv
 
@@ -230,6 +225,8 @@ def build_all():
     global CASE, CALT; CASE, CALT = {}, calt
     for ch, (d, dy) in case.items(): drafts[gname(ch) + '.case'] = d; CASE[ch] = gname(ch) + '.case'
     for n in LIGA: drafts[n] = liga(n)
+    import latin                                          # R17 Latin mở rộng
+    drafts.update(latin.make(sys.modules[__name__], symbols, drafts))
     return drafts
 
 def features(drafts):
@@ -241,6 +238,8 @@ def features(drafts):
     fea += 'feature liga {\n' + ''.join(f'  sub {n.replace("_", " ")} by {n};\n' for n in LIGA if n not in DLIG) + '} liga;\n'
     fea += 'feature dlig {\n' + ''.join(f'  sub {n.replace("_", " ")} by {n};\n' for n in DLIG) + '} dlig;\n'
     fea += 'feature case {\n' + ''.join(f'  sub {gname(c)} by {g};\n' for c, g in CASE.items()) + '} case;\n'
+    marks = [gname(c) for c in drafts if len(c) == 1 and unicodedata.category(c) == 'Mn']
+    if marks: fea += 'table GDEF {\n  GlyphClassDef , , [%s], ;\n} GDEF;\n' % ' '.join(marks)
     fea += 'feature calt {\n  sub [@UC @PC] @P\' by @PC;\n  sub @P\' [@UC @PC] by @PC;\n} calt;\n'
     return fea
 
@@ -264,7 +263,7 @@ def main():
     ymax = max(b[3] for b in bounds.values() if b); ymin = min(b[1] for b in bounds.values() if b)
     meta = dict(ymax=ymax, ymin=ymin)
     import kern                                             # R16
-    KERN, kst = kern.compute({c: (gname(c), paths[gname(c)], adv[gname(c)]) for c in drafts if len(c) == 1})
+    KERN, kst = kern.compute({c: (gname(c), paths[gname(c)], adv[gname(c)]) for c in drafts if len(c) == 1 and unicodedata.category(c) != 'Mn'})
     json.dump(dict(stats=dict(base_pairs=kst['base_pairs'], exceptions=kst['exceptions'], ref=list(kst['ref'].values())),
                    pairs=kst['base']), open(os.path.join(ROOT, 'out', 'kern.json'), 'w'), ensure_ascii=False, indent=0)
     open(os.path.join(ROOT, 'out', 'kern.fea'), 'w').write(kern.fea(KERN))

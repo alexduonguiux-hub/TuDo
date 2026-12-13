@@ -49,7 +49,7 @@ def base_of(ch):
     d = unicodedata.normalize('NFD', ch)
     b = d[0]
     if '̛' in d: b = unicodedata.normalize('NFC', b + '̛')   # giữ râu
-    if ch in 'Đđ': return ch
+    if ch in 'ĐđďľťĽĿŀ': return ch                       # R17d: nêm nháy / chấm giữa đổi viền phải
     return b
 
 

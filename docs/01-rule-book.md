@@ -299,6 +299,33 @@ Code: `tools/kern.py`, chạy trong `build.py`. Kết quả: `out/kern.json`, `o
 | KO | −30 | −14 … −21 |
 | OA AO | −15 | 0 … −19 |
 
+## R17 — Latin mở rộng (tools/latin.py)
+
+- Dấu Latin lấy từ dấu Việt đã dựng: mũ (W 83 px), sắc 57 × 38, trăng, ngã; caron = mũ lật dọc; macron W × 17;
+  hai chấm 36 × 36 cách 16; vòng ring nét 17; dblac hai nêm 28 × 41 cách 12; chấm trên 56 × 36 (thường: đúng độ cao chấm i).
+- Móc dưới cùng ngôn ngữ đuôi j: góc ngoài bo r 17–18, góc trong vuông, nhát cắt phẳng, nét 18 / 17.
+  Ogonek: mép phải = mép mực phải của chữ ở chân (A: giữa chân phải), đuôi quẹo trái. Cedilla: dưới tâm thân t / T
+  (đo ở y 90–110), không thì tâm chữ. Phẩy dưới cùng chỗ. ď ľ ť Ľ: phẩy trên cách thân 14 px.
+- Chữ mới: ı ȷ Æ Œ æ œ Ø ø Ł ł Ħ ħ Ŧ ŧ Ŋ ŋ ĸ Þ þ ð Ð Ŀ ŀ Ĳ ĳ ſ µ ß ¤, dấu rời ¨ ¯ ˆ ˇ ˘ ˙ ˚ ˜ ˝ ¸ ˛,
+  dấu tổ hợp U+0300–030C, 0323 0326 0327 0328 (rộng 0, lớp mark trong GDEF).
+
+## R18 — Làm gọn outline (tools/simplify.py)
+
+Chạy sau phép hợp pathops, trước khi làm tròn về lưới 1 u; mục đích: ít điểm, không điểm thừa, để các master
+variable tương thích và nội suy không gãy.
+
+| Bước | Luật |
+|---|---|
+| contour vụn | bỏ nếu diện tích < 60 u² |
+| đoạn cực ngắn | < 3.5 u: bỏ, điểm nối mới là giao hai tiếp tuyến kề (cạnh thẳng / nhát cắt giữ hướng) |
+| cong phẳng | tay cầm lệch dây cung < 0.5 u → đoạn thẳng |
+| thẳng hàng | hai đoạn thẳng lệch < 0.5 u → một đoạn |
+| hai cong nối trơn | lệch tiếp tuyến < 4°, điểm nối không phải điểm cực → một cong (giữ hướng tay cầm hai đầu), chỉ nhận nếu sai lệch ≤ 1 u |
+| giữ lại | điểm cực ngang / đứng, mọi góc sắc có chủ ý, điểm nối thẳng–cong |
+
+Kết quả lần đầu: 12 474 → 12 049 điểm; 0 đoạn < 4 u, 0 cong phẳng, 0 điểm thẳng hàng, 0 tự cắt;
+sai lệch hình lớn nhất 143 u² (bậc 1–2 u cũ ở J £ e được làm phẳng). Proof: `proof/simplify-r18.png`.
+
 ---
 
 ## QA (chạy `python3 tools/qa.py` sau mỗi lần build)
