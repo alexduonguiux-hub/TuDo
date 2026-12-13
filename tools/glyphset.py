@@ -125,6 +125,7 @@ def dotless_j(P):
 # ---------- dấu ----------
 def mark_place(key, P, xc, cap):
     """dấu (đơn hoặc tổ hợp) đặt lên thân có tâm xc"""
+    if not cap and key + '.lc' in C.MARK_COMBO: key += '.lc'   # R23h: tổ hợp riêng cho chữ thường
     m = C.MARKS[key](P)
     if key in C.MARK_COMBO:
         (_, _, _), (bn, bx, by) = C.MARK_COMBO[key]

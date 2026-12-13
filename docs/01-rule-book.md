@@ -658,3 +658,7 @@ mũ 6,6 · trăng 7,3 · ngã 13,5 · hỏi 14,4; thường mũ / sắc / huyề
 Góp ý: "cho dấu ô thấp xuống 1 chút". Khe mũ Sans: hoa 6,6 → **4,6**, thường 12,6 → **10,6** (px, đã gồm +2 R23f).
 Ấ Ầ Ẫ (và thường) thấp theo mũ. Ẩ Ổ Ể: mũ (0, **53,65**) → dấu hỏi giữ nguyên độ cao, vẫn bằng hỏi trên trăng (R23e).
 Display không đổi.
+
+### R23h — Sans: dấu mũ chữ thường thấp thêm 2 px (13/12)
+Góp ý: "dấu ô sans chữ thường thấp xuống". Khe mũ thường 10,6 → **8,6** px (hoa giữ 4,6). ấ ầ ẫ thấp theo.
+ẩ ổ ể: tổ hợp riêng cho chữ thường `circ+hook.lc` mũ (0, **55,65**) → hỏi giữ độ cao, vẫn bằng hỏi trên trăng.
