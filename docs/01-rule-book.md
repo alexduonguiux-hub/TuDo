@@ -166,11 +166,65 @@ Lề tính theo **loại cạnh**, đơn vị px Figma (× 2.5 = u):
   nằm giữa x-height và đỉnh nét lên: y 163–199, cách đỉnh nét lên 16 px và cách x-height 16 px
   (cách đỉnh bụng có overshoot 13 px).
 
-## R12 · Dấu câu (tạm, chờ vẽ)
+## R12 · Dấu câu (dựng theo luật, chờ designer vẽ)
 
-`. , : -` được dựng từ module 56: chấm là ô vuông 56 × 56, phẩy là ô vuông có đuôi xiên 44 px,
-gạch nối là 80 × 48 nằm giữa x-height. Phần này chỉ để thử chữ. Còn thiếu ! ? " ' ( ) / & @ % và
-các dấu khác.
+Code: `tools/symbols.py`. Mọi số đo dưới đây là px, tính từ đường chân, y hướng lên.
+
+| Module | Số đo |
+|---|---|
+| Chấm `.` (cũng là chấm của `: ; … ! ?`) | ô vuông **56 × 56**, cùng thân 56 |
+| Phẩy `,` | ô chấm + đuôi xiên xuống 44 px, lệch trái 8 px |
+| Khe chấm – nét (`! ?`) và chấm – chấm (`…`) | **32** |
+| `: ;` | chấm dưới ở đường chân, chấm trên có đỉnh ở x-height (152–208) |
+| `?` | nửa trên số 2 cắt ngang ở y 139 (cùng vòng, cùng đầu nét với 2), thêm thân 56 (88–145) và chấm |
+| `¡ ¿` | `! ?` xoay 180°, đỉnh ở x-height, thò xuống dưới đường chân 68–71 px |
+| `' "` | thanh 56 × 92 treo ở đường chữ hoa; `"` có khe 24 |
+| `‘ ’ “ ” ‚ „` | dấu phẩy treo (`’` có ô ở đường chữ hoa, `‘` là `’` xoay 180°), khe 24 |
+| `- – —` | dày 48, **tâm ở giữa x-height (104)**, dài 80 / 150 / 300 |
+| `_` | 150 × 48 ở đường nét xuống (−72) |
+| `( ) [ ] { }` | cao −48 … 284 (tâm 118), nét 56, tay 48. `(` là nửa vòng O (R4), rộng 92, đầu cắt đứng 48. `{` là `[` thêm mấu nhọn vát 45° |
+| `/ \ | ¦` | `/` rộng ngang 58 (≈ 56 đo vuông góc), −24 … 284; `|` 56 × 362 |
+| `‹ › « »` | chéo dày 48 đo vuông góc, tâm ở 104, cao 170; `«` hai mũi cách 16 |
+| `· •` | ô 56 / 88, tâm ở 104 |
+
+## R14 · Ký hiệu (dựng theo luật, chờ designer vẽ)
+
+- **Toán** nằm trên **trục 138** (giữa chữ hoa, giữa bộ số), rộng 150 như số. Nét ngang 48, nét đứng 56:
+  `+ − = × ÷ ± < > ¬`. `=` có khe 32, `÷` có chấm 56 cách thanh 24, `×` là hai thanh 160 × 48 xoay ±45°.
+  `< >` là chéo dày 48 (đo vuông góc), đầu cắt đứng 54.
+- `^` giống đỉnh A (hai chéo song song, lòng tam giác), từ 156 tới đường chữ hoa. `~` là dấu ngã ×1.9.
+  `` ` `` `´` là dấu huyền / sắc chữ hoa.
+- `#`: hai đứng và hai ngang dày 40, rộng 156. `*`: ba thanh 140 × 40 xoay 90° / 30° / 150°, đỉnh ở đường chữ hoa.
+  `°`: vòng 92 × 96.
+- `% ‰`: vòng nhỏ 84 × 128 (hai bên 28, đỉnh / đáy 30, lòng con nhộng), xiên rộng ngang 46.
+- **Ghép từ chữ có sẵn**: `$` = S + thanh đứng 32; `¢` = c + thanh 32; `€` = C + hai thanh 36 nhô trái 24, khe 24,
+  chạy vào lòng C; `£` = f hạ 21 px (đỉnh móc ở đường chữ hoa) + chân 150 × 48; `¥` = Y + hai thanh 36;
+  `₫` = đ + gạch dưới 36 cách đường chân 28; `§` = hai chữ s chồng nhau; `©` `®` = vòng siêu elip nét 28 +
+  c (×0.56) / R (×0.5); `™` = T M ×0.45 treo ở đường chữ hoa.
+- `&`: vòng trên nhỏ, chéo `\` từ vòng xuống chân phải, chéo `/` từ vòng xuống bụng dưới, bụng dưới hở phải.
+- `@`: vòng lớn nét 32 (−40 … 236) + o nhỏ nét 30 + thân, nối vào vòng lớn ở dưới.
+- `¶`: bụng đặc (nửa siêu elip) + hai thân 40, xuống −48.
+- Ký tự không hình: U+00A0 (dấu cách không ngắt) dùng glyph `space`, U+00AD (gạch mềm) dùng `hyphen`.
+
+**Chưa có:** số trên / dưới (¹ ² ³ ½), ª º, µ, dấu tổ hợp rời (U+0300…), số đều bề ngang (tnum). Kerning cho dấu câu chưa làm.
+
+## R15 · Bản chữ hoa (.case) và tự đổi theo ngữ cảnh
+
+Mặc định, dấu câu canh theo **chữ thường** (tâm x-height 104). Khi đứng với chữ hoa, dấu phải canh theo
+**tâm chữ hoa 138**. TUDO có 24 bản `.case`:
+
+| Dấu | Nâng |
+|---|---|
+| `: ; - – — · • ‹ › « »` | **34 px** = (276 − 208) / 2, dời tâm 104 → 138 |
+| `( ) [ ] { } / \` | 20 px, dời tâm 118 → 138 |
+| `| ¦` | 32 px |
+| `¡ ¿` | 68 / 71 px: nằm trọn trên đường chân, cao bằng chữ hoa |
+| `@` | 40 px: nằm trọn từ đường chân tới đường chữ hoa |
+
+- **`case`** (người dùng bật, hoặc InDesign / Figma tự bật khi chọn All Caps): đổi mọi dấu trên sang `.case`.
+- **`calt`** (mặc định bật): tự đổi khi dấu **đứng sát** chữ hoa hoặc số, ở bên trái hoặc bên phải, kể cả khi bên
+  cạnh là một dấu `.case` khác. Ví dụ `(XIN-CHÀO):` và `10:30` tự nâng, còn `(ghi chú)` và `a – b` giữ nguyên.
+  `¡ ¿` không tự đổi vì chúng thường đứng đầu câu viết thường.
 
 ## R13 · Chữ ghép ft tt tf (designer vẽ 13/12)
 
@@ -189,6 +243,8 @@ các dấu khác.
 | Q2 | Cap 690, x-height 520, đường chân 0, overshoot tròn trong khoảng 0–8 u |
 | Q3 | Dấu không chạm chữ gốc, các dấu chồng không chạm nhau (giao diện tích = 0) |
 | Q4 | Contour đúng chiều TrueType, đã gộp hết chồng hình |
+| Q6 | Đủ 68 dấu câu và ký hiệu của R12 R14, có U+00A0 U+00AD |
+| Q7 | Mọi bản `.case` có trong `case`; `liga` có f_t t_t t_f; có `calt` |
 | Q5 | Advance > 0, không glyph nào có lề âm quá 30 u (trừ râu, thanh Đ đ, dấu nặng ỵ và móc j) |
 
 Ngoài các kiểm tra tự động, cần nhìn tận mắt `proof/specimen.png`: nhịp HOH / non, cụm dấu chồng
@@ -198,7 +254,7 @@ trên chữ thường, ơ ư ở cỡ nhỏ, và ỵ.
 
 1. Duyệt 134 chữ có dấu dựng theo R9, nhất là dấu chồng trên chữ thường.
 2. Vẽ đ trong Figma (hiện dựng theo R11) và quyết độ cao f (R8).
-3. Vẽ dấu câu (R12) và ký hiệu.
+3. Duyệt hoặc vẽ lại dấu câu và ký hiệu (R12 R14), nhất là `& @ § ? ~`. Phần còn thiếu ghi ở cuối R14.
 4. Kerning (R10).
 5. Thêm GPOS mark / ccmp để gõ dấu tổ hợp (NFD) cũng ra chữ dựng sẵn.
 6. Họ chữ (weight khác) nếu cần. Hiện chỉ có Regular.

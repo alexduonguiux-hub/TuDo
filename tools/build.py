@@ -162,15 +162,6 @@ def liga(name):
     sh = shapes_of(LIGA[name]); a, b = name.split('_')
     return Draft(sh, ROW2_BASE, (SB[a][0], SB[b][1]))
 
-def punct(ch):
-    """R12 dấu câu tối thiểu (chưa vẽ trong Figma — dựng theo luật, chờ duyệt)"""
-    b = ROW1_BASE
-    if ch == '.': sh = [rect(0, b - 56, 56, b)]
-    elif ch == ',': sh = [rect(0, b - 56, 56, b), G.Shape('NONZERO', [[('M', (14, b)), ('L', (56, b)), ('L', (34, b + 44)), ('L', (-8, b + 44))]])]
-    elif ch == ':': sh = [rect(0, b - 56, 56, b), rect(0, b - XH_PX, 56, b - XH_PX + 56)]
-    elif ch == '-': sh = [rect(0, b - 128, 80, b - 80)]
-    return Draft(sh, b, (S, S))
-
 # ---------- dựng outline đơn vị font ----------
 FT = {'NONZERO': pathops.FillType.WINDING, 'EVENODD': pathops.FillType.EVEN_ODD}
 
@@ -212,7 +203,7 @@ def vn_chars():
     return out
 
 def gname(c):
-    if c in LIGA: return c
+    if len(c) > 1: return c            # chữ ghép, bản .case
     if c == ' ': return 'space'
     return UV2AGL.get(ord(c)) or 'uni%04X' % ord(c)
 
@@ -222,14 +213,29 @@ def build_all():
     for c in vn_chars():
         if c not in drafts: drafts[c] = compose(c)
     drafts['đ'] = d_stroke('đ')
-    for c in '.,:-': drafts[c] = punct(c)
+    import symbols
+    sym, case, calt = symbols.make(sys.modules[__name__])
+    drafts.update(sym)
+    global CASE, CALT; CASE, CALT = {}, calt
+    for ch, (d, dy) in case.items(): drafts[gname(ch) + '.case'] = d; CASE[ch] = gname(ch) + '.case'
     for n in LIGA: drafts[n] = liga(n)
     return drafts
+
+def features(drafts):
+    """liga (R13) · case (R15: bản chữ hoa) · calt (R15: tự đổi .case khi đứng cạnh chữ hoa / số)"""
+    uc = [gname(c) for c in drafts if len(c) == 1 and (c.isupper() or c.isdigit())]
+    fea = 'languagesystem DFLT dflt;\nlanguagesystem latn dflt;\n'
+    fea += '@UC = [%s];\n' % ' '.join(uc)
+    fea += '@P = [%s];\n@PC = [%s];\n' % (' '.join(gname(c) for c in CALT), ' '.join(CASE[c] for c in CALT))
+    fea += 'feature liga {\n' + ''.join(f'  sub {n.replace("_", " ")} by {n};\n' for n in LIGA) + '} liga;\n'
+    fea += 'feature case {\n' + ''.join(f'  sub {gname(c)} by {g};\n' for c, g in CASE.items()) + '} case;\n'
+    fea += 'feature calt {\n  sub [@UC @PC] @P\' by @PC;\n  sub @P\' [@UC @PC] by @PC;\n} calt;\n'
+    return fea
 
 def main():
     drafts = build_all()
     order = ['.notdef', 'space'] + [gname(c) for c in drafts]
-    cmap = {32: 'space'}; cmap.update({ord(c): gname(c) for c in drafts if len(c) == 1})
+    cmap = {32: 'space', 0xA0: 'space'}; cmap.update({ord(c): gname(c) for c in drafts if len(c) == 1}); cmap[0xAD] = gname('-')
     paths, adv = {}, {'.notdef': 500, 'space': SPACE_U}
     for c, d in drafts.items(): paths[gname(c)], adv[gname(c)] = to_path(d)
     nd = pathops.Path(); p = nd.getPen()
@@ -270,8 +276,7 @@ def main():
         fb.setupOS2(sTypoAscender=880, sTypoDescender=-240, sTypoLineGap=0, usWinAscent=max(880, round(ymax)),
                     usWinDescent=max(240, -round(ymin)), sxHeight=round(XH_PX * K), sCapHeight=round(CAP_PX * K),
                     achVendID=VENDOR, fsType=0, version=4, usWeightClass=400, fsSelection=0x40 | 0x80)
-        fb.addOpenTypeFeatures('languagesystem DFLT dflt; languagesystem latn dflt;\nfeature liga {\n'
-                               + ''.join(f'  sub {n.replace("_", " ")} by {n};\n' for n in LIGA) + '} liga;\n')
+        fb.addOpenTypeFeatures(features(drafts))
         fb.setupPost(); fb.setupHead(unitsPerEm=1000, fontRevision=VERSION[0] + VERSION[1] / 1000, created=TS, modified=TS)
         od = os.path.join(ROOT, 'fonts', flavor); os.makedirs(od, exist_ok=True)
         fn = os.path.join(od, f'{PS}-Regular.{flavor}'); fb.save(fn); print('→', os.path.relpath(fn, ROOT), len(order), 'glyph')

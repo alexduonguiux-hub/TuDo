@@ -23,6 +23,24 @@ need = set(B.vn_chars()) | set('ĐđABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqr
 miss = sorted(c for c in need if ord(c) not in cmap)
 (fails if miss else notes).append(f'Q1 bộ chữ: {len(need) - len(miss)}/{len(need)}' + (f' — thiếu {"".join(miss)}' if miss else ''))
 
+# Q6 ký hiệu (R12 R14) và tính năng OpenType (R13 R15)
+SYM = '.,:;…!¡?¿\'"‘’“”‚„-–—_()[]{}/\\|¦+−=×÷±<>¬^~`´#*°•·%‰$¢€£¥₫&§¶©®™@‹›«»'
+miss = [c for c in SYM if ord(c) not in cmap] + [hex(u) for u in (0xA0, 0xAD) if u not in cmap]
+(fails if miss else notes).append(f'Q6 ký hiệu: {len(SYM) - len(miss)}/{len(SYM)}' + (f' — thiếu {" ".join(miss)}' if miss else ''))
+gsub = {}
+for fr in f['GSUB'].table.FeatureList.FeatureRecord:
+    for li in fr.Feature.LookupListIndex:
+        for st in f['GSUB'].table.LookupList.Lookup[li].SubTable:
+            m = getattr(st, 'mapping', None) or {}
+            lig = getattr(st, 'ligatures', None) or {}
+            gsub.setdefault(fr.FeatureTag, set()).update(m.values())
+            for v in lig.values(): gsub[fr.FeatureTag].update(l.LigGlyph for l in v)
+cases = [g for g in f.getGlyphOrder() if g.endswith('.case')]
+orph = [g for g in cases if g not in gsub.get('case', set())]
+ligs = [g for g in ('f_t', 't_t', 't_f') if g not in gsub.get('liga', set())]
+bad = orph + ligs + ([] if 'calt' in gsub else ['calt'])
+(fails if bad else notes).append(f'Q7 OpenType: {len(cases)} bản .case trong case, liga ft tt tf, calt' + (f' — thiếu {bad}' if bad else ' — đủ'))
+
 # Q2
 def bb(g):
     p = BoundsPen(gs); gs[g].draw(p); return p.bounds

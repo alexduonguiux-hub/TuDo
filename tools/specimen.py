@@ -16,6 +16,7 @@ body{{margin:40px;background:#fff;color:#000;font-family:system-ui,sans-serif}}
 <h2>Chữ thường</h2><div class="t m">{lo}</div>
 <h2>Số · dấu câu</h2><div class="t m">{other}</div>
 <h2>Văn bản</h2><div class="t s">TIẾNG VIỆT CÓ ĐỦ DẤU: HUYỀN, SẮC, HỎI, NGÃ, NẶNG.<br>Trăm năm trong cõi người ta, chữ tài chữ mệnh khéo là ghét nhau.<br>Phở bò Nam Định · Hẻm 42 · Đường Nguyễn Huệ · Ưu đãi 50%<br>after · Matt · Butterfly · softly · đỗ đạt · ĐÀ ĐẠT</div>
+<h2>Dấu câu theo chữ thường / chữ hoa (calt tự đổi)</h2><div class="t s">(ghi chú): x; [a] «b» a-b · (GHI CHÚ): X; [A] «B» A-B · 10:30 · A@B</div>
 <h2>Nhịp chữ</h2><div class="t s">HHOHHOOHOO nnonnoonoo HAHBHCHDHEHFHGHH nanbncndnenfngnh</div>'''
 open(os.path.join(ROOT, 'proof', 'specimen.html'), 'w').write(html)
 js = f'''const {{chromium}}=require('playwright');(async()=>{{const b=await chromium.launch();const p=await b.newPage({{viewport:{{width:1600,height:900}},deviceScaleFactor:{sys.argv[1] if len(sys.argv)>1 else 1}}});
