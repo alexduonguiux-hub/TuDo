@@ -1,6 +1,6 @@
 # TUDO — rule book v0.1
 
-Nguồn: Figma `Đìzai Serif - WIP`, frame **2496:1892** (Frame 10); từ 13/12 theo bản sao mới **2501:8157** (ID mới — source giữ ID cũ cho nhóm không đổi, nhóm đổi giữ khoá cũ: i 2499:3078 ← 2501:8923, j 2499:3122 ← 2501:8926, v 2501:3985 ← 2501:8342, & 2501:8034 ← 2501:9003; ? mới 2516:9086–9088. Lần 2 (13/12): h 2499:3081 ← 2501:8770, m 2499:3199 ← 2501:8780, n 2499:3200 ← 2501:8797, u 2500:3287 ← 2501:8807 — vai vòm đầy hơn; ù ú ủ ũ ụ ư ừ ứ ử ữ ự dựng lại theo). Bản dựng: v0.100 Regular, 13/12/2026.
+Nguồn: Figma `Đìzai Serif - WIP`, frame **2496:1892** (Frame 10); từ 13/12 theo bản sao mới **2501:8157** (ID mới — source giữ ID cũ cho nhóm không đổi, nhóm đổi giữ khoá cũ: i 2499:3078 ← 2501:8923, j 2499:3122 ← 2501:8926, v 2501:3985 ← 2501:8342, & 2501:8034 ← 2501:9003; ? mới 2516:9086–9088. Lần 2 (13/12): h 2499:3081 ← 2501:8770, m 2499:3199 ← 2501:8780, n 2499:3200 ← 2501:8797, u 2500:3287 ← 2501:8807 — vai vòm đầy hơn; ù ú ủ ũ ụ ư ừ ứ ử ữ ự dựng lại theo). Lần 3 (13/12, frame **2516:9090**): a b d e g h m n p q u, đ, mẫu dấu chữ thường hàng 2 và râu Ơ Ư ơ ư theo bản vẽ mới (khoá / leaf cũ giữ nguyên, ghép theo vị trí). Bản dựng: v0.100 Regular, 13/12/2026.
 
 TUDO là chữ display sans **rất hẹp**, dựng hoàn toàn bằng hình học: thân đứng chữ nhật, vòng là elip
 có lòng chữ nhật bo tròn, nét chéo là hình bình hành. Tương phản thấp: nét ngang chỉ mảnh hơn nét
@@ -129,6 +129,7 @@ Luật đặt dấu:
 
 - **R9a ngang:** giữ đúng độ lệch giữa dấu và tâm chữ A trong mẫu, sau đó canh theo tâm khung thân của
   chữ gốc. Khi tính tâm, khung thân không gồm râu.
+- **R9h (13/12):** râu vẽ lại **47 × 45** (trước 58 × 48). Chữ thường dùng **mẫu râu riêng** ở hàng 2 (2501:7675 cho ơ, 2501:7687 cho ư), đặt đúng như mẫu so với mép phải o / u — không còn hạ râu chữ hoa xuống. ư rộng 495 → 472, Ư 490 → 470.
 - **R9g (13/12):** mọi dấu TRÊN chữ hoa (thanh, mũ, trăng, chồng dấu) nâng thêm **5 px (12.5 u)** so với mẫu hàng 2 → khe dấu–chữ hoa rộng hơn. Không áp cho râu Ơ Ư, dấu nặng, dấu chữ thường. Chồng cao nhất Ẳ đỉnh 880 = trần ascent (typo / hhea / win 880): nâng thêm nữa phải nâng trần.
 - **R9b dọc:** chữ hoa giữ đúng độ cao so với đường chữ hoa như trong mẫu. Chữ thường dùng mẫu
   chữ thường (R9f) nếu có. Nếu không có mẫu, dấu lấy theo mẫu chữ hoa rồi hạ **65 px** = 68 (276 − 208) − 3,
