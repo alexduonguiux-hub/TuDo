@@ -1137,6 +1137,226 @@ def g_at(P):
 SYMS = {'$': g_dollar, '¢': g_cent, '€': g_euro, '£': g_pound, '?': g_quest, '§': g_section, '&': g_amp, '@': g_at}
 
 
+# ---------- R21q: dấu câu, ngoặc, toán, ký hiệu dựng theo luật (trước ở symbols.py với số Bold cố định) ----------
+# Toạ độ như chữ hoa (y xuống): 0 đường chữ hoa, 68 x-height, 172 giữa x-height, 138 trục toán, 276 chân, 348 descender.
+# Thân V, thanh B, thanh mảnh E, chấm V × V; mọi khe / phần thò cố định; nét chéo đo vuông góc rồi co theo F.
+def _xf(p, a=1, b=0, c=0, d=1, e=0, f=0):
+    q = pathops.Path(); pen = q.getPen(); m = lambda t: (a * t[0] + c * t[1] + e, b * t[0] + d * t[1] + f)
+    for cnt in p.contours:
+        for op, pts in cnt.segments:
+            if op == 'moveTo': pen.moveTo(m(pts[0]))
+            elif op == 'lineTo': pen.lineTo(m(pts[0]))
+            elif op == 'curveTo': pen.curveTo(*map(m, pts))
+            elif op == 'qCurveTo': pen.qCurveTo(*map(m, pts))
+            elif op == 'closePath': pen.closePath()
+    return pathops.simplify(q, fix_winding=True)
+
+
+def _mirror(p):
+    x0, _, x1, _ = p.bounds; return _xf(p, a=-1, e=x0 + x1)
+
+
+def _rot(p):
+    x0, y0, x1, y1 = p.bounds; return _xf(p, a=-1, d=-1, e=x0 + x1, f=y0 + y1)
+
+
+def _rbar(cx, cy, L, t, deg):
+    r = math.radians(deg); c, s = math.cos(r), math.sin(r)
+    return path(poly(*[(cx + x * c - y * s, cy + x * s + y * c) for x, y in
+                       ((-L / 2, -t / 2), (L / 2, -t / 2), (L / 2, t / 2), (-L / 2, t / 2))]))
+
+
+def _vt(P, vt, dx, dy):
+    """bề dày theo phương đứng của nét chéo dốc dy / dx có bề dày đứng vt ở Bold"""
+    t = vt * math.cos(math.atan2(abs(dy), abs(dx)))
+    return vt * P.F(t) / t
+
+
+def _period(P): return path(rect(0, 276 - P.V, P.V, 276))
+
+
+def _comma(P):
+    V = P.V; w = slant_w(P, 42, 22, 44)
+    return U(_period(P), path(poly((V - w, 276), (V, 276), (V - 22, 320), (V - 22 - w, 320))))
+
+
+def _xdot(P): return path(rect(0, 68, P.V, 68 + P.V))
+
+
+def _excl(P): return U(_period(P), path(rect(0, 0, P.V, 276 - P.V - 32)))
+
+
+def _wedge(P, y0):
+    """nháy: nêm cao 92, đầu trên F(64), đáy B, mép phải đứng"""
+    qt, qb = P.F(64), P.B
+    return path(poly((0, y0), (qt, y0), (qt, y0 + 92), (qt - qb, y0 + 92)))
+
+
+def _pair(P, w): return U(w, _shift(w, P.F(64) + 19, 0))
+
+
+def _paren(P):
+    V, B = P.V, P.B; W = 92 - 2 * P.d; mid, ry = 158, 166; ri, rx = ry - B, W - V; kx, ky = 0.819, 0.5406
+    return path([('M', (W, -8)), ('C', (W - kx * W, -8), (0, mid - ky * ry), (0, mid)),
+                 ('C', (0, mid + ky * ry), (W - kx * W, 324), (W, 324)), ('L', (W, 324 - B)),
+                 ('C', (W - kx * rx, 324 - B), (V, mid + ky * ri), (V, mid)),
+                 ('C', (V, mid - ky * ri), (W - kx * rx, -8 + B), (W, -8 + B)), ('L', (W, -8))])
+
+
+def _brack(P):
+    V, B = P.V, P.B
+    return U(path(rect(0, -8, V, 324)), path(rect(0, -8, 44 + V, -8 + B)), path(rect(0, 324 - B, 44 + V, 324)))
+
+
+def _brace(P):
+    V, B, mid = P.V, P.B, 158
+    return U(path(rect(36, -8, 36 + V, 324)), path(rect(36, -8, 64 + V, -8 + B)), path(rect(36, 324 - B, 64 + V, 324)),
+             path(poly((40, mid - 36 - B / 2), (0, mid - B / 2), (0, mid + B / 2), (40, mid + 36 + B / 2))))
+
+
+def _slash(P):
+    w = slant_w(P, 58, 92, 308)
+    return path(poly((0, 300), (w, 300), (92 + w, -8), (92, -8)))
+
+
+def _math(P):
+    """ký hiệu toán: rộng như số (94 + V), trục 138, ngang B, đứng V"""
+    V, B, Wm = P.V, P.B, 94 + P.V; c = Wm / 2
+    hb = lambda y: path(rect(0, y - B / 2, Wm, y + B / 2))
+    g = {}
+    g['+'] = U(hb(138), path(rect(c - V / 2, 138 - Wm / 2, c + V / 2, 138 + Wm / 2)))
+    g['−'] = hb(138)
+    g['='] = U(hb(138 - 16 - B / 2), hb(138 + 16 + B / 2))
+    L = (Wm - 3) * math.sqrt(2) - B
+    g['×'] = U(_rbar(c, 138, L, B, 45), _rbar(c, 138, L, B, -45))
+    g['÷'] = U(hb(138), path(rect(c - V / 2, 138 - B / 2 - 24 - V, c + V / 2, 138 - B / 2 - 24)),
+               path(rect(c - V / 2, 138 + B / 2 + 24, c + V / 2, 138 + B / 2 + 24 + V)))
+    h = 66 * Wm / 150
+    g['±'] = U(hb(114), path(rect(c - V / 2, 114 - h, c + V / 2, 114 + h)), path(rect(0, 276 - B, Wm, 276)))
+    vt = _vt(P, 54, 150, 75)
+    up = path(poly((0, 138 - vt / 2), (0, 138 + vt / 2), (Wm, 63 + vt / 2), (Wm, 63 - vt / 2)))
+    lo = path(poly((0, 138 + vt / 2), (0, 138 - vt / 2), (Wm, 213 - vt / 2), (Wm, 213 + vt / 2)))
+    g['<'] = U(up, lo); g['>'] = _mirror(g['<'])
+    g['¬'] = U(hb(138), path(rect(Wm - V, 138 - B / 2, Wm, 218)))
+    return g
+
+
+def _caret(P):
+    w = slant_w(P, 54, 45, 120); yi = 120 - (75 - w) * 120 / 45
+    return path(poly((0, 120), (45, 0), (105, 0), (150, 120), (150 - w, 120), (75, yi), (w, 120)))
+
+
+def _hash(P):
+    f = P.F(40)
+    v = lambda x: path(rect(x - f / 2, 20, x + f / 2, 256)); h = lambda y: path(rect(0, y - f / 2, 156, y + f / 2))
+    return U(v(42), v(114), h(96), h(180))
+
+
+def _ring_s(x0, y0, x1, y1, sx, sy):
+    return X(path(ellipse(x0, y0, x1, y1, 0.819, 0.5406)), path(rect(x0 + sx, y0 + sy, x1 - sx, y1 - sy, 60)))
+
+
+def _percent(P, n=2):
+    sx, sy = P.F(28), P.F(30); w = slant_w(P, 46, 180, 276)
+    ps = [_ring_s(0, 0, 84, 128, sx, sy), _ring_s(116, 148, 200, 276, sx, sy),
+          path(poly((10, 276), (10 + w, 276), (190, 0), (190 - w, 0)))]
+    if n == 3: ps.append(_ring_s(216, 148, 300, 276, sx, sy))
+    return U(*ps)
+
+
+def _circ_big(P):
+    """vòng lớn của © ® (như @): tròn r 141 cố định, nét F(32) vào trong"""
+    ri = 141 - P.F(32)
+    return X(path(ellipse(0, -3, 282, 279, 0.5523, 0.5523)), path(ellipse(141 - ri, 138 - ri, 141 + ri, 138 + ri, 0.5523, 0.5523)))
+
+
+def _small_c(P, x0):
+    o = D(_ring_s(x0, 68, x0 + 118, 208, P.F(40), P.F(28)), path(rect(x0 + 59, 122, x0 + 130, 154)))
+    return o
+
+
+def _small_R(P, x0):
+    sv = P.F(40); top, bot, rr = 68 + P.F(24), 144 - P.F(24), x0 + 112 - P.F(34)
+    r = (bot - top) / 2
+    bowl = U(path(rect(x0, 68, x0 + 71, 144)), D(path(ellipse(x0 + 30, 68, x0 + 112, 144, 0.819, 0.5406)), path(rect(x0 - 10, 60, x0 + 71, 150))))
+    cnt = U(path(rect(x0 + sv, top, rr - r, bot)), path(ellipse(rr - 2 * r, top, rr, bot, 0.5523, 0.5523)))
+    w = slant_w(P, 42, 34, 70)
+    leg = path(poly((x0 + 61 - w / 2, 138), (x0 + 61 + w / 2, 138), (x0 + 95 + w / 2, 208), (x0 + 95 - w / 2, 208)))
+    return U(path(rect(x0, 68, x0 + sv, 208)), D(bowl, cnt), leg)
+
+
+def _tm(P):
+    sv, sh = P.F(40), P.F(32)
+    tT = U(path(rect(0, 0, 100, sh)), path(rect(50 - sv / 2, 0, 50 + sv / 2, 140)))
+    mx, MW = 118, 150
+    def fx(x):
+        if x <= 56: return mx + x * sv / 56
+        if x <= 117: return mx + sv + (x - 56) * (MW - 2 * sv) / 61
+        return mx + MW - sv + (x - 117) * sv / 56
+    M = [(0, 0), (56, 0), (86.5, 168.359), (117, 0), (173, 0), (173, 276), (117, 276), (121.5, 151.8),
+         (102.5, 256.68), (70.5, 256.68), (51.5, 151.8), (56, 276), (0, 276)]
+    tM = path(poly(*[(fx(x), y * 140 / 276) for x, y in M]))
+    return U(tT, tM)
+
+
+def _guil(P):
+    vt = _vt(P, 58, 84, 56)
+    up = path(poly((0, 172 - vt / 2), (0, 172 + vt / 2), (84, 116 + vt / 2), (84, 116 - vt / 2)))
+    lo = path(poly((0, 172 + vt / 2), (0, 172 - vt / 2), (84, 228 - vt / 2), (84, 228 + vt / 2)))
+    return U(up, lo)
+
+
+def g_pilcrow(P):
+    f = P.F(40)
+    bowl = D(path(ellipse(0, 0, 200, 140, 0.819, 0.5406)), path(rect(120 - f / 2, -10, 260, 150)))
+    return U(bowl, path(rect(120 - f / 2, 0, 120 + f / 2, 324)), path(rect(180 - f / 2, 0, 180 + f / 2, 324)),
+             path(rect(120 - f / 2, 0, 180 + f / 2, P.B)))
+
+
+def g_yen(P):
+    E = P.E; y1, y2 = 189 - 11 - E / 2, 189 + 11 + E / 2
+    return U(g_Y(P), path(rect(14, y1 - E / 2, 142, y1 + E / 2)), path(rect(14, y2 - E / 2, 142, y2 + E / 2)))
+
+
+def _punct(P):
+    g = {}
+    g['.'] = _period(P); g[','] = _comma(P)
+    g[':'] = U(_period(P), _xdot(P)); g[';'] = U(_comma(P), _xdot(P))
+    g['…'] = U(*(_shift(_period(P), k * (P.V + 32), 0) for k in range(3)))
+    g['!'] = _excl(P); g['¡'] = _rot180(_excl(P), P.V, 344)
+    g['¿'] = _rot180(g_quest(P), 94 + P.V, 344)
+    rq = _wedge(P, 0); lq = _rot(rq); lo = _wedge(P, 228)
+    g["'"] = g['’'] = rq; g['‘'] = lq; g['"'] = g['”'] = _pair(P, rq); g['“'] = _pair(P, lq)
+    g['‚'] = lo; g['„'] = _pair(P, lo)
+    hy = lambda w: path(rect(0, 172 - P.B / 2, w, 172 + P.B / 2))
+    g['-'], g['–'], g['—'] = hy(80 - 2 * P.d), hy(150), hy(300)
+    g['_'] = path(rect(0, 348 - P.B, 150, 348))
+    g['['] = _brack(P); g['('] = _paren(P); g['{'] = _brace(P)
+    for a, b in ('[]', '()', '{}'): g[b] = _mirror(g[a])
+    g['/'] = _slash(P); g['\\'] = _mirror(g['/'])
+    g['|'] = path(rect(0, -14, P.V, 348)); g['¦'] = U(path(rect(0, -14, P.V, 151)), path(rect(0, 183, P.V, 348)))
+    g.update(_math(P)); g['^'] = _caret(P); g['#'] = _hash(P)
+    g['*'] = U(*(_rbar(70, 70, 140, P.F(40), a) for a in (90, 30, 150)))
+    g['°'] = _ring_s(0, 0, 92, 96, P.F(28), P.F(28))
+    s = 32 + P.V; g['•'] = path(rect(0, 172 - s / 2, s, 172 + s / 2)); g['·'] = path(rect(0, 172 - P.V / 2, P.V, 172 + P.V / 2))
+    g['%'] = _percent(P); g['‰'] = _percent(P, 3)
+    g['©'] = U(_circ_big(P), _small_c(P, 82)); g['®'] = U(_circ_big(P), _small_R(P, 83)); g['™'] = _tm(P)
+    gl = _guil(P); g['‹'] = gl; g['›'] = _mirror(gl); g['«'] = U(gl, _shift(gl, 100, 0)); g['»'] = _mirror(g['«'])
+    g['¶'] = g_pilcrow(P); g['¥'] = g_yen(P)
+    return g
+
+
+_PC = {}
+def punct(ch, P):
+    if P.w not in _PC: _PC[P.w] = _punct(P)
+    return _PC[P.w][ch]
+
+
+PUNCT_CHARS = ".,:;…!¡¿'’‘\"”“‚„-–—_[](){}/\\|¦+−=×÷±<>¬^#*°•·%‰©®™‹›«»¶¥"
+for _c in PUNCT_CHARS:
+    SYMS[_c] = (lambda c: (lambda P: punct(c, P)))(_c)
+
+
 GLYPHS = {'H': g_H, 'O': g_O, 'o': g_o, 'n': g_n, 'a': g_a, 'e': g_e, 'k': g_k, 's': g_s, '2': g_2}
 
 

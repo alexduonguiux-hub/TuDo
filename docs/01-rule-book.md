@@ -428,3 +428,32 @@ mỗi weight được DỰNG LẠI từ phép dựng có tham số (`tools/const
   - **Thanh t, f:** dày F(36), mặt trên ở x-height; thò 20 bên trái, 32 bên phải.
   - **Chéo:** v chồng đáy 28k. w giữ mép chung 94 / 130. x như X. y = v + đuôi. z như Z.
   - **Ngoại lệ nguồn:** f g j t trong khung dựng hình khác nguồn build `figma_2496-1892.json` (bản cũ): g có thêm khấc dưới, góc bo móc khác.
+
+### R21p — ký hiệu theo khung dựng hình (2516:10349)
+- **$** = S + hai mẩu thanh dọc F(31) ở tâm lòng (74.5 − d), thò 20 ngoài overshoot.
+- **¢** = c (đặt trên chân) + hai mẩu thanh F(31) ở 73.5 − d, thò 20.
+- **€** = vòng C rộng 28..268, có chỉnh tay nắm (R21j), cắt ở 192 − d.
+  - Hai thanh dày E, khe 20 cố định quanh trục 138.
+  - Thanh thò 28 về trái, vào lòng 63.
+- **£**: móc là vòng tròn (κ compa) cắt ngang ở 76, lòng viên thuốc.
+  - Thân V chạy tới 264; thanh giữa E, tâm 138; chân B.
+- **?**: vòng như 8, bỏ góc dưới-trái (dưới 90, trái 75 − d, tức tâm lòng).
+  - Thân V từ đáy lòng, khe 20 tới chấm V × V.
+  - **¿** = ? xoay 180°, đỉnh ở x-height.
+- **§**: vòng giữa (cạnh 48, đỉnh / đáy 40, lòng tròn).
+  - Móc trên dùng eo chéo 28.8, cắm vào nóc vòng; móc dưới = móc trên xoay 180° quanh tâm vòng.
+  - Mép nét theo đường tâm ± (t − F(t)) / 2.
+- **&**: vòng trên (cạnh 48, đỉnh / đáy 40) và chéo \ ngang 52 (đo vuông góc rồi co theo F).
+  - Bụng dưới: cạnh 48, đáy 40, tay phải 48.
+  - Tay trên mọc từ đáy vòng: mép trên tay = đáy lòng vòng, để khớp không hở ở weight mảnh.
+- **@**: vòng tròn ngoài r 141 cố định ở mọi weight, nét F(32) thu vào trong.
+  - a nhỏ ở giữa (cạnh 40, đỉnh / đáy / thân 28); đường tâm nét đứng yên.
+  - Đuôi là thanh đáy 209 dày F(32); vết cắt vòng cố định.
+- Kiểm ở 700: XOR với khung 0–26 px² (trên ~30 000).
+
+### R21q — dấu câu, ngoặc, toán (trước ở symbols.py với số Bold cố định)
+- **Nét theo bảng:** thân V, thanh B, thanh mảnh E, chấm V × V. Nét chéo đo vuông góc rồi co theo F.
+- **Cố định ở mọi weight:** mọi khe (chấm–thân !, 32; chấm ÷, 24; =, 32; nháy đôi, 19), phần thò, chiều cao nêm nháy 92.
+- **Toán:** rộng như số (94 + V), trục 138.
+- **© ®:** vòng như @. Chữ nhỏ bên trong: nét đứng F(40), nét ngang F(32) / F(28).
+- **Chưa dựng** (đi cùng dấu và chữ Latin mở rộng): ~ ` ´ ₫.
