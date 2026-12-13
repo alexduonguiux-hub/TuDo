@@ -6,6 +6,7 @@ Q2 số đo khung: cap 690, x-height 520, overshoot tròn ≤ 8 u, đường ch�
 Q3 dấu không chạm chữ gốc, dấu chồng không chạm nhau (giao diện tích = 0)
 Q4 chiều contour TrueType (ngoài thuận chiều kim đồng hồ) và không còn chồng hình
 Q5 advance > 0, lề không âm quá 30 u (trừ râu ơ ư, gạch Đ đ, dấu nặng ỵ — R9d)
+Q8 kerning (R16): cặp kinh điển có kern; chữ có dấu đứng sau T Y V W P F L A " ‘ “ ( [ / không chạm (≥ 36 / 60 u)
 """
 import os, sys, unicodedata
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); sys.path.insert(0, HERE)
@@ -40,6 +41,41 @@ orph = [g for g in cases if g not in gsub.get('case', set())]
 ligs = [g for g in ('f_t', 't_t', 't_f') if g not in gsub.get('liga', set())]
 bad = orph + ligs + ([] if 'calt' in gsub else ['calt'])
 (fails if bad else notes).append(f'Q7 OpenType: {len(cases)} bản .case trong case, liga ft tt tf, calt' + (f' — thiếu {bad}' if bad else ' — đủ'))
+
+# Q8 kerning
+import kern as KR
+def kern_value(L, R):
+    for lk in f['GPOS'].table.LookupList.Lookup:
+        for st in lk.SubTable:
+            if st.Format == 1 and L in st.Coverage.glyphs:
+                for pv in st.PairSet[st.Coverage.glyphs.index(L)].PairValueRecord:
+                    if pv.SecondGlyph == R: return pv.Value1.XAdvance or 0
+            elif st.Format == 2 and L in st.Coverage.glyphs:
+                c1 = st.ClassDef1.classDefs.get(L, 0); c2 = st.ClassDef2.classDefs.get(R, 0)
+                v = st.Class1Record[c1].Class2Record[c2].Value1
+                if v and v.XAdvance: return v.XAdvance
+    return 0
+def gpath(g):
+    p = pathops.Path(); gs[g].draw(p.getPen()); return p
+classic = ['AV', 'VA', 'To', 'TA', 'LT', 'LY', 'Yo', 'PA', 'P.', 'T.', 'r.', 'y.', 'Ty', 'WA']
+nok = [p for p in classic if kern_value(cmap[ord(p[0])], cmap[ord(p[1])]) >= 0]
+info = {}
+def inf(c):
+    if c not in info:
+        g = cmap[ord(c)]; info[c] = dict(g=g, pr=KR.profile(gpath(g)), adv=f['hmtx'][g][0])
+        acc = len(unicodedata.normalize('NFD', c)) > 1 and c not in 'Đđ'
+        info[c]['mark'] = (540 if c.islower() else 700) if acc else 10 ** 6
+    return info[c]
+hit, n = [], 0
+for L in 'TYVWPFLA"‘“([/':
+    for R in B.vn_chars():
+        if len(unicodedata.normalize('NFD', R)) < 2: continue
+        k = kern_value(cmap[ord(L)], cmap[ord(R)])
+        if not k: continue
+        n += 1; lim = KR.need(inf(L), inf(R), 0)
+        if lim is not None and k < lim - 1: hit.append(f'{L}{R} {k}<{lim:.0f}')
+(fails if (nok or hit) else notes).append(f'Q8 kerning: {len(classic) - len(nok)}/{len(classic)} cặp kinh điển, {n} cặp có dấu không chạm'
+                                         + (f' — {nok} {hit[:8]}' if (nok or hit) else ''))
 
 # Q2
 def bb(g):

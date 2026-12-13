@@ -161,7 +161,7 @@ Lề tính theo **loại cạnh**, đơn vị px Figma (× 2.5 = u):
 - Hai chữ H đứng cạnh nhau cách 20 px, ít hơn lòng H (32). Nhịp này hợp với chữ display hẹp,
   khớp với khoảng cách designer đặt trong Figma (16–18 px giữa hai chữ).
 - Dấu cách: 180 u (72 px).
-- **Chưa có kerning.** Các cặp cần làm trước: T/A, T/o, V/A, W/A, Y/A, L/T, L/V, L/Y, r/., P/A, F/A.
+- Kerning xem R16.
 
 ## R11 · Đ đ
 
@@ -255,6 +255,26 @@ Mặc định, dấu câu canh theo **chữ thường** (tâm x-height 104). Khi
 - Bật bằng tính năng **`liga`** (mặc định bật trong trình duyệt và phần mềm dàn trang). Advance 535 u,
   hẹp hơn hai chữ rời (600 u) 65 u. Lề trái theo chữ đầu, lề phải theo chữ sau.
 
+## R16 · Kerning (13/12)
+
+Code: `tools/kern.py`, chạy trong `build.py`. Kết quả từng cặp: `out/kern.json`, bản tính năng: `out/kern.fea`.
+
+- **Đo:** cắt mỗi glyph thành lát ngang 10 u. Ở mỗi lát mà cả hai chữ đều có mực, khe = trắng phải chữ trước
+  + trắng trái chữ sau. Khe bị chặn ở (khe nhỏ nhất của cặp + 60 u) để lòng sâu không bị tính quá.
+  Khoảng trắng của cặp là trung bình khe các lát.
+- **Chuẩn:** HH (50 u) cho cặp có chữ hoa, số hoặc dấu câu; nn (60 u) cho chữ thường + chữ thường.
+  kern = chuẩn − đo. Vì chặn theo cặp chứ không theo từng chữ, chênh lệch lề thẳng / tròn đã có ở R10
+  không sinh kern (OO, oo, no = 0). Kern chỉ bắt chỗ hai chữ tương tác: AV, To, LT, P., r. …
+- **Chỉ kéo vào**, bỏ cặp |kern| < 20 u, tối đa 120 u, làm tròn bội số 5 về phía rộng.
+- **Không kern** chữ thường đứng trước chữ hoa / số (aT, nY): gần như không gặp trong văn bản.
+  Dấu câu + dấu câu cũng không kern.
+- **Chặn va chạm (đo 2D):** sau kern, mực hai chữ cách nhau ≥ **36 u**, và ≥ **60 u** nếu một bên là dấu thanh /
+  dấu mũ (vùng trên x-height + 20 với chữ thường, trên 700 với chữ hoa). Nhờ vậy Tố, Tờ, Yế, Wỡ kern ít hơn To.
+- **Lớp:** kern viết theo lớp chữ gốc (À Á Ả … chung lớp với A). Ơ Ư ơ ư, Đ đ là lớp riêng. Cặp nào chữ có dấu
+  chạm thì có ngoại lệ glyph–glyph viết trước lớp.
+- Số cặp hiện tại: **1637 cặp theo lớp, 741 ngoại lệ**. Ví dụ (u): AV −40 · To −115 · Tố −70 · LT −110 ·
+  PA −50 · P. −120 · r. −120 · Yo −90 · WA −45 · OA −25.
+
 ---
 
 ## QA (chạy `python3 tools/qa.py` sau mỗi lần build)
@@ -267,6 +287,7 @@ Mặc định, dấu câu canh theo **chữ thường** (tâm x-height 104). Khi
 | Q4 | Contour đúng chiều TrueType, đã gộp hết chồng hình |
 | Q6 | Đủ 68 dấu câu và ký hiệu của R12 R14, có U+00A0 U+00AD |
 | Q7 | Mọi bản `.case` có trong `case`; `liga` có f_t t_t t_f; có `calt` |
+| Q8 | Kerning: 14 cặp kinh điển có kern; chữ có dấu sau T Y V W P F L A " ‘ “ ( [ / không chạm (R16) |
 | Q5 | Advance > 0, không glyph nào có lề âm quá 30 u (trừ râu, thanh Đ đ, dấu nặng ỵ và móc j) |
 
 Ngoài các kiểm tra tự động, cần nhìn tận mắt `proof/specimen.png`: nhịp HOH / non, cụm dấu chồng
@@ -277,6 +298,6 @@ trên chữ thường, ơ ư ở cỡ nhỏ, và ỵ.
 1. Duyệt 134 chữ có dấu dựng theo R9, nhất là dấu chồng trên chữ thường.
 2. Vẽ đ trong Figma (hiện dựng theo R11) và quyết độ cao f (R8).
 3. Duyệt hoặc vẽ lại các dấu câu và ký hiệu còn dựng theo luật (R12 R14), nhất là `? ~ € £ ¥ ¶`. Phần còn thiếu ghi ở cuối R14.
-4. Kerning (R10).
+4. Duyệt kerning (R16) bằng mắt, nhất là T / Y / V / W với chữ thường có dấu.
 5. Thêm GPOS mark / ccmp để gõ dấu tổ hợp (NFD) cũng ra chữ dựng sẵn.
 6. Họ chữ (weight khác) nếu cần. Hiện chỉ có Regular.

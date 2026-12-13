@@ -1,0 +1,134 @@
+"""R16 kerning — đo khoảng trắng quang học giữa hai profile, so với cặp chuẩn.
+
+Đơn vị u (UPM 1000). Mỗi glyph được cắt thành lát ngang dày STEP u; mỗi lát ghi mép mực trái / phải.
+- Vùng đo: chữ thường + chữ thường → đường chân … x-height (0–520); các cặp khác → đường chân … chữ hoa (0–690).
+- Khe của cặp theo lát = trắng phải chữ trước + trắng trái chữ sau. Khe bị chặn ở (khe nhỏ nhất + DEPTH),
+  chỉ tính lát cả hai bên đều có mực (dấu chấm, phẩy không bị coi là "thưa" chỉ vì thấp). Vì chặn theo CẶP (không theo từng bên) nên kern chỉ bắt phần
+  tương tác (AV, To, LT, P.), còn chênh lệch lề thẳng / tròn đã nằm trong R10.
+- Khoảng trắng của cặp = trung bình khe theo lát. Cặp chuẩn: HH (vùng chữ hoa) / nn (vùng x).
+- kern = chuẩn − đo, chỉ giữ phần KÉO VÀO (âm) và |kern| ≥ MIN_K; làm tròn về phía rộng (bội số 5).
+- Bỏ cặp chữ thường đứng trước chữ hoa / số (aT, nY…): gần như không gặp trong văn bản.
+- Chặn va chạm: khoảng cách mực nhỏ nhất (đo 2D, gồm cả dấu, râu, đuôi) sau kern ≥ 36 u giữa thân chữ, ≥ 60 u nếu một bên là dấu.
+- Kern tính trên chữ gốc (bỏ dấu), rồi áp cho mọi chữ có dấu cùng gốc; chặn va chạm tính lại trên từng chữ thật.
+  Ơ Ư ơ ư là gốc riêng (râu đổi viền phải).
+"""
+import unicodedata
+import pathops
+
+STEP, DEPTH, MIN_K, GAP_MIN, GAP_MARK, MAX_K = 10, 60, 20, 36, 60, 120
+PUNCT = set('.,:;…!?\'"‘’“”‚„-–—()[]{}/\\«»‹›')
+X_ZONE, C_ZONE = (0, 520), (0, 690)
+Y0, Y1 = -320, 1000
+
+
+def profile(path):
+    """{y: (xmin, xmax)} theo lát STEP u."""
+    out = {}
+    for y in range(Y0, Y1, STEP):
+        r = pathops.Path(); pen = r.getPen()
+        pen.moveTo((-2000, y)); pen.lineTo((3000, y)); pen.lineTo((3000, y + STEP)); pen.lineTo((-2000, y + STEP)); pen.closePath()
+        try:
+            s = pathops.op(path, r, pathops.PathOp.INTERSECTION)
+        except Exception:
+            continue
+        b = s.bounds
+        if b and b[2] - b[0] > 0.5:
+            out[y] = (b[0], b[2])
+    return out
+
+
+def base_of(ch):
+    if len(ch) != 1: return ch
+    d = unicodedata.normalize('NFD', ch)
+    b = d[0]
+    if '̛' in d: b = unicodedata.normalize('NFC', b + '̛')   # giữ râu
+    if ch in 'Đđ': return ch
+    return b
+
+
+def area(a, b, zone):
+    ys = range(zone[0], zone[1], STEP)
+    g = [(a['adv'] - a['pr'][y][1]) + b['pr'][y][0] for y in ys if y in a['pr'] and y in b['pr']]
+    if len(g) < 4: return None
+    cap = min(g) + DEPTH
+    return sum(min(v, cap) for v in g) / len(g)
+
+
+def need(a, b, k):
+    """kern nhỏ nhất (âm nhất) được phép để mọi chỗ mực cách nhau đủ: GAP_MIN giữa thân chữ, GAP_MARK nếu một bên
+    là dấu (lát nằm trên x-height + 20 với chữ thường có dấu, trên đường chữ hoa với chữ hoa có dấu).
+    Khoảng cách đo 2D gần đúng: so lát y của chữ trước với lát y ± dy của chữ sau."""
+    lim = None
+    for y, (x0, x1) in a['pr'].items():
+        for dy in range(-GAP_MARK // STEP * STEP, GAP_MARK // STEP * STEP + 1, STEP):
+            q = b['pr'].get(y + dy)
+            if q is None: continue
+            gap = GAP_MARK if (y >= a['mark'] or y + dy >= b['mark']) else GAP_MIN
+            if abs(dy) >= gap: continue
+            h = (a['adv'] - x1) + q[0]                      # khe ngang khi chưa kern
+            req = (gap * gap - dy * dy) ** 0.5
+            kmin = req - h                                  # kern phải ≥ kmin
+            lim = kmin if lim is None else max(lim, kmin)
+    return lim
+
+
+def is_lc(ch):
+    return len(ch) == 1 and ch.islower()
+
+
+def compute(glyphs):
+    """glyphs: {char: (gname, path, adv)} — trả về (kern dict {(gL, gR): v}, thống kê)."""
+    info = {c: dict(g=g, pr=profile(p), adv=a) for c, (g, p, a) in glyphs.items()}
+    for c, d in info.items():
+        accented = len(c) == 1 and len(unicodedata.normalize('NFD', c)) > 1 and c not in 'Đđ'
+        d['mark'] = (540 if c.islower() else 700) if accented else 10 ** 6
+    ref = {X_ZONE: area(info['n'], info['n'], X_ZONE), C_ZONE: area(info['H'], info['H'], C_ZONE)}
+    bases = sorted({base_of(c) for c in info if base_of(c) in info and (base_of(c).isalnum() or base_of(c) in PUNCT)})
+    base_k = {}
+    for L in bases:
+        for Rr in bases:
+            zone = X_ZONE if (is_lc(L) and is_lc(Rr)) else C_ZONE
+            if not (L.isalnum() or Rr.isalnum()): continue          # dấu câu + dấu câu: bỏ
+            if L.islower() and (Rr.isupper() or Rr.isdigit()): continue   # thường → hoa / số: hiếm gặp, bỏ
+            m = area(info[L], info[Rr], zone)
+            if m is None: continue
+            k = ref[zone] - m
+            k = max(-MAX_K, k)
+            if k > -MIN_K: continue
+            base_k[(L, Rr)] = k
+    # áp cho mọi chữ cùng gốc + chặn va chạm trên từng chữ thật
+    groups = {}
+    for c in info:
+        b = base_of(c)
+        if b in bases: groups.setdefault(b, []).append(c)
+    rnd = lambda k: -(int(-k) // 5 * 5)                    # bội số 5, làm tròn về phía rộng
+    cls, exc = {}, {}
+    for (L, Rr), k in base_k.items():
+        k0 = rnd(k)
+        lim = need(info[L], info[Rr], 0)
+        if lim is not None and k0 < lim: k0 = rnd(min(0, lim))
+        if k0 > -MIN_K: continue
+        cls[(L, Rr)] = k0
+        for cl in groups[L]:
+            for cr in groups[Rr]:
+                if (cl, cr) == (L, Rr): continue
+                lim = need(info[cl], info[cr], 0)
+                if lim is not None and k0 < lim:
+                    exc[(info[cl]['g'], info[cr]['g'])] = rnd(min(0, lim))
+    gl = {b: [info[c]['g'] for c in cs] for b, cs in groups.items()}
+    st = dict(base={f'{L}{R}': v for (L, R), v in sorted(cls.items(), key=lambda x: x[1])},
+              base_pairs=len(cls), exceptions=len(exc), ref=ref)
+    return (cls, exc, gl), st
+
+
+def fea(kern):
+    """kern theo lớp chữ gốc; cặp ngoại lệ (bị chặn va chạm vì dấu / râu) viết trước, dạng glyph–glyph."""
+    cls, exc, gl = kern
+    used = sorted({L for L, _ in cls} | {R for _, R in cls})
+    name = {b: 'k%d' % i for i, b in enumerate(used)}
+    out = [f'@{name[b]} = [{" ".join(gl[b])}];' for b in used]
+    out.append('feature kern {')
+    out += [f'  pos {a} {b} {v};' for (a, b), v in sorted(exc.items())]
+    out += [f'  pos @{name[L]} @{name[R]} {v};' for (L, R), v in sorted(cls.items())]
+    out.append('} kern;')
+    return '\n'.join(out) + '\n'

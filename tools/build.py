@@ -256,6 +256,12 @@ def main():
         lsb[g] = bounds[g][0] if bounds[g] else 0
     ymax = max(b[3] for b in bounds.values() if b); ymin = min(b[1] for b in bounds.values() if b)
     meta = dict(ymax=ymax, ymin=ymin)
+    import kern                                             # R16
+    KERN, kst = kern.compute({c: (gname(c), paths[gname(c)], adv[gname(c)]) for c in drafts if len(c) == 1})
+    json.dump(dict(stats=dict(base_pairs=kst['base_pairs'], exceptions=kst['exceptions'], ref=list(kst['ref'].values())),
+                   pairs=kst['base']), open(os.path.join(ROOT, 'out', 'kern.json'), 'w'), ensure_ascii=False, indent=0)
+    open(os.path.join(ROOT, 'out', 'kern.fea'), 'w').write(kern.fea(KERN))
+    print('kern: %(base_pairs)d cặp theo lớp, %(exceptions)d cặp ngoại lệ' % kst)
     os.makedirs(os.path.join(ROOT, 'out'), exist_ok=True)
     json.dump({g: dict(adv=adv[g], bounds=bounds[g]) for g in order}, open(os.path.join(ROOT, 'out', 'glyphs.json'), 'w'), indent=0)
 
@@ -281,7 +287,7 @@ def main():
         fb.setupOS2(sTypoAscender=880, sTypoDescender=-240, sTypoLineGap=0, usWinAscent=max(880, round(ymax)),
                     usWinDescent=max(240, -round(ymin)), sxHeight=round(XH_PX * K), sCapHeight=round(CAP_PX * K),
                     achVendID=VENDOR, fsType=0, version=4, usWeightClass=400, fsSelection=0x40 | 0x80)
-        fb.addOpenTypeFeatures(features(drafts))
+        fb.addOpenTypeFeatures(features(drafts) + kern.fea(KERN))
         fb.setupPost(); fb.setupHead(unitsPerEm=1000, fontRevision=VERSION[0] + VERSION[1] / 1000, created=TS, modified=TS)
         od = os.path.join(ROOT, 'fonts', flavor); os.makedirs(od, exist_ok=True)
         fn = os.path.join(od, f'{PS}-Regular.{flavor}'); fb.save(fn); print('→', os.path.relpath(fn, ROOT), len(order), 'glyph')
