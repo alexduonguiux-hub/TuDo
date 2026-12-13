@@ -206,6 +206,8 @@ Code: `tools/symbols.py`. Mọi số đo dưới đây là px, tính từ đư�
 giữa chữ hoa như @. Chữ bên trong cao 140, canh tâm vòng, **nét đứng 40, nét ngang 32** (cùng tỉ lệ
 đứng / ngang của chữ), không thu nhỏ từ chữ gốc để nét khỏi mảnh. c có lòng con nhộng rộng 38, khe phải cao 32.
 R có thân 40, bụng nửa siêu elip, chân chéo. `™`: T và M cao 140 treo ở đường chữ hoa, cùng hệ nét 40 / 32.
+  M của ™ (sửa 13/12, trước bị dính nét) **rút đúng cấu trúc M designer vẽ**: thân 40, V trong sâu 61% chiều cao,
+  đáy V phẳng ở 93%, khấc chân ở 55%, rộng 150. T rộng 100, cách M 28.
 
 Các ký hiệu còn lại dựng theo luật, chờ designer vẽ:
 

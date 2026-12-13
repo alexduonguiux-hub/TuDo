@@ -246,10 +246,17 @@ def make(B):
     # ™: T M nhỏ cùng hệ nét (đứng 40, ngang 32), cao 140, đỉnh ở đường chữ hoa
     t0 = CAP - HI
     tT = union(rect(0, CAP - SH, 100, CAP), rect(30, t0, 70, CAP))
-    mx = 116
-    tM = union(rect(mx, t0, mx + SV, CAP), rect(mx + 84, t0, mx + 124, CAP),
-               poly((mx + 10, CAP), (mx + 46, CAP), (mx + 80, t0 + 30), (mx + 44, t0 + 30)),
-               poly((mx + 114, CAP), (mx + 78, CAP), (mx + 44, t0 + 30), (mx + 80, t0 + 30)))
+    # M nhỏ: rút đúng cấu trúc M designer vẽ (rộng 173: thân 56, V trong sâu 168/276, đáy V phẳng 32 ở 257/276,
+    # khấc chân ở 152/276) — thân giữ 40, phần giữa giãn theo tỉ lệ, cao ×140/276. Cách T 28 (khoảng chữ hoa).
+    mx, MW = 128, 150
+    def fx(x):
+        if x <= 56: return mx + x * SV / 56
+        if x <= 117: return mx + SV + (x - 56) * (MW - 2 * SV) / 61
+        return mx + MW - SV + (x - 117) * SV / 56
+    fy = lambda y: CAP - y * HI / 276
+    M = [(0, 0), (56, 0), (86.5, 168.359), (117, 0), (173, 0), (173, 276), (117, 276), (121.5, 151.8),
+         (102.5, 256.68), (70.5, 256.68), (51.5, 151.8), (56, 276), (0, 276)]
+    tM = poly(*[(fx(x), fy(y)) for x, y in M])
     g['™'] = union(tT, tM)
     # ‹ ›: chéo dày 48 (đo vuông góc), tâm ở x-height giữa (104)
     gl = union(poly((0, XC - 29), (0, XC + 29), (84, XC + 85), (84, XC + 27)),
