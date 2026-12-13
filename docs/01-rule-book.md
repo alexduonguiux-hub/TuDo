@@ -306,7 +306,8 @@ Code: `tools/kern.py`, chạy trong `build.py`. Kết quả: `out/kern.json`, `o
 - Móc dưới cùng ngôn ngữ đuôi j: góc ngoài bo r 17–18, góc trong vuông, nhát cắt phẳng, nét 18 / 17.
   Ogonek: mép phải = mép mực phải của chữ ở chân (A: giữa chân phải), đuôi quẹo trái. Cedilla: dưới tâm thân t / T
   (đo ở y 90–110), không thì tâm chữ. Phẩy dưới cùng chỗ. ď ľ ť Ľ: phẩy trên cách thân 14 px.
-- Æ: chân trái A, thanh ngang phần A đúng độ cao thanh A (105–225 u, khe chân như A), thân E ở x 110 px.
+- Æ (bản designer vẽ): chân trái dày 134 u, nghiêng 149 / 690 (dốc hơn A); thân E từ 239 u, mép phải 544 u; lòng tam giác giữa mép trong chân và thân E, đỉnh ở 486 u (= đỉnh lòng A); thanh phần A = thanh A 105–225 u.
+- œ: o nguyên + e ở 94 px; vách phải o và vách trái e chồng nhau → khấc chữ V đối xứng ở đỉnh / chân (bản cũ cắt o thẳng đứng ở 94.5 px để lại vách dựng cao 216 u, o đọc thành c). Proof: `proof/AE-oe.png`.
 - æ (theo Paytone One): ɑ giữ thân phải thẳng; e dời phải, cực trái e đặt ở giữa thân a → vòng cong e lộ từ mép phải thân, khấc ở đỉnh và chân. (Đã thử ə xoay 180° theo Montserrat Alternates / Urbanist, không dùng.) Proof: `proof/ae-research.png`, `proof/ae-lc.png`.
 - Chữ mới: ı ȷ Æ Œ æ œ Ø ø Ł ł Ħ ħ Ŧ ŧ Ŋ ŋ ĸ Þ þ ð Ð Ŀ ŀ Ĳ ĳ ſ µ ß ¤, dấu rời ¨ ¯ ˆ ˇ ˘ ˙ ˚ ˜ ˝ ¸ ˛,
   dấu tổ hợp U+0300–030C, 0323 0326 0327 0328 (rộng 0, lớp mark trong GDEF).
