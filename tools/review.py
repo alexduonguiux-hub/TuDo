@@ -22,8 +22,11 @@ groups.append(('Dấu câu · ký hiệu', [c for c in chars if c not in used an
 groups.append(('Dấu tổ hợp (trên ◌)', ['◌' + c if False else c for c in chars if unicodedata.category(c) == 'Mn']))
 WEIGHTS = [(400, 'Regular'), (500, 'Medium'), (600, 'SemiBold'), (700, 'Bold')]
 
-faces = ''.join(f'@font-face{{font-family:"TUDO {s}";src:url(../fonts/woff2/TUDO-{s}.woff2) format("woff2")}}\n' for _, s in WEIGHTS)
-faces += '@font-face{font-family:"TUDO VF";src:url(../fonts/variable/TUDO%5Bwght%5D.woff2) format("woff2");font-weight:400 700}\n'
+import base64, hashlib
+def _b64(p): return 'data:font/woff2;base64,' + base64.b64encode(open(os.path.join(ROOT, p), 'rb').read()).decode()
+# nhúng font vào trang (mở file đơn lẻ / app / tải về vẫn đúng font, không bị cache bản cũ)
+faces = ''.join(f'@font-face{{font-family:"TUDO {s}";src:url({_b64(f"fonts/woff2/TUDO-{s}.woff2")}) format("woff2")}}\n' for _, s in WEIGHTS)
+faces += f'@font-face{{font-family:"TUDO VF";src:url({_b64("fonts/variable/TUDO[wght].woff2")}) format("woff2");font-weight:400 700}}\n'
 
 
 def cells(cs):
