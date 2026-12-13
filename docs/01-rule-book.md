@@ -637,3 +637,15 @@ Góp ý: "QA QC lại hết kerning số, tham khảo kerning số các font kh�
    được kern (trước đây 0 vì kerning chỉ có cho bản thường, không bao giờ gặp cạnh số).
 3. Khe mực tối thiểu sau kern 36 → **26 u** (tiền lệ ≥ 26); BA bị chặn ở 36 → giờ kéo vào được.
 4. Font chưa có tnum: số mặc định là số tỉ lệ nên kern số không làm lệch cột (nếu cần bảng số thì thêm tnum sau).
+
+### R23d — dấu Sans xa chữ thêm 4 px (13/12)
+Góp ý: "dời dấu của sans xa chữ ra". Mọi khe dấu trên của Sans (R23) + 4 px, giữ chênh lệch giữa các dấu:
+hoa sắc / huyền 8 · mũ 8,6 · trăng 9,3 · ngã 15,5 · hỏi 16,4; thường mũ / sắc / huyền / trăng 14,6 · hỏi 14,4 ·
+ngã 18,1. Dấu dưới không đổi. usWin tính lại sau build.
+
+### R23e — Sans: hỏi xa trăng hơn, hỏi trên mũ cao bằng hỏi trên trăng (13/12)
+Góp ý: "cho dấu hỏi xa dấu ă ra một chút, nâng dấu hỏi ở dấu ô cao bằng nó luôn". Ẳ ẳ: trăng (0, **55**) (trước 51)
+→ khe hỏi–lòng trăng 7,3 → 11,3 px. Ẩ ẩ Ổ ổ Ể ể: mũ (0, **51,65**) (trước 48) → đỉnh hỏi bằng đỉnh hỏi trên trăng
+(lệch ≤ 0,4 px: khe hoa trăng 9,3 / mũ 8,6).
+"Dời cho cả sans và display" — Display: Ẳ ẳ trăng (0, **38**) (trước 34, +4 px); Ẩ ẩ Ổ ổ Ể ể mũ (0, **37,45**)
+(trước 35) → đỉnh hỏi trên mũ bằng đỉnh hỏi trên trăng (trăng cao 31,83, mũ 32,38).

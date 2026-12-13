@@ -1464,9 +1464,9 @@ def horn_place(ch, P, glyph):
 
 # tổ hợp: (dấu thanh, vị trí), (dấu mũ / trăng, vị trí) — khung 2516:10349 (R23c: Ẩ Ẫ Ẳ Ẵ đo lại theo khung)
 MARK_COMBO = {'circ+grave': (('grave', 26, 0), ('circ', 0, 35)), 'circ+acute': (('acute', 0, 0), ('circ', 0, 35)),
-              'circ+hook': (('hook', 49, 0), ('circ', 0, 35)), 'circ+tilde': (('tilde', 1, 0), ('circ', 0, 32)),
+              'circ+hook': (('hook', 49, 0), ('circ', 0, 37.45)), 'circ+tilde': (('tilde', 1, 0), ('circ', 0, 32)),
               'breve+grave': (('grave', 0, 0), ('breve', 3, 31)), 'breve+acute': (('acute', 25, 0), ('breve', 0, 31)),
-              'breve+hook': (('hook', 9, 0), ('breve', 0, 34)), 'breve+tilde': (('tilde', 0, 0), ('breve', 3, 31))}
+              'breve+hook': (('hook', 9, 0), ('breve', 0, 38)), 'breve+tilde': (('tilde', 0, 0), ('breve', 3, 31))}
 MARKS = {'grave': m_grave, 'acute': m_acute, 'circ': m_circ, 'hook': m_hook, 'tilde': m_tilde, 'breve': m_breve,
          'dotbelow': m_dotbelow, 'horn': m_horn}
 for _k, _v in MARK_COMBO.items():
@@ -1651,12 +1651,14 @@ def stroke(start, segs, w):
 
 
 S_MARK_COMBO = {'circ+acute': (('acute', 0, 0), ('circ', 0, 43)), 'circ+grave': (('grave', 26, 0), ('circ', 0, 43)),
-                'circ+hook': (('hook', 61, 0), ('circ', 0, 48)), 'circ+tilde': (('tilde', 0, 0), ('circ', 9, 40)),
+                'circ+hook': (('hook', 61, 0), ('circ', 0, 51.65)), 'circ+tilde': (('tilde', 0, 0), ('circ', 9, 40)),
                 'breve+acute': (('acute', 18.75, 0), ('breve', 0, 46)), 'breve+grave': (('grave', 19, 0), ('breve', 0, 46)),
-                'breve+hook': (('hook', 19, 0), ('breve', 0, 51)), 'breve+tilde': (('tilde', 0, 0), ('breve', 3, 43))}
+                'breve+hook': (('hook', 19, 0), ('breve', 0, 55)), 'breve+tilde': (('tilde', 0, 0), ('breve', 3, 43))}
 # khe dấu–chữ (px, đo ở khung 2541:14824): hoa sát kiểu măng-sét, thường thoáng hơn
-S_GAP = {True: {'grave': 4, 'acute': 4, 'circ': 4.6, 'breve': 5.3, 'tilde': 11.5, 'hook': 12.4, None: 4.6},
-         False: {'circ': 10.6, 'hook': 10.4, 'tilde': 14.1, None: 10.6}}
+S_GAP_ADD = 4                                       # R23d: dấu Sans xa chữ thêm 4 px (giữ chênh lệch giữa các dấu)
+S_GAP = {cap: {k: v + S_GAP_ADD for k, v in t.items()} for cap, t in
+         {True: {'grave': 4, 'acute': 4, 'circ': 4.6, 'breve': 5.3, 'tilde': 11.5, 'hook': 12.4, None: 4.6},
+          False: {'circ': 10.6, 'hook': 10.4, 'tilde': 14.1, None: 10.6}}.items()}
 _DISPLAY = None
 
 
