@@ -13,7 +13,7 @@ SB_S, SB_R, SB_D = 10, 7, 2.5
 
 # chữ trùng Latin: Cyrillic → Latin
 SAME = {'А': 'A', 'В': 'B', 'Е': 'E', 'К': 'K', 'М': 'M', 'Н': 'H', 'О': 'O', 'Р': 'P', 'С': 'C', 'Т': 'T', 'Х': 'X',
-        'Ѕ': 'S', 'І': 'I', 'Ј': 'J',
+        'Ѕ': 'S', 'І': 'I', 'Ј': 'J', 'З': '3',   # R24a: З = số 3
         'а': 'a', 'е': 'e', 'о': 'o', 'р': 'p', 'с': 'c', 'у': 'y', 'х': 'x', 'ѕ': 's', 'і': 'i', 'ј': 'j', 'ћ': 'ħ'}
 # chữ có dấu: (chữ, gốc, dấu)
 ACC = [('Ё', 'Е', 'dier'), ('ё', 'е', 'dier'), ('Й', 'И', 'breve'), ('й', 'и', 'breve'), ('Ѓ', 'Г', 'acute'),
@@ -31,6 +31,39 @@ def build(P, G, Glyph):
     out = {}
 
     def put(ch, p, sb, body=None): out[ch] = Glyph(p, body, sb)
+
+    def three(top):
+        """số 3 dựng ở vùng top..279 (top 0 = đúng g_3)"""
+        y0 = top - 3; kk = (279 - y0) / 282
+        f = lambda y: y0 + (y + 3) * kk
+        hB = C._hB(P)
+        ku = C._KFIT.get(('8u', P.w), C.K2(0.6853, 0.5412)); kl = C._KFIT.get(('8l', P.w), C.K2(0.6853, 0.540))
+        def rings(s):
+            b0, b1 = f(150) - hB / 2 + s, f(118) + hB / 2 - s
+            up = C.X(path(C.ell4(0, y0, 94 + V, b0, (ku[0], ku[1], 0.6853, 0.5412))), path(rect(V, y0 + B, 94, f(134), 60)))
+            lo = C.X(path(C.ell4(0, b1, 94 + V, 279, (0.6853, 0.5404, kl[2], kl[3]))), path(rect(V, f(134), 94, 279 - B, 60)))
+            return up, lo, b0, b1
+        def waist(up, lo):
+            u = U(up, lo); best = 1e9
+            for y in range(int(f(120)), int(f(155)) + 1):
+                xs = [x / 2 for x in range(188, 400) if u.contains((x / 2, y))]
+                best = min(best, (max(xs) - 94) if xs else 0)
+            return best
+        need = P.F(33.0); lo_, hi_ = 0.0, 40.0
+        if waist(*rings(0)[:2]) >= need: hi_ = 0.0
+        else:
+            for _ in range(12):
+                m = (lo_ + hi_) / 2
+                if waist(*rings(m)[:2]) >= need: hi_ = m
+                else: lo_ = m
+        up, lo, b0, b1 = rings(round(hi_, 2))
+        # nhát cắt đầu nét neo theo lòng (như 3: trên = tâm lòng − 0,35 r, dưới = tâm lòng + 0,34 r)
+        cu, ru = (y0 + B + f(134)) / 2, (f(134) - y0 - B) / 2
+        cl, rl = (f(134) + 279 - B) / 2, (279 - B - f(134)) / 2
+        tu, tl = cu - 0.35 * ru, cl + 0.34 * rl
+        up = D(up, R(-12, tu, 94, b0 + 1)); lo = D(lo, R(-24, b1 - 1, 94, tl))
+        bar = R(56, f(137) - B / 2, 94 + 0.85 * need, f(137) + B / 2)
+        return U(up, lo, bar, R(0, tu, V, cu), R(0, cl, V, tl))
 
     def mirror(p):
         b = p.bounds; return C._xf(p, a=-1, e=b[0] + b[2])
@@ -113,10 +146,9 @@ def build(P, G, Glyph):
             ym = yt + 0.46 * h
             put('в', U(R(0, yt, V, 276), bowl('lvu', V, yt, ym + B / 2, Wo - 12), bowl('lvl', V, ym - B / 2, 276, Wo)),
                 (SB_S, SB_R))
-        # З: hai bụng không thân, đầu nét cắt đứng ở xs; thanh giữa ngắn hơn 24
-        xs = 34; ym = yt + 0.46 * h
-        ze = U(bowl(tag + 'zu', xs, yt - 3, ym + B / 2, Wo - 10), bowl(tag + 'zl', xs, ym - B / 2, 279, Wo))
-        put(L('З'), D(ze, R(xs - 1, ym - B / 2 - 40, xs + 24, ym + B / 2 + 40)), (5, SB_R))
+        # З (R24a): hoa = số 3 (SAME); thường = công thức số 3 (g_3) hạ xuống x-height:
+        # vị trí (vòng, nhát cắt ngang 74/90 · 186/199, thanh 137) co theo chiều cao; nét V, B giữ bảng nét
+        if not cap: put('з', three(65), (6, 7))
         # Э Є: vòng C / c, miệng cao 2·(B/2 + 22), thanh giữa dày B
         ring = (C.oring('C', P, lambda Q: (0, -3, 94 + Q.V, 279, C.K2(0.8187),
                                            path(rect(Q.V, -3 + Q.B, 94, 279 - Q.B, 60)))) if cap else

@@ -5,7 +5,7 @@ Q1 đủ bộ chữ tiếng Việt (134 nguyên âm có dấu + Đđ) và A–Z 
 Q2 số đo khung: cap 690, x-height 520, overshoot tròn ≤ 8 u, đường chân đúng 0
 Q3 dấu không chạm chữ gốc, dấu chồng không chạm nhau (giao diện tích = 0)
 Q4 chiều contour TrueType (ngoài thuận chiều kim đồng hồ) và không còn chồng hình
-Q5 advance > 0, lề không âm quá 30 u (trừ râu ơ ư, gạch Đ đ, dấu nặng ỵ — R9d; đuôi j ȷ; gạch Ø ø — R17); dấu tổ hợp rộng đúng 0
+Q5 advance > 0, lề không âm quá 30 u (trừ râu ơ ư, gạch Đ đ, dấu nặng ỵ — R9d; đuôi j ȷ ј; gạch Ø ø — R17); dấu tổ hợp rộng đúng 0
 Q8 kerning (R16): cặp kinh điển có kern; chữ có dấu đứng sau T Y V W P F L A " ‘ “ ( [ / không chạm (≥ 36 / 60 u)
 """
 import os, sys, unicodedata
@@ -49,6 +49,7 @@ import kern as KR
 def kern_value(L, R):
     for lk in f['GPOS'].table.LookupList.Lookup:
         for st in lk.SubTable:
+            if lk.LookupType == 9: st = st.ExtSubTable          # GPOS lớn → extension
             if st.Format == 1 and L in st.Coverage.glyphs:
                 for pv in st.PairSet[st.Coverage.glyphs.index(L)].PairValueRecord:
                     if pv.SecondGlyph == R: return pv.Value1.XAdvance or 0
@@ -134,7 +135,7 @@ for g in f.getGlyphOrder():
         if adv != 0: neg.append(f'{g} dấu tổ hợp adv {adv} ≠ 0')
         continue
     if adv <= 0: neg.append(f'{g} adv {adv}')
-    if b and (b[0] < -30 or adv - b[2] < -30) and not any(k in g for k in ('horn', 'dcroat', 'Dcroat', 'uni1EF5', 'j', 'uni0237', 'slash')): neg.append(f'{g} lề {b[0]:g}/{adv - b[2]:g}')
+    if b and (b[0] < -30 or adv - b[2] < -30) and not any(k in g for k in ('horn', 'dcroat', 'Dcroat', 'uni1EF5', 'j', 'uni0237', 'uni0458', 'slash')): neg.append(f'{g} lề {b[0]:g}/{adv - b[2]:g}')
 (fails if neg else notes).append('Q5 metrics: ' + (', '.join(neg) if neg else 'advance > 0, không lề âm bất thường'))
 
 for n in notes: print('  ✓', n)

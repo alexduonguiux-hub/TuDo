@@ -682,3 +682,9 @@ mọi weight. Phủ U+0400–045F + Ґ ґ (98 ký tự). Không có nét tay: m�
 - **Ћ Ђ ђ**: h / ħ + thanh; Ђ ђ móc = phần dưới j.
 - Spacing: sidebearing theo họ (thẳng / tròn / chéo) như Latin; kerning tự sinh theo R16e (chưa tinh chỉnh riêng Cyrillic).
 - Còn để ngỏ: hình chữ thường kiểu Nga (б в г д к л … đang theo dáng hoa thu nhỏ — kiểu "small-cap" như Latin của bộ), Л dạng Bulgaria hay dạng chéo, locl BGR/SRB.
+
+### R24a — З dùng số 3 (13/12)
+Góp ý: "sao không dùng số 3 đang có". **З = số 3** (cùng outline). **з** = công thức g_3 dựng ở vùng x-height (65 → 279):
+vị trí vòng / thanh co theo chiều cao, nét V B và eo F(33) giữ bảng nét; nhát cắt đầu nét neo theo lòng
+(trên = tâm lòng − 0,35 r, dưới = tâm lòng + 0,34 r — đúng tỉ lệ ở số 3) để không có bậc ở lòng nhỏ.
+У: tay trái cắt theo mép phải chéo phải (bỏ gai ở khớp). ј nằm trong ngoại lệ Q5 như j.
