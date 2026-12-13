@@ -576,9 +576,16 @@ def g_P(P): return U(path(rect(0, 0, P.V, 276)), _bowlP(P))
 
 
 def g_Q(P):
-    d = P.d
+    """R21n: đuôi Q — mép trái mọc từ thành trái lòng (V, 159); mép trên cắt ngang trọn lòng tới thành phải 94
+    (phần giữa mép phải đuôi và thành phải tô kín như Bold); dốc 66 / 120 giữ nguyên"""
+    V = P.V
     w = slant_w(P, 48, 66, 120)
-    return U(g_O(P), para(156 + 3, 80 - d, 276 + 3, 146 - 2 * d, w))
+    c0 = V + w / 2
+    parts = [g_O(P), para(159, c0, 279, c0 + 66, w)]
+    if V + w < 95:
+        yx = 159 + (95 - V - w) * 120 / 66
+        parts.append(path(poly((V, 159), (95, 159), (95, yx), (V + w, 159))))
+    return U(*parts)
 
 
 R_LEG = [('M', (103, 118)), ('L', (155, 276)), ('L', (99, 276)), ('L', (55.5, 150)), ('L', (20, 150)), ('L', (20, 118)),
