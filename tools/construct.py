@@ -815,6 +815,186 @@ def g_9(P): return _rot180(g_6(P), 94 + P.V)
 DIGS = {'0': g_0, '1': g_1, '2': g_2, '3': g_3, '4': g_4, '5': g_5, '6': g_6, '7': g_7, '8': g_8, '9': g_9}
 
 
+# =====================================================================================================
+# CHỮ THƯỜNG (R21o). Toạ độ như n / o: y 0 = overshoot trên x-height, 3 = x-height, 211 = chân, 214 = overshoot
+# dưới, −65 = ascender (b d h k l), 282 = descender. W = 94 + V; mép trái thân trái đứng yên.
+# =====================================================================================================
+def _bowl_l(key, P, xl=20):
+    """bụng mở trái (b p): elip từ 20k (chìm trong thân) tới W, lòng V..94"""
+    return oring(key, P, lambda Q: (xl * Q.k(), 0, 94 + Q.V, 214, K2(0.8446, 0.5402),
+                                    path(rect(Q.V, Q.B, 94, 214 - Q.B, 60))))
+
+
+def _bowl_r(key, P):
+    """bụng mở phải (d g q): như a"""
+    return oring(key, P, lambda Q: (0, 0, 94 + Q.V - 20 * Q.k(), 214, K2(0.8446, 0.5402),
+                                    path(rect(Q.V, Q.B, 94, 214 - Q.B, 60))))
+
+
+def g_b(P):
+    V = P.V
+    return U(path(rect(0, -65, V, 183)), _bowl_l('b', P), notch(P, 0, 211, +1, -1), notch(P, 0, 3, +1, +1))
+
+
+def g_p(P):
+    V = P.V
+    return U(path(rect(0, 31, V, 282)), _bowl_l('p', P), notch(P, 0, 211, +1, -1), notch(P, 0, 3, +1, +1))
+
+
+def g_d(P):
+    V, W = P.V, 94 + P.V
+    return U(path(rect(W - V, -65, W, 183)), _bowl_r('d', P), notch(P, W, 211, -1, -1), notch(P, W, 3, -1, +1))
+
+
+def g_q(P):
+    V, W = P.V, 94 + P.V
+    return U(path(rect(W - V, 31, W, 282)), _bowl_r('q', P), notch(P, W, 211, -1, -1), notch(P, W, 3, -1, +1))
+
+
+G_HOOK = [('M', (0, 225)), ('L', (56, 225)), ('C', (56, 225), (56, 226.9), (56, 229.6)),
+          ('C', (56, 240.1), (64.5, 249), (75, 249)), ('C', (85.5, 249), (94, 238.2), (94, 227.7)),
+          ('C', (94, 185.7), (94, 96), (94, 96)), ('L', (150, 96)), ('C', (150, 96), (150, 155.8), (150, 208.1)),
+          ('C', (150, 249.5), (116.4, 285), (75, 285)), ('C', (70.3, 285), (65.6, 285), (61, 285)),
+          ('C', (27.9, 285), (0, 258.1), (0, 225))]
+
+
+def g_g(P):
+    """g: bụng như a + khấc trên; khấc dưới rộng 48 (miệng 37.5); móc: thân phải từ 96, đáy móc dày F(36) neo
+    descender 285, lòng móc tròn đầy (bán kính = nửa bề rộng lòng), đầu móc cắt ngang ở 225"""
+    V, W, d = P.V, 94 + P.V, P.d
+    hb = 36 - P.F(36); sc = (19 + d) / 19
+    yb = 249 + hb
+    o = [(0, 0), (-2 * d, 0), (-2 * d, 0), (-d, hb), (0, 0), (0, 0), (-2 * d, 0), (-2 * d, 0), (-d, 0),
+         (-0.81 * d, 0), (0, 0)]
+    hook = remap(G_HOOK, o)
+    hook[2] = ('C', (56 - 2 * d, 225), (56 - 2 * d, 226.9), (56 - 2 * d, max(225.5, yb - 19.4 * sc)))
+    hook[4] = ('C', hook[4][1], hook[4][2], (94, max(225.5, yb - 21.3 * sc)))
+    return U(_bowl_r('g', P), notch(P, W, 3, -1, +1), notch(P, W, 211, -1, -1, w=48, w0=37.5), path(hook))
+
+
+def g_c(P):
+    """c: vòng như o (kx 0.819) cắt miệng: từ 11 trong thành phải lòng, cao 75..139 (cố định)"""
+    return D(oring('c', P, lambda Q: (0, 0, 94 + Q.V, 214, K2(0.8187), path(rect(Q.V, Q.B, 94, 214 - Q.B, 60)))),
+             path(rect(83, 75, 94 + P.V + 40, 139)))
+
+
+def g_h(P):
+    V, W, k = P.V, 94 + P.V, P.k()
+    arch = D(oring('h', P, lambda Q: (24 * Q.k(), 0, 94 + Q.V, 214, (0.8446, 0.5402, 0.6857, 0.5402),
+                                      path(rect(Q.V, Q.B, 94, 198, 60)))), path(rect(-13, 107, W + 12, 214)))
+    return U(arch, path(rect(0, -65, V, 211)), path(rect(W - V, 107, W, 211)))
+
+
+def g_m(P):
+    """m: ba thân (mép trái 0, 90, 180 đứng yên), hai vòm như n (cạnh trái chìm 20k trong thân)"""
+    V = P.V
+    a1 = D(oring('m1', P, lambda Q: (20 * Q.k(), 0, 90 + Q.V, 214, (0.849, 0.5402, 0.6857, 0.5402),
+                                     path(rect(Q.V, Q.B, 90, 198, 60)))), path(rect(-13, 107, 200, 214)))
+    a2 = D(oring('m2', P, lambda Q: (90 + 20 * Q.k(), 0, 180 + Q.V, 214, (0.849, 0.5402, 0.6857, 0.5402),
+                                     path(rect(90 + Q.V, Q.B, 180, 198, 60)))), path(rect(77, 107, 290, 214)))
+    return U(a1, a2, path(rect(0, 53, V, 211)), notch(P, 0, 3, +1, +1),
+             path(rect(90, 107, 90 + V, 211)), path(rect(180, 107, 180 + V, 211)))
+
+
+def g_u(P):
+    """u = n xoay: vòm dưới (cạnh phải chìm 20k trong thân phải), thân phải 3..161 + khấc chân"""
+    V, W = P.V, 94 + P.V
+    bowl = D(oring('u', P, lambda Q: (0, 0, 94 + Q.V - 20 * Q.k(), 214, (0.686, 0.5402, 0.8446, 0.5402),
+                                      path(rect(Q.V, 16, 94, 214 - Q.B, 60)))), path(rect(-12, 0, W + 13, 107)))
+    return U(bowl, path(rect(W - V, 3, W, 161)), notch(P, W, 211, -1, -1), path(rect(0, 3, V, 107)))
+
+
+def g_r(P):
+    """r: vòm (kx 0.686) từ 24k, lòng rộng tới 131; giữ phần trên 91; đầu nét cắt đứng ở 111 (tay dài 55 tính từ
+    mép phải thân)"""
+    V, W, d = P.V, 94 + P.V, P.d
+    arch = D(oring('r', P, lambda Q: (24 * Q.k(), 0, 94 + Q.V, 214, K2(0.6857, 0.5402),
+                                      path(rect(Q.V, Q.B, 131 - 2 * Q.d, 198, 60)))), path(rect(-13, 91, W + 12, 252)))
+    return D(U(arch, path(rect(0, 53, V, 211)), notch(P, 0, 3, +1, +1)), path(rect(111 - 2 * d, -23, W + 40, 141)))
+
+
+def g_l(P): return path(rect(0, -65, P.V, 211))
+
+
+def g_i(P):
+    """i: thân + chấm (rộng V, cao F(36)), khe chấm–x-height 20 cố định"""
+    return U(path(rect(0, 3, P.V, 211)), path(rect(0, -17 - P.E, P.V, -17)))
+
+
+J_HOOK = [('M', (0, 282)), ('L', (0, 230)), ('L', (38, 250)), ('L', (38, 3)), ('L', (94, 3)),
+          ('C', (94, 3), (94, 147.1), (94, 228.2)), ('C', (94, 255.8), (70.2, 282), (42.6, 282)),
+          ('C', (20.7, 282), (0, 282), (0, 282))]
+
+
+def g_j(P):
+    """j: thân 38..38+V, chấm như i; móc: đáy neo 282, đầu nét vát (dày 52 ở mép trái, 32 ở mép trái thân →
+    F), góc bo ngoài 51.4 × 53.8 co theo V/56"""
+    V, d, q = P.V, P.d, 1 - P.k()
+    o = [(0, 0), (0, 52 - P.F(52)), (0, 32 - P.F(32)), (0, 0), (-2 * d, 0), (-2 * d, 53.8 * q),
+         (-2 * d + 51.4 * q, 0), (0, 0)]
+    return U(path(remap(J_HOOK, o)), path(rect(38, -17 - P.E, 38 + V, -17)))
+
+
+T_BODY = [('M', (114, 211)), ('L', (114, 159)), ('L', (76, 179)), ('L', (76, -45)), ('L', (20, -45)),
+          ('C', (20, -45), (20, 81.6), (20, 156.7)), ('C', (20, 184.3), (43.8, 211), (71.4, 211)),
+          ('C', (93.3, 211), (114, 211), (114, 211))]
+F_BODY = [('M', (114, -86)), ('L', (114, -34)), ('L', (76, -54)), ('L', (76, 211)), ('L', (20, 211)),
+          ('C', (20, 211), (20, 50.8), (20, -34.3)), ('C', (20, -61.9), (43.8, -86), (71.4, -86)),
+          ('C', (93.3, -86), (114, -86), (114, -86))]
+
+
+def _tf_bar(P):
+    """thanh t / f: mặt trên ở x-height (3), dày F(36); thò 20 trái thân, 32 phải thân"""
+    return path(rect(0, 3, 76 - 2 * P.d + 32, 3 + P.E))
+
+
+def g_t(P):
+    d, q = P.d, 1 - P.k()
+    o = [(-2 * d, 0), (-2 * d, 52 - P.F(52)), (-2 * d, 32 - P.F(32)), (-2 * d, 0), (0, 0), (0, 54.3 * q),
+         (-51.4 * q, 0), (-2 * d, 0)]
+    return U(path(remap(T_BODY, o)), _tf_bar(P))
+
+
+def g_f(P):
+    d, q = P.d, 1 - P.k()
+    o = [(-2 * d, 0), (-2 * d, P.F(52) - 52), (-2 * d, P.F(32) - 32), (-2 * d, 0), (0, 0), (0, -51.7 * q),
+         (-51.4 * q, 0), (-2 * d, 0)]
+    return U(path(remap(F_BODY, o)), _tf_bar(P))
+
+
+def g_v(P):
+    w = slant_w(P, 54, 43, 208); ov = 28 * P.k()          # R21h: đáy v chồng 28 quanh tâm 83
+    return U(para(3, 27, 211, 83 + ov / 2 - w / 2, w), para(3, 139, 211, 83 - ov / 2 + w / 2, w))
+
+
+def g_y(P):
+    w = slant_w(P, 54, 43, 208); ov = 28 * P.k()
+    cr = 83 - ov / 2 + w / 2
+    return U(para(3, 27, 211, 83 + ov / 2 - w / 2, w), para(3, 139, 211, cr, w), para(211, cr, 282, cr - 14, w))
+
+
+def g_w(P):
+    w = slant_w(P, 54, 40, 208); wi = slant_w(P, 32, 34, 208)
+    return U(para(3, 27, 211, 94 - w / 2, w), para(3, 112, 211, 94 - wi / 2, wi),
+             para(3, 112, 211, 130 + wi / 2, wi), para(3, 197, 211, 130 + w / 2, w))
+
+
+def g_x(P):
+    w = slant_w(P, 54, 54, 104)
+    return U(para(3, 27, 107, 81, w), para(3, 139, 107, 85, w), para(107, 81, 211, 27, w), para(107, 85, 211, 139, w))
+
+
+def g_z(P):
+    w = slant_w(P, 60, 72, 112)
+    return U(path(rect(30 - w / 2, 3, 102 + w / 2, 3 + P.B)), path(rect(30 - w / 2, 211 - P.B, 102 + w / 2, 211)),
+             para(3 + P.B, 102, 211 - P.B, 30, w))
+
+
+LOWER = {'a': g_a, 'b': g_b, 'c': g_c, 'd': g_d, 'e': g_e, 'f': g_f, 'g': g_g, 'h': g_h, 'i': g_i, 'j': g_j,
+         'k': g_k, 'l': g_l, 'm': g_m, 'n': g_n, 'o': g_o, 'p': g_p, 'q': g_q, 'r': g_r, 's': g_s, 't': g_t,
+         'u': g_u, 'v': g_v, 'w': g_w, 'x': g_x, 'y': g_y, 'z': g_z}
+
+
 GLYPHS = {'H': g_H, 'O': g_O, 'o': g_o, 'n': g_n, 'a': g_a, 'e': g_e, 'k': g_k, 's': g_s, '2': g_2}
 
 

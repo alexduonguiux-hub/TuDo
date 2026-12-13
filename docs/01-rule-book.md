@@ -418,3 +418,13 @@ mỗi weight được DỰNG LẠI từ phép dựng có tham số (`tools/const
   - Góc bo bụng số 5: ngoài 70, trong 20.
   - Ở weight mảnh, nóc khối nối có thêm đoạn phẳng giữa tay và bụng cong.
 - **R21n — Đuôi Q:** mép trái đuôi đi từ góc thành trái lòng (V, 159) xuống thành phải (x 94) ở đáy lòng (y = 279 − B − 2.9). Lòng giữ nguyên như O, không tô thêm. Độ xéo đuôi đổi theo bề rộng lòng, nên ở weight mảnh có một khe trắng nhọn giữa đuôi và thành phải (designer đã duyệt). Độ dày vuông góc = F(42.1).
+- **R21o — Chữ thường:** dựng theo khung dựng hình 2516:10349.
+  - **Thân:** mép trái mỗi thân đứng yên (m: 0 / 90 / 180).
+  - **Bụng b d p q g, vòm h m u r:** dùng R21j. Cạnh vòng chìm 20k (b p d q g m n u) hoặc 24k (h r) trong thân.
+  - **Khấc:** như n / a. Khấc dưới của g rộng 48, miệng 37.5.
+  - **Chấm i, j:** rộng V, cao F(36); khe chấm–x-height 20 cố định.
+  - **Móc f, t, j:** đầu nét vát (dày 52 ở đầu, 32 ở thân) thành F. Góc bo móc co theo V/56 (R21m).
+  - **Móc g:** đáy móc dày F(36) neo descender, lòng móc tròn đầy.
+  - **Thanh t, f:** dày F(36), mặt trên ở x-height; thò 20 bên trái, 32 bên phải.
+  - **Chéo:** v chồng đáy 28k. w giữ mép chung 94 / 130. x như X. y = v + đuôi. z như Z.
+  - **Ngoại lệ nguồn:** f g j t trong khung dựng hình khác nguồn build `figma_2496-1892.json` (bản cũ): g có thêm khấc dưới, góc bo móc khác.
