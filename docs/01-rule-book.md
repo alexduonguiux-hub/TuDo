@@ -417,4 +417,4 @@ mỗi weight được DỰNG LẠI từ phép dựng có tham số (`tools/const
   - Bụng cong nối khối tay với chân k / K: 34 × 33. Góc bo trong ở nách chân: 3.3–4.2.
   - Góc bo bụng số 5: ngoài 70, trong 20.
   - Ở weight mảnh, nóc khối nối có thêm đoạn phẳng giữa tay và bụng cong.
-- **R21n — Đuôi Q:** mép trái đuôi mọc đúng từ thành trái lòng (V, 159). Mép trên đuôi cắt ngang trọn lòng tới thành phải (x 94); phần giữa mép phải đuôi và thành phải tô kín như ở Bold. Dốc đuôi 66 / 120 giữ nguyên ở mọi weight.
+- **R21n — Đuôi Q:** mép trái đuôi là đường chéo nửa dưới lòng: từ góc thành trái (V, 159) tới thành phải (x 94) ở đáy lòng (y = 279 − B − 2.9). Phần giữa đuôi và thành phải tô kín, nên lòng dưới luôn là một tam giác như Bold. Độ dốc đuôi đổi theo bề rộng lòng; độ dày vuông góc = F(42.1).
