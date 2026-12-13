@@ -12,10 +12,11 @@ Toạ độ: px Figma, y xuống, gốc = góc trên-trái hộp Bold của ch�
 """
 import math
 import pathops
+import numpy as np
 import tree as T
 
 K = 2.5
-STEMS = {300: 70, 400: 87, 500: 105, 600: 122, 700: 140}   # thân (u) theo weight — R19
+STEMS = {400: 87, 500: 105, 600: 122, 700: 140}   # thân (u) theo weight — R19
 
 
 class P:
@@ -36,6 +37,9 @@ class P:
     @property
     def d(self): return (56 - self.V) / 2          # mỗi đường tâm dời vào bấy nhiêu so với mép trái
     def k(self): return self.V / 56                # tỉ lệ cho chi tiết khấc
+
+
+P700 = P(700)
 
 
 # ---------- hình cơ bản ----------
@@ -71,6 +75,130 @@ def ring(x0, y0, x1, y1, P, kx=0.8187, side=None):
     return X(path(ellipse(x0, y0, x1, y1, kx)), path(rect(x0 + l, y0 + P.B, x1 - r, y1 - P.B, 60)))
 
 
+# ---------- R21j: vòng — lòng giữ hình Figma, vòng ngoài chỉnh tay nắm để nét đều theo bảng nét ----------
+def ell4(x0, y0, x1, y1, k):
+    """elip 4 hệ số tay nắm: k = (kx nửa trên, ky nửa trên, kx nửa dưới, ky nửa dưới)"""
+    kxt, kyt, kxb, kyb = k
+    cx, cy, rx, ry = (x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) / 2, (y1 - y0) / 2
+    return [('M', (cx, y0)),
+            ('C', (cx + kxt * rx, y0), (x1, cy - kyt * ry), (x1, cy)),
+            ('C', (x1, cy + kyb * ry), (cx + kxb * rx, y1), (cx, y1)),
+            ('C', (cx - kxb * rx, y1), (x0, cy + kyb * ry), (x0, cy)),
+            ('C', (x0, cy - kyt * ry), (cx - kxt * rx, y0), (cx, y0))]
+
+
+def _bz(p0, p1, p2, p3, t):
+    u = 1 - t
+    return (u**3 * p0[0] + 3*u*u*t * p1[0] + 3*u*t*t * p2[0] + t**3 * p3[0],
+            u**3 * p0[1] + 3*u*u*t * p1[1] + 3*u*t*t * p2[1] + t**3 * p3[1])
+
+
+def _sample(contour, n=12):
+    out = []; p0 = contour[0][1]
+    for s in contour[1:]:
+        for i in range(n):
+            out.append(_bz(p0, s[1], s[2], s[3], i / n) if s[0] == 'C' else
+                       (p0[0] + (s[1][0] - p0[0]) * i / n, p0[1] + (s[1][1] - p0[1]) * i / n))
+        p0 = s[-1]
+    return np.array(out)
+
+
+def _flat(p, n=48):
+    pts = []
+    for c in p.contours:
+        cur = None
+        for op, ps in c.segments:
+            if op == 'moveTo': cur = ps[0]; pts.append(cur)
+            elif op == 'lineTo':
+                for i in range(1, n + 1): pts.append((cur[0] + (ps[0][0] - cur[0]) * i / n, cur[1] + (ps[0][1] - cur[1]) * i / n))
+                cur = ps[0]
+            elif op == 'curveTo':
+                for i in range(1, n + 1): pts.append(_bz(cur, ps[0], ps[1], ps[2], i / n))
+                cur = ps[2]
+    return np.array(pts)
+
+
+def _prof(contour, cnt_pts):
+    a = _sample(contour)
+    return np.sqrt(((a[:, None, :] - cnt_pts[None, :, :]) ** 2).sum(-1)).min(1)
+
+
+_KFIT = {}
+
+
+def kfit(key, P, geo):
+    """geo(P) -> (x0, y0, x1, y1, k0, lòng). Ở 700 trả k0 (đúng Figma). Weight khác: dò k sao cho độ dày tại mọi
+    điểm quanh vòng (khoảng cách tới lòng) = F(độ dày Bold tại điểm đó) — lệch lớn nhất nhỏ nhất."""
+    x0, y0, x1, y1, k0, cnt = geo(P)
+    if P.w == 700: return k0
+    ck = (key, P.w)
+    if ck in _KFIT: return _KFIT[ck]
+    bx0, by0, bx1, by1, _, bcnt = geo(P700)
+    need = np.array([P.F(t) for t in _prof(ell4(bx0, by0, bx1, by1, k0), _flat(bcnt))])
+    cp = _flat(cnt)
+    def err(k):
+        r = np.abs(_prof(ell4(x0, y0, x1, y1, k), cp) - need); h = len(r) // 2
+        return float(r[:h].max() + r[h:].max() + r.mean())      # từng nửa (trên / dưới) + trung bình
+    k = list(k0); e = err(k); step = 0.04
+    while step > 0.001:
+        imp = False
+        for i in range(4):
+            for sg in (step, -step):
+                kk = list(k); kk[i] = min(max(kk[i] + sg, 0.3), 1.2); ee = err(kk)
+                if ee < e - 1e-6: k, e, imp = kk, ee, True
+        if not imp: step /= 2
+    _KFIT[ck] = tuple(k)
+    return _KFIT[ck]
+
+
+def hscale(contour, k):
+    """nhân độ dài tay nắm: k[2j], k[2j+1] cho tay đầu / tay cuối của đoạn cong thứ j"""
+    out = [contour[0]]; p0 = contour[0][1]; j = 0
+    for s in contour[1:]:
+        if s[0] == 'C':
+            a, b = k[2 * j], k[2 * j + 1]; j += 1
+            out.append(('C', (p0[0] + (s[1][0] - p0[0]) * a, p0[1] + (s[1][1] - p0[1]) * a),
+                        (s[3][0] + (s[2][0] - s[3][0]) * b, s[3][1] + (s[2][1] - s[3][1]) * b), s[3]))
+        else: out.append(s)
+        p0 = s[-1]
+    return out
+
+
+def hfit(key, P, shape, n):
+    """như kfit cho đường ngoài tự do: shape(P, k) -> (đường ngoài, lòng); k = n hệ số tay nắm (Bold: 1)"""
+    if P.w == 700: return (1.0,) * n
+    ck = (key, P.w)
+    if ck in _KFIT: return _KFIT[ck]
+    bo, bc = shape(P700, (1.0,) * n)
+    need = np.array([P.F(t) for t in _prof(bo, _flat(bc))])
+    cp = _flat(shape(P, (1.0,) * n)[1])
+    def err(k):
+        r = np.abs(_prof(shape(P, k)[0], cp) - need); return float(r.max() + r.mean())
+    k = [1.0] * n; e = err(k); step = 0.08
+    while step > 0.002:
+        imp = False
+        for i in range(n):
+            for sg in (step, -step):
+                kk = list(k); kk[i] = min(max(kk[i] + sg, 0.2), 2.0); ee = err(kk)
+                if ee < e - 1e-6: k, e, imp = kk, ee, True
+        if not imp: step /= 2
+    _KFIT[ck] = tuple(k)
+    return _KFIT[ck]
+
+
+def fring(key, P, geo):
+    """vòng đã chỉnh: (đường ngoài, lòng)"""
+    x0, y0, x1, y1, _, cnt = geo(P)
+    return path(ell4(x0, y0, x1, y1, kfit(key, P, geo))), cnt
+
+
+def oring(key, P, geo):
+    o, c = fring(key, P, geo); return X(o, c)
+
+
+def K2(kx, ky=0.5404): return (kx, ky, kx, ky)
+
+
 def notch(P, x_out, y_zone, inward, down, w=41, w0=32, c=26.1, L=126):
     """mảnh khấc: dải thân rộng 0.73 V áp mép ngoài x_out, đầu chạm đường kẻ y_zone, dài 126 về phía 'down'
     (+1 xuống / −1 lên); đầu vát: 0.57 V ở đường kẻ → 0.73 V sau 0.47 V. inward = +1 nếu thân nằm bên phải x_out."""
@@ -90,32 +218,34 @@ def g_H(P):
 
 def g_O(P):
     W = 94 + P.V
-    return ring(0, 0, W, 282, P)
+    return oring('O', P, lambda P: (0, 0, 94 + P.V, 282, K2(0.8187), path(rect(P.V, P.B, 94, 282 - P.B, 60))))
 
 
 def g_o(P):
     W = 94 + P.V
-    return X(path(ellipse(0, 0, W, 214, kx=0.6853)), path(rect(P.V, P.B, W - P.V, 214 - P.B, 60)))
+    return oring('o', P, lambda P: (0, 0, 94 + P.V, 214, K2(0.6853), path(rect(P.V, P.B, 94, 214 - P.B, 60))))
 
 
 def g_n(P):
     V, W = P.V, 94 + P.V
     xl = 20 * P.k()                                       # elip vòm: cạnh trái chìm trong thân (20 px ở Bold)
-    arch = D(ring(xl, 0, W, 214, P, kx=0.8446, side=(V - xl, V)), path(rect(-20, 107, W + 20, 230)))
+    arch = D(oring('n', P, lambda P: (20 * P.k(), 0, 94 + P.V, 214, K2(0.8446), path(rect(P.V, P.B, 94, 214 - P.B, 60)))),
+             path(rect(-20, 107, W + 20, 230)))
     return U(arch, path(rect(0, 53, V, 211)), notch(P, 0, 3, +1, +1), path(rect(W - V, 107, W, 211)))
 
 
 def g_a(P):
     V, W = P.V, 94 + P.V
     xr = W - 20 * P.k()
-    bowl = ring(0, 0, xr, 214, P, kx=0.8446, side=(V, V - (W - xr)))
+    bowl = oring('a', P, lambda P: (0, 0, 94 + P.V - 20 * P.k(), 214, K2(0.8446), path(rect(P.V, P.B, 94, 214 - P.B, 60))))
     return U(bowl, notch(P, W, 211, -1, -1), notch(P, W, 3, -1, +1))
 
 
 def g_e(P):
     V, W = P.V, 94 + P.V
     yb = 104 + P.E / 2                                    # mép dưới thanh (tâm thanh 104 cố định)
-    body = D(ring(0, 0, W, 214, P), path(rect(W - V - 11, yb, W + 40, yb + 24)))
+    body = D(oring('e', P, lambda P: (0, 0, 94 + P.V, 214, K2(0.8187), path(rect(P.V, P.B, 94, 214 - P.B, 60)))),
+             path(rect(W - V - 11, yb, W + 40, yb + 24)))
     return U(body, path(rect(V - 1, yb - P.E, W - 1, yb)), path(rect(V - 1, yb - 13 * P.k(), W, yb)))
 
 
@@ -294,12 +424,18 @@ def g_B(P):
     o = [(-2 * d, 0)] * 6 + [(0, 0), (0, 0), (-2 * d, 0)]
     lo = [(-2 * d, -h / 2), (-2 * d, -h / 2), (-2 * d, h), (-2 * d, h), (0, h / 4), (0, h / 4), (-2 * d, -h / 2)]
     up = [(-2 * d, h / 2), (0, -h / 4), (0, -h / 4), (-2 * d, -h), (-2 * d, h / 2)]
-    return D(path(remap(B_OUT, o)), path(remap(B_LO, lo)), path(remap(B_UP, up)))
+    # R21j: chỉnh tay nắm vai trên-phải, vai dưới-phải và đáy; hai đoạn ở eo và mẩu nối chân giữ nguyên
+    full = lambda k: (k[0], k[1], 1, 1, 1, 1, k[2], k[3], 1, 1)
+    def shape(Q, k):
+        if Q.w != P.w: return hscale(B_OUT, full(k)), U(path(B_LO), path(B_UP))
+        return hscale(remap(B_OUT, o), full(k)), U(path(remap(B_LO, lo)), path(remap(B_UP, up)))
+    k = hfit('B', P, shape, 4)
+    return D(path(hscale(remap(B_OUT, o), full(k))), path(remap(B_LO, lo)), path(remap(B_UP, up)))
 
 
 def g_C(P):
     W = 94 + P.V
-    return D(X(path(ellipse(0, -3, W, 279)), path(rect(P.V, -3 + P.B, W - P.V, 279 - P.B, 60))),
+    return D(oring('C', P, lambda P: (0, -3, 94 + P.V, 279, K2(0.8187), path(rect(P.V, -3 + P.B, 94, 279 - P.B, 60)))),
              path(rect(75 - P.d, 114, W + 40, 162)))
 
 
@@ -314,7 +450,13 @@ def g_D(P, dx=0):
     o = [(-2 * d, 0)] * 3 + [(0, 0), (0, 0), (-2 * d, 0)]
     i = [(-2 * d, h), (0, h - 2 * d), (0, -h + 2 * d), (-2 * d, -h), (-2 * d, h)]
     sh = lambda c: [(s[0],) + tuple((q[0] + dx, q[1]) for q in s[1:]) for s in c]
-    return D(path(remap(sh(D_OUT), o)), path(remap(sh(D_IN), i)))
+    def shape(Q, k):                                      # R21j: tay nắm bụng D chỉnh theo độ dày
+        dq, hq = Q.d, _hB(Q)
+        oq = [(-2 * dq, 0)] * 3 + [(0, 0), (0, 0), (-2 * dq, 0)]
+        iq = [(-2 * dq, hq), (0, hq - 2 * dq), (0, -hq + 2 * dq), (-2 * dq, -hq), (-2 * dq, hq)]
+        return hscale(remap(D_OUT, oq), k), path(remap(D_IN, iq))
+    k = hfit('D', P, shape, 4)
+    return D(path(sh(hscale(remap(D_OUT, o), k))), path(remap(sh(D_IN), i)))
 
 
 def g_Dcroat(P):
@@ -339,7 +481,7 @@ def g_F(P): return _EF(P, bottom=False)
 def g_G(P):
     V, W, d = P.V, 94 + P.V, P.d
     top, bot = P.F(49), P.F(47)
-    ring_ = X(path(ellipse(0, -3, W, 279)), path(rect(V, -3 + top, W - V, 279 - bot, 60)))
+    ring_ = oring('G', P, lambda P: (0, -3, 94 + P.V, 279, K2(0.8187), path(rect(P.V, -3 + P.F(49), 94, 279 - P.F(47), 60))))
     body = D(ring_, path(rect(75 - d, 114, W + 40, 150)))
     bar = path(rect(76, 150, W - V + (132 - 94) * P.k(), 150 + P.B))   # thanh: phần thò vào lòng giữ 18
     spur = notch(P, W, 276, -1, -1, w=42, w0=22, c=26.1, L=126)
@@ -353,7 +495,7 @@ def g_J(P):
     V, d = P.V, P.d
     W = 150 + (V - 56)                                   # −2.3 … 147.7 → mép trái vòng −2.3 đứng yên
     x0 = -2.3
-    ring_ = X(path(ellipse(x0, -3, x0 + W, 279)), path(rect(x0 + V, 13, x0 + W - V, 279 - P.B, 60)))
+    ring_ = oring('J', P, lambda P: (-2.3, -3, 91.7 + P.V, 279, K2(0.8187), path(rect(-2.3 + P.V, 13, 91.7, 279 - P.B, 60))))
     body = D(ring_, path(rect(-30, -70, W + 30, 137)), path(rect(-11.5, 113, x0 + V + 6.8, 186)))
     return U(body, path(rect(x0 + W - V, 0, x0 + W, 137)))
 
@@ -412,9 +554,9 @@ def _bowlP(P):
     V, d, h = P.V, P.d, _hB(P)
     xc = V; xr = 150 - 2 * d; rx = xr - xc
     bot = 150 - h / 2
-    e = path(ellipse(xc - rx, 0, xr, bot, kx=0.6851, ky=0.552))
-    cin = path(rect(xc - (94 - xc), P.B, 94, 126 - P.B / 2, 60))
-    return D(X(e, cin), path(rect(xc - rx - 50, -50, V, 330)))
+    geo = lambda P: (P.V - 94, 0, 94 + P.V, 150 - _hB(P) / 2, K2(0.6851, 0.552),
+                     path(rect(2 * P.V - 94, P.B, 94, 126 - P.B / 2, 60)))
+    return D(oring('Pbowl', P, geo), path(rect(xc - rx - 50, -50, V, 330)))
 
 
 def g_P(P): return U(path(rect(0, 0, P.V, 276)), _bowlP(P))
@@ -468,7 +610,7 @@ def g_T(P):
 
 def g_U(P):
     V, W = P.V, 94 + P.V
-    ring_ = X(path(ellipse(0, -3, W, 279)), path(rect(V, 13, W - V, 279 - P.B, 60)))
+    ring_ = oring('U', P, lambda P: (0, -3, 94 + P.V, 279, K2(0.8187), path(rect(P.V, 13, 94, 279 - P.B, 60))))
     return U(D(ring_, path(rect(-30, -30, W + 80, 138))), path(rect(0, 0, V, 138)), path(rect(W - V, 0, W, 138)))
 
 
@@ -539,7 +681,7 @@ def g_0(P):
     h = slant_w(P, 48, 20, 39) / 2; xl = V - 1
     yl = 128 + (148 - 128) * (xl - 55) / 39                # đường tâm gạch đứng yên
     slash = path(poly((94, 148 - h), (xl, yl - h), (xl, yl + h), (94, 148 + h)))
-    return U(ring(0, -3, W, 279, P), slash)
+    return U(oring('0', P, lambda P: (0, -3, 94 + P.V, 279, K2(0.8187), path(rect(P.V, -3 + P.B, 94, 279 - P.B, 60)))), slash)
 
 
 def g_1(P):
@@ -548,16 +690,43 @@ def g_1(P):
     return U(path(rect(32, 0, 32 + V, 276)), path(rect(0, 0, 32, P.B)))
 
 
+def _g3_rings(P, s):
+    """vòng 3: nửa ngoài (trên của vòng trên, dưới của vòng dưới) dùng tay nắm đã chỉnh của 8; nửa ở khớp giữ Bold"""
+    h = _hB(P); b0, b1 = 150 - h / 2 + s, 118 + h / 2 - s
+    g8 = g_8(P) and None
+    ku = _KFIT.get(('8u', P.w), K2(0.6853, 0.5412)); kl = _KFIT.get(('8l', P.w), K2(0.6853, 0.540))
+    up = X(path(ell4(0, -3, 94 + P.V, b0, (ku[0], ku[1], 0.6853, 0.5412))), path(rect(P.V, -3 + P.B, 94, 134, 60)))
+    lo = X(path(ell4(0, b1, 94 + P.V, 279, (0.6853, 0.5404, kl[2], kl[3]))), path(rect(P.V, 134, 94, 279 - P.B, 60)))
+    return up, lo, b0, b1
+
+
+def _waist(up, lo):
+    """bề dày nhỏ nhất của nét phải ở khớp giữa (từ mép lòng x 94 ra mép ngoài), y 120..155"""
+    u = U(up, lo); best = 1e9
+    for y in range(120, 156):
+        xs = [x / 2 for x in range(188, 400) if u.contains((x / 2, y))]
+        best = min(best, (max(xs) - 94) if xs else 0)
+    return best
+
+
 def g_3(P):
-    """3: hai vòng (trên 0..150 / dưới 118..279) cắt bỏ nửa trái, đầu nét ngang ở 90 và 186 (như S),
-    thanh giữa tâm 137 dài 38 từ mép trong nét phải; đáy vòng trên / nóc vòng dưới đi theo mép thanh"""
-    V, W, d, h = P.V, 94 + P.V, P.d, _hB(P)
-    b0, b1 = 150 - h / 2, 118 + h / 2
-    up = D(X(path(ellipse(0, -3, W, b0, kx=0.6853, ky=0.5412)), path(rect(V, -3 + P.B, 94, 134, 60))),
-           path(rect(-12, 74, 94, b0 + 1)))
-    lo = D(X(path(ellipse(0, b1, W, 279, kx=0.6853, ky=0.5404)), path(rect(V, 134, 94, 279 - P.B, 60))),
-           path(rect(-24, b1 - 1, 94, 199)))
-    bar = path(rect(56, 137 - P.B / 2, 122 - d, 137 + P.B / 2))
+    """3: hai vòng (trên 0..150 / dưới 118..279) cắt bỏ nửa trái, đầu nét ngang ở 90 và 186 (như S), thanh giữa tâm 137.
+    R21k: khớp phải giữ eo = F(eo Bold 33): đáy vòng trên / nóc vòng dưới chồng thêm s cho tới khi đủ;
+    đầu phải thanh = 94 + 0.85 eo (Bold 122)"""
+    V = P.V
+    need = P.F(33.0)
+    s = 0.0
+    if P.w != 700:
+        lo_, hi_ = 0.0, 40.0
+        for _ in range(12):
+            m = (lo_ + hi_) / 2
+            if _waist(*_g3_rings(P, m)[:2]) >= need: hi_ = m
+            else: lo_ = m
+        s = round(hi_, 2)
+    up, lo, b0, b1 = _g3_rings(P, s)
+    up = D(up, path(rect(-12, 74, 94, b0 + 1)))
+    lo = D(lo, path(rect(-24, b1 - 1, 94, 199)))
+    bar = path(rect(56, 137 - P.B / 2, 94 + 0.85 * need, 137 + P.B / 2))
     return U(up, lo, bar, path(rect(0, 74, V, 90)), path(rect(0, 186, V, 199)))
 
 
@@ -566,8 +735,10 @@ def g_4(P):
     thò 15 qua mép phải thân"""
     V = P.V
     w = slant_w(P, 45.1, 88.9, 180)
-    diag = path(poly((0, 180), (88.9, 0), (88.9 + w, 0), (w, 180)))
-    return U(path(rect(89, 0, 89 + V, 276)), diag, path(rect(0, 204 - P.B / 2, 89 + V + 15, 204 + P.B / 2)))
+    yb = 204 - P.B / 2                                     # chéo chạm mép trên thanh (Bold: 180)
+    xb = 88.9 * (1 - yb / 180)                             # mép trái chéo kéo dài; đầu trái thanh bằng góc chéo
+    diag = path(poly((xb, yb), (88.9, 0), (88.9 + w, 0), (xb + w, yb)))
+    return U(path(rect(89, 0, 89 + V, 276)), diag, path(rect(xb, yb, 89 + V + 15, 204 + P.B / 2)))
 
 
 FIVE_BOLD = [('M', (56, 0)), ('L', (56, 90)), ('L', (80, 90)), ('C', (118.7, 90), (150, 121.3), (150, 160)),
@@ -589,10 +760,12 @@ def g_6(P):
     """6: vòng lớn (tay nắm trên 0.952, dưới 0.685) cắt dưới 135, đầu nét phải cắt ngang ở 71;
     bụng dưới: elip 90..279 (nóc tâm 114 dày B) loại trừ lòng; nối trái 135..184"""
     V, W, h = P.V, 94 + P.V, _hB(P)
-    big = D(X(path(ellipse2(0, -3, W, 279, 0.952, 0.6853)), path(rect(V, -3 + P.B, 94, 263, 60))),
+    big = D(oring('6', P, lambda P: (0, -3, 94 + P.V, 279, (0.952, 0.5404, 0.6853, 0.5404),
+                                     path(rect(P.V, -3 + P.B, 94, 263, 60)))),
             path(rect(-8, 135, W + 35, 296)), path(rect(84, 71, W + 1, 138)))
     bt = 90 + h / 2
-    bowl = X(path(ellipse(0, bt, W, 279, kx=0.6853, ky=0.5407)), path(rect(V, 138 - h / 2, 94, 279 - P.B, 60)))
+    bowl = oring('6b', P, lambda P: (0, 90 + _hB(P) / 2, 94 + P.V, 279, K2(0.6853, 0.5407),
+                                     path(rect(P.V, 138 - _hB(P) / 2, 94, 279 - P.B, 60))))
     return U(path(rect(0, 135, V, 184)), bowl, big)
 
 
@@ -607,8 +780,10 @@ def g_8(P):
     """8: hai vòng; nét giữa = đáy vòng trên ∩ nóc vòng dưới, tâm 126, dày B"""
     V, W, h = P.V, 94 + P.V, _hB(P)
     m0, m1 = 102 + h / 2, 150 - h / 2
-    up = X(path(ellipse(0, -3, W, m1, kx=0.6853, ky=0.5412)), path(rect(V, -3 + P.B, 94, m0, 60)))
-    lo = X(path(ellipse(0, m0, W, 279, kx=0.6853, ky=0.540)), path(rect(V, m1, 94, 279 - P.B, 60)))
+    up = oring('8u', P, lambda P: (0, -3, 94 + P.V, 150 - _hB(P) / 2, K2(0.6853, 0.5412),
+                                   path(rect(P.V, -3 + P.B, 94, 102 + _hB(P) / 2, 60))))
+    lo = oring('8l', P, lambda P: (0, 102 + _hB(P) / 2, 94 + P.V, 279, K2(0.6853, 0.540),
+                                   path(rect(P.V, 150 - _hB(P) / 2, 94, 279 - P.B, 60))))
     return U(up, lo)
 
 

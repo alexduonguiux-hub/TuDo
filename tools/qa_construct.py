@@ -47,7 +47,7 @@ if __name__ == '__main__':
     bad = 0
     for ch in chars:
         ref = stats(ch, 700); row = []
-        for w in (300, 400, 500, 600):
+        for w in (400, 500, 600):
             s = stats(ch, w); flags = []
             if s[0] != ref[0]: flags.append(f'mảng {ref[0]}→{s[0]}')
             if s[1] != ref[1]: flags.append(f'lòng {ref[1]}→{s[1]}')

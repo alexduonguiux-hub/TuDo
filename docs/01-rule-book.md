@@ -402,3 +402,14 @@ mỗi weight được DỰNG LẠI từ phép dựng có tham số (`tools/const
   Chỗ nối trơn của Bold giữ trơn.
 - Kiểm: ở 700 phép dựng trùng bản Figma (lệch ≤ 12 px² do làm tròn). Bộ chữ kiểm tra n o H O a e s 2 k ×
   5 weight: `proof/control_set.png`.
+
+### R21i–l (2026-12-13)
+
+- **R21i — Bộ dấu weight:** bỏ Light 300 theo yêu cầu designer. Họ chữ còn 400 / 500 / 600 / 700, thân V = 87 / 105 / 122 / 140 u.
+- **R21j — Vòng nét đều, lòng giữ hình Figma.** Lòng chữ luôn là viên thuốc như Figma (cạnh thẳng, hai đầu tròn đầy).
+  - Vòng ngoài là elip 4 hệ số tay nắm (kx / ky nửa trên, nửa dưới). Ở mỗi weight, máy dò hệ số sao cho độ dày tại mọi điểm quanh vòng (khoảng cách tới lòng) bằng F(độ dày Bold tại điểm đó), với lệch lớn nhất nhỏ nhất (`kfit`).
+  - Vòng dựng bằng đường tự do (D, B) chỉnh độ dài tay nắm theo cùng tiêu chí (`hfit`). B chỉ chỉnh vai trên-phải, vai dưới-phải và đáy; eo và mẩu nối chân giữ nguyên.
+  - Ở 700 giữ đúng Figma.
+  - Lý do: cách cũ giữ elip Bold làm vai vòng thắt lại khi chữ mảnh (O ở 300: vai 19 so với nóc 25 và thân 28).
+- **R21k — Khớp giữa của 3:** eo nét phải (từ mép lòng x 94 ra ngoài) = F(33). Đáy vòng trên và nóc vòng dưới chồng thêm cho tới khi đủ eo. Đầu phải thanh = 94 + 0.85 eo.
+- **R21l — Chéo 4:** chéo chạm mép trên thanh ở mọi weight. Đầu trái thanh bằng góc dưới-trái của chéo (như Z).
