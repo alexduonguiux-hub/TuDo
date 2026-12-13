@@ -21,7 +21,8 @@ import pathops
 
 STEP, DEPTH, MIN_K, GAP_MIN, GAP_MARK, MAX_K = 10, 60, 10, 36, 60, 120
 BETA, BETA_Q = 0.6, 0.5
-HORN_GAP = 20            # ươ: râu ư chỉ cần không chạm ơ     # phần trắng thừa được xoá: chữ / dấu chấm phẩy · nháy (đo từ 12 font display hẹp)
+HORN_GAP = 20
+TT_OPEN = 15             # TT: kern dương, hai thanh cách 30 u            # ươ: râu ư chỉ cần không chạm ơ     # phần trắng thừa được xoá: chữ / dấu chấm phẩy · nháy (đo từ 12 font display hẹp)
 PUNCT = set('.,:;…!?\'"‘’“”‚„-–—()[]{}/\\«»‹›')
 X_ZONE, C_ZONE = (0, 520), (0, 690)
 Y0, Y1 = -320, 1000
@@ -147,6 +148,8 @@ def compute(glyphs):
                 a, b = dict(info[cl], mark=10 ** 6), dict(info[cr], mark=10 ** 6)
                 lim = need_gap(a, b, HORN_GAP)
                 if lim is not None and k0 < lim: exc[(a['g'], b['g'])] = rnd(min(0, lim))
+    # R16c TT (designer 13/12): hai thanh T chỉ cách 15 u (lề T 3 px) → nới thêm TT_OPEN để hai thanh không dính
+    if 'T' in groups: cls[('T', 'T')] = TT_OPEN
     gl = {b: [info[c]['g'] for c in cs] for b, cs in groups.items()}
     st = dict(base={f'{L}{R}': v for (L, R), v in sorted(cls.items(), key=lambda x: x[1])},
               base_pairs=len(cls), exceptions=len(exc), ref=ref)

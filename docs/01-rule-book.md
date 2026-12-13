@@ -257,7 +257,8 @@ Mặc định, dấu câu canh theo **chữ thường** (tâm x-height 104). Khi
 - Ba glyph `f_t`, `t_t`, `t_f` lấy nguyên từ hàng 2 (đường chân y 808). Hai chữ đứng sát nhau, thân
   chữ trước chạm thân chữ sau, thanh ngang nối liền.
 - **`T_T`** lấy từ chữ mẫu LATTE ở hàng 2: hai T cách nhau 96 nên hai thanh nối thành một thanh 232,
-  hai thân cách nhau 40. Lề trái và phải theo T.
+  hai thân cách nhau 40. Lề trái và phải theo T. **TT nằm trong `dlig`** (chữ ghép tuỳ chọn), không tự bật:
+  người dùng bật Discretionary Ligatures trong InDesign / Illustrator / Figma, hoặc CSS `font-variant-ligatures: discretionary-ligatures`.
 - Bật bằng tính năng **`liga`** (mặc định bật trong trình duyệt và phần mềm dàn trang). Advance 535 u,
   hẹp hơn hai chữ rời (600 u) 65 u. Lề trái theo chữ đầu, lề phải theo chữ sau.
 
@@ -278,6 +279,8 @@ Code: `tools/kern.py`, chạy trong `build.py`. Kết quả: `out/kern.json`, `o
   Vì vậy Tố −45 trong khi To −70.
 - **R16b ươ / ƯƠ (designer 13/12):** râu không đẩy chữ sau ra xa. kern ư→ơ = advance u − advance ư (−70 u), nên
   khoảng thân ư → ơ bằng u → o. Chỉ nới lại nếu mực chạm nhau (< 20 u); hiện không cặp nào phải nới.
+- **R16c TT (designer 13/12):** khi không bật `dlig`, hai thanh T chỉ cách 15 u nên trông dính. Cặp TT kern **+15 u**
+  (hai thanh cách 30 u).
 - **Lớp:** theo chữ gốc (À Á … chung lớp A); Ơ Ư ơ ư, Đ đ là lớp riêng; ngoại lệ glyph–glyph cho chữ có dấu.
 - Hiện có **2059 cặp theo lớp, 339 ngoại lệ**. Ví dụ (u), so với dải của font tham chiếu (chuẩn hoá về cap 690):
 
@@ -305,7 +308,7 @@ Code: `tools/kern.py`, chạy trong `build.py`. Kết quả: `out/kern.json`, `o
 | Q3 | Dấu không chạm chữ gốc, các dấu chồng không chạm nhau (giao diện tích = 0) |
 | Q4 | Contour đúng chiều TrueType, đã gộp hết chồng hình |
 | Q6 | Đủ 68 dấu câu và ký hiệu của R12 R14, có U+00A0 U+00AD |
-| Q7 | Mọi bản `.case` có trong `case`; `liga` có f_t t_t t_f T_T; có `calt` |
+| Q7 | Mọi bản `.case` có trong `case`; `liga` có f_t t_t t_f; `dlig` có T_T (và `liga` không có); có `calt` |
 | Q8 | Kerning: 14 cặp kinh điển có kern; chữ có dấu sau T Y V W P F L A " ‘ “ ( [ / không chạm (R16) |
 | Q5 | Advance > 0, không glyph nào có lề âm quá 30 u (trừ râu, thanh Đ đ, dấu nặng ỵ và móc j) |
 

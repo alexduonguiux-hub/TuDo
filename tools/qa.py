@@ -38,9 +38,10 @@ for fr in f['GSUB'].table.FeatureList.FeatureRecord:
             for v in lig.values(): gsub[fr.FeatureTag].update(l.LigGlyph for l in v)
 cases = [g for g in f.getGlyphOrder() if g.endswith('.case')]
 orph = [g for g in cases if g not in gsub.get('case', set())]
-ligs = [g for g in ('f_t', 't_t', 't_f', 'T_T') if g not in gsub.get('liga', set())]
+ligs = [g for g in ('f_t', 't_t', 't_f') if g not in gsub.get('liga', set())] + [g for g in ('T_T',) if g not in gsub.get('dlig', set())]
+ligs += [g for g in ('T_T',) if g in gsub.get('liga', set())]
 bad = orph + ligs + ([] if 'calt' in gsub else ['calt'])
-(fails if bad else notes).append(f'Q7 OpenType: {len(cases)} bản .case trong case, liga ft tt tf TT, calt' + (f' — thiếu {bad}' if bad else ' — đủ'))
+(fails if bad else notes).append(f'Q7 OpenType: {len(cases)} bản .case trong case, liga ft tt tf, dlig TT, calt' + (f' — thiếu {bad}' if bad else ' — đủ'))
 
 # Q8 kerning
 import kern as KR

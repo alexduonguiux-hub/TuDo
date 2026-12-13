@@ -52,6 +52,7 @@ CAPS, DIGITS, LOWER = _row1()
 # R13 chữ ghép (designer vẽ ở hàng 2, đường chân y 808): f+t, t+t, t+f liền nét
 LIGA = {'f_t': ['2501:7724', '2501:7727'], 't_t': ['2501:7730', '2501:7733'], 't_f': ['2501:7739', '2501:7736'],
         'T_T': ['2501:8142', '2501:8147']}   # TT designer vẽ trong chữ mẫu LATTE (hàng 2): hai T cách 96, thanh nối liền
+DLIG = {'T_T'}   # R13: TT là chữ ghép tuỳ chọn — chỉ hiện khi bật dlig (Discretionary Ligatures)
 
 # ---------- R9: mẫu dấu (id hình, tâm chữ A gốc mà designer đặt dấu lên) ----------
 MARK = {  # key: (ids, ref_x_center) — đặt so với đường chữ hoa hàng 2 (y 532)
@@ -234,7 +235,8 @@ def features(drafts):
     fea = 'languagesystem DFLT dflt;\nlanguagesystem latn dflt;\n'
     fea += '@UC = [%s];\n' % ' '.join(uc)
     fea += '@P = [%s];\n@PC = [%s];\n' % (' '.join(gname(c) for c in CALT), ' '.join(CASE[c] for c in CALT))
-    fea += 'feature liga {\n' + ''.join(f'  sub {n.replace("_", " ")} by {n};\n' for n in LIGA) + '} liga;\n'
+    fea += 'feature liga {\n' + ''.join(f'  sub {n.replace("_", " ")} by {n};\n' for n in LIGA if n not in DLIG) + '} liga;\n'
+    fea += 'feature dlig {\n' + ''.join(f'  sub {n.replace("_", " ")} by {n};\n' for n in DLIG) + '} dlig;\n'
     fea += 'feature case {\n' + ''.join(f'  sub {gname(c)} by {g};\n' for c, g in CASE.items()) + '} case;\n'
     fea += 'feature calt {\n  sub [@UC @PC] @P\' by @PC;\n  sub @P\' [@UC @PC] by @PC;\n} calt;\n'
     return fea
