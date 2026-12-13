@@ -151,8 +151,10 @@ def make(B):
     g['¿'] = move(rot180(q), 0, XH - q.bounds[3])
 
     # nháy (R12b, designer vẽ 13/12, Figma 2501:8116 / 8118): NÊM — mép phải đứng, mép trái vát vào;
-    # đầu trên 68, đáy 48, cao 120, cặp đôi cách nhau 19. Đỉnh ở đường chữ hoa.
-    QT, QB, QH, QG = 68, 48, 120, 19
+    # đầu trên 68, cặp đôi cách nhau 19, đỉnh ở đường chữ hoa. Designer vẽ cao 120 — dài quá (13/12) → rút còn 92
+    # (= 1/3 chữ hoa), giữ nguyên độ vát mép trái (20 / 120) nên đáy còn 68 − 20·92/120 ≈ 53.
+    QT, QH, QG = 68, 92, 19
+    QB = QT - 20 * QH / 120
     wedge = lambda y1: poly((0, y1), (QT, y1), (QT, y1 - QH), (QT - QB, y1 - QH))
     pair = lambda w: union(w, move(w, QT + QG))
     rq = wedge(CAP)                                                    # ’ ' : nêm nhọn xuống-trái
