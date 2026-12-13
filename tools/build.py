@@ -31,12 +31,18 @@ SRC = os.path.join(ROOT, 'source', 'figma_2496-1892.json')
 BY_TOP, BY_ID = G.load(SRC)
 
 # ---------- R2: glyph gốc = nhóm cấp 1 trong frame ----------
+# R14 ký hiệu designer đã vẽ (cuối hàng 1, 13/12) — build lấy nguyên hình, thay bản dựng theo luật
+FIGMA_SYM = {'$': ['2501:7977'], '¢': ['2501:7978', '2501:7985', '2501:7987'], '&': ['2501:8034', '2501:8052'],
+             '§': ['2501:8071', '2501:8044', '2501:8072'], '@': ['2501:8097']}
+SYM_TOPS = {i for v in FIGMA_SYM.values() for i in v}
+
 def _row1():
     """hàng 1 (đường chân y 423): nhận chữ theo VỊ TRÍ từ trái sang phải — 26 hoa · 10 số · 26 thường.
     Không gắn ID: designer vẽ lại một chữ (ID mới) thì build vẫn đúng."""
     tops = [(G.bbox(v), k) for k, v in BY_TOP.items()]
     row = sorted((b[0], k) for b, k in tops if b[1] < 440 and b[3] - b[1] > 150)
     ks = [k for _, k in row]
+    ks = [k for k in ks if k not in SYM_TOPS]
     if len(ks) != 63: raise SystemExit(f'hàng 1 có {len(ks)} nhóm, cần 63 (26 hoa + Đ + 10 số + 26 thường)')
     up, dg, lo = 'ABCDEFGHIJKLMNOPQRSTUVWXYZĐ', '0123456789', 'abcdefghijklmnopqrstuvwxyz'
     return dict(zip(up, ks[:27])), dict(zip(dg, ks[27:37])), dict(zip(lo, ks[37:]))
@@ -62,8 +68,8 @@ MARK_LC = {  # key: (ids, tâm chữ gốc)
     'circ+grave': (['2501:7640'], 7197), 'circ+acute': (['2501:7659'], 7383),
 }
 LC_MARK_LIFT = 3                 # R9b: dấu chữ thường chưa có mẫu = mẫu chữ hoa nâng thêm 3 px (đo từ mẫu designer)
-YDOT = (['2501:7721'], 8246, 110)  # R9d: ỵ — mép trái dấu cách mép trái y 110 px (mẫu designer)
-DOTBELOW = (['2496:2149'], 3641, ROW2_BASE)          # Ệ: tâm E, đỉnh dấu = đường chân + 16 px
+YDOT = (['2501:7949'], ['2501:7940'])  # R9d: ỵ — dấu đặt như mẫu designer (dấu, chữ y mẫu ở hàng 2)
+DOTBELOW = (['2501:7965'], 3641, ROW2_BASE)          # Ệ: tâm E, đỉnh dấu = đường chân + 16 px
 HORN = {'O': (['2496:2070'], 3384), 'U': (['2496:2064'], 4037)}   # mép phải thân chữ gốc (Ơ, Ư)
 COMB = {'̀': 'grave', '́': 'acute', '̉': 'hook', '̃': 'tilde', '̣': 'dotbelow',
         '̂': 'circ', '̆': 'breve', '̛': 'horn'}
@@ -123,8 +129,9 @@ def place_dotbelow(d, base_ch):
     ids, ref, base = DOTBELOW
     sh = shapes_of(ids); x0 = G.bbox(sh)[0]
     if base_ch == 'y':               # ỵ: theo mẫu designer — dấu bên phải đuôi, cùng độ cao dấu nặng
-        yids, yref, off = YDOT; ysh = shapes_of(yids)
-        d.add([s.moved(d.body[0] + off - G.bbox(ysh)[0], d.base_y - base) for s in ysh])
+        dot, sample = shapes_of(YDOT[0]), shapes_of(YDOT[1])
+        off = G.bbox(dot)[0] - G.bbox(sample)[0]                 # mép trái dấu − mép trái y mẫu
+        d.add([s.moved(d.body[0] + off - G.bbox(dot)[0], d.base_y - base) for s in dot])
     else:
         d.add([s.moved(d.xc - ref, d.base_y - base) for s in sh])
 

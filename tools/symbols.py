@@ -33,6 +33,12 @@ def se(x0, y0, x1, y1):
     p.cubicTo(cx - a, y0, x0, cy - b, x0, cy); p.cubicTo(x0, cy + b, cx - a, y1, cx, y1)
     p.close(); return p
 
+def circle(cx, cy, r):
+    k = 0.5523 * r; p = Path(); p.moveTo(cx, cy + r)
+    p.cubicTo(cx + k, cy + r, cx + r, cy + k, cx + r, cy); p.cubicTo(cx + r, cy - k, cx + k, cy - r, cx, cy - r)
+    p.cubicTo(cx - k, cy - r, cx - r, cy - k, cx - r, cy); p.cubicTo(cx - r, cy + k, cx - k, cy + r, cx, cy + r)
+    p.close(); return p
+
 def capsule(x0, y0, x1, y1):
     """lòng chữ nhật bo tròn hai đầu (R3), bán kính = nửa bề ngang"""
     r = (x1 - x0) / 2; k = 0.5523 * r; cx = x0 + r
@@ -221,18 +227,39 @@ def make(B):
     g['§'] = union(move(s, 0, CAP - 211), move(s, 0, -62))
     g['¶'] = union(inter(se(0, 136, 200, CAP), rect(0, 0, 100, CAP)), rect(100, -48, 140, CAP), rect(160, -48, 200, CAP),
                    rect(100, CAP - BAR, 200, CAP))
-    big = ring(0, -3, 240, CAP + 3, 28, 28, inner='se')
-    g['©'] = union(big, scale(c, 0.56, 120, CC))
-    g['®'] = union(big, scale(R, 0.5, 120, CC))
-    g['™'] = union(scale(T, 0.45, 34, CAP - 62), scale(M, 0.45, 80 + 39, CAP - 62))
-    # @: vòng lớn nét 32 + o nhỏ nét 30 + thân, nằm từ −40 đến 236 (tâm 98)
-    g['@'] = union(ring(0, -40, 240, 236, 32, 32, inner='se'), ring(62, 30, 150, 166, 30, 30),
-                   rect(146, 30, 178, 166), rect(146, 30, 212, 62))
+    # R14b ký hiệu có vòng — luật rút từ @ designer vẽ: vòng TRÒN đường kính 282 (−3 … 279), nét 32;
+    # chữ bên trong cao 140 (canh giữa vòng), nét đứng 40, nét ngang 32, lòng rộng 38 bo r19 như R3.
+    # Không co chữ to (co làm nét mảnh 25–31, lệch hệ nét).
+    RV, SV, SH, HI = 141, 40, 32, 140
+    big = diff(circle(RV, CC, RV), circle(RV, CC, RV - 32))
+    y0 = CC - HI / 2
+    def small_c(x0):                                    # c nhỏ: vòng 118 × 140, lòng 38 × 84, khe phải 32 cắt ngang
+        o = diff(se(x0, y0, x0 + 118, y0 + HI), capsule(x0 + SV, y0 + SH - 4, x0 + SV + 38, y0 + HI - SH + 4))
+        return diff(o, rect(x0 + SV + 19, CC - 16, x0 + 130, CC + 16))
+    def small_R(x0):                                    # R nhỏ: thân 40, bụng 76 cao, lòng 38 × 28 (đầu tròn r14), chân chéo
+        bowl = union(rect(x0, y0 + 64, x0 + 71, y0 + HI), inter(se(x0 + 30, y0 + 64, x0 + 112, y0 + HI), rect(x0 + 71, 0, 999, 999)))
+        cnt = union(rect(x0 + SV, y0 + 88, x0 + 64, y0 + 116), circle(x0 + 64, y0 + 102, 14))
+        return union(rect(x0, y0, x0 + SV, y0 + HI), diff(bowl, cnt),
+                     poly((x0 + SV, y0 + 70), (x0 + 82, y0 + 70), (x0 + 116, y0), (x0 + 74, y0)))
+    g['©'] = union(big, small_c(RV - 59))
+    g['®'] = union(big, small_R(RV - 58))
+    # ™: T M nhỏ cùng hệ nét (đứng 40, ngang 32), cao 140, đỉnh ở đường chữ hoa
+    t0 = CAP - HI
+    tT = union(rect(0, CAP - SH, 100, CAP), rect(30, t0, 70, CAP))
+    mx = 116
+    tM = union(rect(mx, t0, mx + SV, CAP), rect(mx + 84, t0, mx + 124, CAP),
+               poly((mx + 10, CAP), (mx + 46, CAP), (mx + 80, t0 + 30), (mx + 44, t0 + 30)),
+               poly((mx + 114, CAP), (mx + 78, CAP), (mx + 44, t0 + 30), (mx + 80, t0 + 30)))
+    g['™'] = union(tT, tM)
     # ‹ ›: chéo dày 48 (đo vuông góc), tâm ở x-height giữa (104)
     gl = union(poly((0, XC - 29), (0, XC + 29), (84, XC + 85), (84, XC + 27)),
                poly((0, XC + 29), (0, XC - 29), (84, XC - 85), (84, XC - 27)))
     g['‹'] = gl; g['›'] = mirror(gl)
     g['«'] = union(gl, move(gl, 100)); g['»'] = mirror(g['«'])
+
+    # ký hiệu designer đã vẽ: lấy nguyên hình (thay bản dựng theo luật ở trên)
+    for ch, ids in B.FIGMA_SYM.items():
+        g[ch] = from_draft(B.Draft(B.shapes_of(ids), B.ROW1_BASE, (0, 0)))
 
     # lề (px): mặc định 10 / 10
     SBX = {'(': (10, 4), ')': (4, 10), '[': (10, 4), ']': (4, 10), '{': (8, 4), '}': (4, 8),
@@ -250,7 +277,7 @@ def make(B):
             '‹': CASE_X, '›': CASE_X, '«': CASE_X, '»': CASE_X,
             '(': CASE_B, ')': CASE_B, '[': CASE_B, ']': CASE_B, '{': CASE_B, '}': CASE_B, '/': CASE_B, '\\': CASE_B,
             '|': CASE_B + 12, '¦': CASE_B + 12,
-            '¡': CAP - XH, '¿': q.bounds[3] - XH, '@': 40}
+            '¡': CAP - XH, '¿': q.bounds[3] - XH}      # @ designer vẽ cao bằng chữ hoa: không cần .case
     case = {}
     for ch, dy in CASE.items():
         case[ch] = (B.Draft([to_shape(move(g[ch], 0, dy), B.ROW1_BASE)], B.ROW1_BASE, drafts[ch].sb), dy)

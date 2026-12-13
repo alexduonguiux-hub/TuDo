@@ -55,6 +55,9 @@ Mọi số đo dưới đây viết dạng **px Figma → u font** (1 px = 2.5 u
 
 ## R4 · Vòng (O C G Q S U J, số)
 
+- **2 (vẽ lại 13/12):** vai phải thẳng đứng tới y 97 (trước là 105) rồi bẻ vào cổ chéo. Cổ dốc hơn,
+  khoảng 40° so với phương ngang (trước là 37°), dày đều, nối vai và chân bằng cung mềm. Chân phẳng 148 × 48.
+
 - Vòng ngoài của chữ hoa là siêu elip 150 × 282 (O). Điểm điều khiển nằm ở (13.58, 64.78) trong khung
   150 × 282. Mọi vòng chữ hoa và số dùng chung đường cong này.
 - Lòng là **chữ nhật 38 × 186 bo tròn hai đầu** (r 19), thẳng đứng chứ không phải elip.
@@ -87,7 +90,9 @@ Mọi số đo dưới đây viết dạng **px Figma → u font** (1 px = 2.5 u
   3 px (overshoot). **u** là n xoay 180°, chỗ vát nằm ở đáy phải.
 - **i j (vẽ lại 13/12):** bỏ cựa trái. i chỉ còn một thân thẳng 56, j là thân 56 kèm móc ở đáy.
   Chấm i j là **thanh 56 × 17** (không phải chấm tròn), canh thẳng trên thân, cách x-height 20 px.
-- **y (vẽ lại 13/12):** đuôi hẹp lại. Mép phải đuôi ở x 105 (trước là 123), đầu móc ở x 1.
+- **y (vẽ lại 13/12, lần 2):** đuôi thẳng. y rộng 166 như v (chéo 54, đáy chữ V phẳng 80), đuôi là
+  thanh đứng 54 từ đáy V xuống 71 px dưới đường chân, mép trái đuôi lệch phải 14 px so với mép trái đáy V.
+- **x (vẽ lại 13/12):** hai nửa chữ V đối đỉnh, gặp nhau ở thanh ngang phẳng 58 tại giữa x-height.
 - **f t (vẽ lại 13/12):** t là f lật dọc. Thanh ngang 108 × 36, nhô trái 20, mặt trên của thanh nằm ở
   x-height (f) / mặt dưới ở x-height + 36 (t). t cao 256 px (vượt x-height 48 px).
 - **e**: thanh ngang 48 cắt ngang lòng. Vòng hở một khe ở bên phải, ngay dưới thanh.
@@ -130,9 +135,10 @@ Luật đặt dấu:
   Luật này áp dụng cho ã, ẫ, ẩ, ằ, ẳ, ẵ, â, ê, ô và các chữ e, i, o, u, y. Râu ơ ư và dấu nặng giữ nguyên.
 - **R9c i:** khi có dấu phía trên, dấu đặt lên ı (i bỏ chấm), canh tâm thân. Khi chỉ có dấu nặng
   (ị), i giữ chấm.
-- **R9d nặng:** đỉnh dấu cách đường chân 16 px với mọi chữ. Riêng **ỵ** theo mẫu designer: dấu nằm
-  **bên phải đuôi y**, x 110–166 trong khung y rộng 156 (cách mép phải đuôi mới 5 px), nên thò ra ngoài
-  khung 10 px ở dưới đường chân. Advance của ỵ vẫn bằng y. Ỵ hoa không có đuôi nên dấu vẫn canh giữa.
+- **R9d nặng:** đỉnh dấu cách đường chân 16 px với mọi chữ (mẫu Ệ). Riêng **ỵ** theo mẫu designer
+  (y mẫu 2501:7940 + chấm 2501:7949): mép trái dấu cách mép trái y **135 px**, tức dấu nằm sát bên phải đuôi
+  và thò ra ngoài khung y 25 px. Dấu cùng độ cao như các chữ khác. Advance của ỵ vẫn bằng y.
+  Ỵ hoa không có đuôi nên dấu canh giữa.
 - **R9e râu:** ơ ư dùng luật của Ơ Ư, đặt theo x-height. Râu được phép dính thân. Khi tính spacing,
   khung chữ gồm cả râu.
 
@@ -187,7 +193,22 @@ Code: `tools/symbols.py`. Mọi số đo dưới đây là px, tính từ đư�
 | `‹ › « »` | chéo dày 48 đo vuông góc, tâm ở 104, cao 170; `«` hai mũi cách 16 |
 | `· •` | ô 56 / 88, tâm ở 104 |
 
-## R14 · Ký hiệu (dựng theo luật, chờ designer vẽ)
+## R14 · Ký hiệu
+
+**Designer đã vẽ 13/12** (lấy nguyên từ hàng 1, đè lên bản dựng theo luật): `$ ¢ & § @`.
+
+- `$` = S hạ 20 px + hai mấu đứng 31 trên / dưới. `¢` = c + hai mấu 31 × 36.
+- `&` = vòng trên nhỏ (lòng con nhộng 38) + chéo xuống chân phải + bụng dưới cong hở phải.
+- `§` = vòng giữa (lòng tròn) kẹp giữa hai móc, móc dưới là móc trên xoay 180°.
+- `@` = vòng tròn ngoài nét 32, đường kính 282 (cao hơn chữ hoa), chữ a nhỏ bên trong.
+
+**R14b · © ® ™ (dựng lại 13/12 theo @):** vòng ngoài là **vòng tròn thật** đường kính 282, nét 32, tâm ở
+giữa chữ hoa như @. Chữ bên trong cao 140, canh tâm vòng, **nét đứng 40, nét ngang 32** (cùng tỉ lệ
+đứng / ngang của chữ), không thu nhỏ từ chữ gốc để nét khỏi mảnh. c có lòng con nhộng rộng 38, khe phải cao 32.
+R có thân 40, bụng nửa siêu elip, chân chéo. `™`: T và M cao 140 treo ở đường chữ hoa, cùng hệ nét 40 / 32.
+
+Các ký hiệu còn lại dựng theo luật, chờ designer vẽ:
+
 
 - **Toán** nằm trên **trục 138** (giữa chữ hoa, giữa bộ số), rộng 150 như số. Nét ngang 48, nét đứng 56:
   `+ − = × ÷ ± < > ¬`. `=` có khe 32, `÷` có chấm 56 cách thanh 24, `×` là hai thanh 160 × 48 xoay ±45°.
@@ -199,10 +220,7 @@ Code: `tools/symbols.py`. Mọi số đo dưới đây là px, tính từ đư�
 - `% ‰`: vòng nhỏ 84 × 128 (hai bên 28, đỉnh / đáy 30, lòng con nhộng), xiên rộng ngang 46.
 - **Ghép từ chữ có sẵn**: `$` = S + thanh đứng 32; `¢` = c + thanh 32; `€` = C + hai thanh 36 nhô trái 24, khe 24,
   chạy vào lòng C; `£` = f hạ 21 px (đỉnh móc ở đường chữ hoa) + chân 150 × 48; `¥` = Y + hai thanh 36;
-  `₫` = đ + gạch dưới 36 cách đường chân 28; `§` = hai chữ s chồng nhau; `©` `®` = vòng siêu elip nét 28 +
-  c (×0.56) / R (×0.5); `™` = T M ×0.45 treo ở đường chữ hoa.
-- `&`: vòng trên nhỏ, chéo `\` từ vòng xuống chân phải, chéo `/` từ vòng xuống bụng dưới, bụng dưới hở phải.
-- `@`: vòng lớn nét 32 (−40 … 236) + o nhỏ nét 30 + thân, nối vào vòng lớn ở dưới.
+  `₫` = đ + gạch dưới 36 cách đường chân 28.
 - `¶`: bụng đặc (nửa siêu elip) + hai thân 40, xuống −48.
 - Ký tự không hình: U+00A0 (dấu cách không ngắt) dùng glyph `space`, U+00AD (gạch mềm) dùng `hyphen`.
 
@@ -211,7 +229,7 @@ Code: `tools/symbols.py`. Mọi số đo dưới đây là px, tính từ đư�
 ## R15 · Bản chữ hoa (.case) và tự đổi theo ngữ cảnh
 
 Mặc định, dấu câu canh theo **chữ thường** (tâm x-height 104). Khi đứng với chữ hoa, dấu phải canh theo
-**tâm chữ hoa 138**. TUDO có 24 bản `.case`:
+**tâm chữ hoa 138**. TUDO có 23 bản `.case`:
 
 | Dấu | Nâng |
 |---|---|
@@ -219,7 +237,8 @@ Mặc định, dấu câu canh theo **chữ thường** (tâm x-height 104). Khi
 | `( ) [ ] { } / \` | 20 px, dời tâm 118 → 138 |
 | `| ¦` | 32 px |
 | `¡ ¿` | 68 / 71 px: nằm trọn trên đường chân, cao bằng chữ hoa |
-| `@` | 40 px: nằm trọn từ đường chân tới đường chữ hoa |
+
+`@` của designer đã cao bằng chữ hoa nên không có bản `.case`.
 
 - **`case`** (người dùng bật, hoặc InDesign / Figma tự bật khi chọn All Caps): đổi mọi dấu trên sang `.case`.
 - **`calt`** (mặc định bật): tự đổi khi dấu **đứng sát** chữ hoa hoặc số, ở bên trái hoặc bên phải, kể cả khi bên
@@ -254,7 +273,7 @@ trên chữ thường, ơ ư ở cỡ nhỏ, và ỵ.
 
 1. Duyệt 134 chữ có dấu dựng theo R9, nhất là dấu chồng trên chữ thường.
 2. Vẽ đ trong Figma (hiện dựng theo R11) và quyết độ cao f (R8).
-3. Duyệt hoặc vẽ lại dấu câu và ký hiệu (R12 R14), nhất là `& @ § ? ~`. Phần còn thiếu ghi ở cuối R14.
+3. Duyệt hoặc vẽ lại các dấu câu và ký hiệu còn dựng theo luật (R12 R14), nhất là `? ~ € £ ¥ ¶`. Phần còn thiếu ghi ở cuối R14.
 4. Kerning (R10).
 5. Thêm GPOS mark / ccmp để gõ dấu tổ hợp (NFD) cũng ra chữ dựng sẵn.
 6. Họ chữ (weight khác) nếu cần. Hiện chỉ có Regular.
