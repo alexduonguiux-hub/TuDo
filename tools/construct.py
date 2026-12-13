@@ -506,6 +506,118 @@ CAPS = {'A': g_A, 'B': g_B, 'C': g_C, 'D': g_D, 'E': g_E, 'F': g_F, 'G': g_G, 'H
 CAP_ORIGIN = {c for c in CAPS if c not in ('H', 'O')}   # gốc y = đường chữ hoa (H, O cũ: H cũng vậy; O gốc overshoot)
 
 
+# =====================================================================================================
+# BỘ SỐ (R21i). Toạ độ như chữ hoa: y 0 = đường chữ hoa, −3 / 279 = overshoot, 276 = chân. W = 94 + V.
+# =====================================================================================================
+def ellipse2(x0, y0, x1, y1, kt, kb, ky=0.5404):
+    """elip có tay nắm ngang khác nhau ở nửa trên (kt) và nửa dưới (kb) — vòng lớn của 6 / 9"""
+    cx, cy, rx, ry = (x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) / 2, (y1 - y0) / 2
+    return [('M', (cx, y0)),
+            ('C', (cx + kt * rx, y0), (x1, cy - ky * ry), (x1, cy)),
+            ('C', (x1, cy + ky * ry), (cx + kb * rx, y1), (cx, y1)),
+            ('C', (cx - kb * rx, y1), (x0, cy + ky * ry), (x0, cy)),
+            ('C', (x0, cy - ky * ry), (cx - kt * rx, y0), (cx, y0))]
+
+
+def _rot180(p, W, H=276):
+    q = pathops.Path(); pen = q.getPen()
+    f = lambda pts: [(W - x, H - y) for x, y in pts]
+    for c in p.contours:
+        for op, pts in c.segments:
+            pts = f(pts)
+            if op == 'moveTo': pen.moveTo(pts[0])
+            elif op == 'lineTo': pen.lineTo(pts[0])
+            elif op == 'curveTo': pen.curveTo(*pts)
+            elif op == 'qCurveTo': pen.qCurveTo(*pts)
+            elif op == 'closePath': pen.closePath()
+    return pathops.simplify(q) if hasattr(pathops, 'simplify') else q
+
+
+def g_0(P):
+    """0 = vòng O dẹt (oval 150 × 282) + gạch chéo trong lòng: tâm (55, 128) → (94, 148), dày đứng B"""
+    V, W = P.V, 94 + P.V
+    h = slant_w(P, 48, 20, 39) / 2; xl = V - 1
+    yl = 128 + (148 - 128) * (xl - 55) / 39                # đường tâm gạch đứng yên
+    slash = path(poly((94, 148 - h), (xl, yl - h), (xl, yl + h), (94, 148 + h)))
+    return U(ring(0, -3, W, 279, P), slash)
+
+
+def g_1(P):
+    """1: thân (mép trái 32) + cờ dài 32 về trái, cao B, neo đường chữ hoa"""
+    V = P.V
+    return U(path(rect(32, 0, 32 + V, 276)), path(rect(0, 0, 32, P.B)))
+
+
+def g_3(P):
+    """3: hai vòng (trên 0..150 / dưới 118..279) cắt bỏ nửa trái, đầu nét ngang ở 90 và 186 (như S),
+    thanh giữa tâm 137 dài 38 từ mép trong nét phải; đáy vòng trên / nóc vòng dưới đi theo mép thanh"""
+    V, W, d, h = P.V, 94 + P.V, P.d, _hB(P)
+    b0, b1 = 150 - h / 2, 118 + h / 2
+    up = D(X(path(ellipse(0, -3, W, b0, kx=0.6853, ky=0.5412)), path(rect(V, -3 + P.B, 94, 134, 60))),
+           path(rect(-12, 74, 94, b0 + 1)))
+    lo = D(X(path(ellipse(0, b1, W, 279, kx=0.6853, ky=0.5404)), path(rect(V, 134, 94, 279 - P.B, 60))),
+           path(rect(-24, b1 - 1, 94, 199)))
+    bar = path(rect(56, 137 - P.B / 2, 122 - d, 137 + P.B / 2))
+    return U(up, lo, bar, path(rect(0, 74, V, 90)), path(rect(0, 186, V, 199)))
+
+
+def g_4(P):
+    """4: thân phải (mép trái 89) + chéo (mép trên-trái đứng yên, chung mép trái thân ở đỉnh) + thanh tâm 204,
+    thò 15 qua mép phải thân"""
+    V = P.V
+    w = slant_w(P, 45.1, 88.9, 180)
+    diag = path(poly((0, 180), (88.9, 0), (88.9 + w, 0), (w, 180)))
+    return U(path(rect(89, 0, 89 + V, 276)), diag, path(rect(0, 204 - P.B / 2, 89 + V + 15, 204 + P.B / 2)))
+
+
+FIVE_BOLD = [('M', (56, 0)), ('L', (56, 90)), ('L', (80, 90)), ('C', (118.7, 90), (150, 121.3), (150, 160)),
+             ('L', (150, 186)), ('C', (150, 262.2), (112.5, 279), (75, 279)), ('C', (37.5, 279), (0, 262.2), (0, 186)),
+             ('L', (56, 186)), ('L', (56, 212)), ('C', (56, 222.5), (64.5, 231), (75, 231)),
+             ('C', (85.5, 231), (94, 222.5), (94, 212)), ('L', (94, 158)), ('C', (94, 147), (85, 138), (74, 138)),
+             ('L', (0, 138)), ('L', (0, 0)), ('L', (56, 0))]
+
+
+def g_5(P):
+    """5: thân trái 0..138, nóc bụng tâm 114 (dày B), bụng dưới như S; thanh trên dài tới 148"""
+    d, h = P.d, _hB(P)
+    o = [(-2 * d, 0), (-2 * d, h / 2), (-2 * d, h / 2), (-2 * d, h / 2), (-2 * d, 0), (-d, 0), (0, 0), (-2 * d, 0),
+         (-2 * d, h - d), (-d, h), (0, h - d), (0, -h / 2), (0, -h / 2), (0, -h / 2), (0, 0), (-2 * d, 0)]
+    return U(path(remap(FIVE_BOLD, o)), path(rect(0, 0, 148 - 2 * d, P.B)))
+
+
+def g_6(P):
+    """6: vòng lớn (tay nắm trên 0.952, dưới 0.685) cắt dưới 135, đầu nét phải cắt ngang ở 71;
+    bụng dưới: elip 90..279 (nóc tâm 114 dày B) loại trừ lòng; nối trái 135..184"""
+    V, W, h = P.V, 94 + P.V, _hB(P)
+    big = D(X(path(ellipse2(0, -3, W, 279, 0.952, 0.6853)), path(rect(V, -3 + P.B, 94, 263, 60))),
+            path(rect(-8, 135, W + 35, 296)), path(rect(84, 71, W + 1, 138)))
+    bt = 90 + h / 2
+    bowl = X(path(ellipse(0, bt, W, 279, kx=0.6853, ky=0.5407)), path(rect(V, 138 - h / 2, 94, 279 - P.B, 60)))
+    return U(path(rect(0, 135, V, 184)), bowl, big)
+
+
+def g_7(P):
+    """7: thanh trên (cao B) + chéo: tâm (118, B) → (68, 276), góc trên-phải chéo trùng đầu phải thanh"""
+    w = slant_w(P, 60, 50, 228); d = P.d
+    ct = 118 - d
+    return U(path(rect(0, 0, ct + w / 2, P.B)), para(P.B, ct, 276, 68 - d, w))
+
+
+def g_8(P):
+    """8: hai vòng; nét giữa = đáy vòng trên ∩ nóc vòng dưới, tâm 126, dày B"""
+    V, W, h = P.V, 94 + P.V, _hB(P)
+    m0, m1 = 102 + h / 2, 150 - h / 2
+    up = X(path(ellipse(0, -3, W, m1, kx=0.6853, ky=0.5412)), path(rect(V, -3 + P.B, 94, m0, 60)))
+    lo = X(path(ellipse(0, m0, W, 279, kx=0.6853, ky=0.540)), path(rect(V, m1, 94, 279 - P.B, 60)))
+    return U(up, lo)
+
+
+def g_9(P): return _rot180(g_6(P), 94 + P.V)
+
+
+DIGS = {'0': g_0, '1': g_1, '2': g_2, '3': g_3, '4': g_4, '5': g_5, '6': g_6, '7': g_7, '8': g_8, '9': g_9}
+
+
 GLYPHS = {'H': g_H, 'O': g_O, 'o': g_o, 'n': g_n, 'a': g_a, 'e': g_e, 'k': g_k, 's': g_s, '2': g_2}
 
 
