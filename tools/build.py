@@ -7,7 +7,7 @@ Luật (docs/01-rule-book.md):
 - R1 lưới: 1 px Figma = 2.5 u (UPM 1000). Đường chân hàng 1 = y 423, hàng 2 = y 808 (Figma).
 - R2 chữ = union mọi hình trong nhóm cấp 1 của frame (hình học Figma giữ nguyên, chỉ đổi đơn vị).
 - R9 dấu: lấy từ hàng chữ A có dấu designer đã vẽ; giữ nguyên độ lệch so với tâm chữ gốc và độ cao so với đường
-  chữ hoa; chữ thường hạ đúng chênh lệch cap → x-height (68 px).
+  chữ hoa; chữ thường hạ chênh lệch cap → x-height (68 px) trừ 2 px cho dấu xa thân hơn (R9b).
 - R10 spacing: lề theo loại cạnh (S thẳng, R tròn, D chéo, O mở) — bảng SB dưới đây.
 """
 import json, os, sys, unicodedata
@@ -27,6 +27,7 @@ FAMILY, PS, VENDOR, VERSION = 'TUDO', 'TUDO', 'DZAI', (0, 100)
 K = 2.5                          # R1: px → u
 CAP_PX, XH_PX = 276, 208         # chữ hoa 147→423, x-height 215→423
 ROW1_BASE, ROW2_BASE, ROW2_CAP = 423, 808, 532
+LC_MARK_LIFT = 2                 # R9b: dấu trên chữ thường xa thân thêm 2 px (designer 13/12)
 SRC = os.path.join(ROOT, 'source', 'figma_2496-1892.json')
 BY_TOP, BY_ID = G.load(SRC)
 
@@ -101,7 +102,7 @@ def rect(x0, y0, x1, y1):
 
 def place_mark(d, key, lower):
     ids, ref = MARK[key]
-    dy = (CAP_PX - XH_PX) if lower else 0               # chữ thường: hạ 68 px
+    dy = (CAP_PX - XH_PX - LC_MARK_LIFT) if lower else 0   # chữ thường: hạ 68 − 2 = 66 px (R9b)
     d.add([s.moved(d.xc - ref, (ROW1_BASE - CAP_PX) - ROW2_CAP + dy) for s in shapes_of(ids)])
 
 def place_dotbelow(d):

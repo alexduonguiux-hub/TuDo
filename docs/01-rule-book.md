@@ -116,8 +116,10 @@ Luật đặt dấu:
 
 - **R9a ngang:** giữ đúng độ lệch giữa dấu và tâm chữ A trong mẫu, sau đó canh theo tâm khung thân của
   chữ gốc. Khi tính tâm, khung thân không gồm râu.
-- **R9b dọc:** chữ hoa giữ đúng độ cao so với đường chữ hoa như trong mẫu. Chữ thường hạ đúng
-  **68 px** (276 − 208), nên khoảng cách dấu tới x-height bằng khoảng cách tới đường chữ hoa.
+- **R9b dọc:** chữ hoa giữ đúng độ cao so với đường chữ hoa như trong mẫu. Chữ thường hạ
+  **66 px** = 68 (276 − 208) − 2, nên dấu trên chữ thường cách x-height **xa hơn 2 px (5 u)** so với
+  khoảng cách dấu tới đường chữ hoa (designer 13/12). Luật này áp dụng cho dấu thanh, mũ và trăng.
+  Râu ơ ư và dấu nặng giữ nguyên.
 - **R9c i:** dấu đặt lên ı (i bỏ chấm) và canh tâm thân (x 24–80), không canh theo khung có cựa.
   Riêng ị giữ chấm và thêm dấu nặng.
 - **R9d nặng:** đỉnh dấu cách đường chân 16 px. Với **ỵ**, dấu nằm dưới đuôi y, cách đuôi 16 px.
