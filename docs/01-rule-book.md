@@ -84,8 +84,9 @@ Mọi số đo dưới đây viết dạng **px Figma → u font** (1 px = 2.5 u
 - x-height 208 (0.754 cap). Chữ thường **rộng như chữ hoa** (o = O = 150).
 - Vai n m r: đỉnh thân trái phẳng ở x-height (rộng 32), sau đó vát lên vai vòng. Vai cao hơn x-height
   3 px (overshoot). **u** là n xoay 180°, chỗ vát nằm ở đáy phải.
-- **i j** có cựa trái 24 × 48 ở đỉnh thân. Chấm i j là **thanh 56 × 17**, không phải chấm tròn,
-  nằm cách x-height 20 px.
+- **i j (vẽ lại 13/12):** bỏ cựa trái. i chỉ còn một thân thẳng 56, j là thân 56 kèm móc ở đáy.
+  Chấm i j là **thanh 56 × 17** (không phải chấm tròn), canh thẳng trên thân, cách x-height 20 px.
+- **y (vẽ lại 13/12):** đuôi hẹp lại. Mép phải đuôi ở x 105 (trước là 123), đầu móc ở x 1.
 - **t** là f lật dọc (móc ở đáy, thanh ngang 108 × 48 nhô trái 20).
 - **e**: thanh ngang 48 cắt ngang lòng. Vòng hở một khe ở bên phải, ngay dưới thanh.
 - **s**: gai giữa nét chéo bo mềm, hai đầu cắt phẳng ở y 75 / 139.
@@ -99,7 +100,7 @@ Mọi số đo dưới đây viết dạng **px Figma → u font** (1 px = 2.5 u
 
 ## R9 · Dấu tiếng Việt
 
-**Mẫu dấu lấy từ hàng chữ A có dấu ở hàng 2** (designer đã vẽ 13 chữ):
+**Mẫu dấu chữ hoa lấy từ hàng chữ A có dấu ở hàng 2** (designer đã vẽ 13 chữ):
 
 | Mẫu | Nguồn |
 |---|---|
@@ -112,24 +113,29 @@ Mọi số đo dưới đây viết dạng **px Figma → u font** (1 px = 2.5 u
 | nặng | Ệ: thanh 56 × 17, cách đường chân 16 px |
 | râu | Ơ (mép phải râu = mép phải O − 1) · Ư (mép trái râu = mép phải U − 30), đỉnh râu cách đường chữ hoa 28 px |
 
+**Mẫu dấu chữ thường (R9f, designer vẽ 13/12)** nằm ở hàng 2, đường chân y 808, x-height y 600:
+à á ầ ấ ả ắ ơ ư ỵ. Với các dấu này, build lấy **đúng vị trí trong mẫu** so với tâm chữ a và x-height.
+Mình đã đo lại sau khi build: font trùng mẫu từng px.
+
 Luật đặt dấu:
 
 - **R9a ngang:** giữ đúng độ lệch giữa dấu và tâm chữ A trong mẫu, sau đó canh theo tâm khung thân của
   chữ gốc. Khi tính tâm, khung thân không gồm râu.
-- **R9b dọc:** chữ hoa giữ đúng độ cao so với đường chữ hoa như trong mẫu. Chữ thường hạ
-  **66 px** = 68 (276 − 208) − 2, nên dấu trên chữ thường cách x-height **xa hơn 2 px (5 u)** so với
-  khoảng cách dấu tới đường chữ hoa (designer 13/12). Luật này áp dụng cho dấu thanh, mũ và trăng.
-  Râu ơ ư và dấu nặng giữ nguyên.
-- **R9c i:** dấu đặt lên ı (i bỏ chấm) và canh tâm thân (x 24–80), không canh theo khung có cựa.
-  Riêng ị giữ chấm và thêm dấu nặng.
-- **R9d nặng:** đỉnh dấu cách đường chân 16 px với mọi chữ. Riêng **ỵ** (designer 13/12): dấu nằm
-  **bên phải đuôi y**, mép trái cách mép phải đuôi 5 px (x 128–184 trong khung y rộng 156), nên thò ra
-  ngoài khung 28 px ở dưới đường chân. Advance của ỵ vẫn bằng y. Ỵ hoa không có đuôi nên dấu vẫn canh giữa.
+- **R9b dọc:** chữ hoa giữ đúng độ cao so với đường chữ hoa như trong mẫu. Chữ thường dùng mẫu
+  chữ thường (R9f) nếu có. Nếu không có mẫu, dấu lấy theo mẫu chữ hoa rồi hạ **65 px** = 68 (276 − 208) − 3,
+  tức là cách x-height **xa hơn 3 px** so với khoảng cách tới đường chữ hoa. Con số 3 px đo từ mẫu designer:
+  huyền, sắc, trăng và mũ ghép đều cao hơn 3 px. Riêng dấu hỏi trong mẫu ả không nâng (0 px).
+  Luật này áp dụng cho ã, ẫ, ẩ, ằ, ẳ, ẵ, â, ê, ô và các chữ e, i, o, u, y. Râu ơ ư và dấu nặng giữ nguyên.
+- **R9c i:** khi có dấu phía trên, dấu đặt lên ı (i bỏ chấm), canh tâm thân. Khi chỉ có dấu nặng
+  (ị), i giữ chấm.
+- **R9d nặng:** đỉnh dấu cách đường chân 16 px với mọi chữ. Riêng **ỵ** theo mẫu designer: dấu nằm
+  **bên phải đuôi y**, x 110–166 trong khung y rộng 156 (cách mép phải đuôi mới 5 px), nên thò ra ngoài
+  khung 10 px ở dưới đường chân. Advance của ỵ vẫn bằng y. Ỵ hoa không có đuôi nên dấu vẫn canh giữa.
 - **R9e râu:** ơ ư dùng luật của Ơ Ư, đặt theo x-height. Râu được phép dính thân. Khi tính spacing,
   khung chữ gồm cả râu.
 
-Trong Figma mới có 13 chữ A, cùng Ô Ở Ỡ Ệ Ư. **134 nguyên âm có dấu còn lại được dựng theo
-R9** và cần designer duyệt bằng mắt (xem `proof/specimen.png`).
+Trong Figma đã có mẫu cho 13 chữ A hoa, Ô Ở Ỡ Ệ Ư, và 9 chữ thường à á ầ ấ ả ắ ơ ư ỵ. **Các nguyên âm có dấu
+còn lại được dựng theo R9** và cần designer duyệt bằng mắt (xem `proof/specimen.png`).
 
 ## R10 · Spacing
 
@@ -142,6 +148,7 @@ Lề tính theo **loại cạnh**, đơn vị px Figma (× 2.5 = u):
 | D chéo | 2.5 | A V W X Y v w x y, phải K R Q k |
 | O mở | 4 | phải L, hai bên Z z |
 | riêng | 3–9 | T t f r (3), U (9), S s (6), C E F e c phải (5), G phải (8), J trái (5) |
+| j trái | −28 | móc j thò sang trái dưới đường chân. Lề trái −28 để thân j cách chữ trước 10 px như thân thẳng |
 
 - Hai chữ H đứng cạnh nhau cách 20 px, ít hơn lòng H (32). Nhịp này hợp với chữ display hẹp,
   khớp với khoảng cách designer đặt trong Figma (16–18 px giữa hai chữ).
@@ -171,7 +178,7 @@ các dấu khác.
 | Q2 | Cap 690, x-height 520, đường chân 0, overshoot tròn trong khoảng 0–8 u |
 | Q3 | Dấu không chạm chữ gốc, các dấu chồng không chạm nhau (giao diện tích = 0) |
 | Q4 | Contour đúng chiều TrueType, đã gộp hết chồng hình |
-| Q5 | Advance > 0, không glyph nào có lề âm quá 30 u (trừ râu, thanh Đ đ và dấu nặng ỵ) |
+| Q5 | Advance > 0, không glyph nào có lề âm quá 30 u (trừ râu, thanh Đ đ, dấu nặng ỵ và móc j) |
 
 Ngoài các kiểm tra tự động, cần nhìn tận mắt `proof/specimen.png`: nhịp HOH / non, cụm dấu chồng
 trên chữ thường, ơ ư ở cỡ nhỏ, và ỵ.

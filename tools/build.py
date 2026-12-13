@@ -27,7 +27,6 @@ FAMILY, PS, VENDOR, VERSION = 'TUDO', 'TUDO', 'DZAI', (0, 100)
 K = 2.5                          # R1: px → u
 CAP_PX, XH_PX = 276, 208         # chữ hoa 147→423, x-height 215→423
 ROW1_BASE, ROW2_BASE, ROW2_CAP = 423, 808, 532
-LC_MARK_LIFT = 2                 # R9b: dấu trên chữ thường xa thân thêm 2 px (designer 13/12)
 SRC = os.path.join(ROOT, 'source', 'figma_2496-1892.json')
 BY_TOP, BY_ID = G.load(SRC)
 
@@ -52,6 +51,15 @@ MARK = {  # key: (ids, ref_x_center) — đặt so với đường chữ hoa hà
     'breve+grave': (['2496:2152', '2496:2158'], 1928), 'breve+acute': (['2496:2151', '2496:2155'], 1762),
     'breve+hook': (['2496:2153', '2496:2146'], 2102), 'breve+tilde': (['2496:2154', '2496:2086'], 2274),
 }
+# R9f: mẫu dấu CHỮ THƯỜNG designer vẽ ở hàng 2 (13/12) — đặt so với x-height hàng 2 (y 600)
+ROW2_XH = ROW2_BASE - XH_PX
+MARK_LC = {  # key: (ids, tâm chữ gốc)
+    'grave': (['2501:7619'], 6817), 'acute': (['2501:7630'], 7013), 'hook': (['2501:7695'], 7928),
+    'breve': (['2501:7706'], 8107), 'breve+acute': (['2501:7706', '2501:7707'], 8107),
+    'circ+grave': (['2501:7640'], 7197), 'circ+acute': (['2501:7659'], 7383),
+}
+LC_MARK_LIFT = 3                 # R9b: dấu chữ thường chưa có mẫu = mẫu chữ hoa nâng thêm 3 px (đo từ mẫu designer)
+YDOT = (['2501:7721'], 8246, 110)  # R9d: ỵ — mép trái dấu cách mép trái y 110 px (mẫu designer)
 DOTBELOW = (['2496:2149'], 3641, ROW2_BASE)          # Ệ: tâm E, đỉnh dấu = đường chân + 16 px
 HORN = {'O': (['2496:2070'], 3384), 'U': (['2496:2064'], 4037)}   # mép phải thân chữ gốc (Ơ, Ư)
 COMB = {'̀': 'grave', '́': 'acute', '̉': 'hook', '̃': 'tilde', '̣': 'dotbelow',
@@ -62,7 +70,7 @@ S, R, D, O = 10, 7, 2.5, 4       # thẳng · tròn · chéo · mở
 SB = dict(A=(D, D), B=(S, R), C=(R, 5), D=(S, R), E=(S, 5), F=(S, 5), G=(R, 8), H=(S, S), I=(S, S), J=(5, S),
           K=(S, D), L=(S, O), M=(S, S), N=(S, S), O=(R, R), P=(S, R), Q=(R, D), R=(S, D), S=(6, 6), T=(3, 3),
           U=(9, 9), V=(D, D), W=(D, D), X=(D, D), Y=(D, D), Z=(O, O),
-          a=(R, S), b=(S, R), c=(R, 5), d=(R, S), e=(R, 5), f=(3, 3), g=(R, S), h=(S, S), i=(O, S), j=(O, S),
+          a=(R, S), b=(S, R), c=(R, 5), d=(R, S), e=(R, 5), f=(3, 3), g=(R, S), h=(S, S), i=(S, S), j=(-28, S),
           k=(S, D), l=(S, S), m=(S, S), n=(S, S), o=(R, R), p=(S, R), q=(R, S), r=(S, 3), s=(6, 6), t=(3, 3),
           u=(S, S), v=(D, D), w=(D, D), x=(D, D), y=(D, D), z=(O, O))
 SB.update({'0': (R, R), '1': (5, S), '2': (7, 6), '3': (6, 7), '4': (3, O), '5': (6, 7), '6': (R, R), '7': (5, 3),
@@ -87,7 +95,6 @@ def base_draft(ch):
     if ch in CAPS: return Draft(shapes_of([CAPS[ch]]), ROW1_BASE, SB[ch])
     if ch in LOWER:
         d = Draft(shapes_of([LOWER[ch]]), ROW1_BASE, SB[ch])
-        if ch == 'i': d.xc = d.body[0] + 52       # R9c: dấu trên i canh tâm thân (24–80), không canh khung có cựa
         return d
     if ch in DIGITS: return Draft(shapes_of([DIGITS[ch]]), ROW1_BASE, SB[ch])
     raise KeyError(ch)
@@ -101,18 +108,19 @@ def rect(x0, y0, x1, y1):
     return G.Shape('NONZERO', [[('M', (x0, y0)), ('L', (x1, y0)), ('L', (x1, y1)), ('L', (x0, y1))]])
 
 def place_mark(d, key, lower):
+    if lower and key in MARK_LC:
+        ids, ref = MARK_LC[key]
+        d.add([s.moved(d.xc - ref, (ROW1_BASE - XH_PX) - ROW2_XH) for s in shapes_of(ids)]); return
     ids, ref = MARK[key]
-    dy = (CAP_PX - XH_PX - LC_MARK_LIFT) if lower else 0   # chữ thường: hạ 68 − 2 = 66 px (R9b)
+    dy = (CAP_PX - XH_PX - LC_MARK_LIFT) if lower else 0   # chữ thường: hạ 68 − 3 = 65 px (R9b)
     d.add([s.moved(d.xc - ref, (ROW1_BASE - CAP_PX) - ROW2_CAP + dy) for s in shapes_of(ids)])
-
-YDOT_GAP = 5                     # R9d: ỵ — mép trái dấu nặng cách mép phải đuôi y 5 px (designer 13/12)
 
 def place_dotbelow(d, base_ch):
     ids, ref, base = DOTBELOW
     sh = shapes_of(ids); x0 = G.bbox(sh)[0]
-    if base_ch == 'y':               # ỵ: dấu nặng nằm bên phải đuôi, cùng độ cao với dấu nặng chữ khác
-        tail_right = d.body[0] + 123                     # mép phải đuôi y (x 123 trong khung y)
-        d.add([s.moved(tail_right + YDOT_GAP - x0, d.base_y - base) for s in sh])
+    if base_ch == 'y':               # ỵ: theo mẫu designer — dấu bên phải đuôi, cùng độ cao dấu nặng
+        yids, yref, off = YDOT; ysh = shapes_of(yids)
+        d.add([s.moved(d.body[0] + off - G.bbox(ysh)[0], d.base_y - base) for s in ysh])
     else:
         d.add([s.moved(d.xc - ref, d.base_y - base) for s in sh])
 

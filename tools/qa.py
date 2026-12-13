@@ -73,7 +73,7 @@ neg = []
 for g in f.getGlyphOrder():
     adv, lsb = f['hmtx'][g]; b = bb(g)
     if adv <= 0: neg.append(f'{g} adv {adv}')
-    if b and (b[0] < -30 or adv - b[2] < -30) and not any(k in g for k in ('horn', 'dcroat', 'Dcroat', 'uni1EF5')): neg.append(f'{g} lề {b[0]:g}/{adv - b[2]:g}')
+    if b and (b[0] < -30 or adv - b[2] < -30) and not any(k in g for k in ('horn', 'dcroat', 'Dcroat', 'uni1EF5', 'j')): neg.append(f'{g} lề {b[0]:g}/{adv - b[2]:g}')
 (fails if neg else notes).append('Q5 metrics: ' + (', '.join(neg) if neg else 'advance > 0, không lề âm bất thường'))
 
 for n in notes: print('  ✓', n)
