@@ -283,23 +283,23 @@ def main():
             cs = {}
             for g in order:
                 pen = T2CharStringPen(adv[g], None); paths[g].draw(ReverseContourPen(pen)); cs[g] = pen.getCharString()
-            fb.setupCFF(PS + '-Regular', {'FullName': FAMILY + ' Regular'}, cs, {})
+            fb.setupCFF(PS + '-Bold', {'FullName': FAMILY + ' Bold', 'Weight': 'Bold'}, cs, {})
         fb.setupHorizontalMetrics({g: (adv[g], lsb[g]) for g in order})
         fb.setupHorizontalHeader(ascent=880, descent=-240)
         ver = '%d.%03d' % VERSION
-        fb.setupNameTable(dict(familyName=FAMILY, styleName='Regular', uniqueFontIdentifier=f'{ver};{VENDOR};{PS}-Regular',
-                               fullName=FAMILY + ' Regular', psName=PS + '-Regular', version='Version ' + ver,
+        fb.setupNameTable(dict(familyName=FAMILY, styleName='Bold', uniqueFontIdentifier=f'{ver};{VENDOR};{PS}-Bold',
+                               fullName=FAMILY + ' Bold', psName=PS + '-Bold', version='Version ' + ver,
                                copyright='© 2026 Đìzai Studio', manufacturer='Đìzai Studio', designer='Đìzai Studio'))
         fb.setupOS2(sTypoAscender=880, sTypoDescender=-240, sTypoLineGap=0, usWinAscent=max(880, round(ymax)),
                     usWinDescent=max(240, -round(ymin)), sxHeight=round(XH_PX * K), sCapHeight=round(CAP_PX * K),
-                    achVendID=VENDOR, fsType=0, version=4, usWeightClass=400, fsSelection=0x40 | 0x80)
+                    achVendID=VENDOR, fsType=0, version=4, usWeightClass=700, fsSelection=0x20 | 0x80)   # bản vẽ = Bold 700 (stem / cap 0.203)
         fb.addOpenTypeFeatures(features(drafts) + kern.fea(KERN))
-        fb.setupPost(); fb.setupHead(unitsPerEm=1000, fontRevision=VERSION[0] + VERSION[1] / 1000, created=TS, modified=TS)
+        fb.setupPost(); fb.setupHead(unitsPerEm=1000, fontRevision=VERSION[0] + VERSION[1] / 1000, created=TS, modified=TS, macStyle=1)
         od = os.path.join(ROOT, 'fonts', flavor); os.makedirs(od, exist_ok=True)
-        fn = os.path.join(od, f'{PS}-Regular.{flavor}'); fb.save(fn); print('→', os.path.relpath(fn, ROOT), len(order), 'glyph')
+        fn = os.path.join(od, f'{PS}-Bold.{flavor}'); fb.save(fn); print('→', os.path.relpath(fn, ROOT), len(order), 'glyph')
         if flavor == 'ttf':
             f = TTFont(fn); f.flavor = 'woff2'; wd = os.path.join(ROOT, 'fonts', 'woff2'); os.makedirs(wd, exist_ok=True)
-            f.save(os.path.join(wd, f'{PS}-Regular.woff2')); print('→ fonts/woff2/%s-Regular.woff2' % PS)
+            f.save(os.path.join(wd, f'{PS}-Bold.woff2')); print('→ fonts/woff2/%s-Bold.woff2' % PS)
 
 if __name__ == '__main__':
     main()
