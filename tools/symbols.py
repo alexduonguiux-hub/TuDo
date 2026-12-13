@@ -247,8 +247,8 @@ def make(B):
     t0 = CAP - HI
     tT = union(rect(0, CAP - SH, 100, CAP), rect(30, t0, 70, CAP))
     # M nhỏ: rút đúng cấu trúc M designer vẽ (rộng 173: thân 56, V trong sâu 168/276, đáy V phẳng 32 ở 257/276,
-    # khấc chân ở 152/276) — thân giữ 40, phần giữa giãn theo tỉ lệ, cao ×140/276. Cách T 28 (khoảng chữ hoa).
-    mx, MW = 128, 150
+    # khấc chân ở 152/276) — thân giữ 40, phần giữa giãn theo tỉ lệ, cao ×140/276. Cách T 18.
+    mx, MW = 118, 150
     def fx(x):
         if x <= 56: return mx + x * SV / 56
         if x <= 117: return mx + SV + (x - 56) * (MW - 2 * SV) / 61
