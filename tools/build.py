@@ -1,0 +1,256 @@
+#!/usr/bin/env python3
+"""TUDO — dựng font từ hình học Figma (frame 2496:1892, file Đìzai Serif - WIP).
+
+    python3 tools/build.py            → fonts/otf, fonts/ttf, fonts/woff2 + out/glyphs.json
+
+Luật (docs/01-rule-book.md):
+- R1 lưới: 1 px Figma = 2.5 u (UPM 1000). Đường chân hàng 1 = y 423, hàng 2 = y 808 (Figma).
+- R2 chữ = union mọi hình trong nhóm cấp 1 của frame (hình học Figma giữ nguyên, chỉ đổi đơn vị).
+- R9 dấu: lấy từ hàng chữ A có dấu designer đã vẽ; giữ nguyên độ lệch so với tâm chữ gốc và độ cao so với đường
+  chữ hoa; chữ thường hạ đúng chênh lệch cap → x-height (68 px).
+- R10 spacing: lề theo loại cạnh (S thẳng, R tròn, D chéo, O mở) — bảng SB dưới đây.
+"""
+import json, os, sys, unicodedata
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); sys.path.insert(0, HERE)
+import pathops
+from fontTools.fontBuilder import FontBuilder
+from fontTools.pens.t2CharStringPen import T2CharStringPen
+from fontTools.pens.ttGlyphPen import TTGlyphPen
+from fontTools.pens.cu2quPen import Cu2QuPen
+from fontTools.pens.reverseContourPen import ReverseContourPen
+from fontTools.pens.boundsPen import BoundsPen
+from fontTools.agl import UV2AGL
+from fontTools.ttLib import TTFont
+import figma_geo as G
+
+FAMILY, PS, VENDOR, VERSION = 'TUDO', 'TUDO', 'DZAI', (0, 100)
+K = 2.5                          # R1: px → u
+CAP_PX, XH_PX = 276, 208         # chữ hoa 147→423, x-height 215→423
+ROW1_BASE, ROW2_BASE, ROW2_CAP = 423, 808, 532
+SRC = os.path.join(ROOT, 'source', 'figma_2496-1892.json')
+BY_TOP, BY_ID = G.load(SRC)
+
+# ---------- R2: glyph gốc = nhóm cấp 1 trong frame ----------
+def _row1():
+    """hàng 1 (đường chân y 423): nhận chữ theo VỊ TRÍ từ trái sang phải — 26 hoa · 10 số · 26 thường.
+    Không gắn ID: designer vẽ lại một chữ (ID mới) thì build vẫn đúng."""
+    tops = [(G.bbox(v), k) for k, v in BY_TOP.items()]
+    row = sorted((b[0], k) for b, k in tops if b[1] < 440 and b[3] - b[1] > 150)
+    ks = [k for _, k in row]
+    if len(ks) != 62: raise SystemExit(f'hàng 1 có {len(ks)} nhóm, cần 62 (26 hoa + 10 số + 26 thường)')
+    up, dg, lo = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', '0123456789', 'abcdefghijklmnopqrstuvwxyz'
+    return dict(zip(up, ks[:26])), dict(zip(dg, ks[26:36])), dict(zip(lo, ks[36:]))
+CAPS, DIGITS, LOWER = _row1()
+
+# ---------- R9: mẫu dấu (id hình, tâm chữ A gốc mà designer đặt dấu lên) ----------
+MARK = {  # key: (ids, ref_x_center) — đặt so với đường chữ hoa hàng 2 (y 532)
+    'grave': (['2496:2077'], 239), 'acute': (['2496:2080'], 407), 'hook': (['2496:2137'], 1091),
+    'tilde': (['2496:2083'], 923), 'circ': (['2496:2105'], 1262), 'breve': (['2496:2150'], 1595),
+    'circ+grave': (['2496:2087'], 581), 'circ+acute': (['2496:2126'], 752),
+    'circ+hook': (['2496:2105', '2496:2143'], 1262), 'circ+tilde': (['2496:2112', '2496:2085'], 1428),
+    'breve+grave': (['2496:2152', '2496:2158'], 1928), 'breve+acute': (['2496:2151', '2496:2155'], 1762),
+    'breve+hook': (['2496:2153', '2496:2146'], 2102), 'breve+tilde': (['2496:2154', '2496:2086'], 2274),
+}
+DOTBELOW = (['2496:2149'], 3641, ROW2_BASE)          # Ệ: tâm E, đỉnh dấu = đường chân + 16 px
+HORN = {'O': (['2496:2070'], 3384), 'U': (['2496:2064'], 4037)}   # mép phải thân chữ gốc (Ơ, Ư)
+COMB = {'̀': 'grave', '́': 'acute', '̉': 'hook', '̃': 'tilde', '̣': 'dotbelow',
+        '̂': 'circ', '̆': 'breve', '̛': 'horn'}
+
+# ---------- R10: spacing — lề trái / phải (px Figma) ----------
+S, R, D, O = 10, 7, 2.5, 4       # thẳng · tròn · chéo · mở
+SB = dict(A=(D, D), B=(S, R), C=(R, 5), D=(S, R), E=(S, 5), F=(S, 5), G=(R, 8), H=(S, S), I=(S, S), J=(5, S),
+          K=(S, D), L=(S, O), M=(S, S), N=(S, S), O=(R, R), P=(S, R), Q=(R, D), R=(S, D), S=(6, 6), T=(3, 3),
+          U=(9, 9), V=(D, D), W=(D, D), X=(D, D), Y=(D, D), Z=(O, O),
+          a=(R, S), b=(S, R), c=(R, 5), d=(R, S), e=(R, 5), f=(3, 3), g=(R, S), h=(S, S), i=(O, S), j=(O, S),
+          k=(S, D), l=(S, S), m=(S, S), n=(S, S), o=(R, R), p=(S, R), q=(R, S), r=(S, 3), s=(6, 6), t=(3, 3),
+          u=(S, S), v=(D, D), w=(D, D), x=(D, D), y=(D, D), z=(O, O))
+SB.update({'0': (R, R), '1': (5, S), '2': (7, 6), '3': (6, 7), '4': (3, O), '5': (6, 7), '6': (R, R), '7': (5, 3),
+           '8': (R, R), '9': (R, R)})
+SPACE_U = 180
+from fontTools.misc.timeTools import timestampFromString
+TS = timestampFromString('Sun Dec 13 00:00:00 2026')
+
+def shapes_of(ids):
+    out = []
+    for i in ids: out += BY_TOP.get(i) or BY_ID[i]
+    return out
+
+class Draft:
+    """glyph đang dựng: hình (toạ độ Figma px), đường chân, thân (để tính spacing / tâm dấu)"""
+    def __init__(self, shapes, base_y, sb, xc=None):
+        self.shapes, self.base_y, self.sb = list(shapes), base_y, sb
+        self.body = G.bbox(self.shapes); self.xc = xc if xc is not None else (self.body[0] + self.body[2]) / 2
+    def add(self, shapes): self.shapes += shapes
+
+def base_draft(ch):
+    if ch in CAPS: return Draft(shapes_of([CAPS[ch]]), ROW1_BASE, SB[ch])
+    if ch in LOWER:
+        d = Draft(shapes_of([LOWER[ch]]), ROW1_BASE, SB[ch])
+        if ch == 'i': d.xc = d.body[0] + 52       # R9c: dấu trên i canh tâm thân (24–80), không canh khung có cựa
+        return d
+    if ch in DIGITS: return Draft(shapes_of([DIGITS[ch]]), ROW1_BASE, SB[ch])
+    raise KeyError(ch)
+
+def dotless_i():
+    d = base_draft('i'); sh = d.shapes[0]
+    keep = [c for c in sh.contours if G.bbox([G.Shape('NONZERO', [c])])[3] - G.bbox([G.Shape('NONZERO', [c])])[1] > 30]
+    d.shapes = [G.Shape(sh.wind, keep)]; return d
+
+def rect(x0, y0, x1, y1):
+    return G.Shape('NONZERO', [[('M', (x0, y0)), ('L', (x1, y0)), ('L', (x1, y1)), ('L', (x0, y1))]])
+
+def place_mark(d, key, lower):
+    ids, ref = MARK[key]
+    dy = (CAP_PX - XH_PX) if lower else 0               # chữ thường: hạ 68 px
+    d.add([s.moved(d.xc - ref, (ROW1_BASE - CAP_PX) - ROW2_CAP + dy) for s in shapes_of(ids)])
+
+def place_dotbelow(d):
+    ids, ref, base = DOTBELOW
+    bottom = max(d.base_y, d.body[3]) if d.body[3] > d.base_y + 10 else d.base_y   # ỵ: dưới đuôi y
+    d.add([s.moved(d.xc - ref, bottom - base) for s in shapes_of(ids)])
+
+def place_horn(d, kind, lower):
+    ids, ref_right = HORN[kind]
+    dy = (ROW1_BASE - CAP_PX) - ROW2_CAP + ((CAP_PX - XH_PX) if lower else 0)
+    hs = [s.moved(d.body[2] - ref_right, dy) for s in shapes_of(ids)]
+    d.add(hs); d.body = G.bbox(d.shapes)                 # spacing tính cả râu (râu thò ra phải)
+
+def compose(ch):
+    """chữ tiếng Việt từ NFD: chữ gốc + dấu phụ (râu / mũ / trăng) + dấu thanh"""
+    nfd = unicodedata.normalize('NFD', ch); base, marks = nfd[0], [COMB[m] for m in nfd[1:]]
+    lower = base.islower()
+    d = dotless_i() if base == 'i' and marks else base_draft(base)
+    xc0 = d.xc
+    if 'horn' in marks: place_horn(d, 'O' if base in 'Oo' else 'U', lower); d.xc = xc0
+    mod = next((m for m in marks if m in ('circ', 'breve')), None)
+    tone = next((m for m in marks if m in ('grave', 'acute', 'hook', 'tilde')), None)
+    key = '+'.join(x for x in (mod, tone) if x)
+    if key: place_mark(d, key, lower)
+    if 'dotbelow' in marks: place_dotbelow(d)
+    return d
+
+def d_stroke(ch):
+    """R11 Đ đ (chưa vẽ trong Figma — dựng theo luật, chờ duyệt)"""
+    if ch == 'Đ':
+        d = base_draft('D'); x0 = d.body[0]; top = ROW1_BASE - CAP_PX
+        d.add([rect(x0 - 20, top + 108, x0 + 96, top + 156)]); d.sb = (O, R)
+    else:
+        d = base_draft('d'); x1 = d.body[2]
+        d.add([rect(x1 - 56 - 22, 159, x1 + 14, 191)]); d.sb = (R, O)
+    d.body = G.bbox(d.shapes); return d
+
+def punct(ch):
+    """R12 dấu câu tối thiểu (chưa vẽ trong Figma — dựng theo luật, chờ duyệt)"""
+    b = ROW1_BASE
+    if ch == '.': sh = [rect(0, b - 56, 56, b)]
+    elif ch == ',': sh = [rect(0, b - 56, 56, b), G.Shape('NONZERO', [[('M', (14, b)), ('L', (56, b)), ('L', (34, b + 44)), ('L', (-8, b + 44))]])]
+    elif ch == ':': sh = [rect(0, b - 56, 56, b), rect(0, b - XH_PX, 56, b - XH_PX + 56)]
+    elif ch == '-': sh = [rect(0, b - 128, 80, b - 80)]
+    return Draft(sh, b, (S, S))
+
+# ---------- dựng outline đơn vị font ----------
+FT = {'NONZERO': pathops.FillType.WINDING, 'EVENODD': pathops.FillType.EVEN_ODD}
+
+def to_path(d):
+    x0 = d.body[0]; lsb = d.sb[0] * K
+    acc = pathops.Path()
+    for sh in d.shapes:
+        p = pathops.Path(); p.fillType = FT[sh.wind]; pen = p.getPen()
+        f = lambda q: ((q[0] - x0) * K + lsb, (d.base_y - q[1]) * K)
+        for c in sh.contours:
+            for seg in c:
+                if seg[0] == 'M': pen.moveTo(f(seg[1]))
+                elif seg[0] == 'L': pen.lineTo(f(seg[1]))
+                elif seg[0] == 'Q': pen.qCurveTo(f(seg[1]), f(seg[2]))
+                else: pen.curveTo(*(f(q) for q in seg[1:]))
+            pen.closePath()
+        p = pathops.simplify(p, fix_winding=True, clockwise=True)   # TrueType: viền ngoài cùng chiều kim đồng hồ
+        acc.addPath(p)
+    acc.fillType = pathops.FillType.WINDING
+    acc = pathops.simplify(acc, fix_winding=True, clockwise=True)
+    # làm tròn toạ độ về lưới 1 u
+    out = pathops.Path(); pen = out.getPen()
+    r = lambda q: (round(q[0]), round(q[1]))
+    for verb, pts in acc.segments:
+        if verb == 'moveTo': pen.moveTo(r(pts[0]))
+        elif verb == 'lineTo': pen.lineTo(r(pts[0]))
+        elif verb == 'curveTo': pen.curveTo(*(r(q) for q in pts))
+        elif verb == 'qCurveTo': pen.qCurveTo(*(r(q) for q in pts))
+        elif verb == 'closePath': pen.closePath()
+    adv = round((d.body[2] - d.body[0]) * K + (d.sb[0] + d.sb[1]) * K)
+    return out, adv
+
+def vn_chars():
+    out = []
+    for b in 'AĂÂEÊIOÔƠUƯYaăâeêioôơuưy':
+        for t in ('', '̀', '́', '̉', '̃', '̣'):
+            c = unicodedata.normalize('NFC', unicodedata.normalize('NFD', b) + t)
+            if len(c) == 1 and c not in out: out.append(c)
+    return out
+
+def gname(c):
+    if c == ' ': return 'space'
+    return UV2AGL.get(ord(c)) or 'uni%04X' % ord(c)
+
+def build_all():
+    drafts = {}
+    for c in list(CAPS) + list(LOWER) + list(DIGITS): drafts[c] = base_draft(c)
+    for c in vn_chars():
+        if c not in drafts: drafts[c] = compose(c)
+    for c in 'Đđ': drafts[c] = d_stroke(c)
+    for c in '.,:-': drafts[c] = punct(c)
+    return drafts
+
+def main():
+    drafts = build_all()
+    order = ['.notdef', 'space'] + [gname(c) for c in drafts]
+    cmap = {32: 'space'}; cmap.update({ord(c): gname(c) for c in drafts})
+    paths, adv = {}, {'.notdef': 500, 'space': SPACE_U}
+    for c, d in drafts.items(): paths[gname(c)], adv[gname(c)] = to_path(d)
+    nd = pathops.Path(); p = nd.getPen()
+    for (a, b, c2, d2) in ((50, 0, 450, 690), (100, 50, 400, 640)):
+        pts = [(a, b), (a, d2), (c2, d2), (c2, b)] if a == 50 else [(a, b), (c2, b), (c2, d2), (a, d2)]
+        p.moveTo(pts[0]); [p.lineTo(q) for q in pts[1:]]; p.closePath()
+    paths['.notdef'] = nd; paths['space'] = pathops.Path()
+
+    lsb = {}
+    bounds = {}
+    for g in order:
+        bp = BoundsPen(None); paths[g].draw(bp); bounds[g] = bp.bounds
+        lsb[g] = bounds[g][0] if bounds[g] else 0
+    ymax = max(b[3] for b in bounds.values() if b); ymin = min(b[1] for b in bounds.values() if b)
+    meta = dict(ymax=ymax, ymin=ymin)
+    os.makedirs(os.path.join(ROOT, 'out'), exist_ok=True)
+    json.dump({g: dict(adv=adv[g], bounds=bounds[g]) for g in order}, open(os.path.join(ROOT, 'out', 'glyphs.json'), 'w'), indent=0)
+
+    for flavor in ('otf', 'ttf'):
+        fb = FontBuilder(1000, isTTF=(flavor == 'ttf'))
+        fb.setupGlyphOrder(order); fb.setupCharacterMap(cmap)
+        if flavor == 'ttf':
+            glyphs = {}
+            for g in order:
+                pen = TTGlyphPen(None); paths[g].draw(Cu2QuPen(pen, max_err=0.5, reverse_direction=False)); glyphs[g] = pen.glyph()
+            fb.setupGlyf(glyphs)
+        else:
+            cs = {}
+            for g in order:
+                pen = T2CharStringPen(adv[g], None); paths[g].draw(ReverseContourPen(pen)); cs[g] = pen.getCharString()
+            fb.setupCFF(PS + '-Regular', {'FullName': FAMILY + ' Regular'}, cs, {})
+        fb.setupHorizontalMetrics({g: (adv[g], lsb[g]) for g in order})
+        fb.setupHorizontalHeader(ascent=880, descent=-240)
+        ver = '%d.%03d' % VERSION
+        fb.setupNameTable(dict(familyName=FAMILY, styleName='Regular', uniqueFontIdentifier=f'{ver};{VENDOR};{PS}-Regular',
+                               fullName=FAMILY + ' Regular', psName=PS + '-Regular', version='Version ' + ver,
+                               copyright='© 2026 Đìzai Studio', manufacturer='Đìzai Studio', designer='Đìzai Studio'))
+        fb.setupOS2(sTypoAscender=880, sTypoDescender=-240, sTypoLineGap=0, usWinAscent=max(880, round(ymax)),
+                    usWinDescent=max(240, -round(ymin)), sxHeight=round(XH_PX * K), sCapHeight=round(CAP_PX * K),
+                    achVendID=VENDOR, fsType=0, version=4, usWeightClass=400, fsSelection=0x40 | 0x80)
+        fb.setupPost(); fb.setupHead(unitsPerEm=1000, fontRevision=VERSION[0] + VERSION[1] / 1000, created=TS, modified=TS)
+        od = os.path.join(ROOT, 'fonts', flavor); os.makedirs(od, exist_ok=True)
+        fn = os.path.join(od, f'{PS}-Regular.{flavor}'); fb.save(fn); print('→', os.path.relpath(fn, ROOT), len(order), 'glyph')
+        if flavor == 'ttf':
+            f = TTFont(fn); f.flavor = 'woff2'; wd = os.path.join(ROOT, 'fonts', 'woff2'); os.makedirs(wd, exist_ok=True)
+            f.save(os.path.join(wd, f'{PS}-Regular.woff2')); print('→ fonts/woff2/%s-Regular.woff2' % PS)
+
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,182 @@
+# TUDO — rule book v0.1
+
+Nguồn: Figma `Đìzai Serif - WIP`, frame **2496:1892** (Frame 10). Bản dựng: v0.100 Regular, 13/12/2026.
+
+TUDO là chữ display sans **rất hẹp**, dựng hoàn toàn bằng hình học: thân đứng chữ nhật, vòng là elip
+có lòng chữ nhật bo tròn, nét chéo là hình bình hành. Tương phản thấp: nét ngang chỉ mảnh hơn nét
+đứng một chút (48 : 56). Chữ thường có x-height rất cao (0.75 cap) và **rộng bằng chữ hoa**.
+Nhìn tổng thể, chữ là một chuỗi cột đen dày, khoảng trắng hẹp và đều.
+
+Mọi số đo dưới đây viết dạng **px Figma → u font** (1 px = 2.5 u, UPM 1000).
+
+---
+
+## R1 · Lưới và đơn vị
+
+| Đường | Figma (hàng 1) | px | u |
+|---|---|---|---|
+| Đường chân | y 423 | 0 | 0 |
+| Chữ hoa (phẳng) | y 147 | 276 | **690** |
+| Chữ hoa (tròn, overshoot) | y 144 / 426 | +3 / −3 | 697.5 / −7.5 |
+| x-height (phẳng) | y 215 | 208 | **520** |
+| x-height (tròn) | y 212 | 211 | 527.5 |
+| Nét lên b d h k l | y 147 | 276 | 690 (= chữ hoa) |
+| Đỉnh f | y 126 | 297 | 742.5 (cao hơn chữ hoa 21 px, xem R8) |
+| Nét xuống g j p q y | y 494–497 | −71…−74 | −177.5…−185 |
+
+- Hàng 2 (chữ có dấu, mẫu dấu) có đường chân y 808 và đường chữ hoa y 532.
+- Toạ độ làm tròn về lưới 1 u sau khi gộp hình.
+- Overshoot của nét tròn là **3 px (7.5 u)** ở cả trên lẫn dưới, chữ hoa và chữ thường như nhau.
+
+## R2 · Nguồn hình
+
+- Mỗi glyph là **union mọi hình trong một nhóm cấp 1** của frame. Hình học Figma giữ nguyên,
+  build chỉ đổi đơn vị, lật trục y và gộp chồng hình.
+- Hàng 1 được nhận **theo vị trí từ trái sang phải**: 26 chữ hoa, 10 số, rồi 26 chữ thường.
+  Build không dựa vào ID layer, nên khi designer vẽ lại một chữ (layer có ID mới) build vẫn đúng.
+  Nếu hàng 1 không đúng 62 nhóm, build dừng và báo lỗi.
+- Hai chữ T ở cuối hàng 2 là bản thử, build bỏ qua.
+
+## R3 · Nét
+
+| Thành phần | px | u |
+|---|---|---|
+| Thân đứng (hoa, thường, số) | **56** | 140 |
+| Nét ngang: thanh A E F H, tay T, chân L Z, thanh f t | **48** | 120 |
+| Lòng tròn trong O C G Q U J 0…9 (rộng) | 38 | 95 |
+| Bo đầu lòng tròn | r 19 | 47.5 (đầu lòng tròn hẳn) |
+| Lòng H (giữa 2 thân) | 32 | 80 |
+| Lòng n (giữa 2 thân) | 38 | 95 |
+| Lòng m (mỗi lòng) | 34 | 85 |
+
+- Tỉ lệ nét ngang so với nét đứng là 48 : 56 ≈ 0.86, tương phản thấp.
+- Vòng đậm nhất ở hai bên (56). Đỉnh và đáy vòng dày 48 (O cao 282, lòng 186 → (282 − 186) / 2 = 48).
+
+## R4 · Vòng (O C G Q S U J, số)
+
+- Vòng ngoài của chữ hoa là siêu elip 150 × 282 (O). Điểm điều khiển nằm ở (13.58, 64.78) trong khung
+  150 × 282. Mọi vòng chữ hoa và số dùng chung đường cong này.
+- Lòng là **chữ nhật 38 × 186 bo tròn hai đầu** (r 19), thẳng đứng chứ không phải elip.
+- Vòng chữ thường là siêu elip 150 × 214 với lòng 38 × 118, cùng nguyên tắc.
+- Bụng b d p q a g là vòng 130 × 214. Thân 56 ghép vào phía mở bằng hai miếng nối
+  (126 × 48, vát 26 px ở đầu).
+
+## R5 · Nét chéo
+
+- A V: hai chân là hình bình hành rộng 84 (A) / 87 (V) theo phương ngang, đáy chân rộng 54.
+- Chỗ giao trong của A là khe tam giác. Thanh A dày 48, nằm ở y 186–234 trong khung 276.
+- W: bốn nét, giao giữa ở độ cao 156.6/276 (hoa) và 118/208 (thường).
+- X: hai nhánh giao ở giữa chiều cao, khe chữ V sâu 67.6.
+- **Y (vẽ lại 13/12):** hai nhánh chéo thẳng xuống thân 56, gặp nhau ở y 89 (trên 276),
+  thân bắt đầu từ y 186. Bản cũ có bậc khía 17 px ở chỗ nối, nay đã bỏ.
+- **Q (sửa 13/12):** đuôi đi từ chỗ giao trong (y 159) ra góc dưới phải, chạy qua 170 × 279.
+
+## R6 · Chữ hoa đặc biệt
+
+- **M**: hai thân 56 và chữ V ở giữa xuống tới y 256.7 (gần đường chân), rộng 173.
+- **N**: nét chéo đi từ đỉnh trái, gặp thân phải ở y 159.6 (trên 276).
+- **K**: tay trên chéo thẳng, chân dưới chéo thẳng, hai nét nối nhau bằng một vai cong.
+- **G**: cựa phải là ô vuông góc nhọn, có khía 22 × 13 ở chân phải (đặc trưng của TUDO).
+- **B D**: vòng ghép vào thân 56. B có bụng trên nhỏ hơn bụng dưới (150 so với 158 rộng).
+
+## R7 · Chữ thường
+
+- x-height 208 (0.754 cap). Chữ thường **rộng như chữ hoa** (o = O = 150).
+- Vai n m r: đỉnh thân trái phẳng ở x-height (rộng 32), sau đó vát lên vai vòng. Vai cao hơn x-height
+  3 px (overshoot). **u** là n xoay 180°, chỗ vát nằm ở đáy phải.
+- **i j** có cựa trái 24 × 48 ở đỉnh thân. Chấm i j là **thanh 56 × 17**, không phải chấm tròn,
+  nằm cách x-height 20 px.
+- **t** là f lật dọc (móc ở đáy, thanh ngang 108 × 48 nhô trái 20).
+- **e**: thanh ngang 48 cắt ngang lòng. Vòng hở một khe ở bên phải, ngay dưới thanh.
+- **s**: gai giữa nét chéo bo mềm, hai đầu cắt phẳng ở y 75 / 139.
+
+## R8 · Ngoại lệ đã ghi nhận
+
+- **f cao 297** (vượt chữ hoa 21 px). Nếu designer cố ý thì giữ nguyên, nếu không thì hạ về 276.
+  Hiện build giữ đúng như Figma.
+- **Ô Ê**: mũ cách đỉnh O chỉ 1 px vì O có overshoot 3 px, còn A E phẳng thì cách 4 px.
+  Build giữ đúng vị trí designer đặt. Q3 vẫn đạt vì dấu không chạm chữ.
+
+## R9 · Dấu tiếng Việt
+
+**Mẫu dấu lấy từ hàng chữ A có dấu ở hàng 2** (designer đã vẽ 13 chữ):
+
+| Mẫu | Nguồn |
+|---|---|
+| huyền, sắc | À Á (sắc = huyền lật ngang) |
+| hỏi, ngã | Ả Ã |
+| mũ, trăng | Ẩ, Ă |
+| mũ + huyền / sắc | Ầ Ấ (một hình gộp) |
+| mũ + hỏi / ngã | Ẩ Ẫ |
+| trăng + huyền / sắc / hỏi / ngã | Ằ Ắ Ẳ Ẵ |
+| nặng | Ệ: thanh 56 × 17, cách đường chân 16 px |
+| râu | Ơ (mép phải râu = mép phải O − 1) · Ư (mép trái râu = mép phải U − 30), đỉnh râu cách đường chữ hoa 28 px |
+
+Luật đặt dấu:
+
+- **R9a ngang:** giữ đúng độ lệch giữa dấu và tâm chữ A trong mẫu, sau đó canh theo tâm khung thân của
+  chữ gốc. Khi tính tâm, khung thân không gồm râu.
+- **R9b dọc:** chữ hoa giữ đúng độ cao so với đường chữ hoa như trong mẫu. Chữ thường hạ đúng
+  **68 px** (276 − 208), nên khoảng cách dấu tới x-height bằng khoảng cách tới đường chữ hoa.
+- **R9c i:** dấu đặt lên ı (i bỏ chấm) và canh tâm thân (x 24–80), không canh theo khung có cựa.
+  Riêng ị giữ chấm và thêm dấu nặng.
+- **R9d nặng:** đỉnh dấu cách đường chân 16 px. Với **ỵ**, dấu nằm dưới đuôi y, cách đuôi 16 px.
+- **R9e râu:** ơ ư dùng luật của Ơ Ư, đặt theo x-height. Râu được phép dính thân. Khi tính spacing,
+  khung chữ gồm cả râu.
+
+Trong Figma mới có 13 chữ A, cùng Ô Ở Ỡ Ệ Ư. **134 nguyên âm có dấu còn lại được dựng theo
+R9** và cần designer duyệt bằng mắt (xem `proof/specimen.png`).
+
+## R10 · Spacing
+
+Lề tính theo **loại cạnh**, đơn vị px Figma (× 2.5 = u):
+
+| Loại | px | Dùng cho |
+|---|---|---|
+| S thẳng | 10 | cạnh là thân đứng: H I M N, trái B D E F K L P R, n m h l u … |
+| R tròn | 7 | cạnh là vòng: O Q, trái C G, phải B D P, o c e … |
+| D chéo | 2.5 | A V W X Y v w x y, phải K R Q k |
+| O mở | 4 | phải L, hai bên Z z |
+| riêng | 3–9 | T t f r (3), U (9), S s (6), C E F e c phải (5), G phải (8), J trái (5) |
+
+- Hai chữ H đứng cạnh nhau cách 20 px, ít hơn lòng H (32). Nhịp này hợp với chữ display hẹp,
+  khớp với khoảng cách designer đặt trong Figma (16–18 px giữa hai chữ).
+- Dấu cách: 180 u (72 px).
+- **Chưa có kerning.** Các cặp cần làm trước: T/A, T/o, V/A, W/A, Y/A, L/T, L/V, L/Y, r/., P/A, F/A.
+
+## R11 · Đ đ (chưa vẽ trong Figma, dựng theo luật, chờ duyệt)
+
+- **Đ**: thêm một thanh 116 × 48 vào D, ở độ cao thanh H (y 108–156 trong khung 276). Thanh
+  nhô trái 20 px.
+- **đ**: thêm một thanh vào d, từ mép trái thân − 22 tới mép phải + 14, ở y 159–191 (dày 32).
+  Thanh mảnh hơn 48 vì vùng từ x-height lên nét lên chỉ cao 68 px. **Cần designer quyết.**
+
+## R12 · Dấu câu (tạm, chờ vẽ)
+
+`. , : -` được dựng từ module 56: chấm là ô vuông 56 × 56, phẩy là ô vuông có đuôi xiên 44 px,
+gạch nối là 80 × 48 nằm giữa x-height. Phần này chỉ để thử chữ. Còn thiếu ! ? " ' ( ) / & @ % và
+các dấu khác.
+
+---
+
+## QA (chạy `python3 tools/qa.py` sau mỗi lần build)
+
+| Mã | Kiểm tra |
+|---|---|
+| Q1 | Có đủ 134 nguyên âm tiếng Việt có dấu, Đ đ, A–Z, a–z và 0–9 |
+| Q2 | Cap 690, x-height 520, đường chân 0, overshoot tròn trong khoảng 0–8 u |
+| Q3 | Dấu không chạm chữ gốc, các dấu chồng không chạm nhau (giao diện tích = 0) |
+| Q4 | Contour đúng chiều TrueType, đã gộp hết chồng hình |
+| Q5 | Advance > 0, không glyph nào có lề âm quá 30 u (trừ râu và thanh Đ đ) |
+
+Ngoài các kiểm tra tự động, cần nhìn tận mắt `proof/specimen.png`: nhịp HOH / non, cụm dấu chồng
+trên chữ thường, ơ ư ở cỡ nhỏ, và ỵ.
+
+## Việc còn mở
+
+1. Duyệt 134 chữ có dấu dựng theo R9, nhất là dấu chồng trên chữ thường.
+2. Quyết thanh đ (R11) và độ cao f (R8).
+3. Vẽ dấu câu (R12) và ký hiệu.
+4. Kerning (R10).
+5. Thêm GPOS mark / ccmp để gõ dấu tổ hợp (NFD) cũng ra chữ dựng sẵn.
+6. Họ chữ (weight khác) nếu cần. Hiện chỉ có Regular.
