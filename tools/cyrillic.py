@@ -22,6 +22,12 @@ ACC = [('Ё', 'Е', 'dier'), ('ё', 'е', 'dier'), ('Й', 'И', 'breve'), ('й',
        ('ѝ', 'и', 'grave')]
 
 
+LOCL = {'BGR': 'ийѝптшщцлжкдЛД'}
+
+
+def alt(ch, lang): return 'uni%04X.locl%s' % (ord(ch), lang)
+
+
 def build(P, G, Glyph):
     path, rect, poly, U, D = C.path, C.rect, C.poly, C.U, C.D
     I = lambda a, b: C.T.combine([a, b], 'INTERSECT')
@@ -225,6 +231,27 @@ def build(P, G, Glyph):
     ex = lambda y: xr(y) + w / 2                       # mép phải chéo phải: tay trái không lòi qua
     cutr = path(poly((ex(-20), -20), (999, -20), (999, 300), (ex(300), 300)))
     put('У', U(C.para(0, 129, 276, 40, w), D(C.para(0, 27, yj + 10, xr(yj + 10) + 4, w), cutr)), (SB_D, SB_D))
+
+    # ---------- R24d locl BGR: dạng Bulgaria (chữ thường theo nét viết tay → mượn module Latin) ----------
+    LC = lambda ch, p, sb: out.__setitem__(alt(ch, 'BGR'), Glyph(p, None, sb))
+    cp = lambda ch, src: out.__setitem__(alt(ch, 'BGR'), Glyph(G[src].path, G[src].body, G[src].sb))
+    cp('и', 'u'); cp('й', 'ŭ'); cp('ѝ', 'ù'); cp('п', 'n'); cp('т', 'm'); cp('к', 'k'); cp('д', 'g')
+    Wu = G['u'].path.bounds[2]
+    um = G['m'].path; bm = um.bounds
+    sha_b = C._xf(um, a=-1, d=-1, e=bm[0] + bm[2], f=bm[1] + bm[3] + 3)       # ш = m xoay 180° (ɯ)
+    LC('ш', sha_b, (SB_S, SB_S))
+    LC('щ', U(sha_b, R(bm[2] - V, 200, bm[2], 326)), (SB_S, SB_S))        # thân phải xuống descender 50
+    LC('ц', U(G['u'].path, R(Wu - V, 200, Wu, 326)), (SB_S, SB_S))
+    vv = G['v'].path; bv = vv.bounds
+    LC('л', C._xf(vv, d=-1, f=bv[1] + bv[3]), (SB_D, SB_D))              # л = v lật dọc (ʌ)
+    kk = G['k'].path; mk = C._xf(kk, a=-1, e=V); off = -mk.bounds[0]
+    LC('ж', U(sh(kk, off, 0), sh(mk, off, 0)), (SB_D, SB_D))                # ж = k + k lật, thân lên ascender
+    # chữ hoa: Л = Λ (A bỏ thanh), Д = Λ trên đáy thò 20 + hai đuôi
+    w = C.slant_w(P, 54, 30, 276); ov = 18 * P.k()
+    lam_ = U(C.para(0, 75 + ov / 2 - w / 2, 276, 27, w), C.para(0, 75 - ov / 2 + w / 2, 276, 123, w))
+    LC('Л', lam_, G['A'].sb)
+    Wd = lam_.bounds[2] + 40
+    LC('Д', U(sh(lam_, 20, 0), R(0, 276 - B, Wd, 276), tail(V), tail(Wd)), (3, 3))
     return out
 
 

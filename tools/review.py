@@ -107,6 +107,8 @@ h3{{font-size:13px;color:#555;margin:22px 0 6px}} h3 small{{color:#aaa;font-weig
 <div class="ws">{fam_rows('Hamburgefonstiv ĐÌZAI Sài Gòn ỨỚẶ ft & 2026 @€')}</div>
 <h2>locl Romania (cùng chuỗi Ş ş Ţ ţ gõ kiểu cũ)</h2>
 <div class="ws">{''.join(f'<div class="l">{fn}<br>mặc định / tr</div><div class="t" lang="tr" style="font-family:\'{fn} Bold\'">ŞTIINŢĂ · ştiinţă · Türkçe şeker</div><div class="l">{fn}<br>lang="ro"</div><div class="t" lang="ro" style="font-family:\'{fn} Bold\'">ŞTIINŢĂ · ştiinţă · Bucureşti</div>' for _, fn in FAMS)}</div>
+<h2>locl Bulgaria (cùng chuỗi, lang="ru" / lang="bg")</h2>
+<div class="ws">{''.join(f'<div class="l">{fn}<br>{lg}</div><div class="t" lang="{lg}" style="font-family:\'{fn} Bold\'">и й ѝ п т ш щ ц л ж к д · ЛД · Жълтата дюля беше щастлива, че пухът</div>' for _, fn in FAMS for lg in ('ru', 'bg'))}</div>
 <h2>Bảng ký tự <span id="fam"></span></h2>
 <div id="grid">
 <div class="big">Rứa Ổn Đậm 1974</div>

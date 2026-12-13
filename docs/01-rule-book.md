@@ -711,3 +711,13 @@ Góp ý: "làm л và д kiểu chữ thường Nga luôn".
 Góp ý: "kerning của các chữ sau E hơi sát". Lề phải E 5 → **7 px** (bằng lề chữ tròn; H 10, F giữ 5).
 E (và Е Cyrillic, mọi chữ có dấu gốc E) + chữ / số: **không kern** (trước: En Er Eu Em Ev Ey −10, EJ −15).
 E + dấu câu giữ kern cũ.
+
+### R24d — locl Bulgaria (BGR) (13/12)
+Yêu cầu: "làm locl cho tiếng Bulgaria và Serbia". `feature locl` · `script cyrl` · `language BGR exclude_dflt`;
+glyph `uniXXXX.loclBGR`. Chữ thường Bulgaria theo nét viết tay → mượn thẳng module Latin, không vẽ mới:
+- **и й ѝ** = u ŭ ù · **п** = n · **т** = m · **к** = k (thân lên ascender) · **д** = g (một tầng, móc xuống).
+- **ш** = m xoay 180° (ɯ; đáy vòm overshoot như u) · **щ** = ш + thân phải xuống descender 50 · **ц** = u + thân phải xuống 50.
+- **л** = v lật dọc (ʌ) · **ж** = k + k lật quanh thân (thân lên ascender).
+- Hoa: **Л** = Λ (A bỏ thanh, cùng chéo / đỉnh R21h) · **Д** = Λ trên đáy thò 20 + hai đuôi (dày V sâu 50).
+- Chưa làm (chờ duyệt / tư liệu): в г з ч ь ъ ю dạng Bulgaria. Glyph locl chưa có kerning riêng (dùng lề của glyph Latin gốc).
+- **Serbia / Macedonia (SRB / MKD)**: khác biệt chủ yếu ở chữ nghiêng (б г д п т); bộ chữ chưa có nghiêng nên chưa thêm locl SRB / MKD.
