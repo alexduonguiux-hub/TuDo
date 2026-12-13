@@ -186,9 +186,10 @@ def make(B, S, drafts):
     S_, R_, D_ = 10, 7, 2.5
     # Æ: chân trái A (dày 54 ngang, nghiêng 30/276) + tay trên nối đỉnh vào E + thanh giữa ngang tay giữa E; thân E ở x 110
     #    → lòng tam giác 31–38 rộng, khe chân dưới 56 (không lấy nguyên A: lòng A chỉ 23 rộng, thân E chèn vào sẽ bít).
-    Em = inter(E, rect(60, 60, 400, 216)).bounds; sE = 110
+    #    Thanh ngang phần A lấy đúng độ cao thanh A (không theo tay giữa E) để khe chân và lòng giống A.
+    Aw, Axc, _ = body('A'); Ab = inter(P('A'), rect(Axc - 4, 0, Axc + 4, 150)).bounds; sE = 110
     put('Æ', union(poly((0, 0), (54, 0), (84, 276), (30, 276)), rect(30, 276 - 48, sE + 1, 276),
-                   rect(40, Em[1], sE + 1, Em[3]), move(E, sE)), (D_, 5))
+                   rect(20, Ab[1], sE + 1, Ab[3]), move(E, sE)), (D_, 5))
     put('Œ', union(inter(O, rect(-10, -10, 94.5, 300)), move(E, 94)), (R_, 5))      # O mở phải + E: thân E thay vách phải O
     put('æ', union(a, move(e, 94)), (R_, 5))                                         # ɑ giữ thân, e chồng lên thân
     put('œ', union(inter(o, rect(-10, -10, 94.5, 300)), move(e, 94)), (R_, 5))

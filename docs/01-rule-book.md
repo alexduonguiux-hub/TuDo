@@ -306,6 +306,7 @@ Code: `tools/kern.py`, chạy trong `build.py`. Kết quả: `out/kern.json`, `o
 - Móc dưới cùng ngôn ngữ đuôi j: góc ngoài bo r 17–18, góc trong vuông, nhát cắt phẳng, nét 18 / 17.
   Ogonek: mép phải = mép mực phải của chữ ở chân (A: giữa chân phải), đuôi quẹo trái. Cedilla: dưới tâm thân t / T
   (đo ở y 90–110), không thì tâm chữ. Phẩy dưới cùng chỗ. ď ľ ť Ľ: phẩy trên cách thân 14 px.
+- Æ: chân trái A, thanh ngang phần A đúng độ cao thanh A (105–225 u, khe chân như A), thân E ở x 110 px.
 - Chữ mới: ı ȷ Æ Œ æ œ Ø ø Ł ł Ħ ħ Ŧ ŧ Ŋ ŋ ĸ Þ þ ð Ð Ŀ ŀ Ĳ ĳ ſ µ ß ¤, dấu rời ¨ ¯ ˆ ˇ ˘ ˙ ˚ ˜ ˝ ¸ ˛,
   dấu tổ hợp U+0300–030C, 0323 0326 0327 0328 (rộng 0, lớp mark trong GDEF).
 
