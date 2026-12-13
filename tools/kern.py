@@ -6,7 +6,11 @@
   chỉ tính lát cả hai bên đều có mực (dấu chấm, phẩy không bị coi là "thưa" chỉ vì thấp). Vì chặn theo CẶP (không theo từng bên) nên kern chỉ bắt phần
   tương tác (AV, To, LT, P.), còn chênh lệch lề thẳng / tròn đã nằm trong R10.
 - Khoảng trắng của cặp = trung bình khe theo lát. Cặp chuẩn: HH (vùng chữ hoa) / nn (vùng x).
-- kern = chuẩn − đo, chỉ giữ phần KÉO VÀO (âm) và |kern| ≥ MIN_K; làm tròn về phía rộng (bội số 5).
+- kern = −β × (đo − chuẩn): chỉ xoá MỘT PHẦN khoảng trắng thừa, β = 0.6 (cặp có nháy: 0.5). Con số đo từ 12 font
+  display hẹp trên Google Fonts (Anton, Bebas Neue, Oswald, League Gothic, Fjalla One, Barlow / Saira / Sofia Sans
+  Condensed …): trung vị β ở cặp chữ hoa 0.55–0.66, ở "A 0.31, ‘A 0.70.
+- Chỉ giữ phần KÉO VÀO (âm), |kern| ≥ 10; làm tròn về phía rộng (bội số 5).
+- Không kern chữ thường + chữ thường (font tham chiếu: ov vo ry ty ky yy β ≈ 0) và số + số (74 β ≈ 0.1).
 - Bỏ cặp chữ thường đứng trước chữ hoa / số (aT, nY…): gần như không gặp trong văn bản.
 - Chặn va chạm: khoảng cách mực nhỏ nhất (đo 2D, gồm cả dấu, râu, đuôi) sau kern ≥ 36 u giữa thân chữ, ≥ 60 u nếu một bên là dấu.
 - Kern tính trên chữ gốc (bỏ dấu), rồi áp cho mọi chữ có dấu cùng gốc; chặn va chạm tính lại trên từng chữ thật.
@@ -15,7 +19,8 @@
 import unicodedata
 import pathops
 
-STEP, DEPTH, MIN_K, GAP_MIN, GAP_MARK, MAX_K = 10, 60, 20, 36, 60, 120
+STEP, DEPTH, MIN_K, GAP_MIN, GAP_MARK, MAX_K = 10, 60, 10, 36, 60, 120
+BETA, BETA_Q = 0.6, 0.5     # phần trắng thừa được xoá: chữ / dấu chấm phẩy · nháy (đo từ 12 font display hẹp)
 PUNCT = set('.,:;…!?\'"‘’“”‚„-–—()[]{}/\\«»‹›')
 X_ZONE, C_ZONE = (0, 520), (0, 690)
 Y0, Y1 = -320, 1000
@@ -90,9 +95,12 @@ def compute(glyphs):
             zone = X_ZONE if (is_lc(L) and is_lc(Rr)) else C_ZONE
             if not (L.isalnum() or Rr.isalnum()): continue          # dấu câu + dấu câu: bỏ
             if L.islower() and (Rr.isupper() or Rr.isdigit()): continue   # thường → hoa / số: hiếm gặp, bỏ
+            if L.islower() and Rr.islower(): continue                      # thường + thường: font display không kern
+            if L.isdigit() and Rr.isdigit(): continue                      # số + số: không kern (để số đều nhịp)
             m = area(info[L], info[Rr], zone)
             if m is None: continue
-            k = ref[zone] - m
+            quote = L in '\'"‘’“”‚„' or Rr in '\'"‘’“”‚„'
+            k = -(BETA_Q if quote else BETA) * (m - ref[zone])
             k = max(-MAX_K, k)
             if k > -MIN_K: continue
             base_k[(L, Rr)] = k

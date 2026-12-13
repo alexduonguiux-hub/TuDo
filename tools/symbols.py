@@ -150,14 +150,17 @@ def make(B):
     g['?'] = q
     g['¿'] = move(rot180(q), 0, XH - q.bounds[3])
 
-    # nháy: thanh 56 (thẳng) và dấu phẩy treo (cong)
-    g["'"] = rect(0, 184, ST, CAP)
-    g['"'] = union(g["'"], move(g["'"], ST + 24))
-    rq = move(comma, 0, CAP - DOT)                                     # ’: ô vuông chạm đường chữ hoa
-    lq = move(rot180(comma), 0, CAP - DOT)                              # ‘: ’ xoay 180°
-    g['’'], g['‘'] = rq, lq
-    g['”'] = union(rq, move(rq, ST + 24)); g['“'] = union(lq, move(lq, ST + 24))
-    g['‚'] = comma; g['„'] = union(comma, move(comma, ST + 24))
+    # nháy (R12b, designer chỉ mẫu 13/12): hình NÊM — mép phải đứng, mép trái vát vào; đầu trên 56 (= nét thân),
+    # đáy 40 (= nét đứng nhỏ), cao 96, cặp đôi cách nhau 16 (= khoảng chữ trong Figma).
+    QT, QB, QH, QG = 56, 40, 96, 16
+    wedge = lambda y1: poly((0, y1), (QT, y1), (QT, y1 - QH), (QT - QB, y1 - QH))
+    pair = lambda w: union(w, move(w, QT + QG))
+    rq = wedge(CAP)                                                    # ’ ' : nêm nhọn xuống-trái, đỉnh ở đường chữ hoa
+    lq = rot180(rq)                                                    # ‘ : xoay 180°
+    g["'"], g['’'], g['‘'] = rq, rq, lq
+    g['"'], g['”'], g['“'] = pair(rq), pair(rq), pair(lq)
+    lo = wedge(DOT)                                                    # ‚ „ : nêm hạ xuống như dấu phẩy (đỉnh 56, đáy −40)
+    g['‚'] = lo; g['„'] = pair(lo)
 
     # gạch: dày 48, tâm ở giữa x-height (104)
     hy = lambda w: rect(0, XC - BAR / 2, w, XC + BAR / 2)

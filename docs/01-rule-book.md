@@ -185,8 +185,9 @@ Code: `tools/symbols.py`. Mọi số đo dưới đây là px, tính từ đư�
 | `: ;` | chấm dưới ở đường chân, chấm trên có đỉnh ở x-height (152–208) |
 | `?` | nửa trên số 2 cắt ngang ở y 139 (cùng vòng, cùng đầu nét với 2), thêm thân 56 (88–145) và chấm |
 | `¡ ¿` | `! ?` xoay 180°, đỉnh ở x-height, thò xuống dưới đường chân 68–71 px |
-| `' "` | thanh 56 × 92 treo ở đường chữ hoa; `"` có khe 24 |
-| `‘ ’ “ ” ‚ „` | dấu phẩy treo (`’` có ô ở đường chữ hoa, `‘` là `’` xoay 180°), khe 24 |
+| `' " ’ ”` | **nêm** (R12b, designer chỉ mẫu 13/12): mép phải đứng, mép trái vát; đầu trên 56, đáy 40, cao 96, đỉnh ở đường chữ hoa. Cặp đôi cách nhau 16 |
+| `‘ “` | nêm `’` xoay 180° |
+| `‚ „` | nêm `’` hạ xuống, đỉnh ở 56 như dấu phẩy, đáy −40 |
 | `- – —` | dày 48, **tâm ở giữa x-height (104)**, dài 80 / 150 / 300 |
 | `_` | 150 × 48 ở đường nét xuống (−72) |
 | `( ) [ ] { }` | cao −48 … 284 (tâm 118), nét 56, tay 48. `(` là nửa vòng O (R4), rộng 92, đầu cắt đứng 48. `{` là `[` thêm mấu nhọn vát 45° |
@@ -196,7 +197,10 @@ Code: `tools/symbols.py`. Mọi số đo dưới đây là px, tính từ đư�
 
 ## R14 · Ký hiệu
 
-**Designer đã vẽ 13/12** (lấy nguyên từ hàng 1, đè lên bản dựng theo luật): `$ ¢ & § @`.
+**Designer đã vẽ 13/12** (lấy nguyên từ hàng 1, đè lên bản dựng theo luật): `$ ¢ & § @ € £`.
+
+- `€` = C hẹp (đầu cắt đứng, lòng chữ nhật bo r 60) + hai thanh 147 × 36 khe 20, xuyên qua lòng.
+- `£` = thân 56 có móc trên (bán kính ngoài 78) + thanh ngang 158 × 36 + chân 211 × 48 nằm trên đường chân.
 
 - `$` = S hạ 20 px + hai mấu đứng 31 trên / dưới. `¢` = c + hai mấu 31 × 36.
 - `&` = vòng trên nhỏ (lòng con nhộng 38) + chéo xuống chân phải + bụng dưới cong hở phải.
@@ -221,8 +225,7 @@ Các ký hiệu còn lại dựng theo luật, chờ designer vẽ:
 - `#`: hai đứng và hai ngang dày 40, rộng 156. `*`: ba thanh 140 × 40 xoay 90° / 30° / 150°, đỉnh ở đường chữ hoa.
   `°`: vòng 92 × 96.
 - `% ‰`: vòng nhỏ 84 × 128 (hai bên 28, đỉnh / đáy 30, lòng con nhộng), xiên rộng ngang 46.
-- **Ghép từ chữ có sẵn**: `$` = S + thanh đứng 32; `¢` = c + thanh 32; `€` = C + hai thanh 36 nhô trái 24, khe 24,
-  chạy vào lòng C; `£` = f hạ 21 px (đỉnh móc ở đường chữ hoa) + chân 150 × 48; `¥` = Y + hai thanh 36;
+- **Ghép từ chữ có sẵn**: `¥` = Y + hai thanh 36;
   `₫` = đ (designer vẽ) + gạch dưới 36 cách đường chân 28, xem R11.
 - `¶`: bụng đặc (nửa siêu elip) + hai thân 40, xuống −48.
 - Ký tự không hình: U+00A0 (dấu cách không ngắt) dùng glyph `space`, U+00AD (gạch mềm) dùng `hyphen`.
@@ -255,25 +258,36 @@ Mặc định, dấu câu canh theo **chữ thường** (tâm x-height 104). Khi
 - Bật bằng tính năng **`liga`** (mặc định bật trong trình duyệt và phần mềm dàn trang). Advance 535 u,
   hẹp hơn hai chữ rời (600 u) 65 u. Lề trái theo chữ đầu, lề phải theo chữ sau.
 
-## R16 · Kerning (13/12)
+## R16 · Kerning (13/12, chỉnh theo nghiên cứu font display)
 
-Code: `tools/kern.py`, chạy trong `build.py`. Kết quả từng cặp: `out/kern.json`, bản tính năng: `out/kern.fea`.
+Code: `tools/kern.py`, chạy trong `build.py`. Kết quả: `out/kern.json`, `out/kern.fea`. Nghiên cứu: `docs/02-kerning-research.md`.
 
 - **Đo:** cắt mỗi glyph thành lát ngang 10 u. Ở mỗi lát mà cả hai chữ đều có mực, khe = trắng phải chữ trước
-  + trắng trái chữ sau. Khe bị chặn ở (khe nhỏ nhất của cặp + 60 u) để lòng sâu không bị tính quá.
-  Khoảng trắng của cặp là trung bình khe các lát.
-- **Chuẩn:** HH (50 u) cho cặp có chữ hoa, số hoặc dấu câu; nn (60 u) cho chữ thường + chữ thường.
-  kern = chuẩn − đo. Vì chặn theo cặp chứ không theo từng chữ, chênh lệch lề thẳng / tròn đã có ở R10
-  không sinh kern (OO, oo, no = 0). Kern chỉ bắt chỗ hai chữ tương tác: AV, To, LT, P., r. …
-- **Chỉ kéo vào**, bỏ cặp |kern| < 20 u, tối đa 120 u, làm tròn bội số 5 về phía rộng.
-- **Không kern** chữ thường đứng trước chữ hoa / số (aT, nY): gần như không gặp trong văn bản.
-  Dấu câu + dấu câu cũng không kern.
-- **Chặn va chạm (đo 2D):** sau kern, mực hai chữ cách nhau ≥ **36 u**, và ≥ **60 u** nếu một bên là dấu thanh /
-  dấu mũ (vùng trên x-height + 20 với chữ thường, trên 700 với chữ hoa). Nhờ vậy Tố, Tờ, Yế, Wỡ kern ít hơn To.
-- **Lớp:** kern viết theo lớp chữ gốc (À Á Ả … chung lớp với A). Ơ Ư ơ ư, Đ đ là lớp riêng. Cặp nào chữ có dấu
-  chạm thì có ngoại lệ glyph–glyph viết trước lớp.
-- Số cặp hiện tại: **1637 cặp theo lớp, 741 ngoại lệ**. Ví dụ (u): AV −40 · To −115 · Tố −70 · LT −110 ·
-  PA −50 · P. −120 · r. −120 · Yo −90 · WA −45 · OA −25.
+  + trắng trái chữ sau. Khe bị chặn ở (khe nhỏ nhất của cặp + 60 u). Khoảng trắng của cặp = trung bình khe.
+  Chuẩn: HH (50 u) cho cặp có chữ hoa / số / dấu; nn (60 u) cho chữ thường + chữ thường.
+- **Chỉ xoá một phần khoảng trắng thừa:** kern = −β × (đo − chuẩn), **β = 0.6**, cặp có dấu nháy **β = 0.5**.
+  β đo từ 12 font display hẹp (Anton, Bebas Neue, Oswald, League Gothic …): trung vị 0.55–0.66 ở cặp chữ hoa.
+  Bản đầu (β = 1, xoá hết) kern sâu gần gấp đôi các font này (To −115 so với −50 … −70).
+- **Không kern:** chữ thường + chữ thường (các font tham chiếu: ov vo ry ky yy gần như 0), số + số (74 ≈ 0),
+  chữ thường đứng trước chữ hoa / số, dấu câu + dấu câu.
+- Chỉ kéo vào, |kern| ≥ 10 u, tối đa 120 u, làm tròn bội số 5 về phía rộng.
+- **Chặn va chạm (đo 2D):** sau kern, mực cách nhau ≥ 36 u, và ≥ 60 u nếu một bên là dấu thanh / dấu mũ.
+  Vì vậy Tố −45 trong khi To −70.
+- **Lớp:** theo chữ gốc (À Á … chung lớp A); Ơ Ư ơ ư, Đ đ là lớp riêng; ngoại lệ glyph–glyph cho chữ có dấu.
+- Hiện có **2059 cặp theo lớp, 339 ngoại lệ**. Ví dụ (u), so với dải của font tham chiếu (chuẩn hoá về cap 690):
+
+| Cặp | TUDO | Font tham chiếu |
+|---|---|---|
+| AV | −20 | −9 … −38 (Barlow −75) |
+| To | −70 | −12 … −70 |
+| LT | −80 | −20 … −81 |
+| LY | −80 | −19 … −87 |
+| PA | −40 | −2 … −38 |
+| P. | −120 | −52 … −146 |
+| T. | −60 | −17 … −85 |
+| Yo | −55 | −16 … −58 |
+| KO | −30 | −14 … −21 |
+| OA AO | −15 | 0 … −19 |
 
 ---
 
@@ -297,7 +311,7 @@ trên chữ thường, ơ ư ở cỡ nhỏ, và ỵ.
 
 1. Duyệt 134 chữ có dấu dựng theo R9, nhất là dấu chồng trên chữ thường.
 2. Vẽ đ trong Figma (hiện dựng theo R11) và quyết độ cao f (R8).
-3. Duyệt hoặc vẽ lại các dấu câu và ký hiệu còn dựng theo luật (R12 R14), nhất là `? ~ € £ ¥ ¶`. Phần còn thiếu ghi ở cuối R14.
+3. Duyệt hoặc vẽ lại các dấu câu và ký hiệu còn dựng theo luật (R12 R14), nhất là `? ~ ¥ ¶`. Phần còn thiếu ghi ở cuối R14.
 4. Duyệt kerning (R16) bằng mắt, nhất là T / Y / V / W với chữ thường có dấu.
 5. Thêm GPOS mark / ccmp để gõ dấu tổ hợp (NFD) cũng ra chữ dựng sẵn.
 6. Họ chữ (weight khác) nếu cần. Hiện chỉ có Regular.
