@@ -508,3 +508,12 @@ mỗi weight được DỰNG LẠI từ phép dựng có tham số (`tools/const
   - Canh giữa chữ hoa: đỉnh 21 dưới đường chữ hoa, đáy 20 trên chân.
   - Tính năng `case` đổi E000 → E001.
 - **Weight:** logo KHÔNG mỏng theo weight; giữ một hình ở 400–700 để giữ nhận diện thương hiệu (designer quyết, 13/12).
+
+### R21v — Đồng bộ khung dựng hình (tải lại 2516:10349)
+
+- **Nút mới thay nút cũ:** a b e g ¢ § thành một outline; f t, & £ € giữ cấu trúc.
+  - XOR ở 700 so với khung: a 0.2, b 0, e 0, f 0, t 0, ¢ 0.5, & 4.4, € 0, £ 26.5 (không đổi).
+- **g:** lòng móc là nửa vòng tròn r 19, đối xứng (56..94, từ 230 xuống đáy 249). Vai ngoài vào móc từ 211.
+  - XOR 12.1: vai được giữ thẳng đứng ở x 150, khung lệch 0.54.
+- **§:** góc ngoài hai móc là cung compa κ 0.5523 (r 58.6 bên phải, r 55 bên trái). Lòng móc là nửa vòng r 19, đỉnh 37. XOR 0.4.
+- **Sừng ơ ư Ư:** góc ngoài là cung tròn r 30 (κ 0.5523). XOR 0.
