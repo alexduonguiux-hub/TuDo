@@ -197,6 +197,12 @@ def to_path(d):
     import simplify
     out = pathops.Path(); pen = out.getPen()
     simplify.draw(simplify.simplify(acc.segments), pen, lambda q: (round(q[0]), round(q[1])))
+    # làm tròn có thể làm hai contour chạm cạnh (z, x: khe 0.4 u thành 0) → hợp lại lần nữa để mỗi nét là một
+    # contour (master Light dời viền theo contour: hai mảnh rời sẽ tách nhau — R19)
+    u = pathops.simplify(out, fix_winding=True, clockwise=True)
+    if len(list(u.contours)) != len(list(out.contours)):
+        out = pathops.Path(); pen = out.getPen()
+        simplify.draw(simplify.simplify(u.segments), pen, lambda q: (round(q[0]), round(q[1])))
     adv = round((d.body[2] - d.body[0]) * K + (d.sb[0] + d.sb[1]) * K)
     return out, adv
 

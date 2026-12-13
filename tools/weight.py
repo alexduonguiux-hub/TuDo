@@ -144,6 +144,49 @@ def measure(cs):
                 if abs(n[1]) > 0.9 and any(abs(far - z) <= 14 for z in ZONES): pins += 1
             ts.sort(); row.append((ts[2], pins >= 3)); p = sg[-1]
         res.append(row)
+    # nét thẳng có cạnh đối diện song song (chéo N, tay K, chéo W…): độ dày thật = khoảng cách hai cạnh, đo ở
+    # đoạn hai cạnh cùng chiếu lên nhau, giữa là mực. Đĩa nội tiếp ở các cạnh này bị khớp nối chiếm phần lớn
+    # chiều dài → đo dày gấp đôi, Light thành khối (lỗi N K W 13/12).
+    lines = []
+    for ci, (start, segs) in enumerate(cs):
+        p = start
+        for si, sg in enumerate(segs):
+            if sg[0] == 'L' and math.dist(p, sg[1]) >= 15:
+                u = _unit((sg[1][0] - p[0], sg[1][1] - p[1])); lines.append((ci, si, p, sg[1], u, (u[1], -u[0])))
+            p = sg[-1]
+    partner = set()
+    for ci, si, a, b, u, nr in lines:
+        L = math.dist(a, b); best = None
+        for cj, sj, c, d, w, _ in lines:
+            if (cj, sj) == (ci, si) or u[0] * w[0] + u[1] * w[1] > -0.985: continue
+            dc = (c[0] - a[0]) * nr[0] + (c[1] - a[1]) * nr[1]; dd = (d[0] - a[0]) * nr[0] + (d[1] - a[1]) * nr[1]
+            if dc < 5 or dd < 5: continue
+            pc = (c[0] - a[0]) * u[0] + (c[1] - a[1]) * u[1]; pd = (d[0] - a[0]) * u[0] + (d[1] - a[1]) * u[1]
+            lo, hi = max(0.0, min(pc, pd)), min(L, max(pc, pd))
+            if hi - lo < 30: continue
+            m = (lo + hi) / 2; o = (a[0] + u[0] * m, a[1] + u[1] * m); dist = (dc + dd) / 2
+            if all(edt((o[0] + nr[0] * dist * f, o[1] + nr[1] * dist * f)) > 0.5 for f in (0.2, 0.4, 0.6, 0.8)):
+                if best is None or dist < best: best = dist; ov = hi - lo
+        t0 = res[ci][si][0]
+        if best is not None and ov >= 0.6 * L: partner.add((ci, si))
+        if best is not None and (best < t0 - 4 or t0 + 4 < best < (1.6 if ov >= 0.5 * L else 1.3) * t0):
+            res[ci][si] = (best, res[ci][si][1])
+    # cạnh thẳng hàng cùng phía mực (hai nửa thanh t, thân bị thanh cắt ngang…) là một nét: dùng chung độ dày và cờ
+    # của đoạn dài nhất trong nhóm → nét thẳng đều (13/12)
+    seen = set()
+    for x, (ci, si, a, b, u, nr) in enumerate(lines):
+        if x in seen: continue
+        grp = [x]
+        for y in range(x + 1, len(lines)):
+            cj, sj, c, d, w, _ = lines[y]
+            if u[0] * w[0] + u[1] * w[1] < 0.999: continue
+            if abs((c[0] - a[0]) * nr[0] + (c[1] - a[1]) * nr[1]) > 1 or abs((d[0] - a[0]) * nr[0] + (d[1] - a[1]) * nr[1]) > 1: continue
+            grp.append(y)
+        if len(grp) < 2: continue
+        seen.update(grp)
+        top = max(grp, key=lambda z: math.dist(lines[z][2], lines[z][3]))
+        v = res[lines[top][0]][lines[top][1]]
+        for z in grp: res[lines[z][0]][lines[z][1]] = v
     def disk(o, n):
         R = 0.0; s_ = 1.0
         while s_ < 400:
@@ -166,6 +209,7 @@ def measure(cs):
             s_ += 4
         return s_
     disk.room = room
+    disk.partner = partner
     def ray(o, d):
         h = _ray(o, d, A_, B_)
         return (h[0], _hit_pinned(h[1], h[2])) if h else (1e9, False)
@@ -226,7 +270,9 @@ def thin_contour(start, segs, meas, disk, ci=0, shrink=None):
         L = math.dist(P[i], s[1])
         if T[i] < 0.6 * L or meas[i][1]: continue
         la, lb = _len(P[i - 1], segs[i - 1]), _len(P[(i + 1) % n], segs[(i + 1) % n])
-        if la > L and lb > L: cut.add(i)
+        # đầu một nét thẳng: hai cạnh kề song song ngược chiều (đỉnh thân t, đầu thanh t / E) cũng là nhát cắt
+        par = TO[i - 1 if False else i - 1] and (TI[i - 1][0] * TO[(i + 1) % n][0] + TI[i - 1][1] * TO[(i + 1) % n][1]) < -0.95
+        if (la > L and lb > L) or (par and la >= 0.5 * L and lb >= 0.5 * L): cut.add(i)
     dseg = []
     for i, s in enumerate(segs):
         t, hp = T[i], meas[i][1]
@@ -236,7 +282,7 @@ def thin_contour(start, segs, meas, disk, ci=0, shrink=None):
     #    giữ nguyên hình khấc (sâu cố định ở mọi weight — type-qa-qc)
     notch = {}
     for i, s in enumerate(segs):
-        if s[0] == 'L' and math.dist(P[i], s[1]) < 70 and not smooth[i - 1] and not smooth[i] and (concave[i - 1] != concave[i]):
+        if s[0] == 'L' and not meas[i][1] and (ci, i) not in disk.partner and math.dist(P[i], s[1]) < 70 and not smooth[i - 1] and not smooth[i] and (concave[i - 1] != concave[i]):
             dseg[i] = 0.0; notch[i] = 'end' if concave[i] else 'start'
     def leg_d(i, end):                                    # d của chân đầu / cuối đoạn i (chân ngang trên đường kẻ = 0)
         s = segs[i]
@@ -273,6 +319,16 @@ def thin_contour(start, segs, meas, disk, ci=0, shrink=None):
                 lim = min(lim * 4, disk.room(ci, {k, k2}, v, dv, math.dist(q, v)))
             if math.dist(q, v) > lim:
                 r = lim / math.dist(q, v); q = (v[0] + (q[0] - v[0]) * r, v[1] + (q[1] - v[1]) * r)
+                # góc bị chặn: điểm rời cả hai đường lùi. Cạnh nào đứng / ngang (thân R, thân Æ) thì giữ điểm trên
+                # đường lùi của nó, để thân không nghiêng
+                # không có cạnh đứng / ngang: giữ trên đường lùi của cạnh thẳng dài hơn (chân k)
+                cand = [(t_, nn_, dd_, sg_) for t_, nn_, dd_, sg_ in ((u, n1, d1, k), (w, n2, d2, k2))]
+                cand.sort(key=lambda c_: (not (abs(c_[0][0]) < 0.02 or abs(c_[0][1]) < 0.02),
+                                          -(_len(P[c_[3]], segs[c_[3]]) if segs[c_[3]][0] == 'L' else 0)))
+                for t_, nn_, dd_, sg_ in cand:
+                    if abs(t_[0]) < 0.02 or abs(t_[1]) < 0.02 or (segs[sg_][0] == 'L' and _len(P[sg_], segs[sg_]) > 100):
+                        o_ = (v[0] + nn_[0] * dd_, v[1] + nn_[1] * dd_); s_ = (q[0] - o_[0]) * t_[0] + (q[1] - o_[1]) * t_[1]
+                        q = (o_[0] + t_[0] * s_, o_[1] + t_[1] * s_); break
         newP.append(q)
     for i, which in notch.items():
         # neo = đầu khấc nằm trên cạnh ghim (đường chân / x-height: góc thân); không có thì neo ở đỉnh lõm.
@@ -281,14 +337,28 @@ def thin_contour(start, segs, meas, disk, ci=0, shrink=None):
         pin0 = leg_d(i - 1, True) == 0 and _pinned_leg(P[i - 1] if segs[i - 1][0] == 'L' else segs[i - 1][2], a0)
         pin1 = _pinned_leg(a1, segs[(i + 1) % n][1] if segs[(i + 1) % n][0] == 'L' else segs[(i + 1) % n][1])
         anchor_start = pin0 or (not pin1 and which == 'start')
+        # đầu kia đặt ở giao của hướng khấc Bold với đường lùi của cạnh kề (cạnh kề giữ song song — chân k)
+        nd = (a1[0] - a0[0], a1[1] - a0[1]); Lb = math.hypot(*nd)
         if anchor_start:
-            N = newP[i - 1]; newP[i] = (N[0] + a1[0] - a0[0], N[1] + a1[1] - a0[1])
+            N = newP[i - 1]; q = _inter(N, nd, newP[i], TO[(i + 1) % n])
+            newP[i] = q if q and 0.5 * Lb < math.dist(q, N) < 2 * Lb and (q[0] - N[0]) * nd[0] + (q[1] - N[1]) * nd[1] > 0 \
+                else (N[0] + nd[0], N[1] + nd[1])
         else:
-            N = newP[i]; newP[i - 1] = (N[0] + a0[0] - a1[0], N[1] + a0[1] - a1[1])
+            N = newP[i]; q = _inter(N, nd, newP[i - 1], TI[i - 1])
+            newP[i - 1] = q if q and 0.5 * Lb < math.dist(q, N) < 2 * Lb and (N[0] - q[0]) * nd[0] + (N[1] - q[1]) * nd[1] > 0 \
+                else (N[0] - nd[0], N[1] - nd[1])
     if shrink:
         # sửa tự cắt (thin_glyph): kéo đỉnh về lại vị trí Bold theo hệ số
         for k, f in shrink.items():
             v = segs[k][-1]; q = newP[k]; newP[k] = (v[0] + (q[0] - v[0]) * f, v[1] + (q[1] - v[1]) * f)
+    if blob and all(sg[0] == 'L' for sg in segs) and all(min(abs(TO[k][0]), abs(TO[k][1])) < 0.02 for k in range(n)):
+        # chấm (i j ạ . : ;): hộp chữ nhật co theo F từng chiều, giữ tâm; đáy / đỉnh nằm trên đường kẻ thì giữ cạnh đó
+        x0, x1, y0, y1 = min(xs), max(xs), min(ys), max(ys); w_, h_ = x1 - x0, y1 - y0
+        cx = (x0 + x1) / 2; nw, nh = F(w_), F(h_)
+        if _zone(y0): ny0 = y0
+        elif _zone(y1): ny0 = y1 - nh
+        else: ny0 = (y0 + y1) / 2 - nh / 2
+        newP = [(cx + (sg[-1][0] - cx) * nw / w_ if w_ else sg[-1][0], ny0 + (sg[-1][1] - y0) * nh / h_ if h_ else sg[-1][1]) for sg in segs]
     # dựng lại: tay cầm giữ hướng, co giãn theo tỉ lệ hộp của đoạn (riêng x, y) → cong giữ tính chất, nối trơn vẫn trơn
     out = []
     for i, s in enumerate(segs):
