@@ -71,6 +71,7 @@ MARK_LC = {  # key: (ids, tâm chữ gốc)
     'breve': (['2501:7706'], 8107), 'breve+acute': (['2501:7706', '2501:7707'], 8107),
     'circ+grave': (['2501:7640'], 7197), 'circ+acute': (['2501:7659'], 7383),
 }
+CAP_MARK_LIFT = 5                # R9g (13/12): dấu trên chữ HOA nâng thêm 5 px (12.5 u) so với mẫu hàng 2
 LC_MARK_LIFT = 3                 # R9b: dấu chữ thường chưa có mẫu = mẫu chữ hoa nâng thêm 3 px (đo từ mẫu designer)
 YDOT = (['2501:7949'], ['2501:7940'])  # R9d: ỵ — dấu đặt như mẫu designer (dấu, chữ y mẫu ở hàng 2)
 DOTBELOW = (['2501:7965'], 3641, ROW2_BASE)          # Ệ: tâm E, đỉnh dấu = đường chân + 16 px
@@ -126,7 +127,7 @@ def place_mark(d, key, lower):
         ids, ref = MARK_LC[key]
         d.add([s.moved(d.xc - ref, (ROW1_BASE - XH_PX) - ROW2_XH) for s in shapes_of(ids)]); return
     ids, ref = MARK[key]
-    dy = (CAP_PX - XH_PX - LC_MARK_LIFT) if lower else 0   # chữ thường: hạ 68 − 3 = 65 px (R9b)
+    dy = (CAP_PX - XH_PX - LC_MARK_LIFT) if lower else -CAP_MARK_LIFT   # R9g: hoa nâng 5 px   # chữ thường: hạ 68 − 3 = 65 px (R9b)
     d.add([s.moved(d.xc - ref, (ROW1_BASE - CAP_PX) - ROW2_CAP + dy) for s in shapes_of(ids)])
 
 def place_dotbelow(d, base_ch):

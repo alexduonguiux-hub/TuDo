@@ -129,6 +129,7 @@ Luật đặt dấu:
 
 - **R9a ngang:** giữ đúng độ lệch giữa dấu và tâm chữ A trong mẫu, sau đó canh theo tâm khung thân của
   chữ gốc. Khi tính tâm, khung thân không gồm râu.
+- **R9g (13/12):** mọi dấu TRÊN chữ hoa (thanh, mũ, trăng, chồng dấu) nâng thêm **5 px (12.5 u)** so với mẫu hàng 2 → khe dấu–chữ hoa rộng hơn. Không áp cho râu Ơ Ư, dấu nặng, dấu chữ thường. Chồng cao nhất Ẳ đỉnh 880 = trần ascent (typo / hhea / win 880): nâng thêm nữa phải nâng trần.
 - **R9b dọc:** chữ hoa giữ đúng độ cao so với đường chữ hoa như trong mẫu. Chữ thường dùng mẫu
   chữ thường (R9f) nếu có. Nếu không có mẫu, dấu lấy theo mẫu chữ hoa rồi hạ **65 px** = 68 (276 − 208) − 3,
   tức là cách x-height **xa hơn 3 px** so với khoảng cách tới đường chữ hoa. Con số 3 px đo từ mẫu designer:
