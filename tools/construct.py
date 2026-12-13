@@ -1452,6 +1452,15 @@ def m_horn(P):
     return path(remap(HORN_M, o))
 
 
+def horn_place(ch, P, glyph):
+    """R21t: vị trí móc trong toạ độ chữ. Ư ư: mép trái thân móc trùng mép phải chữ (bám sát như Bold, mọi weight).
+    Ơ ơ: mép phải thân móc cách mép phải chữ 1. Đáy móc = đường chữ hoa / x-height + 20 → ơ ư, Ơ Ư cao bằng nhau."""
+    r28 = 28 - P.F(28); right = glyph.bounds[2]
+    dx = right - (30 + r28 / 2) if ch in 'Uu' else right - 1 - (58 - r28 / 2)
+    dy = (3 if ch.islower() else 0) + 20 - 48
+    return dx, dy
+
+
 # tổ hợp: (dấu thanh, vị trí), (dấu mũ / trăng, vị trí) — khung (ầ ấ ắ) và mẫu cũ (các tổ hợp còn lại)
 MARK_COMBO = {'circ+grave': (('grave', 26, 0), ('circ', 0, 35)), 'circ+acute': (('acute', 0, 0), ('circ', 0, 35)),
               'circ+hook': (('hook', 49, 0), ('circ', 0, 35)), 'circ+tilde': (('tilde', 1.75, 0), ('circ', 0, 30.6)),

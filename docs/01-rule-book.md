@@ -494,3 +494,7 @@ mỗi weight được DỰNG LẠI từ phép dựng có tham số (`tools/const
   - Nguồn vị trí: ầ ấ ắ lấy từ khung; các tổ hợp còn lại lấy từ mẫu cũ, đổi theo kích thước dấu mới.
 - **Kiểm ở 700:** XOR với khung 0–6 px² cho dấu đơn. Tổ hợp ấ lệch 36 px² vì đỉnh mũ trong khung ở x 41; chuẩn giữ x 42.
 - **Ký hiệu ASCII:** ` ´ dùng chính dấu huyền / sắc. ~ là sóng dấu ngã phóng 1.9 lần, nét F(32.3), tâm ở trục toán 138.
+- **Vị trí móc** (`horn_place`, designer 13/12: "dấu ư luôn bám sát mép u như bản bold, không lệch xuống; ư và ơ cao bằng nhau"):
+  - Ư / ư: mép trái thân móc trùng mép phải chữ ở mọi weight.
+  - Ơ / ơ: mép phải thân móc cách mép phải chữ 1.
+  - Đáy móc = đường chữ hoa / x-height + 20, cố định ở mọi weight, nên móc của ơ và ư (Ơ và Ư) luôn cao bằng nhau.
