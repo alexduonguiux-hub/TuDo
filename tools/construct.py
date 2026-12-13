@@ -1209,9 +1209,20 @@ def _brack(P):
 
 
 def _brace(P):
-    V, B, mid = P.V, P.B, 158
-    return U(path(rect(36, -8, 36 + V, 324)), path(rect(36, -8, 64 + V, -8 + B)), path(rect(36, 324 - B, 64 + V, 324)),
-             path(poly((40, mid - 36 - B / 2), (0, mid - B / 2), (0, mid + B / 2), (40, mid + 36 + B / 2))))
+    """{ (R21r): một nét liền, thân V (đường tâm 68), tay / mấu dày B. Mọi khúc uốn là cung tròn compa bán kính ngoài 72
+    (κ 0.5523), lòng uốn = 72 − V / 72 − B; nửa dưới = nửa trên lật quanh trục 158. Đầu tay cắt đứng, thò 8 sau cung;
+    mấu giữa cắt đứng ở x 0; mép phải ở giữa là góc nhọn chủ ý nơi hai cung ngoài gặp nhau"""
+    V, B, k, R, mid, top = P.V, P.B, 0.5523, 72, 158, -8
+    a = 68 - V / 2; xt = a + R; xe = xt + 8
+    ym = mid + B / 2 - R; xm = a + V - R
+    rv, rb = R - V, R - B
+    half = [('M', (xe, top)), ('L', (xt, top)), ('C', (xt - k * R, top), (a, top + R - k * R), (a, top + R)),
+            ('L', (a, ym)), ('C', (a, ym + k * rb), (xm + k * rv, mid - B / 2), (xm, mid - B / 2)),
+            ('L', (0, mid - B / 2)), ('L', (0, mid + B / 2)), ('L', (xm, mid + B / 2)),
+            ('C', (xm + k * R, mid + B / 2), (a + V, ym + k * R), (a + V, ym)), ('L', (a + V, top + R)),
+            ('C', (a + V, top + R - k * rb), (xt - k * rv, top + B), (xt, top + B)), ('L', (xe, top + B)), ('L', (xe, top))]
+    lo = [(s[0],) + tuple((x, 2 * mid - y) for x, y in s[1:]) for s in half]
+    return U(path(half), path(lo))
 
 
 def _slash(P):
@@ -1247,8 +1258,13 @@ def _caret(P):
 
 
 def _hash(P):
-    f = P.F(40)
-    v = lambda x: path(rect(x - f / 2, 20, x + f / 2, 256)); h = lambda y: path(rect(0, y - f / 2, 156, y + f / 2))
+    """# (R21r): hai nét nghiêng 13.3° (lệch 56 trên cao 236, tâm 42 / 114 ở trục 138), dày vuông góc F(40);
+    hai thanh ngang F(40) tâm 96 / 180, thò 22 ra ngoài mép nét nghiêng ở cao độ của thanh"""
+    f = P.F(40); dx, y0, y1 = 56, 20, 256
+    w = f / math.cos(math.atan2(dx, y1 - y0))             # bề ngang nét nghiêng
+    cx = lambda x, y: x + dx * (138 - y) / (y1 - y0)       # tâm nét nghiêng ở cao độ y
+    v = lambda x: path(poly((cx(x, y0) - w / 2, y0), (cx(x, y0) + w / 2, y0), (cx(x, y1) + w / 2, y1), (cx(x, y1) - w / 2, y1)))
+    h = lambda y: path(rect(cx(42, y) - w / 2 - 22, y - f / 2, cx(114, y) + w / 2 + 22, y + f / 2))
     return U(v(42), v(114), h(96), h(180))
 
 

@@ -457,3 +457,12 @@ mỗi weight được DỰNG LẠI từ phép dựng có tham số (`tools/const
 - **Toán:** rộng như số (94 + V), trục 138.
 - **© ®:** vòng như @. Chữ nhỏ bên trong: nét đứng F(40), nét ngang F(32) / F(28).
 - **Chưa dựng** (đi cùng dấu và chữ Latin mở rộng): ~ ` ´ ₫.
+
+### R21r — { } và # (designer góp ý)
+- **{ }:** dấu cũ là ngoặc vuông gắn mấu vát 45°, lệch hệ dựng hình. Dựng lại thành một nét liền:
+  - Thân V, đường tâm 68. Tay và mấu dày B.
+  - Mọi khúc uốn là cung compa, bán kính ngoài 72 (κ 0.5523); lòng uốn 72 − V / 72 − B.
+  - Đầu tay cắt đứng, thò 8 sau cung. Mấu giữa cắt đứng ở x 0.
+  - Mép phải ở trục 158 là góc nhọn chủ ý, nơi hai cung ngoài gặp nhau.
+- **#:** hai nét đứng nghiêng 13.3° (lệch 56 trên cao 236), dày vuông góc F(40).
+  - Thanh ngang F(40), tâm 96 / 180, thò 22 ra ngoài mép nét nghiêng.
