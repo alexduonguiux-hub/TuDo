@@ -503,4 +503,8 @@ mỗi weight được DỰNG LẠI từ phép dựng có tham số (`tools/const
 - **Hình:** hai cung vành khăn đối xứng (nửa dưới = nửa trên xoay 180°).
   - Nét ở giữa dày 56.6, xấp xỉ thân V Bold; khe giữa hai cung 11.3; tổng 193.5 × 172.
 - **Vị trí:** đỉnh 82.5 dưới đường chữ hoa, đáy 21.5 trên chân, tức tâm ≈ tâm x-height.
-- **Tạm thời:** một hình cho mọi weight; kích thước chữ hoa / chữ thường chờ designer quyết.
+- **Bản thường U+E000:** 193.5 × 172, tâm ≈ tâm x-height (khung, trước khi đổi cỡ).
+- **Bản hoa U+E001:** 265 × 235 = bản thường × 1.366 (khung 2516:14769 sau khi đổi cỡ).
+  - Canh giữa chữ hoa: đỉnh 21 dưới đường chữ hoa, đáy 20 trên chân.
+  - Tính năng `case` đổi E000 → E001.
+- **Weight:** một hình cho mọi weight, chờ designer quyết có cho mỏng theo weight hay không.

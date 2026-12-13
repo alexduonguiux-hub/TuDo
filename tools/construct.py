@@ -1498,7 +1498,22 @@ def g_logo(P):
     return U(path(up), path(lo))
 
 
-SYMS[''] = g_logo
+LOGO_CAP = [('M', (265.0, 44.962)), ('C', (235.447, 84.184), (187.093, 109.764), (132.5, 109.764)),
+            ('C', (77.907, 109.764), (29.553, 84.184), (0, 44.962)), ('L', (66.25, 0)),
+            ('C', (81.026, 19.611), (105.203, 32.401), (132.5, 32.401)),
+            ('C', (159.797, 32.401), (183.974, 19.611), (198.749, 0)), ('L', (265.0, 44.962))]   # khung 2516:14769 (bản hoa)
+
+
+def g_logo_cap(P):
+    """bản chữ hoa (khung 2516:14769 sau khi designer đổi cỡ, 265 × 235 = bản thường × 1.366): canh giữa chữ hoa,
+    đỉnh 21 dưới đường chữ hoa, đáy 20 trên chân. `case` đổi U+E000 → U+E001."""
+    up = [(s[0],) + tuple((x, y + 21) for x, y in s[1:]) for s in LOGO_CAP]
+    lo = [(s[0],) + tuple((265 - x, 235 - y + 21) for x, y in s[1:]) for s in LOGO_CAP]
+    return U(path(up), path(lo))
+
+
+SYMS['\ue000'] = g_logo      # bản thường (khung trước khi đổi cỡ: 193.5 × 172, tâm x-height)
+SYMS['\ue001'] = g_logo_cap
 
 
 GLYPHS = {'H': g_H, 'O': g_O, 'o': g_o, 'n': g_n, 'a': g_a, 'e': g_e, 'k': g_k, 's': g_s, '2': g_2}
