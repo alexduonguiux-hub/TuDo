@@ -947,3 +947,16 @@ Designer: "update A và AE mới". Ghi đè A (R21h) và Æ (R17f).
 | E | thân 114 → 170, tay trên / giữa (108–156) / dưới tới 236 | E nguyên bản |
 
 Dựng ra khớp Figma từng điểm ở Bold. Chữ dẫn xuất tự theo: À Á Â Ã Ä Å Ā Ă Ą, Ấ Ầ Ẩ Ẫ Ậ Ắ Ằ Ẳ Ẵ Ặ, А (Cyrillic), Ǽ.
+
+## R30 — G mới (2026-12-14, Figma 2575:17164)
+
+Designer: "update G". Vòng ngoài, lòng viên thuốc, chân và khấc giữ nguyên. Đổi:
+
+| | Cũ | Mới (R30) |
+|---|---|---|
+| Miệng (khe đầu nét – thanh) | y 114 → 150 (cao 36) | y **113 → 137** (cao **24**, cố định mọi weight) |
+| Thanh | mép trên 150, dày B (Bold 150–198) | mép trên **137**, dày B (Bold 137–185) |
+| Mép phải dưới miệng | elip, thanh dừng ở W − V + 38 | thanh chạy tới mép ngoài W → mép phải **thẳng** từ 137 xuống chân |
+
+Bold khớp Figma từng điểm (đầu nét 149.44, 113; thanh 76–150 × 137–185; khấc chân 128, 276 → 118.1, 263.1).
+Ghi đè luật thanh G trong skill (tâm thanh cố định): ở ZenDS mép trên thanh và miệng cố định theo khung designer.

@@ -490,8 +490,10 @@ def g_G(P):
     V, W, d = P.V, 94 + P.V, P.d
     top, bot = P.F(49), P.F(47)
     ring_ = oring('G', P, lambda P: (0, -3, 94 + P.V, 279, K2(0.8187), path(rect(P.V, -3 + P.F(49), 94, 279 - P.F(47), 60))))
-    body = D(ring_, path(rect(75 - d, 114, W + 40, 150)))
-    bar = path(rect(76, 150, W - V + (132 - 94) * P.k(), 150 + P.B))   # thanh: phần thò vào lòng giữ 18
+    # R30 (Figma 2575:17164): miệng 113 → 137 (cao 24, cố định), thanh nâng lên: mép trên 137, dày B
+    G_MO, G_BAR = 113, 137
+    body = D(ring_, path(rect(75 - d, G_MO, W + 40, G_BAR)))
+    bar = path(rect(76, G_BAR, W, G_BAR + P.B))   # thanh: thò vào lòng 18, chạy tới mép ngoài → mép phải thẳng xuống chân
     spur = notch(P, W, 276, -1, -1, w=42, w0=22, c=26.1, L=126)
     return U(body, bar, spur)
 
