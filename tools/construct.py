@@ -510,7 +510,7 @@ def g_J(P):
     V, d = P.V, P.d
     W = 150 + (V - 56)                                   # −2.3 … 147.7 → mép trái vòng −2.3 đứng yên
     x0 = -2.3
-    ring_ = oring('J', P, lambda P: (-2.3, -3, 91.7 + P.V, 279, K2(0.8187), path(rect(-2.3 + P.V, 13, 91.7, 279 - P.B, 60))))
+    ring_ = oring('J', P, lambda P: (-2.3, -3, 91.7 + P.V, 279, K2(KO), path(rect(-2.3 + P.V, 13, 91.7, 279 - P.B, 60))))
     body = D(ring_, path(rect(-30, -70, W + 30, 137)), path(rect(-11.5, 113, x0 + V + 6.8, 186)))
     return U(body, path(rect(x0 + W - V, 0, x0 + W, 137)))
 

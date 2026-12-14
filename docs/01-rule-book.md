@@ -1041,3 +1041,12 @@ Vỏ ngoài B giữ nguyên R34. P và R giờ có bụng khác nhau (P 176, R 1
 - **Þ** = thân + bụng P (đáy 176) dời xuống **50** (trước 52), để bụng căn giữa thân: trên 50, dưới 50.
 - **R nhỏ trong ®** theo R mới: bụng sâu 156/276 chiều cao chữ (68 → **147**, trước 144); chân **dựng đứng dốc 32/158**
   (trước 34/70), đáy giữ ở x0 + 95, bề ngang `slant_w(42, …)`.
+
+## R36 — J theo vòng mới (2026-12-14, Figma 2541:14824)
+
+Designer: "update J" (€ giữ nguyên). Vòng đáy J dùng tay nắm ngang `KO` = 0.9523 như O C G U Q 0 (R32), trước 0.8187.
+Thân, nhát cắt đầu trái ở 186, lòng 53.7–91.7 giữ nguyên. Bold khớp Figma (−1.1,186 · 144.1,279 · 16.97,279 · 2.55,239.5).
+Ĵ và J có dấu tự theo. Còn dùng vòng cũ có chủ ý: €, o c e thường.
+
+Ghi nhận (14/12): designer không cần mở rộng các lòng nhỏ (số 8 nhỏ, ₑ, в я Bold, ø, Ы) — 16 mục var_qa giữ nguyên;
+liga `<-` → ← giữ như R27.
