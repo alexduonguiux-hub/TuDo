@@ -1287,3 +1287,13 @@ Figma: thành phải lòng bụng dưới gần thẳng đứng (cung nóc lòng
 - Hai cung **¼ elip κ 0.5523**: lên nóc lòng (60, 159) — bán trục 42 × 39; xuống đầu đuôi (80, 228.94) — 22 × 30.94,
   tới đầu đuôi **nằm ngang** (mép ngoài đuôi dốc 0.12 → hai mép đầu đuôi gần song song).
 - Áp mọi weight (Bold khác Figma ở lòng này — chủ ý); weight khác theo remap R50/R51.
+
+### R52b — ß: lòng bụng trên cũng cong theo vòm ngoài (2026-12-14)
+
+Designer: "bụng trên nữa". Lòng bụng trên Figma: thành phải thẳng (79–84), góc trên-phải gần vuông, đáy là một cung dài
+nghiêng.
+
+- Đỉnh lòng **(76, 51.14)** dưới đỉnh vòm ngoài (76, 0); cực phải **(94, 76)** ngang cực phải mép ngoài (150, 76) →
+  thành phải dày đúng V; góc trái dưới vẫn vuông ở thân (56, 111).
+- Ba cung **¼ elip κ 0.5523**: trên-trái 20 × 31.86, trên-phải 18 × 24.86, dưới-phải 38 × 35 (tới thân nằm ngang).
+- Bỏ phần dò tay nắm R51 — lòng đã đều nét theo vòm ở mọi weight. Bold khác Figma ở lòng này (chủ ý).
