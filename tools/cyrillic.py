@@ -93,6 +93,12 @@ def build(P, G, Glyph):
         return (rbox(0, y0, xo, y1, r + V, min(r + B, (y1 - y0) / 2)),
                 rbox(V - 3, y0 + B, xo - V, y1 - B, r, r))
 
+    def lc_soft_top(P):
+        """R24g: nóc bụng ь ъ ы љ њ. Lòng cao cố định theo Regular (nóc 0.384 x-height ở 400 → lòng 69.3);
+        weight đậm nâng nóc đúng phần hai nét ngang dày thêm, lòng không bít."""
+        ch = 214 - (3 + 0.384 * 208) - 2 * C.P(400).B
+        return 214 - ch - 2 * P.B
+
     def lcsoft(key, y0, dx):
         """ь: thân từ x-height tới 183 + khấc chân (như b) + bụng b thấp (nóc ở y0)"""
         return sh(U(R(0, 3, V, 183), C.notch(P, 0, 211, +1, -1), lcb(key, y0, 214, dx)), 0, 65)
@@ -174,7 +180,7 @@ def build(P, G, Glyph):
         xr = Wo + 4
         soft, y0 = soft_sign(tag + 'b', yt, xr)
         if not cap:                                   # R24b: ь ы theo module b (vòng b, thân tới 183 + khấc chân)
-            yb0 = 3 + 0.384 * 208
+            yb0 = lc_soft_top(P)
             soft = lcsoft('cyb', yb0, 0); softn = lcsoft('cybn', yb0, -12); y0 = 65 + yb0
         put(L('Ь'), soft, (SB_S, SB_R))
         put(L('Ъ'), U(sh(soft, 34, 0), R(0, yt, 34 + V, yt + B)), (3, SB_R))
@@ -278,7 +284,7 @@ def build(P, G, Glyph):
     LC('ю', U(R(0, 0, V, 276), R(V - 1, yc_ - B / 2, V + 28, yc_ + B / 2), sh(G['o'].path, V + 26, 0)), (SB_S, SB_R))
     # R24f: з = số 3 hạ xuống (nóc ở x-height, đáy ở descender — ʒ) · ь ъ = thân lên ascender
     LC('з', sh(G['3'].path, 0, 65), G['3'].sb)
-    yb0_ = 3 + 0.384 * 208
+    yb0_ = lc_soft_top(P)
     sfb = sh(U(R(0, -65, V, 183), C.notch(P, 0, 211, +1, -1), lcb('cyb', yb0_, 214, 0)), 0, 65)
     LC('ь', sfb, (SB_S, SB_R))
     LC('ъ', U(sh(sfb, 34, 0), R(0, 0, 34 + V, B)), (3, SB_R))

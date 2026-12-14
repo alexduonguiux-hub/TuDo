@@ -845,3 +845,24 @@ Designer: "dựng bộ mũi tên, -> tự đổi luôn". Mũi tên thuộc họ 
 | Lề | 8 / 8 như ký hiệu toán |
 
 `liga` (bật sẵn): `<->` → `↔`, `<-` → `←`, `->` → `→`. Muốn giữ ký tự gốc (viết code) thì tắt liga.
+
+## R24g — lòng ь ъ ы љ њ không bít ở weight đậm (2026-12-14)
+
+Designer: ảnh "Съе" (ъ bị bít khi kéo variable). Nguyên nhân là luật, không phải nội suy: nóc bụng đặt cố định ở
+0.384 x-height, nét ngang B dày lên nên lòng cao 69.3 (400) → 57.6 → 46.6 → **35.1** (700).
+
+- Luật mới (lòng nhỏ cố định theo Regular): lòng cao **69.3 ở mọi weight**; nóc bụng = 214 − 69.3 − 2B.
+  Regular giữ nguyên; Bold nóc bụng nâng từ 83 lên 49 (toạ độ chữ thường).
+- Áp cho ь ъ ы và bụng của љ њ (cùng `lcsoft`).
+
+## R27b — Audit font variable `tools/var_qa.py` (2026-12-14)
+
+Quét mọi glyph ở 13 mức wght (400…700, bước 25):
+
+1. số contour không đổi giữa hai master kề nhau (bỏ mảnh < 1 u² do boolean);
+2. diện tích mực ở điểm xen nằm trong nội suy hai master ±3 %;
+3. lòng không bít: tỉ lệ co mỗi lòng (w / 400) ≥ 0.7 × tỉ lệ co lòng o ở cùng weight;
+4. tại master, variable = static ±1 %.
+
+Kết quả 14/12 (sau R24g): 0 lỗi nội suy (1, 2, 4). Mục 3 còn báo, chờ designer quyết: `в я` (cả bản Bulgaria), `Ы`, `ø`,
+số 8 nhỏ (`⁸ ₈ ⅛ ⅜ ⅝ ⅞ ⑧ ⓼ ⑻ ⒏`) và `ₑ`. Ngoại lệ chủ ý: `f_t` (R21z).
