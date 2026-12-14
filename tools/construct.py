@@ -1547,7 +1547,16 @@ def g_lig_TT(P):
     return U(g_T(P), _shift(g_T(P), P.V + 40, 0))
 
 
-LIGS = {'f_t': g_lig_ft, 't_t': g_lig_tt, 't_f': g_lig_tf, 'T_T': g_lig_TT}
+def LIG_OFF(w): return _lig_off(P(w))
+
+
+def g_lig_ff(P):
+    """ff (designer 14/12: "cặp ff đâu"): như ft / tt / tf — hai f giữ đúng kích thước chữ rời, gốc f sau cách
+    94 − 2d (mũi cờ f trước = mép trái thân f sau)"""
+    return U(g_f(P), _shift(g_f(P), _lig_off(P), 0))
+
+
+LIGS = {'f_f': g_lig_ff, 'f_t': g_lig_ft, 't_t': g_lig_tt, 't_f': g_lig_tf, 'T_T': g_lig_TT}
 
 
 GLYPHS = {'H': g_H, 'O': g_O, 'o': g_o, 'n': g_n, 'a': g_a, 'e': g_e, 'k': g_k, 's': g_s, '2': g_2}

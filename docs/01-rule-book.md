@@ -783,3 +783,13 @@ Lời designer: "giảm độ dày gạch xéo số 0".
 
 - Gạch chéo trong lòng 0 giữ đường tâm (55, 128) → (94, 148). Độ dày đo đứng giảm từ 48 xuống **40** ở Bold.
 - Các weight khác co theo F như mọi nét chéo (slant_w): 400 từ 31.7 xuống 27.4.
+
+## R21z — ff; chữ ghép trong font variable (2026-12-14)
+
+Lời designer: "cặp ff đâu nè?", và báo lỗi proof "after": ft bị đậm.
+
+- **ff:** dựng như ft / tt / tf. Hai f giữ đúng kích thước chữ rời, gốc f sau cách 94 − 2d. liga: `sub f f by f_f`.
+- **Lỗi proof:**
+  - Nguyên nhân: ở Bold, cờ f chạm góc thân t tạo thêm một lòng, nên f_t có số contour khác giữa các weight. Bản variable khi đó dùng hình Bold cho mọi weight, và "ft" in đậm trong chữ mảnh.
+  - Sửa: trong font variable, chữ ghép giữ hai chữ thành các contour riêng chồng nhau (bật cờ OVERLAP_SIMPLE). Mỗi chữ tự khớp giữa các master, chiều contour lấy theo từng chữ.
+  - Font tĩnh vẫn gộp outline như cũ.

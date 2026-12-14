@@ -54,7 +54,7 @@ CASE = {':': CASE_X, ';': CASE_X, '-': CASE_X, '–': CASE_X, '—': CASE_X, '·
         '(': CASE_B, ')': CASE_B, '[': CASE_B, ']': CASE_B, '{': CASE_B, '}': CASE_B, '/': CASE_B, '\\': CASE_B,
         '|': CASE_B + 12, '¦': CASE_B + 12, '¡': None, '¿': None}
 CALT = [c for c in CASE if c not in '¡¿']
-LIGA = ['f_t', 't_t', 't_f', 'T_T']
+LIGA = ['f_f', 'f_t', 't_t', 't_f', 'T_T']
 DLIG = {'T_T'}
 
 

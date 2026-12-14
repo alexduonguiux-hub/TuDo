@@ -224,13 +224,35 @@ def main():
 
     # ---------- variable ----------
     print('variable…')
-    masters = {w: {} for w in WEIGHTS}; fails = []
+    masters = {w: {} for w in WEIGHTS}; fails = []; OVERLAP = set()
     for g in order:
         ms = {w: U[w][g] for w in WEIGHTS}
         if not U[700][g]:
             for w in WEIGHTS: masters[w][g] = []
             continue
         r = CP.make_compatible(ms, 700)
+        if r is None and g in GS.LIGA and g not in GS.DLIG:
+            # R21z: chữ ghép = hai chữ rời đặt sát (ft tt tf ff) — chỗ chạm góc ở Bold tạo thêm lòng nên số contour
+            # lệch giữa các weight. Bản variable giữ hai chữ thành contour riêng chồng nhau (cờ OVERLAP), mỗi chữ
+            # tự khớp giữa các master; chiều contour lấy theo từng chữ.
+            a, b = g.split('_'); parts = []
+            for comp, off_px in ((a, lambda w: 0), (b, lambda w: _C.LIG_OFF(w))):
+                cm = {}
+                for w in WEIGHTS:
+                    L, A, Bc = GG[w][g], GG[w][a], GG[w][comp]
+                    dx = (off_px(w) - L.body[0] + L.sb[0] + Bc.body[0] - Bc.sb[0]) * K
+                    cm[w] = [((st[0] + dx, st[1]), [(sg[0],) + tuple((q[0] + dx, q[1]) for q in sg[1:]) for sg in segs])
+                             for st, segs in U[w][gname(comp)]]
+                rc = CP.make_compatible(cm, 700)
+                if rc is None: break
+                outer = depth_flags(rc[700])
+                for i, c in enumerate(rc[700]):
+                    if (CP.area(c) < 0) != outer[i]:
+                        for w in WEIGHTS: rc[w][i] = CP.reverse(rc[w][i])
+                parts.append(rc)
+            if len(parts) == 2:
+                for w in WEIGHTS: masters[w][g] = parts[0][w] + parts[1][w]
+                OVERLAP.add(g); continue
         if r is None:                      # số contour lệch: dùng hình Bold co theo bề rộng (ghi lại để sửa phép dựng)
             fails.append(g); r = {w: U[700][g] for w in WEIGHTS}
         # chiều contour theo master Bold
@@ -282,6 +304,9 @@ def main():
         fb = FontBuilder(1000, isTTF=True)
         fb.setupGlyphOrder(order); fb.setupCharacterMap(cmap); fb.setupGlyf(glyphs)
         gl = fb.font['glyf']
+        for g in OVERLAP:                                  # R21z: báo contour chồng cho trình hiển thị
+            gg = gl[g]
+            if gg.numberOfContours > 0: gg.flags[0] |= 0x40
         for g in order:
             gg = gl[g]; gg.recalcBounds(gl) if gg.numberOfContours else None
             bounds[g] = (gg.xMin, gg.yMin, gg.xMax, gg.yMax) if gg.numberOfContours else None
