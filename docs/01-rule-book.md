@@ -1063,3 +1063,19 @@ Designer: "Update U O Q C 0 mới". Ghi đè hằng `KO` của R32 / R36.
 Do tay nắm > 1, đường cong phình ra ngoài hộp 0.12 px mỗi bên (Figma cũng vậy: bề ngang 150.24). Lòng, miệng C G,
 đuôi Q, gạch 0, nhát cắt J giữ nguyên. G và J trong Figma đã theo vòng này nên cũng đổi. Weight khác: `kfit` dò lại
 (400: 1.126, 600: 1.097). Bold khớp Figma (C 147.34,−3 · 150.34,48.15 · 150.11,113). Dẫn xuất tự theo như R32.
+
+## R38 — bụng D vai vuông hơn; G đối chiếu lại (2026-12-14, Figma 2541:14824)
+
+Designer: "D và G mới". Ghi đè `D_OUT` của R32.
+
+| | R32 | R38 (Bold) |
+|---|---|---|
+| Tay nắm ngang bụng D (từ mép thân 56) | 74.448 → điểm 130.448 | **84.448 → điểm 140.448** |
+| Tay nắm đứng bụng D | 76.215 (61.785 → 138) | giữ nguyên |
+| Lòng D (48–228, góc r 21 về phía bụng) | | giữ nguyên |
+
+Cùng hướng với R37 (vai O C G U Q 0 vuông hơn): bụng D đứng thẳng lâu hơn trước khi lượn vào. Weight khác: `hscale` dò lại
+tay nắm như R32. Dẫn xuất tự theo: Đ, Ð, Ď và mọi glyph lấy `D_OUT`.
+
+G: đo lại Bold so với Figma 2575:17828 (vòng R37, lòng 49–235, miệng 113–137, thanh 137–185 từ x 76, gai chân 128 → 121.55,267.4):
+lệch lớn nhất 0.38 px (làm tròn đơn vị font), nên không cần đổi luật.
