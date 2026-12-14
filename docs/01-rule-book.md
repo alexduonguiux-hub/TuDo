@@ -1196,3 +1196,8 @@ Designer (ảnh chữ a rộng): "cân nhắc các chữ bụng tròn nên làm 
   (đầu trên nằm trong lòng, không còn chạm thành trái).
 - Bảng Δ không đổi (R45). Chữ còn lại (H E T …) giữ phép chẻ R45.
 - Proof: `proof/zends-sans-round-r45c.png` (hẹp hiện tại · Sans vai vuông · Sans bụng tròn; Regular / Bold).
+
+### R45 — HUỶ (2026-12-14)
+
+Designer: "huỷ plan làm sans". Không dựng family ZenDS Sans. R45 / R45c chỉ còn là ghi chép: `tools/wide.py` và
+`construct.WIDE` (rỗng) giữ lại nhưng không được build dùng; ZenDS và ZenDS Display không bị ảnh hưởng.
