@@ -1152,3 +1152,31 @@ Designer (ảnh Figma "BUTTON", hộp Hug): "chữ build chưa ngay giữa của
 - Đuôi sâu nhất (Bold −244) thò 29 u dưới hộp dòng: chấp nhận (thường gặp ở font display, không bị cắt vì usWinDescent
   vẫn 244 theo ymin).
 - Áp cho cả hai family, mọi weight và variable.
+
+## R45 — ZenDS Sans: family riêng, bề rộng chuẩn sans (2026-12-14, control set, chờ duyệt)
+
+Designer: "Có thêm 1 bản ZenDS Sans với bề rộng chữ chuẩn sans được không?" → chọn: rộng **chuẩn như Inter**,
+**giữ vai vuông**, **family riêng "ZenDS Sans"** (ZenDS và ZenDS Display giữ nguyên).
+
+- **Một khung, chỉ kéo dài.** Không vẽ lại: mọi nét, bán kính góc (r19 lòng), đầu nét, độ dày giữ nguyên;
+  chỉ đoạn thẳng giữa hai vai được kéo dài. Cùng cấu trúc điểm → master tương thích cho variable.
+- **Phép cắt (`tools/wide.py`)**: cắt dọc glyph tại x = cut, mọi điểm bên phải dời +Δ.
+  - Đường cong cắt qua với tiếp tuyến ngang (đỉnh/đáy vòng, lòng r19) → tách tại điểm cắt, nối bằng đoạn ngang:
+    cung giữ nguyên hình.
+  - Đoạn thẳng gần ngang (≤ 20°) và cong thoải (≤ 30°) → kéo giãn.
+  - Cắt qua nét dốc là **cấm** (làm mỏng chéo) → `auto_cut` chọn vị trí cắt gần tâm mực nhất không cắt nét dốc
+    (ứng viên: cực trị cong, tâm mực).
+- **Bảng Δ (px, 1 px = 2.5 u), thêm vào bề ngang chữ:**
+  - Hoa: O Q 100 · A V 95 · C G 92 · D T 85 · H U N 80 · Z 75 · S 62 · E F K 60 · L 55 · B P R 50 · J 30.
+  - Thường: o 50 · b d p q g 45 · c e 44 · a n h u f 30 · k 28 · s 25 · t 14 · r 10.
+  - Số 0 2 3 5 6 8 9: 50 · ? 40.
+- **Luật riêng (SPEC):**
+  - **2**: đầu trên của chéo dời Δ, hai điểm mép trên-trái chéo dời sao cho **độ dày vuông góc giữ nguyên**
+    (cắt thường làm chéo bẹt và mỏng đi).
+  - **?**: hai lượt Δ/2; thân, chấm và mép cắt của vòng dời Δ/2 → thân và chấm **vẫn ở giữa dưới lòng**, thân không
+    bị giãn ngang.
+- **Chữ chéo dựng tham số (PARAM)**, không cắt: V (hai chéo mở rộng đỉnh, `slant_w` giữ độ dày vuông góc),
+  K (tay, chân và khe nách giữ, độ dốc theo bề rộng mới). Các chữ chéo còn lại (W X Y Z N M k v w x y z 4 7)
+  sẽ làm cùng cách sau khi control set được duyệt.
+- `construct.WIDE` rỗng mặc định → hai family hiện có **không đổi** (QA 8 × 13/13, 2 × 17/17).
+- Proof: `proof/zends-sans-control-r45.png` (xám = ZenDS hiện tại, đen = ZenDS Sans; Regular / Bold).

@@ -200,6 +200,10 @@ def oring(key, P, geo):
 def K2(kx, ky=0.5404): return (kx, ky, kx, ky)
 
 
+WIDE = {}            # R45 ZenDS Sans: Δ bề rộng cho chữ dựng có tham số (chéo); rỗng = ZenDS hẹp
+def WX(ch): return WIDE.get(ch, 0)
+
+
 KO = 1.0856   # R37 (Figma 2541:14824): tay nắm ngang vòng ngoài O C G U Q 0 J (R32: 0.9523, trước nữa 0.8187) — vai vuông hơn
 
 
@@ -523,22 +527,23 @@ K_LEG = [('M', (138.8, 151.5)), ('C', (148.2, 197.9), (164, 276), (164, 276)), (
 
 def g_K(P):
     V, d, k = P.V, P.d, P.k()
-    wl = slant_w(P, 56, 25.2, 124.5); hw = (56 - wl) / 2   # chân
+    e = WX('K')                                            # R45: chân xoay quanh khớp (đáy +e), tay: đầu trên +e
+    wl = slant_w(P, 56, 25.2 + e, 124.5); hw = (56 - wl) / 2   # chân
     j = _dl(P, 32)                                        # khối nối cao 32
-    so, si = 25.2 / 124.5, 26.6 / 121.8
+    so, si = (25.2 + e) / 124.5, (26.6 + e) / 121.8
     # R21m: chân K dựng theo tham số; bụng cong và góc bo trong co theo độ dày nét (s = V/56)
     sc = k
     yT, yB = 118 + j, 150 - j                             # nóc / đáy khối nối
-    xo = lambda y: 164 - d - hw - so * (276 - y)          # mép ngoài chân
-    xi = lambda y: 108 - d + hw - si * (276 - y)          # mép trong chân
+    xo = lambda y: 164 + e - d - hw - so * (276 - y)      # mép ngoài chân
+    xi = lambda y: 108 + e - d + hw - si * (276 - y)      # mép trong chân
     xs = xo(yT) - 33.8 * sc; ye = yT + 33.5 * sc
     y1 = yB + 4.2 * sc; xe = xi(yB) - 3.4 * sc
     leg = [('M', (xs, yT)), ('C', (xs + 19.1 * sc, yT), (xo(ye) - 3.8 * sc, ye - 18.6 * sc), (xo(ye), ye)),
            ('L', (xo(276), 276)), ('L', (xi(276), 276)), ('L', (xi(y1), y1)),
            ('C', (xi(y1) - 0.4 * sc, y1 - 1.8 * sc), (xe + 1.9 * sc, yB), (xe, yB)),
            ('L', (49 - 2 * d, yB)), ('L', (49 - 2 * d, yT)), ('L', (xs, yT))]
-    wa = slant_w(P, 56, 66, 130)                          # tay
-    arm = para(0, 136 - d, 130, (56 - 2 * d) - 14 * k + wa / 2, wa)
+    wa = slant_w(P, 56, 66 + e, 130)                      # tay
+    arm = para(0, 136 + e - d, 130, (56 - 2 * d) - 14 * k + wa / 2, wa)
     return U(path(rect(0, 0, V, 276)), path(leg), arm)
 
 
@@ -640,8 +645,9 @@ def g_U(P):
 
 
 def g_V(P):
-    w = slant_w(P, 54, 33, 276); ov = 18 * P.k()            # R21h: đáy V chồng 18 quanh tâm 78
-    return U(para(0, 27, 276, 78 + ov / 2 - w / 2, w), para(0, 129, 276, 78 - ov / 2 + w / 2, w))
+    e = WX('V')                                            # R45 ZenDS Sans: đỉnh phải +e, đáy giữa +e/2, chéo dẹt hơn
+    w = slant_w(P, 54, 33 + e / 2, 276); ov = 18 * P.k()  # R21h: đáy V chồng 18 quanh tâm 78
+    return U(para(0, 27, 276, 78 + e / 2 + ov / 2 - w / 2, w), para(0, 129 + e, 276, 78 + e / 2 - ov / 2 + w / 2, w))
 
 
 def g_W(P):
