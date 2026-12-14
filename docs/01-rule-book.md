@@ -1276,3 +1276,12 @@ Designer: "độ dày thanh xéo hơi lỗi"; "nét cong bụng trên chữ thư
   độ dày → chân phải nét xéo (nóc bụng) dời ra (Bold 128 → 136.5). Bold khác Figma ở chỗ này (chủ ý).
 - **Vòm bụng trên ß, weight < 700**: tay nắm hai cung nóc lòng dò lại (như kfit R21j) để độ dày quanh vòm =
   F(độ dày Bold tại cùng chỗ); tay nắm trong [0.7, 1.5]. Bold giữ đúng Figma.
+
+## R52 — ß: góc trong bụng dưới (2026-12-14)
+
+Designer (ảnh góc trong bụng dưới ß): "góc này nét cong trong bụng hơi kỳ". Figma: cung từ thành phải lòng (x 102) xuống
+đầu đuôi (x 80) gắt (dx 22 / dy 33) và tới đầu đuôi còn dốc 0.26 → góc gãy khúc, đầu đuôi xệ.
+
+- Nay là **¼ elip κ 0.5523, tâm (80, 196)**, bán trục 22 × 32.94: rời thành phải thẳng đứng, tới đầu đuôi **nằm ngang**
+  (mép ngoài đuôi dốc 0.12 → hai mép đầu đuôi gần song song).
+- Bold khác Figma ở cung này (chủ ý); weight khác theo remap R50/R51.
