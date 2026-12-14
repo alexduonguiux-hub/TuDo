@@ -670,12 +670,13 @@ def g_W(P):
 W_IN_R = 1.40054   # R47 (Figma 2623:84 / 2623:98): đầu trên chéo trong W w rộng 1.40 × đáy → nách giữa nâng lên (W y 169.9, w 128.0)
 
 
-def _w_inner(wi, y0, y1):
-    """hai chéo trong W / w thành một khối chữ λ ngược: mép ngoài như cũ (đỉnh chung 112 ± wi/2 → đáy 94 − wi / 130 + wi),
-    mép trong từ đáy (94 / 130) đi lên hướng tới điểm 112 − wi/2 + W_IN_R·wi trên đỉnh, gặp nhau ở nách giữa x 112"""
-    xt = 112 - wi / 2 + W_IN_R * wi
-    yk = y1 - (y1 - y0) * 18 / (xt - 94)
-    return (path(poly((112 - wi / 2, y0), (112 + wi / 2, y0), (130 + wi, y1), (130, y1), (112, yk), (94, y1), (94 - wi, y1))),)
+def _w_inner(wi, y0, y1, cx=112):
+    """hai chéo trong W / w thành một khối chữ λ ngược: mép ngoài như cũ (đỉnh chung cx ± wi/2 → đáy cx − 18 − wi /
+    cx + 18 + wi), mép trong từ đáy (cx ∓ 18) đi lên hướng tới điểm cx − wi/2 + W_IN_R·wi trên đỉnh, gặp nhau ở nách giữa"""
+    xt = cx - wi / 2 + W_IN_R * wi
+    yk = y1 - (y1 - y0) * 18 / (xt - cx + 18)
+    return (path(poly((cx - wi / 2, y0), (cx + wi / 2, y0), (cx + 18 + wi, y1), (cx + 18, y1), (cx, yk), (cx - 18, y1),
+                      (cx - 18 - wi, y1))),)
 
 
 def g_X(P):
@@ -1018,8 +1019,21 @@ def g_y(P):
 
 
 def g_w(P):
-    w = slant_w(P, 54, 40, 208); wi = slant_w(P, 32, 34, 208)
-    return U(para(3, 27, 211, 94 - w / 2, w), *_w_inner(wi, 3, 211), para(3, 197, 211, 130 + w / 2, w))
+    """R48 (Figma 2623:96): w hẹp 224 → 204. Chéo ngoài dốc 30 / 208 (trước 40), khối λ trong dời vào 10 (tâm 102,
+    nách 128.03). Khe chữ V giữa chéo ngoài và khối λ giữ độ sâu như w R47 (Bold y 118.05): khe là tam giác cắt từ
+    đỉnh chéo ngoài tới đỉnh khối λ, đáy khe trên mép khối λ ở độ sâu tính theo dựng R47 (chéo ngoài 40 / 208)."""
+    w = slant_w(P, 54, 30, 208); wi = slant_w(P, 32, 34, 208)
+    w0 = slant_w(P, 54, 40, 208)
+    body = U(para(3, 27, 211, 57, w), *_w_inner(wi, 3, 211, 102), para(3, 177, 211, 147, w))
+    # độ sâu khe theo dựng R47: mép phải chéo ngoài cũ (27 + w0/2, dốc 40/208) gặp mép trái chéo trong cũ (112 − wi/2 → 94 − wi)
+    a0, sa = 27 + w0 / 2, 40 / 208
+    b0, sb = 112 - wi / 2, (112 - wi / 2 - (94 - wi)) / 208
+    t = (b0 - a0) / (sa + sb)                              # độ sâu khe (từ đỉnh)
+    xk = (b0 - 10) - sb * t                                # đáy khe trên mép trái khối λ mới
+    xa, xb = 27 + w / 2, 102 - wi / 2
+    notchL = path(poly((xa, -20), (xa, 3), (xk, 3 + t), (xb, 3), (xb, -20)))
+    notchR = path(poly((204 - xb, -20), (204 - xb, 3), (204 - xk, 3 + t), (204 - xa, 3), (204 - xa, -20)))
+    return D(body, notchL, notchR)
 
 
 def g_x(P):

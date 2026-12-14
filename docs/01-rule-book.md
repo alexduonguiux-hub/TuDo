@@ -1227,3 +1227,16 @@ Designer (Figma 2575:17164): "UPDATE luôn M, W và w".
   Figma lệch tâm 0.4 px (đáy 83–119.19, nách x 101.09) → dựng **đối xứng quanh W / 2** (lệch 0.99 px).
 - Dẫn xuất: Ŵ Ẁ Ẃ Ẅ ŵ ẁ ẃ ẅ, М Cyrillic … dựng lại tự động.
 - So Figma ở Bold: W, w **0.00 px**, M **0.99 px** (do đối xứng).
+
+## R48 — w hẹp lại (2026-12-14)
+
+Designer (Figma 2541:14824 → 2623:96): "update w". Bề ngang w **224 → 204** (W giữ R47).
+
+- Chéo ngoài: đỉnh như cũ (tâm 27 / 177, rộng 54), đáy dời vào 10 → dốc **30 / 208** (trước 40 / 208).
+- Khối λ trong (R47) dời vào 10: tâm **102**, đáy 84 / 120, nách giữa giữ **y 128.03**.
+- **Khe chữ V** (giữa chéo ngoài và khối λ) giữ đúng độ sâu của w R47 (Bold **118.05**): khe là tam giác từ đỉnh chéo
+  ngoài tới đỉnh khối λ, đáy khe nằm trên mép trái khối λ ở độ sâu tính theo dựng R47 (chéo ngoài dốc 40 / 208,
+  khối λ tâm 112). Vì chéo ngoài nay dốc hơn nên khe ăn vào mép trong chéo ngoài một chút — nét mỏng dần về đáy khe
+  (Bold 54 → 49.7 ở đáy khe), đúng như bản vẽ Figma.
+- Weight khác: mọi bề ngang theo `slant_w`, độ sâu khe tính lại theo cùng phép dựng.
+- Dẫn xuất ŵ ẁ ẃ ẅ theo. So Figma ở Bold: lệch **0.25 px**.
