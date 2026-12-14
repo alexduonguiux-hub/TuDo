@@ -200,7 +200,7 @@ def oring(key, P, geo):
 def K2(kx, ky=0.5404): return (kx, ky, kx, ky)
 
 
-KO = 0.9523   # R32 (Figma 2541:14824): tay nắm ngang vòng ngoài O C G U Q 0 (trước 0.8187) — vai đầy hơn
+KO = 1.0856   # R37 (Figma 2541:14824): tay nắm ngang vòng ngoài O C G U Q 0 J (R32: 0.9523, trước nữa 0.8187) — vai vuông hơn
 
 
 def notch(P, x_out, y_zone, inward, down, w=41, w0=32, c=26.1, L=126):

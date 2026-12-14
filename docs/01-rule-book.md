@@ -1050,3 +1050,16 @@ Thân, nhát cắt đầu trái ở 186, lòng 53.7–91.7 giữ nguyên. Bold k
 
 Ghi nhận (14/12): designer không cần mở rộng các lòng nhỏ (số 8 nhỏ, ₑ, в я Bold, ø, Ы) — 16 mục var_qa giữ nguyên;
 liga `<-` → ← giữ như R27.
+
+## R37 — vòng O C G U Q 0 J vai vuông hơn (2026-12-14, Figma 2541:14824)
+
+Designer: "Update U O Q C 0 mới". Ghi đè hằng `KO` của R32 / R36.
+
+| | R32 | R37 (Bold) |
+|---|---|---|
+| Tay nắm ngang vòng ngoài | 0.9523 rx | **1.0856 rx** (điểm điều khiển vượt ra ngoài hộp: vai gần vuông, mép đứng thẳng lâu hơn) |
+| Tay nắm đứng | 0.5404 ry | giữ nguyên |
+
+Do tay nắm > 1, đường cong phình ra ngoài hộp 0.12 px mỗi bên (Figma cũng vậy: bề ngang 150.24). Lòng, miệng C G,
+đuôi Q, gạch 0, nhát cắt J giữ nguyên. G và J trong Figma đã theo vòng này nên cũng đổi. Weight khác: `kfit` dò lại
+(400: 1.126, 600: 1.097). Bold khớp Figma (C 147.34,−3 · 150.34,48.15 · 150.11,113). Dẫn xuất tự theo như R32.
