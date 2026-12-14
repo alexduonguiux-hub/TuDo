@@ -776,3 +776,5 @@ Yêu cầu: "làm thêm з ч ь ъ dạng Bulgaria luôn". Thêm vào locl BGR:
 
 ### R25d — 0 không gạch trong số khoanh (14/12, designer)
 - ⓪ ⓿ dùng `g_0plain`: chính vòng oval của 0 (cùng κ fit, cùng lòng), bỏ gạch chéo; dựng ở bảng nét nguồn (weight + 1) rồi thu như mọi số khoanh. Số 0 thường, số trên / dưới, phân số giữ 0 có gạch.
+
+> Figma (14/12): outline Bold của 142 ký tự R25 + k + Æ æ, xuất từ font đã build, đặt ở frame mới cạnh mỗi sheet — Sans 2559:2, Display 2563:47 (1 px = 2,5 u, cap 0…276 như sheet).
