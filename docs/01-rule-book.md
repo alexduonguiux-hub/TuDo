@@ -1094,3 +1094,13 @@ Designer: "thêm chữ ghép :zen: ra logo nha". Bổ sung cho R21u (logo U+E000
 - Lookup liga đứng trước `case` / `calt`: hai dấu `:` được ghép trước khi kịp đổi sang `colon.case`. Bật `case` (All Caps) thì
   U+E000 → U+E001 như R21u.
 - Không cần dựng hình mới: dùng lại logo R21u.
+
+## R40 — hoa thị `*` có bản `.case` (2026-12-14)
+
+Designer: "khi bật case sensitive forms hoa thị không căn giữa dòng". Trước đây `*` không có bản `.case`: bật `case`
+(All Caps) nó vẫn nằm sát đường chữ hoa (đỉnh 0, đáy 140 px, tâm 70).
+
+- `asterisk.case` = `*` hạ **68 px** → tâm 138 px = giữa chữ hoa (0–276), như `- · • :` bản hoa.
+- Chỉ đổi qua `case` (bật tay / All Caps). **Không** đưa vào `calt`: `*` sau chữ hoa thường là dấu chú thích (A*), phải
+  giữ vị trí trên.
+- Hình không đổi, chung mọi weight; cả hai family.

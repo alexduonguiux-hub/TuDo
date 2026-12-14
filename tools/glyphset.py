@@ -53,8 +53,9 @@ CASE_X, CASE_B = 34, 20
 CASE = {':': CASE_X, ';': CASE_X, '-': CASE_X, '–': CASE_X, '—': CASE_X, '·': CASE_X, '•': CASE_X,
         '‹': CASE_X, '›': CASE_X, '«': CASE_X, '»': CASE_X,
         '(': CASE_B, ')': CASE_B, '[': CASE_B, ']': CASE_B, '{': CASE_B, '}': CASE_B, '/': CASE_B, '\\': CASE_B,
-        '|': CASE_B + 12, '¦': CASE_B + 12, '¡': None, '¿': None}
-CALT = [c for c in CASE if c not in '¡¿']
+        '|': CASE_B + 12, '¦': CASE_B + 12, '¡': None, '¿': None,
+        '*': -68}   # R40: * (đỉnh ở đường chữ hoa, tâm 70) hạ 68 → tâm 138 = giữa chữ hoa; chỉ qua case, không calt
+CALT = [c for c in CASE if c not in '¡¿*']
 LIGA = ['f_f', 'f_t', 't_t', 't_f', 'T_T']
 DLIG = {'T_T'}
 
