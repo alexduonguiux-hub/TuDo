@@ -820,3 +820,28 @@ Lời designer (proof "affsfafd"): sau ff, chữ s chưa được kern như fa.
 
 - Trước đây chữ ghép (ff ft tt tf TT) không thuộc lớp kern nào, nên chữ ngay sau / trước nó không được kern.
 - Nay chữ ghép x_y kern **bên phải như y** (ff + s = f + s, ft + o = t + o) và **bên trái như x** (o + ff = o + f). Các cặp này viết dạng glyph–lớp, trước cặp lớp–lớp.
+
+## R26 — License: All rights reserved (2026-12-14)
+
+Designer: "ghi all rights reserved trước đi". Trước mắt font giữ toàn quyền. Khi phát hành sẽ chọn OFL hoặc EULA.
+
+- name ID 0 (copyright): `© 2026 Đìzai Studio. All rights reserved.`
+- name ID 13 (license): `© 2026 Đìzai Studio. All rights reserved. This font software is not licensed for use,
+  copying, modification or distribution without prior written permission from Đìzai Studio.`
+- fsType giữ 0 (nhúng được), để studio tự dùng font trong PDF / app không bị chặn.
+
+## R27 — Mũi tên ← ↑ → ↓ ↔ ↕ ↖ ↗ ↘ ↙ và gõ -> (2026-12-14)
+
+Designer: "dựng bộ mũi tên, -> tự đổi luôn". Mũi tên thuộc họ ký hiệu toán (R-math), dựng từ thanh `−`:
+
+| Phần | Số đo |
+|---|---|
+| Thân | thanh `−`: dày B, trục 138 (giữa chữ hoa) |
+| Đầu | chữ V nằm, tay 45°, dày B đo vuông góc nét (đứng B·√2), cao 150 (= `< >`, từ 63 đến 213), cắt đứng như tay `< >` |
+| Dài `→ ←` | A = (94 + V) + 100: 229 ở Regular, 250 ở Bold, tăng theo nét như ký hiệu toán |
+| `↔` | dài A + 60, hai đầu |
+| `↑ ↓ ↕` | xoay mũi tên ngang 90° quanh (A/2, 138): cao A, nằm trong chữ hoa |
+| Chéo `↖ ↗ ↘ ↙` | mũi tên dài 0.86 A xoay 45°, tâm hộp đặt trên trục 138 |
+| Lề | 8 / 8 như ký hiệu toán |
+
+`liga` (bật sẵn): `<->` → `↔`, `<-` → `←`, `->` → `→`. Muốn giữ ký tự gốc (viết code) thì tắt liga.

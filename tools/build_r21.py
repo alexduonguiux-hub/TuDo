@@ -112,7 +112,10 @@ def features(names, has):
         fea += 'feature locl {\n  script cyrl;\n' + ''.join(
             f'  language {l} exclude_dflt;\n  lookup locl_{l} {{\n' + ''.join(f'    sub {gname(a)} by {b};\n' for a, b in v)
             + f'  }} locl_{l};\n' for l, v in cy_l.items()) + '} locl;\n'
-    fea += 'feature liga {\n' + ''.join(f'  sub {n.replace("_", " ")} by {n};\n' for n in GS.LIGA if n not in GS.DLIG) + '} liga;\n'
+    # R27 gõ <-> <- -> thành ↔ ← → (liga, bật sẵn; tắt liga để giữ ký tự gốc)
+    arw = [(a, b) for a, b in (('<->', '↔'), ('<-', '←'), ('->', '→')) if b in has]
+    fea += ('feature liga {\n' + ''.join(f'  sub {n.replace("_", " ")} by {n};\n' for n in GS.LIGA if n not in GS.DLIG)
+            + ''.join(f'  sub {" ".join(gname(c) for c in a)} by {gname(b)};\n' for a, b in arw) + '} liga;\n')
     fea += 'feature dlig {\n' + ''.join(f'  sub {n.replace("_", " ")} by {n};\n' for n in GS.DLIG) + '} dlig;\n'
     fea += 'feature case {\n' + ''.join(f'  sub {gname(c)} by {gname(c)}.case;\n' for c in GS.CASE if c + '.case' in has)
     fea += '  sub uniE000 by uniE001;\n} case;\n'
@@ -137,6 +140,11 @@ def notdef():
             ((100, 50), [('L', (400, 50)), ('L', (400, 640)), ('L', (100, 640)), ('L', (100, 50))])]
 
 
+# R26 license: giữ toàn quyền (designer 14/12: "ghi all rights reserved trước")
+LICENSE = ('© 2026 Đìzai Studio. All rights reserved. This font software is not licensed for use, copying, '
+           'modification or distribution without prior written permission from Đìzai Studio.')
+
+
 def setup_common(fb, w, order, cmap, adv, bounds, fea, ymax, ymin, variable=False):
     style = WEIGHTS[w]; ribbi = style in ('Regular', 'Bold')
     fb.setupHorizontalMetrics({g: (adv[g], bounds[g][0] if bounds[g] else 0) for g in order})
@@ -144,7 +152,8 @@ def setup_common(fb, w, order, cmap, adv, bounds, fea, ymax, ymin, variable=Fals
     ver = '%d.%03d' % VERSION
     names = dict(familyName=FAMILY if ribbi else f'{FAMILY} {style}', styleName=style if ribbi else 'Regular',
                  uniqueFontIdentifier=f'{ver};{VENDOR};{PS}-{style}', fullName=f'{FAMILY} {style}',
-                 psName=f'{PS}-{style}', version='Version ' + ver, copyright='© 2026 Đìzai Studio',
+                 psName=f'{PS}-{style}', version='Version ' + ver, copyright='© 2026 Đìzai Studio. All rights reserved.',
+                 licenseDescription=LICENSE,
                  manufacturer='Đìzai Studio', designer='Đìzai Studio')
     if not ribbi: names.update(typographicFamily=FAMILY, typographicSubfamily=style)
     fb.setupNameTable(names)

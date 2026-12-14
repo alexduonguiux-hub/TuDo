@@ -1261,6 +1261,50 @@ def _math(P):
     lo = path(poly((0, 138 + vt / 2), (0, 138 - vt / 2), (Wm, 213 - vt / 2), (Wm, 213 + vt / 2)))
     g['<'] = U(up, lo); g['>'] = _mirror(g['<'])
     g['¬'] = U(hb(138), path(rect(Wm - V, 138 - B / 2, Wm, 218)))
+    g.update(_arrows(P))
+    return g
+
+
+# R27 mũi tên: thân = thanh − (dày B, trục 138); đầu = chữ V nằm, tay 45°, dày B đo vuông góc, cao 150 như < >;
+# dài A = (94 + V) + 100 (tăng theo nét như ký hiệu toán). Đứng / chéo = xoay mũi tên ngang quanh tâm.
+ARW_H, ARW_X = 75, 100
+
+
+def _arrow_h(P, A, both=False):
+    B, h = P.B, ARW_H; tv = B * math.sqrt(2)                 # bề dày đứng của tay 45°
+    def head(xt):                                            # đầu nhọn tại x = xt, mở về bên trái
+        return path(poly((xt, 138), (xt - h, 138 - h), (xt - h, 138 - h + tv), (xt - tv, 138),
+                         (xt - h, 138 + h - tv), (xt - h, 138 + h)))   # cắt đứng như tay < >
+    parts = [head(A), path(rect(tv / 2 if both else 0, 138 - B / 2, A - tv / 2, 138 + B / 2))]
+    if both: parts.append(_mirror_x(head(A), A))
+    return U(*parts)
+
+
+def _mirror_x(p, W):
+    return _xf_path(p, -1, 0, 0, 1, W, 0)
+
+
+def _xf_path(p, a, b, c, d, e, f):
+    from fontTools.pens.transformPen import TransformPen
+    q = pathops.Path(); p.draw(TransformPen(q.getPen(), (a, b, c, d, e, f))); return q
+
+
+def _rot_c(p, deg, cx, cy):
+    r = math.radians(deg); co, si = math.cos(r), math.sin(r)
+    q = _xf_path(p, co, si, -si, co, cx - cx * co + cy * si, cy - cx * si - cy * co)
+    b = q.bounds; return _shift(q, -b[0], 0)
+
+
+def _arrows(P):
+    A = 94 + P.V + ARW_X; g = {}
+    r = _arrow_h(P, A); cx = A / 2
+    g['→'] = r; g['←'] = _mirror_x(r, A)
+    g['↔'] = _arrow_h(P, A + 60, both=True)
+    g['↓'] = _rot_c(r, 90, cx, 138); g['↑'] = _rot_c(r, -90, cx, 138)
+    g['↕'] = _rot_c(_arrow_h(P, A, both=True), 90, cx, 138)          # cao A, nằm trong chữ hoa
+    d = _arrow_h(P, A * 0.86); dc = A * 0.43
+    for ch, deg in (('↘', 45), ('↙', 135), ('↖', -135), ('↗', -45)):
+        q = _rot_c(d, deg, dc, 138); b = q.bounds; g[ch] = _shift(q, 0, 138 - (b[1] + b[3]) / 2)   # tâm hộp trên trục 138
     return g
 
 
@@ -1380,7 +1424,7 @@ def punct(ch, P):
     return _PC[P.w][ch]
 
 
-PUNCT_CHARS = ".,:;…!¡¿'’‘\"”“‚„-–—_[](){}/\\|¦+−=×÷±<>¬^#*°•·%‰©®™‹›«»¶¥"
+PUNCT_CHARS = ".,:;…!¡¿'’‘\"”“‚„-–—_[](){}/\\|¦+−=×÷±<>¬^#*°•·%‰©®™‹›«»¶¥←↑→↓↔↕↖↗↘↙"
 for _c in PUNCT_CHARS:
     SYMS[_c] = (lambda c: (lambda P: punct(c, P)))(_c)
 
