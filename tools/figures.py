@@ -31,7 +31,7 @@ ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
 
 def chars():
     """mọi ký tự R25 (cho build / kern / review)"""
-    s = set(SUP) | set(INF) | set(FRAC) | set(ROMAN) | set('ªº⁄Ↄↄ')
+    s = set(SUP) | set(INF) | set(FRAC) | set(ROMAN) | set('ªº⁄Ↄↄ№')
     # Enclosed Alphanumerics chỉ 0–9 (designer 13/12): ⓪①…⑨ ⓿ ⓵…⓽ ⑴…⑼ ⒈…⒐
     s |= set('⓪⓿') | {chr(b + i) for b in (0x2460, 0x24F5, 0x2474, 0x2488) for i in range(9)}
     return s
@@ -78,6 +78,11 @@ def build(P, G, H, Glyph):
     for ch, src in (('ª', 'a'), ('º', 'o')):
         g = small(src, SC, SUP_BASE); b = g.path.bounds; t = SC * HEAVY * P.B
         out[ch] = Glyph(U(g.path, R(b[0], SUP_BASE + 14, b[2], SUP_BASE + 14 + t)), None, g.sb)
+    # R25g № = N (hoa thật của weight) + º, dàn theo lề thật N (phải) + º (trái); º giữ nguyên cỡ / độ cao
+    if 'N' in G:
+        n = G['N']; o = out['º']; ob = o.path.bounds
+        dx = n.body[1] + n.sb[1] + o.sb[0] - ob[0]
+        out['№'] = Glyph(U(sh(n.path, -n.body[0], 0), sh(o.path, dx - n.body[0], 0)), None, (n.sb[0], o.sb[1]))
 
     # --- phân số: tử (superior) / gạch phân số / mẫu (số nhỏ trên chân) ---
     # R25c: gạch phân số = hình '/' (cao 308, dốc 92 / 308) nhưng dày vuông góc = nét số nhỏ (SC·HEAVY·V)

@@ -118,7 +118,17 @@ def features(names, has):
     fea += '  sub uniE000 by uniE001;\n} case;\n'
     marks = [gname(c) for c in has if len(c) == 1 and unicodedata.category(c) == 'Mn']
     if marks: fea += 'table GDEF {\n  GlyphClassDef , , [%s], ;\n} GDEF;\n' % ' '.join(marks)
-    fea += 'feature calt {\n  sub [@UC @PC] @P\' by @PC;\n  sub @P\' [@UC @PC] by @PC;\n} calt;\n'
+    # R15b calt: thuận (sau hoa) + ngược rsub (trước hoa, lan qua chuỗi mở «( ¿), gạch cách khoảng giữa hoa/số, bỏ qua dấu tổ hợp
+    inv = [c for c in '¡¿' if c + '.case' in has]
+    dash = [c for c in '-–—' if c + '.case' in has]
+    fea += '@I = [%s];\n@IC = [%s];\n' % (' '.join(gname(c) for c in inv), ' '.join(gname(c) + '.case' for c in inv))
+    fea += '@D = [%s];\n@DC = [%s];\n' % (' '.join(gname(c) for c in dash), ' '.join(gname(c) + '.case' for c in dash))
+    fea += ('feature calt {\n'
+            '  lookup calt_fwd {\n    lookupflag IgnoreMarks;\n    sub [@UC @PC] @P\' by @PC;\n'
+            '    sub @UC space @D\' space @UC by @DC;\n  } calt_fwd;\n'
+            '  lookup calt_rev {\n    lookupflag IgnoreMarks;\n    rsub @P\' [@UC @PC] by @PC;\n'
+            + ('    rsub @I\' [@UC @PC] @UC by @IC;\n' if inv else '') + '  } calt_rev;\n'
+            '} calt;\n')
     return fea
 
 

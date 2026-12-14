@@ -254,6 +254,20 @@ Mặc định, dấu câu canh theo **chữ thường** (tâm x-height 104). Khi
   cạnh là một dấu `.case` khác. Ví dụ `(XIN-CHÀO):` và `10:30` tự nâng, còn `(ghi chú)` và `a – b` giữ nguyên.
   `¡ ¿` không tự đổi vì chúng thường đứng đầu câu viết thường.
 
+### R15b · Contextual alternates mở rộng (14/12)
+
+Designer: "bổ sung các dạng contextual alternates". `calt` (bật sẵn) có hai lookup, cùng bỏ qua dấu tổ hợp
+(IgnoreMarks) nên `Ộ` gõ dạng NFD vẫn tính là chữ hoa:
+
+| Lookup | Luật | Ví dụ |
+|---|---|---|
+| `calt_fwd` (trái → phải) | dấu đứng **sau** chữ hoa / số / dấu `.case` → `.case` | `HÀ)` `12:30` `VIỆT»)` |
+| | gạch `- – —` **có khoảng trắng hai bên**, hai phía đều là chữ hoa / số → `.case` | `HÀ NỘI – SÀI GÒN`, `1990 – 2000` |
+| `calt_rev` (rsub, phải → trái) | dấu đứng **trước** chữ hoa / số / dấu `.case` → `.case`; đọc ngược nên lan qua cả chuỗi mở | `(«VIỆT` → cả `(` và `«` đều nâng |
+| | `¡ ¿` nâng khi theo sau là **ít nhất hai chữ hoa** (từ viết hoa toàn bộ) | `¿QUÉ?` nâng, `¿Qué?` giữ nguyên |
+
+Trước R15b, chuỗi `(«` chỉ nâng dấu sát chữ, gạch có khoảng trắng và `¡ ¿` không bao giờ tự nâng.
+
 ## R13 · Chữ ghép ft tt tf TT (designer vẽ 13/12)
 
 - Ba glyph `f_t`, `t_t`, `t_f` lấy nguyên từ hàng 2 (đường chân y 808). Hai chữ đứng sát nhau, thân
@@ -783,6 +797,12 @@ Lời designer: "giảm độ dày gạch xéo số 0".
 
 - Gạch chéo trong lòng 0 giữ đường tâm (55, 128) → (94, 148). Độ dày đo đứng giảm từ 48 xuống **40** ở Bold.
 - Các weight khác co theo F như mọi nét chéo (slant_w): 400 từ 31.7 xuống 27.4.
+
+## R25g — № (U+2116, 2026-12-14)
+
+Designer: "chưa có ký tự này" (ảnh №). № = **N hoa của weight + º** (R25: o nhỏ + gạch dưới, nằm trên đường
+chân chữ nhỏ). Hai phần dàn theo lề thật: lề phải N + lề trái º, không ép riêng. º giữ nguyên cỡ và độ cao nên
+đỉnh o nhỏ ngang đỉnh chữ hoa. Lề ngoài: trái theo N, phải theo º.
 
 ## R21z — ff; chữ ghép trong font variable (2026-12-14)
 
