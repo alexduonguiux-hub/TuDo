@@ -537,30 +537,26 @@ def g_L(P):
     return U(path(rect(0, 0, V, 276)), path(rect(0, 276 - P.B, V + 66, 276)))
 
 
+M_VY = 187                                                # R28: đáy M (0.678 chữ hoa), Figma 2575:17164
+
+
 def g_M(P):
+    """R28 (Figma 2575:17164): hai thân V, hai chéo bề ngang 36 (Bold) mọc từ góc trong trên của thân,
+    gặp nhau thành đáy bằng (rộng = bề ngang chéo) ở y 187 giữa chữ; không khấc"""
     V, d = P.V, P.d
     W = 173 - 2 * d; c = W / 2
-    w = slant_w(P, 32, 46.5, 256.7)
-    lt = V - w / 2                                        # tâm đầu trên: mép phải chéo = mép trong thân
-    k = P.k(); sl = (c - lt) / 256.7                      # dốc đường tâm chéo trái
-    def trap(side):
-        # khấc thân dưới khớp: mép trong thân thu vào 4.5 px (× V/56) ở chỗ mép trái chéo chạm thân
-        xa = V - 4.5 * k; x0 = lt - w / 2
-        ya = (xa - x0) / sl; yb = (V - x0) / sl
-        tri = [(xa, ya), (V + 0.01, yb), (V + 0.01, 276), (V, 276.5)]
-        tri = [(q[0], q[1]) if side > 0 else (W - q[0], q[1]) for q in tri]
-        return path(poly(*tri))
-    body = U(path(rect(0, 0, V, 276)), path(rect(W - V, 0, W, 276)),
-             para(0, lt, 256.7, c, w), para(0, W - lt, 256.7, c, w))   # hai chéo gặp nhau ở đáy, tâm chữ
-    return D(body, trap(1), trap(-1))
+    w = slant_w(P, 36, 48.5, M_VY)
+    return U(path(rect(0, 0, V, 276)), path(rect(W - V, 0, W, 276)),
+             para(0, V - w / 2, M_VY, c, w), para(0, W - V + w / 2, M_VY, c, w))
 
 
 def g_N(P):
+    """R28 (Figma 2575:17164): chéo bề ngang 36 (Bold) nối góc trong trên-trái → góc trong dưới-phải"""
     V, d = P.V, P.d
     W = 153 - 2 * d
-    w = slant_w(P, 36, 64, 276)
+    w = slant_w(P, 36, 77, 276)
     return U(path(rect(0, 0, V, 276)), path(rect(W - V, 0, W, 276)),
-             para(0, V + 4 - w / 2, 276, W - V - 9 + w / 2, w))
+             para(0, V - w / 2, 276, W - V + w / 2, w))
 
 
 def _bowlP(P):

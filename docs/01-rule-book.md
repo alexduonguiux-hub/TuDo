@@ -893,3 +893,18 @@ Designer: "đóng gói lại đổi tên ZenDS Sans thành ZenDS thôi". Chỉ �
 
 ZenDS Display giữ nguyên. Lệnh build vẫn là `python3 tools/build_r21.py sans`. QA: `ZEN=ZenDS`.
 File `ZenDSSans-*` cũ đã xoá khỏi repo. Ai đã cài bản cũ cần gỡ ZenDS Sans rồi cài ZenDS.
+
+## R28 — M N mới (2026-12-14, Figma 2575:17164)
+
+Designer: "update MN mới". Đo khung Bold (px, chữ hoa 276), ghi đè M, N cũ (M bỏ hai khấc chân khớp):
+
+| | N | M |
+|---|---|---|
+| Rộng | 153 − 2d | 173 − 2d |
+| Thân | V hai bên, cao trọn | V hai bên, cao trọn |
+| Chéo | một chéo, bề ngang **36** (Bold, co theo F như mọi chéo: `slant_w`), dốc 77 / 276 | hai chéo bề ngang **36**, dốc 48.5 / 187 |
+| Nối | mép phải chéo qua góc trong trên-trái (V, 0); mép trái chéo qua góc trong dưới-phải (W − V, 276) | mép trong mỗi chéo qua góc trong trên của thân |
+| Đáy | — | hai chéo gặp nhau thành **đáy bằng** rộng = bề ngang chéo, ở y **187** (0.678 chữ hoa), giữa chữ |
+
+Dựng ra ở Bold khớp Figma từng điểm (N: 56,0 · 97,147 · 56,129; M: 86.5,117.6 · 68.5–104.5,187 · 56,138.8).
+Glyph dẫn xuất tự theo: М (Cyrillic), И Й Ѝ (N lật), Ñ Ń Ň Ņ, Ŋ, №, Ⅿ.
