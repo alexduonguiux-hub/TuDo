@@ -205,7 +205,7 @@ def build(P, G, Glyph):
         # vị trí (vòng, nhát cắt ngang 74/90 · 186/199, thanh 137) co theo chiều cao; nét V, B giữ bảng nét
         if not cap: put('з', three(65), (6, 7))
         # Э Є: vòng C / c, miệng cao 2·(B/2 + 22), thanh giữa dày B
-        ring = (C.oring('C', P, lambda Q: (0, -3, 94 + Q.V, 279, C.K2(0.8187),
+        ring = (C.oring('C', P, lambda Q: (0, -3, 94 + Q.V, 279, C.K2(C.KO),
                                            path(rect(Q.V, -3 + Q.B, 94, 279 - Q.B, 60)))) if cap else
                 C.oring('c', P, lambda Q: (0, 0, 94 + Q.V, 214, C.K2(0.8187), path(rect(Q.V, Q.B, 94, 214 - Q.B, 60)))))
         if not cap: ring = sh(ring, 0, 65)

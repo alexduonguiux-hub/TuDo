@@ -966,3 +966,34 @@ Ghi đè luật thanh G trong skill (tâm thanh cố định): ở ZenDS mép tr
 Designer: "update C mới". So khung Bold với C đang dựng: chỉ khác mép trên miệng **114 → 113** (trùng miệng G, R30).
 Miệng C: 113 → 162. Vòng ngoài K2 0.8187, lòng viên thuốc, nóc / đáy dày B giữ nguyên. Bold khớp Figma từng điểm
 (đầu nét trên 149.44, 113; đầu nét dưới 149.49, 162). Ç Ć Ĉ Ċ Č và С (Cyrillic) tự theo.
+
+## R28c — M mới lần 3 (2026-12-14, Figma 2575:17164)
+
+Designer: "Update M". Ghi đè phần rộng và dốc chéo của R28b; cấu trúc giữ nguyên.
+
+| | R28b | R28c |
+|---|---|---|
+| Rộng | 193 − 2d | **203 − 2d** |
+| Chéo | bề ngang 36, dốc 58 / 276 | bề ngang **36** (Bold, co theo F), dốc **63.5 / 276** |
+
+Mép trong chéo vẫn qua góc trong trên của thân; đáy bằng rộng = bề ngang chéo, giữa chữ, trên đường chân.
+Figma (Bold): chéo trái đỉnh 20–55.8, đáy 83.2–119; chéo phải đỉnh 146.8–183, đáy 83–119.2 (lệch 0.4, dựng đối xứng:
+đáy 83.5–119.5). М Cyrillic, Ⅿ, ™ tự theo.
+
+## R32 — O C G U Q 0 D Đ mới (2026-12-14, Figma 2541:14824)
+
+Designer: "Update OGUQ0C … và các chữ được dựng từ chúng luôn", "Update cả D và Đ".
+
+| Phần | Trước | R32 (Bold) | Luật theo weight |
+|---|---|---|---|
+| Vòng ngoài O C G U Q 0 | tay nắm ngang 0.8187 rx | **0.9523 rx** (vai đầy hơn, gần siêu ellipse); tay đứng giữ 0.5404 ry | hằng `KO`; weight khác `kfit` dò lại tay nắm để độ dày quanh vòng = F(Bold) |
+| Bụng D (và Đ) | tay nắm ngang tới 120.4 | **130.448** (tay đứng 61.785) | `hfit` như cũ |
+| Gạch 0 | dày đứng 40 | **48**, tâm (56, 128.5) → (94, 148) | `slant_w(48, 19.5, 38)` |
+
+Giữ nguyên (đã khớp Figma): lòng viên thuốc 56–94, miệng C 113–162, miệng G 113–137 + thanh 137–185 + mép phải
+thẳng + khấc chân, đuôi Q, thanh Đ 36 thò 20 mỗi phía. Dựng ra ở Bold khớp Figma từng điểm (O 146.4,0 · 150,64.8;
+C 138.5 · 148.4,48.2; G 119.9,265.4; Q 142.7,229.4 · 117.3,270.4; D 130.4,0; 0 56,104.5 · 94,124 · 56,152.5 · 94,172).
+
+Chữ dẫn xuất tự theo: mọi Ó Ò Ỏ Õ Ọ Ô Ơ Ö Ø Œ Ǫ …, Ç Ć Č, Ğ Ģ, Ú Ù Ủ Ũ Ụ Ư Ü …, Ď, Ð; Cyrillic О С Э Є Ю Ҫ; ⓪ ⓿ ₀ ⁰
+và số khoanh dùng 0 không gạch. Э Є dùng chung vòng C nên cũng theo `KO`.
+Chưa đổi (dựng riêng, chưa có trong yêu cầu): o c e thường, J, €.

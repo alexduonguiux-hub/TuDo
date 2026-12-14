@@ -200,6 +200,9 @@ def oring(key, P, geo):
 def K2(kx, ky=0.5404): return (kx, ky, kx, ky)
 
 
+KO = 0.9523   # R32 (Figma 2541:14824): tay nắm ngang vòng ngoài O C G U Q 0 (trước 0.8187) — vai đầy hơn
+
+
 def notch(P, x_out, y_zone, inward, down, w=41, w0=32, c=26.1, L=126):
     """mảnh khấc: dải thân rộng 0.73 V áp mép ngoài x_out, đầu chạm đường kẻ y_zone, dài 126 về phía 'down'
     (+1 xuống / −1 lên); đầu vát: 0.57 V ở đường kẻ → 0.73 V sau 0.47 V. inward = +1 nếu thân nằm bên phải x_out."""
@@ -219,7 +222,7 @@ def g_H(P):
 
 def g_O(P):
     W = 94 + P.V
-    return oring('O', P, lambda P: (0, 0, 94 + P.V, 282, K2(0.8187), path(rect(P.V, P.B, 94, 282 - P.B, 60))))
+    return oring('O', P, lambda P: (0, 0, 94 + P.V, 282, K2(KO), path(rect(P.V, P.B, 94, 282 - P.B, 60))))
 
 
 def g_o(P):
@@ -443,11 +446,11 @@ def g_B(P):
 
 def g_C(P):
     W = 94 + P.V
-    return D(oring('C', P, lambda P: (0, -3, 94 + P.V, 279, K2(0.8187), path(rect(P.V, -3 + P.B, 94, 279 - P.B, 60)))),
+    return D(oring('C', P, lambda P: (0, -3, 94 + P.V, 279, K2(KO), path(rect(P.V, -3 + P.B, 94, 279 - P.B, 60)))),
              path(rect(75 - P.d, 113, W + 40, 162)))   # R31 (Figma 2575:17164): mép trên miệng 114 → 113 (= miệng G)
 
 
-D_OUT = [('M', (56, 0)), ('C', (120.4, 0), (150, 61.8), (150, 138)), ('C', (150, 214.2), (120.4, 276), (56, 276)),
+D_OUT = [('M', (56, 0)), ('C', (130.448, 0), (150, 61.785), (150, 138)), ('C', (150, 214.215), (130.448, 276), (56, 276)),   # R32
          ('L', (0, 276)), ('L', (0, 0)), ('L', (56, 0))]
 D_IN = [('M', (56, 228)), ('C', (77, 228), (94, 211), (94, 190)), ('L', (94, 86)), ('C', (94, 65), (77, 48), (56, 48)),
         ('L', (56, 228))]
@@ -489,7 +492,7 @@ def g_F(P): return _EF(P, bottom=False)
 def g_G(P):
     V, W, d = P.V, 94 + P.V, P.d
     top, bot = P.F(49), P.F(47)
-    ring_ = oring('G', P, lambda P: (0, -3, 94 + P.V, 279, K2(0.8187), path(rect(P.V, -3 + P.F(49), 94, 279 - P.F(47), 60))))
+    ring_ = oring('G', P, lambda P: (0, -3, 94 + P.V, 279, K2(KO), path(rect(P.V, -3 + P.F(49), 94, 279 - P.F(47), 60))))
     # R30 (Figma 2575:17164): miệng 113 → 137 (cao 24, cố định), thanh nâng lên: mép trên 137, dày B
     G_MO, G_BAR = 113, 137
     body = D(ring_, path(rect(75 - d, G_MO, W + 40, G_BAR)))
@@ -543,11 +546,11 @@ def g_L(P):
 
 
 def g_M(P):
-    """R28b (Figma 2575:17164, lần 2): rộng 193, hai thân V, hai chéo bề ngang 36 (Bold) mọc từ góc trong trên
+    """R28c (Figma 2575:17164, lần 3): rộng 203, hai thân V, hai chéo bề ngang 36 (Bold) mọc từ góc trong trên
     của thân, xuống tới chân và gặp nhau thành đáy bằng (rộng = bề ngang chéo) giữa chữ trên đường chân; không khấc"""
     V, d = P.V, P.d
-    W = 193 - 2 * d; c = W / 2
-    w = slant_w(P, 36, 58, 276)
+    W = 203 - 2 * d; c = W / 2
+    w = slant_w(P, 36, 63.5, 276)
     return U(path(rect(0, 0, V, 276)), path(rect(W - V, 0, W, 276)),
              para(0, V - w / 2, 276, c, w), para(0, W - V + w / 2, 276, c, w))
 
@@ -630,7 +633,7 @@ def g_T(P):
 
 def g_U(P):
     V, W = P.V, 94 + P.V
-    ring_ = oring('U', P, lambda P: (0, -3, 94 + P.V, 279, K2(0.8187), path(rect(P.V, 13, 94, 279 - P.B, 60))))
+    ring_ = oring('U', P, lambda P: (0, -3, 94 + P.V, 279, K2(KO), path(rect(P.V, 13, 94, 279 - P.B, 60))))
     return U(D(ring_, path(rect(-30, -30, W + 80, 138))), path(rect(0, 0, V, 138)), path(rect(W - V, 0, W, 138)))
 
 
@@ -698,15 +701,15 @@ def _rot180(p, W, H=276):
 def g_0(P):
     """0 = vòng O dẹt (oval 150 × 282) + gạch chéo trong lòng: tâm (55, 128) → (94, 148), dày đứng 40 ở Bold (R25f, Figma 2572:16947; trước 48)"""
     V, W = P.V, 94 + P.V
-    h = slant_w(P, 40, 20, 39) / 2; xl = V - 1
+    h = slant_w(P, 48, 19.5, 38) / 2; xl = V - 1   # R32: dày đứng 48 (Figma 2541:14824); xl = V - 1
     yl = 128 + (148 - 128) * (xl - 55) / 39                # đường tâm gạch đứng yên
     slash = path(poly((94, 148 - h), (xl, yl - h), (xl, yl + h), (94, 148 + h)))
-    return U(oring('0', P, lambda P: (0, -3, 94 + P.V, 279, K2(0.8187), path(rect(P.V, -3 + P.B, 94, 279 - P.B, 60)))), slash)
+    return U(oring('0', P, lambda P: (0, -3, 94 + P.V, 279, K2(KO), path(rect(P.V, -3 + P.B, 94, 279 - P.B, 60)))), slash)
 
 
 def g_0plain(P):
     """R25d: 0 không gạch (cho số khoanh) — chính vòng oval của 0, bỏ gạch"""
-    return oring('0', P, lambda P: (0, -3, 94 + P.V, 279, K2(0.8187), path(rect(P.V, -3 + P.B, 94, 279 - P.B, 60))))
+    return oring('0', P, lambda P: (0, -3, 94 + P.V, 279, K2(KO), path(rect(P.V, -3 + P.B, 94, 279 - P.B, 60))))
 
 
 def g_1(P):
