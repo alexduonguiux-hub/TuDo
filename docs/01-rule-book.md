@@ -767,3 +767,5 @@ Lời designer: "thử như này xem" (khung 2570:16946).
 - e thứ hai dời 94, nên hai vòng chồng đúng một nét V ở mọi weight. Không có khấc chân.
 - Bold khớp khung Figma (rộng 244).
 - Thay cho bản cũ (a một tầng + e dời aw − V/2).
+
+Figma: khung **2573:2** "Sans · æ ß в я Ф ф (R17h R17i R24c R24f, 400–700, build 14/12)" ở (21010, −35534), bên phải khung t f j 2569:2.
