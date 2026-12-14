@@ -1079,3 +1079,18 @@ tay nắm như R32. Dẫn xuất tự theo: Đ, Ð, Ď và mọi glyph lấy `D_
 
 G: đo lại Bold so với Figma 2575:17828 (vòng R37, lòng 49–235, miệng 113–137, thanh 137–185 từ x 76, gai chân 128 → 121.55,267.4):
 lệch lớn nhất 0.38 px (làm tròn đơn vị font), nên không cần đổi luật.
+
+## R39 — chữ ghép `:zen:` → logo (2026-12-14)
+
+Designer: "thêm chữ ghép :zen: ra logo nha". Bổ sung cho R21u (logo U+E000 / U+E001) và R27 (liga mũi tên).
+
+| Gõ | Ra | Ghi chú |
+|---|---|---|
+| `:zen:` | logo U+E000 | bản thường, tâm x-height |
+| `:Zen:` | logo U+E000 | |
+| `:ZEN:` | logo hoa U+E001 | canh giữa chữ hoa |
+
+- Nằm trong `liga` (bật sẵn). Tắt liga thì giữ nguyên 5 ký tự gốc.
+- Lookup liga đứng trước `case` / `calt`: hai dấu `:` được ghép trước khi kịp đổi sang `colon.case`. Bật `case` (All Caps) thì
+  U+E000 → U+E001 như R21u.
+- Không cần dựng hình mới: dùng lại logo R21u.

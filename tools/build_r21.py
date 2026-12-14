@@ -115,7 +115,12 @@ def features(names, has):
     # R27 gõ <-> <- -> thành ↔ ← → (liga, bật sẵn; tắt liga để giữ ký tự gốc)
     arw = [(a, b) for a, b in (('<->', '↔'), ('<-', '←'), ('->', '→')) if b in has]
     fea += ('feature liga {\n' + ''.join(f'  sub {n.replace("_", " ")} by {n};\n' for n in GS.LIGA if n not in GS.DLIG)
-            + ''.join(f'  sub {" ".join(gname(c) for c in a)} by {gname(b)};\n' for a, b in arw) + '} liga;\n')
+            + ''.join(f'  sub {" ".join(gname(c) for c in a)} by {gname(b)};\n' for a, b in arw)
+            # R39 gõ :zen: → logo (U+E000); :ZEN: → bản hoa U+E001; :Zen: → U+E000
+            + ''.join(f'  sub {" ".join(gname(c) for c in a)} by {b};\n'
+                      for a, b in ((':zen:', 'uniE000'), (':Zen:', 'uniE000'), (':ZEN:', 'uniE001'))
+                      if '\ue000' in has and all(c in has for c in a))
+            + '} liga;\n')
     fea += 'feature dlig {\n' + ''.join(f'  sub {n.replace("_", " ")} by {n};\n' for n in GS.DLIG) + '} dlig;\n'
     fea += 'feature case {\n' + ''.join(f'  sub {gname(c)} by {gname(c)}.case;\n' for c in GS.CASE if c + '.case' in has)
     fea += '  sub uniE000 by uniE001;\n} case;\n'
