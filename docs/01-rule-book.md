@@ -1199,5 +1199,6 @@ Designer (ảnh chữ a rộng): "cân nhắc các chữ bụng tròn nên làm 
 
 ### R45 — HUỶ (2026-12-14)
 
-Designer: "huỷ plan làm sans". Không dựng family ZenDS Sans. R45 / R45c chỉ còn là ghi chép: `tools/wide.py` và
-`construct.WIDE` (rỗng) giữ lại nhưng không được build dùng; ZenDS và ZenDS Display không bị ảnh hưởng.
+Designer: "huỷ plan làm sans", rồi "xoá luôn wide.py và proof sans". Không dựng family ZenDS Sans. R45 / R45c chỉ
+còn là ghi chép: `tools/wide.py` và hai proof `zends-sans-*.png` đã xoá; `construct.WIDE` (rỗng) không được build
+dùng; ZenDS và ZenDS Display không bị ảnh hưởng.
