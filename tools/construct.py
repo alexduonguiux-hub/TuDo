@@ -706,6 +706,11 @@ def g_0(P):
     return U(oring('0', P, lambda P: (0, -3, 94 + P.V, 279, K2(0.8187), path(rect(P.V, -3 + P.B, 94, 279 - P.B, 60)))), slash)
 
 
+def g_0plain(P):
+    """R25d: 0 không gạch (cho số khoanh) — chính vòng oval của 0, bỏ gạch"""
+    return oring('0', P, lambda P: (0, -3, 94 + P.V, 279, K2(0.8187), path(rect(P.V, -3 + P.B, 94, 279 - P.B, 60))))
+
+
 def g_1(P):
     """1: thân (mép trái 32) + cờ dài 32 về trái, cao B, neo đường chữ hoa"""
     V = P.V

@@ -116,11 +116,14 @@ def build(P, G, H, Glyph):
     def centered_x(p):
         b = p.bounds; return sh(p, cx - (b[0] + b[2]) / 2, 0)
 
+    # R25d: số khoanh dùng 0 không gạch, dựng ở bảng nét nguồn (weight + 1)
+    Hz = dict(H); z = H['0']; Hz['0'] = Glyph(C.g_0plain(C.P(P.w + 1)), z.body, z.sb)
+
     def content(text, lower=False):
         """chữ / số trong vòng: một ký tự thu SC, hai ký tự SC2; tâm hộp cap (hoa, số) / hộp 0…347 (thường)"""
         s = SC if len(text) == 1 else SC2
         if lower: return centered_x(sh(run(text, s, cy=173.5), 0, MID - 173.5))
-        return centered_x(sh(run(text, s, s * 276), 0, MID - s * 276 / 2))
+        return centered_x(sh(run(text, s, s * 276, src=Hz), 0, MID - s * 276 / 2))
 
     def put(ch, p): out[ch] = Glyph(p, (0, Dm), (8, 8))
 
@@ -132,7 +135,7 @@ def build(P, G, H, Glyph):
     dring = U(X(o0, el(q)), X(el(2 * q), el(3 * q)))
     for i, t in enumerate(nums):                                                         # ⓵…⓾
         s = 0.46 if len(t) == 1 else 0.40
-        c = run(t, s, s * 276); b = c.bounds
+        c = run(t, s, s * 276, src=Hz); b = c.bounds
         c = sh(c, cx - (b[0] + b[2]) / 2, MID - s * 276 / 2)
         put(chr(0x24F5 + i), U(dring, c))
     # ngoặc / chấm: cả chuỗi nguồn thu SCP quanh tâm cap

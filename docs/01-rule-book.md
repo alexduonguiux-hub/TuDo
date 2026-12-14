@@ -773,3 +773,6 @@ Yêu cầu: "làm thêm з ч ь ъ dạng Bulgaria luôn". Thêm vào locl BGR:
 
 ### R25c — gạch phân số mảnh theo số (13/12, designer: "thanh chéo dày hơn số")
 - Gạch trong ¼ ½ ¾ ⅐…⅞ ⅟ ↉ và ⁄ giữ hình '/' (cao 308, dốc 92 / 308), nhưng độ dày đo vuông góc = nét số nhỏ SC·HEAVY·V (trước: '/' cỡ thường).
+
+### R25d — 0 không gạch trong số khoanh (14/12, designer)
+- ⓪ ⓿ dùng `g_0plain`: chính vòng oval của 0 (cùng κ fit, cùng lòng), bỏ gạch chéo; dựng ở bảng nét nguồn (weight + 1) rồi thu như mọi số khoanh. Số 0 thường, số trên / dưới, phân số giữ 0 có gạch.
