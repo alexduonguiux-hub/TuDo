@@ -1104,3 +1104,14 @@ Designer: "khi bật case sensitive forms hoa thị không căn giữa dòng". T
 - Chỉ đổi qua `case` (bật tay / All Caps). **Không** đưa vào `calt`: `*` sau chữ hoa thường là dấu chú thích (A*), phải
   giữ vị trí trên.
 - Hình không đổi, chung mọi weight; cả hai family.
+
+## R41 — ∞ (U+221E) (2026-12-14)
+
+Designer: "∞ chưa có ký tự này". Dựng từ module có sẵn, không vẽ tay.
+
+- **Hai vòng o** cạnh nhau: tay nắm vòng o (0.6853), lòng viên thuốc (r 60 → bo tròn hai đầu), thành đứng V, nóc / đáy B.
+- **Cỡ như ký hiệu toán (R21 `_math`):** mỗi vòng cao = rộng = 94 + V, tâm ở trục toán **138** (giữa chữ hoa), như + × =.
+- **Vòng phải dời 94 (= rộng − V):** hai thành giữa trùng nhau thành **một thân đứng chung** dày V; trên / dưới thân chung
+  là hai khe chữ V do hai vai tròn gặp nhau.
+- Bề rộng 188 + V (Bold 244, Regular 223); lề 8 / 8 như ký hiệu toán. Weight khác: `kfit` dò tay nắm như mọi vòng.
+- Lòng Bold 38 × 54 px (như lòng 8 / o, không bít).

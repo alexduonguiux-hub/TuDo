@@ -1535,6 +1535,19 @@ def g_asciitilde(P):
 
 
 SYMS['~'] = g_asciitilde
+
+
+def g_infinity(P):
+    """R41 ∞: hai vòng o (tay nắm 0.6853, lòng viên thuốc) cao = rộng = 94 + V như ký hiệu toán, tâm ở trục toán 138;
+    vòng phải dời 94 (= rộng − V) nên hai vòng chung một thân đứng ở giữa. Rộng 188 + V."""
+    def geo(Q):
+        W = 94 + Q.V; y0, y1 = 138 - W / 2, 138 + W / 2
+        return (0, y0, W, y1, K2(0.6853), path(rect(Q.V, y0 + Q.B, 94, y1 - Q.B, 60)))
+    ring_ = oring('∞', P, geo)
+    return U(ring_, _shift(ring_, 94, 0))
+
+
+SYMS['∞'] = g_infinity
 SYMS['`'] = m_grave
 SYMS['´'] = m_acute
 
