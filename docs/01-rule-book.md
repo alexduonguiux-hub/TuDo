@@ -997,3 +997,47 @@ C 138.5 · 148.4,48.2; G 119.9,265.4; Q 142.7,229.4 · 117.3,270.4; D 130.4,0; 0
 Chữ dẫn xuất tự theo: mọi Ó Ò Ỏ Õ Ọ Ô Ơ Ö Ø Œ Ǫ …, Ç Ć Č, Ğ Ģ, Ú Ù Ủ Ũ Ụ Ư Ü …, Ď, Ð; Cyrillic О С Э Є Ю Ҫ; ⓪ ⓿ ₀ ⁰
 và số khoanh dùng 0 không gạch. Э Є dùng chung vòng C nên cũng theo `KO`.
 Chưa đổi (dựng riêng, chưa có trong yêu cầu): o c e thường, J, €.
+
+## R33 — P và R mới (2026-12-14, Figma 2541:14824)
+
+Designer: "update R và P".
+
+| Phần | Trước | R33 (Bold) | Luật theo weight |
+|---|---|---|---|
+| Bụng P | đáy 150, lòng 48–102 (chung với R) | **đáy 156, lòng 48–108** (bo phải bán kính 30) | đáy 156 − hB/2, lòng tới 132 − B/2 |
+| Bụng R | đáy 150, lòng 48–102 | giữ nguyên | như cũ |
+| Tay nắm elip bụng | 0.6851 / 0.552 | 0.6856 / 0.5523 (đúng Figma) | `kfit` dò lại |
+| Chân R | mép phải (103, 118) → (155, 276), mép trái (55.5, 150) → (99, 276) | **(123, 118) → (155, 276)**, **(75.456, 150) → (99, 276)**: chân dựng đứng hơn, mọc ra từ thành bụng | bề ngang `slant_w(56, 32, 158)`; dốc mép giữ 32 / 158 và 23.544 / 126 |
+
+Khối nối thân–chân (20..123 × 118..150) giữ cấu trúc cũ. Dựng ra ở Bold khớp Figma từng điểm (P 120.45,0 · 150,34.92 ·
+120.45,156 · 64,108; R 125.35,129.58 · 155,276 · 99,276 · 75.46,150 · 67,102). Chữ dẫn xuất tự theo (Р, Ŕ Ř Ŗ, Þ, Я, ₽…).
+
+## R34 — B và R cập nhật (2026-12-14, Figma 2541:14824)
+
+Designer: "update lại B và R". Ghi đè phần bụng R của R33 (chân R giữ nguyên R33).
+
+| Phần | Trước | R34 (Bold) |
+|---|---|---|
+| Bụng R | bụng riêng: đáy 150, lòng 48–102 | **dùng chung bụng P**: đáy 156, lòng 48–108 (bo phải bán kính 30); chân R33 cắm vào thành bụng ở (126.24, 133.99) và (76.34, 154.72) |
+| Eo B | lòng trên 48–106, lòng dưới 154–228, khớp eo ngoài (122, 128.7) | **lòng trên 48–108**, **lòng dưới 156–228**, khớp eo ngoài **(121.953, 130.666)**: eo hạ 2, vẫn dày 48 |
+
+Luật theo weight giữ như cũ (B: `remap` + `hfit`; R: `_bowlP(tall=6)`, đáy 156 − hB/2). Dựng ra ở Bold khớp Figma từng
+điểm. Chữ dẫn xuất tự theo (В, Ɓ, ß không dùng B; Ŕ Ř Ŗ, Я, ®…).
+
+## R35 — B, P, R lần 2 (2026-12-14, Figma 2541:14824)
+
+Designer: "update lại B, P, R". Ghi đè bụng P của R33 và lòng B của R34. R giữ nguyên R34 (bụng đáy 156, lòng 48–108).
+
+| Phần | Trước | R35 (Bold) | Luật theo weight |
+|---|---|---|---|
+| Bụng P | đáy 156, lòng 48–108 (bo phải r 30) | **đáy 176**, **lòng 48–128**: hai góc phải là cung tròn r 38 (= bề ngang lòng), đoạn thẳng 86–90 | `_bowlP(tall=26)`: đáy 176 − hB/2, lòng tới 152 − B/2 |
+| Lòng B | tay nắm ngang tới 76.99 (trên) / 83.2 (dưới) | **86.99 / 93.2** (+10): lòng vuông vai hơn | `remap` co tay nắm theo dây cung |
+
+Vỏ ngoài B giữ nguyên R34. P và R giờ có bụng khác nhau (P 176, R 156). Dựng ra ở Bold khớp Figma từng điểm
+(P 150,39.4 · 120.45,176 · 76.99,128 · 94,110.99; B 86.99,108 · 93.2,228). Chữ dẫn xuất tự theo (Р, Þ, ₽; В).
+
+**R35 — chữ dẫn xuất có code riêng** (designer: "các chữ được dựng từ chúng cũng cần cập nhật lại"):
+- Р, В, Я (R lật), Ŕ Ř Ŗ: ghép / lật từ B P R nên tự theo.
+- **Þ** = thân + bụng P (đáy 176) dời xuống **50** (trước 52), để bụng căn giữa thân: trên 50, dưới 50.
+- **R nhỏ trong ®** theo R mới: bụng sâu 156/276 chiều cao chữ (68 → **147**, trước 144); chân **dựng đứng dốc 32/158**
+  (trước 34/70), đáy giữ ở x0 + 95, bề ngang `slant_w(42, …)`.

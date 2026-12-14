@@ -422,7 +422,8 @@ def latin(P, G):
     Nw = G['N'].body[1]
     put('Ŋ', U(G['N'].path, R(Nw - V, 266, Nw, 300), sh(jt, Nw - V - 38)), (S_, S_))
     put('ĸ', I(G['k'].path, R(-10, LCY + 3, 400, BASE + 1)), (S_, D_))
-    put('Þ', U(R(0, 0, V, BASE), sh(I(G['P'].path, R(V - 26, -10, 400, 176)), 0, 52)), (S_, R_))
+    # R35: bụng P (đáy 176) căn giữa thân: trên 50 / dưới 50
+    put('Þ', U(R(0, 0, V, BASE), sh(I(G['P'].path, R(V - 26, -10, 400, 176)), 0, 50)), (S_, R_))
     put('þ', U(G['p'].path, R(0, 0, V, 180)), (S_, R_))
     W_o = ow
     put('ð', U(o, C.para(116, W_o - V / 2, 0, 60 - d, C.slant_w(P, 56, 62, 116)),
