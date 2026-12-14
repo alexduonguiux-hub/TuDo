@@ -778,3 +778,19 @@ Yêu cầu: "làm thêm з ч ь ъ dạng Bulgaria luôn". Thêm vào locl BGR:
 - ⓪ ⓿ dùng `g_0plain`: chính vòng oval của 0 (cùng κ fit, cùng lòng), bỏ gạch chéo; dựng ở bảng nét nguồn (weight + 1) rồi thu như mọi số khoanh. Số 0 thường, số trên / dưới, phân số giữ 0 có gạch.
 
 > Figma (14/12): outline Bold của 142 ký tự R25 + k + Æ æ, xuất từ font đã build, đặt ở frame mới cạnh mỗi sheet — Sans 2559:2, Display 2563:47 (1 px = 2,5 u, cap 0…276 như sheet).
+
+## R21y — t f j: đầu nét khối, góc compa (2026-12-14, Figma 2516:9090)
+
+Lời designer: "cập nhật t, f, j" (khung 2516:9090, t 2516:9838, f 2557:16786, j 2516:9859).
+
+| Phần | Trước | Nay |
+|---|---|---|
+| Đầu nét t f j | vát: dày 52 ở mũi → 32 ở thân (F) | khối chữ nhật cao **E** (= thanh t f, = chấm i j), mép trong **nằm ngang** |
+| Góc ngoài (t trái-dưới, f trái-trên, j phải-dưới) | bo 51.4 × 53.8, co theo (1 − k) | **¼ vòng tròn compa r = 50·k**, κ 0.5523 |
+| Đỉnh f | −86 | **−81** |
+| Thân, mũi | thân 20..76−2d (t f), 38..38+V (j); mũi 114−2d | không đổi |
+| Thanh t f | 0..108−2d, y 3..3+E | không đổi |
+
+- Bold (k = 1, d = 0) trùng khít đường Figma.
+- ȷ ĵ ĳ dựng từ j nên theo luôn.
+- **Chữ ghép ft / tt / tf (theo designer):** f và t giữ đúng kích thước như chữ rời, chỉ đặt sát nhau (gốc chữ sau cách 94 − 2d), không kéo dài nét nào. Ở ft có bậc: ở Bold, góc dưới-phải khối cờ f chạm góc trên-trái thân t. Đây là chỗ chạm góc có chủ ý.

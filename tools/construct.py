@@ -935,26 +935,22 @@ def g_i(P):
     return U(path(rect(0, 3, P.V, 211)), path(rect(0, -17 - P.E, P.V, -17)))
 
 
-J_HOOK = [('M', (0, 282)), ('L', (0, 230)), ('L', (38, 250)), ('L', (38, 3)), ('L', (94, 3)),
-          ('C', (94, 3), (94, 147.1), (94, 228.2)), ('C', (94, 255.8), (70.2, 282), (42.6, 282)),
-          ('C', (20.7, 282), (0, 282), (0, 282))]
+# R21y (Figma 2516:9090): đầu nét t f j là khối chữ nhật cao E (= thanh / chấm), mép trong nằm ngang;
+# góc ngoài là ¼ vòng tròn compa r = 50·k (κ 0.5523). Mũi khối và mép trong thân dời −2d như cũ.
+TFJ_R, TFJ_K = 50, 0.5523
+F_TOP = -81
+
+
+def _tfj_corner(P):
+    r = TFJ_R * P.k(); return r, TFJ_K * r
 
 
 def g_j(P):
-    """j: thân 38..38+V, chấm như i; móc: đáy neo 282, đầu nét vát (dày 52 ở mép trái, 32 ở mép trái thân →
-    F), góc bo ngoài 51.4 × 53.8 co theo V/56"""
-    V, d, q = P.V, P.d, 1 - P.k()
-    o = [(0, 0), (0, 52 - P.F(52)), (0, 32 - P.F(32)), (0, 0), (-2 * d, 0), (-2 * d, 53.8 * q),
-         (-2 * d + 51.4 * q, 0), (0, 0)]
-    return U(path(remap(J_HOOK, o)), path(rect(38, -17 - P.E, 38 + V, -17)))
-
-
-T_BODY = [('M', (114, 211)), ('L', (114, 159)), ('L', (76, 179)), ('L', (76, -45)), ('L', (20, -45)),
-          ('C', (20, -45), (20, 81.6), (20, 156.7)), ('C', (20, 184.3), (43.8, 211), (71.4, 211)),
-          ('C', (93.3, 211), (114, 211), (114, 211))]
-F_BODY = [('M', (114, -86)), ('L', (114, -34)), ('L', (76, -54)), ('L', (76, 211)), ('L', (20, 211)),
-          ('C', (20, 211), (20, 50.8), (20, -34.3)), ('C', (20, -61.9), (43.8, -86), (71.4, -86)),
-          ('C', (93.3, -86), (114, -86), (114, -86))]
+    """j: thân 38..38+V từ x-height tới đáy 282; móc = khối 0..38 cao E nằm trên đáy, góc ngoài phải bo r"""
+    r, c = _tfj_corner(P); E = P.E; xl, xr = 38, 38 + P.V; yb = 282
+    hook = [('M', (0, yb)), ('L', (0, yb - E)), ('L', (xl, yb - E)), ('L', (xl, 3)), ('L', (xr, 3)),
+            ('L', (xr, yb - r)), ('C', (xr, yb - r + c), (xr - r + c, yb), (xr - r, yb)), ('L', (0, yb))]
+    return U(path(hook), path(rect(38, -17 - P.E, 38 + P.V, -17)))
 
 
 def _tf_bar(P):
@@ -962,18 +958,21 @@ def _tf_bar(P):
     return path(rect(0, 3, 76 - 2 * P.d + 32, 3 + P.E))
 
 
+def _tf_body(P, y0, yt, s):
+    """thân 20..76−2d từ y0 tới yt; ở đầu yt: khối cao E chạy tới mũi 114−2d, góc ngoài trái bo r.
+    s = +1 khi khối ở đáy (t), −1 khi ở đỉnh (f)"""
+    r, c = _tfj_corner(P); E = P.E; xl, xr, xt = 20, 76 - 2 * P.d, 114 - 2 * P.d
+    return path([('M', (xt, yt)), ('L', (xt, yt - s * E)), ('L', (xr, yt - s * E)), ('L', (xr, y0)),
+                 ('L', (xl, y0)), ('L', (xl, yt - s * r)), ('C', (xl, yt - s * (r - c)), (xl + r - c, yt), (xl + r, yt)),
+                 ('L', (xt, yt))])
+
+
 def g_t(P):
-    d, q = P.d, 1 - P.k()
-    o = [(-2 * d, 0), (-2 * d, 52 - P.F(52)), (-2 * d, 32 - P.F(32)), (-2 * d, 0), (0, 0), (0, 54.3 * q),
-         (-51.4 * q, 0), (-2 * d, 0)]
-    return U(path(remap(T_BODY, o)), _tf_bar(P))
+    return U(_tf_body(P, -45, 211, 1), _tf_bar(P))
 
 
 def g_f(P):
-    d, q = P.d, 1 - P.k()
-    o = [(-2 * d, 0), (-2 * d, P.F(52) - 52), (-2 * d, P.F(32) - 32), (-2 * d, 0), (0, 0), (0, -51.7 * q),
-         (-51.4 * q, 0), (-2 * d, 0)]
-    return U(path(remap(F_BODY, o)), _tf_bar(P))
+    return U(_tf_body(P, 211, F_TOP, -1), _tf_bar(P))
 
 
 def g_v(P):
@@ -1530,11 +1529,9 @@ def _lig_off(P):
 
 
 def g_lig_ft(P):
-    """ft: cờ f chạm thân t. Ở weight nhẹ đáy cờ (−86 + F(52)) cao hơn đỉnh t (−45): thân t vươn lên để giữ
-    đoạn chồng 11 như Bold (đỉnh thân t = đáy cờ − 11)"""
-    off = _lig_off(P); top = min(-45, -86 + P.F(52) - 11)
-    stem = path(rect(off + 20, top, off + 76 - 2 * P.d, 100))
-    return U(g_f(P), _shift(g_t(P), off, 0), stem)
+    """ft (R21y, designer): f và t giữ đúng kích thước như chữ rời, chỉ đặt sát (gốc t cách 94 − 2d).
+    Ở Bold, góc dưới-phải khối cờ f chạm góc trên-trái thân t (bậc)"""
+    return U(g_f(P), _shift(g_t(P), _lig_off(P), 0))
 
 
 def g_lig_tt(P):
