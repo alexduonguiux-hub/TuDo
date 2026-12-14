@@ -1115,3 +1115,16 @@ Designer: "∞ chưa có ký tự này". Dựng từ module có sẵn, không v�
   là hai khe chữ V do hai vai tròn gặp nhau.
 - Bề rộng 188 + V (Bold 244, Regular 223); lề 8 / 8 như ký hiệu toán. Weight khác: `kfit` dò tay nắm như mọi vòng.
 - Lòng Bold 38 × 54 px (như lòng 8 / o, không bít).
+
+## R42 — số 5 (2026-12-14, Figma 2541:15014)
+
+Designer: "update lại số 5". Ghi đè `FIVE_BOLD` (khung 2516:10349) và thanh trên của R21.
+
+| | trước | R42 (Bold) |
+|---|---|---|
+| Thanh trên | tới 148 | **tới 138** (dày B) |
+| Vai bụng (mép ngoài, từ thân 56,90) | đường tự do → 150, 161.8 | **cung tròn r 70**: 80,90 → 150,160 (κ 0.5523), rồi đứng tới 186 |
+| Góc trong bụng (nóc lòng → thành phải) | 72.2,138 → 94,158.2 | **cung tròn r 20**: 74,138 → 94,158 (κ 0.5523) |
+| Đáy (cung dưới 0..150, lòng 56..94 tới 231) | | giữ nguyên |
+
+Weight khác: `remap` như R21m (góc bo co theo V/56). Dẫn xuất tự theo (⁵ ₅ ⅝ …).
