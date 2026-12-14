@@ -196,14 +196,20 @@ def compute(glyphs):
     return (cls, exc, gl), st
 
 
-def fea(kern):
-    """kern theo lớp chữ gốc; cặp ngoại lệ (bị chặn va chạm vì dấu / râu) viết trước, dạng glyph–glyph."""
+def fea(kern, ligs=()):
+    """kern theo lớp chữ gốc; cặp ngoại lệ (bị chặn va chạm vì dấu / râu) viết trước, dạng glyph–glyph.
+    R16h (designer 14/12: "affsfafd" — ff + s chưa kern): chữ ghép x_y kern bên phải như y, bên trái như x
+    (cặp glyph–lớp, viết trước cặp lớp–lớp)."""
     cls, exc, gl = kern
     used = sorted({L for L, _ in cls} | {R for _, R in cls})
     name = {b: 'k%d' % i for i, b in enumerate(used)}
     out = [f'@{name[b]} = [{" ".join(gl[b])}];' for b in used]
     out.append('feature kern {')
     out += [f'  pos {a} {b} {v};' for (a, b), v in sorted(exc.items())]
+    for lg in ligs:
+        x, y = lg.split('_')
+        out += [f'  pos {lg} @{name[R]} {v};' for (L, R), v in sorted(cls.items()) if L == y and v]
+        out += [f'  pos @{name[L]} {lg} {v};' for (L, R), v in sorted(cls.items()) if R == x and v]
     out += [f'  pos @{name[L]} @{name[R]} {v};' for (L, R), v in sorted(cls.items())]
     out.append('} kern;')
     return '\n'.join(out) + '\n'

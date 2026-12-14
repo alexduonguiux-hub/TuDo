@@ -183,7 +183,7 @@ def main():
         cls, exc, _ = KW[w]
         c2 = {k: cls.get(k, 0) for k in cls_keys}
         e2 = {k: exc.get(k, cls.get((base_of.get(k[0]), base_of.get(k[1])), 0)) for k in exc_keys}
-        FEA[w] = features(order, chars) + KR.fea((c2, e2, gl))
+        FEA[w] = features(order, chars) + KR.fea((c2, e2, gl), [g for g in GS.LIGA if g in order])
     fea = None
 
     # metrics dọc chung cho cả họ

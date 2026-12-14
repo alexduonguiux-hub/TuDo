@@ -793,3 +793,10 @@ Lời designer: "cặp ff đâu nè?", và báo lỗi proof "after": ft bị đ�
   - Nguyên nhân: ở Bold, cờ f chạm góc thân t tạo thêm một lòng, nên f_t có số contour khác giữa các weight. Bản variable khi đó dùng hình Bold cho mọi weight, và "ft" in đậm trong chữ mảnh.
   - Sửa: trong font variable, chữ ghép giữ hai chữ thành các contour riêng chồng nhau (bật cờ OVERLAP_SIMPLE). Mỗi chữ tự khớp giữa các master, chiều contour lấy theo từng chữ.
   - Font tĩnh vẫn gộp outline như cũ.
+
+## R16h — kerning chữ ghép (2026-12-14)
+
+Lời designer (proof "affsfafd"): sau ff, chữ s chưa được kern như fa.
+
+- Trước đây chữ ghép (ff ft tt tf TT) không thuộc lớp kern nào, nên chữ ngay sau / trước nó không được kern.
+- Nay chữ ghép x_y kern **bên phải như y** (ff + s = f + s, ft + o = t + o) và **bên trái như x** (o + ff = o + f). Các cặp này viết dạng glyph–lớp, trước cặp lớp–lớp.
