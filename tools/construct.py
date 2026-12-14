@@ -588,14 +588,18 @@ def g_Q(P):
     """R21n: đuôi Q — mép trái đuôi là đường chéo nửa dưới lòng: từ góc thành trái (V, 159) tới thành phải (94)
     ở đáy lòng (Bold: y 228, tức 279 − B − 3). Lòng giữ nguyên như O, độ xéo đuôi đổi theo bề rộng lòng.
     Đuôi kéo tiếp theo cùng đường tới chân 279; độ dày vuông góc = F(42.1)"""
+    return U(g_O(P), q_tail(P))
+
+
+def q_tail(P, e=0):
+    """đuôi Q (R21n)"""
     V = P.V
     yb = 279 - P.B - 2.9
-    dx, dy = 94 - V, yb - 159                            # dốc mép trái (Bold 38 / 69.1 = 66 / 120)
+    dx, dy = 94 + e - V, yb - 159                            # dốc mép trái (Bold 38 / 69.1 = 66 / 120)
     t = P.F(48 * math.cos(math.atan2(66, 120)))
     w = t / math.cos(math.atan2(dx, dy))                  # bề ngang đuôi
     xl = lambda y: V + dx * (y - 159) / dy
-    tail = path(poly((V, 159), (V + w, 159), (xl(279) + w, 279), (xl(279), 279)))
-    return U(g_O(P), tail)
+    return path(poly((V, 159), (V + w, 159), (xl(279) + w, 279), (xl(279), 279)))
 
 
 R_LEG = [('M', (123, 118)), ('L', (155, 276)), ('L', (99, 276)), ('L', (75.456, 150)), ('L', (20, 150)), ('L', (20, 118)),

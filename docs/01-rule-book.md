@@ -1180,3 +1180,19 @@ Designer: "Có thêm 1 bản ZenDS Sans với bề rộng chữ chuẩn sans đ�
   sẽ làm cùng cách sau khi control set được duyệt.
 - `construct.WIDE` rỗng mặc định → hai family hiện có **không đổi** (QA 8 × 13/13, 2 × 17/17).
 - Proof: `proof/zends-sans-control-r45.png` (xám = ZenDS hiện tại, đen = ZenDS Sans; Regular / Bold).
+
+### R45c — chữ bụng / vòm tròn: giãn trong lòng, không chèn đoạn thẳng (2026-12-14)
+
+Designer (ảnh chữ a rộng): "cân nhắc các chữ bụng tròn nên làm tròn thay vì vuông". Bản R45 chèn đoạn ngang vào đỉnh /
+đáy → bụng thành hình viên thuốc vai vuông.
+
+- **Áp cho**: o a b d p q g e c · n h u (vòm phải đi cùng bụng, nếu không "noon" lẫn hai kiểu vai) · O Q C G D · 0 6 9.
+- **Phép dựng**: x ≤ mép trái lòng giữ nguyên; x ≥ mép phải lòng dời +Δ; giữa hai mép **giãn tuyến tính cả điểm neo
+  lẫn tay nắm**. Cung đỉnh / đáy dài ra theo đúng tỉ lệ → vẫn tròn; tiếp tuyến ở cực trị (ngang / đứng) giữ nguyên nên
+  không gãy; thân nằm ngoài khoảng lòng nên giữ đúng độ dày.
+- Khoảng lòng: lỗ lớn nhất của chữ. Chữ mở (c C G) lấy lòng của chữ kín cùng khung (o, O). n h u: từ mép trong thân
+  trái tới mép trong thân phải ở giữa chiều cao.
+- **Q**: vòng = O đã giãn; đuôi giữ nguyên góc và độ dài của ZenDS, dời Δ để đầu dưới vẫn gặp thành phải ở đáy lòng
+  (đầu trên nằm trong lòng, không còn chạm thành trái).
+- Bảng Δ không đổi (R45). Chữ còn lại (H E T …) giữ phép chẻ R45.
+- Proof: `proof/zends-sans-round-r45c.png` (hẹp hiện tại · Sans vai vuông · Sans bụng tròn; Regular / Bold).

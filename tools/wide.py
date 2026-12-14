@@ -186,11 +186,65 @@ def slice_path(p, cut, delta, right=None):
     return pathops.simplify(q, fix_winding=True)
 
 
+# ---------- R45c: chữ bụng tròn — giãn ngang trong lòng thay vì chèn đoạn thẳng ----------
+ROUND = set('oabdpqgecOQCGD069nhu')
+ROUND_ON = True
+ROUND_REF = {'C': 'O', 'G': 'O', 'c': 'o'}   # chữ mở: lấy lòng của chữ kín cùng khung
+
+
+def _area(segs):
+    a = 0.0
+    for k, P in segs:
+        pts = np.array([_bz(P, t) for t in np.linspace(0, 1, 9)]) if k == 'C' else np.array(P)
+        for i in range(len(pts) - 1): a += pts[i][0] * pts[i + 1][1] - pts[i + 1][0] * pts[i][1]
+    return a / 2
+
+
+def counter_span(p):
+    """khoảng x của lòng chính (lỗ lớn nhất); chữ mở (c C G) → [xmin + nét trái, xmax − nét trái] ở giữa chiều cao"""
+    cs = contours(p); ar = [_area(c) for c in cs]
+    big = max(range(len(cs)), key=lambda i: abs(ar[i]))
+    holes = [i for i in range(len(cs)) if ar[i] * ar[big] < 0]
+    def xs(c): return [x[0] for k, P in c for x in P]
+    if holes:
+        h = max(holes, key=lambda i: abs(ar[i])); return min(xs(cs[h])), max(xs(cs[h]))
+    x0, y0, x1, y1 = p.bounds; ym = (y0 + y1) / 2
+    hits = sorted(x for c in cs for k, P in c for x in
+                  ([_bz(P, t)[0] for t in _xroots([np.array([q[1], q[0]]) for q in P], ym)] if k == 'C' else
+                   ([P[0][0] + (ym - P[0][1]) * (P[1][0] - P[0][0]) / (P[1][1] - P[0][1])]
+                    if (P[0][1] - ym) * (P[1][1] - ym) < 0 else [])))
+    t = hits[1] - hits[0] if len(hits) > 1 else 0
+    return x0 + t, x1 - t
+
+
+def round_path(p, a, b, delta):
+    """x ≤ a giữ; x ≥ b dời +delta; a..b giãn tuyến tính (cả tay nắm) → cung dài ra, vẫn tròn; tiếp tuyến tại cực trị
+    (nằm ngang / đứng) giữ nguyên nên không gãy; thân ngoài [a, b] giữ độ dày."""
+    k = (b - a + delta) / (b - a)
+    f = lambda x: x if x <= a else (x + delta if x >= b else a + (x - a) * k)
+    q = pathops.Path(); pen = q.getPen()
+    for segs in contours(p):
+        if not segs: continue
+        m = lambda v: (f(v[0]), v[1])
+        pen.moveTo(m(segs[0][1][0]))
+        for kk, P in segs:
+            if kk == 'L': pen.lineTo(m(P[1]))
+            else: pen.curveTo(m(P[1]), m(P[2]), m(P[3]))
+        pen.closePath()
+    return pathops.simplify(q, fix_winding=True)
+
+
 def widen(ch, p, cuts=None, P=None):
     """→ (path rộng, [(cut, Δ, lỗi)]). cuts: [(x, Δ, right)] — mặc định một đường chẻ tự chọn."""
     d = WIDTH.get(ch, 0)
     if not d or ch in PARAM: return p, []
     log = []
+    if cuts is None and ch in ROUND and ROUND_ON:
+        import construct as C
+        if ch == 'Q':
+            return C.U(round_path(C.g_O(P), P.V, 94, d), round_path(C.q_tail(P), 0, 1, d)), [((P.V, 94), d, [])]
+        a, b = counter_span(getattr(C, 'g_' + ROUND_REF[ch])(P)) if ch in ROUND_REF else counter_span(p)
+        return round_path(p, a, b, d), [((a, b), d, [])]
     if cuts is None and ch in SPEC and P is not None: cuts = SPEC[ch](P, d)
     if cuts is None:
         c, bad = auto_cut(p); cuts = [(c, d, None)]
