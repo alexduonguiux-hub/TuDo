@@ -960,3 +960,9 @@ Designer: "update G". Vòng ngoài, lòng viên thuốc, chân và khấc giữ 
 
 Bold khớp Figma từng điểm (đầu nét 149.44, 113; thanh 76–150 × 137–185; khấc chân 128, 276 → 118.1, 263.1).
 Ghi đè luật thanh G trong skill (tâm thanh cố định): ở ZenDS mép trên thanh và miệng cố định theo khung designer.
+
+## R31 — C mới (2026-12-14, Figma 2575:17164)
+
+Designer: "update C mới". So khung Bold với C đang dựng: chỉ khác mép trên miệng **114 → 113** (trùng miệng G, R30).
+Miệng C: 113 → 162. Vòng ngoài K2 0.8187, lòng viên thuốc, nóc / đáy dày B giữ nguyên. Bold khớp Figma từng điểm
+(đầu nét trên 149.44, 113; đầu nét dưới 149.49, 162). Ç Ć Ĉ Ċ Č và С (Cyrillic) tự theo.
