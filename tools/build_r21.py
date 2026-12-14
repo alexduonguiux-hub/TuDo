@@ -32,7 +32,7 @@ FAMILY, PS = {'display': ('ZenDS Display', 'ZenDSDisplay'), 'sans': ('ZenDS', 'Z
 VENDOR, VERSION = 'DZAI', (0, 300)
 K = 2.5
 WEIGHTS = {400: 'Regular', 500: 'Medium', 600: 'SemiBold', 700: 'Bold'}
-ASC, DESC = 880, -240
+ASC, DESC = 905, -215          # R44: chữ hoa giữa hộp dòng (905 − 690 = 215); tổng 1120 giữ nguyên (R14: 880 / −240)
 TS = timestampFromString('Sun Dec 13 00:00:00 2026')
 SPACE_U = 180
 

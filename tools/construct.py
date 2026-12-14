@@ -1254,6 +1254,11 @@ def _math(P):
     g['+'] = U(hb(138), path(rect(c - V / 2, 138 - Wm / 2, c + V / 2, 138 + Wm / 2)))
     g['−'] = hb(138)
     g['='] = U(hb(138 - 16 - B / 2), hb(138 + 16 + B / 2))
+    # R43b ≠: = + gạch chéo dốc như / (92 / 308), bề ngang như / (58 Bold → slant_w), tâm (c, 138);
+    # đầu gạch vượt mép ngoài hai thanh NE_OV = 36 (cố định mọi weight) → nửa cao 16 + B + 36 (Bold 100)
+    sw = slant_w(P, 58, 92, 308); sh_ = 16 + B + 36; sdx = 92 / 308 * sh_
+    g['≠'] = U(g['='], path(poly((c - sdx - sw / 2, 138 + sh_), (c - sdx + sw / 2, 138 + sh_),
+                                 (c + sdx + sw / 2, 138 - sh_), (c + sdx - sw / 2, 138 - sh_))))
     L = (Wm - 3) * math.sqrt(2) - B
     g['×'] = U(_rbar(c, 138, L, B, 45), _rbar(c, 138, L, B, -45))
     g['÷'] = U(hb(138), path(rect(c - V / 2, 138 - B / 2 - 24 - V, c + V / 2, 138 - B / 2 - 24)),
@@ -1430,7 +1435,7 @@ def punct(ch, P):
     return _PC[P.w][ch]
 
 
-PUNCT_CHARS = ".,:;…!¡¿'’‘\"”“‚„-–—_[](){}/\\|¦+−=×÷±<>¬^#*°•·%‰©®™‹›«»¶¥←↑→↓↔↕↖↗↘↙"
+PUNCT_CHARS = ".,:;…!¡¿'’‘\"”“‚„-–—_[](){}/\\|¦+−=≠×÷±<>¬^#*°•·%‰©®™‹›«»¶¥←↑→↓↔↕↖↗↘↙"
 for _c in PUNCT_CHARS:
     SYMS[_c] = (lambda c: (lambda P: punct(c, P)))(_c)
 

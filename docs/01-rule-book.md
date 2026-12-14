@@ -1128,3 +1128,27 @@ Designer: "update lại số 5". Ghi đè `FIVE_BOLD` (khung 2516:10349) và tha
 | Đáy (cung dưới 0..150, lòng 56..94 tới 231) | | giữ nguyên |
 
 Weight khác: `remap` như R21m (góc bo co theo V/56). Dẫn xuất tự theo (⁵ ₅ ⅝ …).
+
+## R43 — ≠ (U+2260) (2026-12-14)
+
+Designer: "≠ thiếu". Dựng từ module có sẵn:
+
+- **= (R21 `_math`)** giữ nguyên: hai thanh dày B, khe 32, tâm trục toán 138, rộng 94 + V.
+- **+ gạch chéo:** dốc như `/` (92 / 308), bề ngang như `/` (58 ở Bold → `slant_w`, độ dày vuông góc co theo F),
+  tâm (giữa chữ, 138). Gạch chồng lên hai thanh, đầu cắt ngang.
+- **R43b — độ dài gạch** (designer: "≠ bold chưa ổn, nét xéo ngắn quá"): bản đầu cao = 94 + V nên ở Bold chỉ thò
+  11 px ngoài thanh. Nay đầu gạch vượt mép ngoài hai thanh **36 px, cố định mọi weight** → nửa cao 16 + B + 36
+  (Bold 100, tức cao 200; đứng 38 → 238).
+- Lề 8 / 8 như ký hiệu toán.
+
+## R44 — chữ hoa nằm giữa hộp dòng (2026-12-14)
+
+Designer (ảnh Figma "BUTTON", hộp Hug): "chữ build chưa ngay giữa của bounding text". Trước: ascent 880 / descent −240
+→ trên chữ hoa 190, dưới chân 240: chữ lệch lên 25 u (2.5 % cỡ chữ).
+
+- **ascent 905 / descent −215** (typo = hhea, USE_TYPO_METRICS bật). Trên đỉnh hoa 905 − 690 = **215** = dưới chân **215**.
+- Tổng **1120 giữ nguyên** → line-height "Auto" và các hộp chữ đã dàn trong Figma không đổi cao, chỉ chữ dời xuống 25 u.
+- Trần dấu (R9g): chồng dấu cao nhất Ẳ 880 < 905, vẫn trong hộp.
+- Đuôi sâu nhất (Bold −244) thò 29 u dưới hộp dòng: chấp nhận (thường gặp ở font display, không bị cắt vì usWinDescent
+  vẫn 244 theo ymin).
+- Áp cho cả hai family, mọi weight và variable.
