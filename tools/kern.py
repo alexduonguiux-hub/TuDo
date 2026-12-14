@@ -22,6 +22,7 @@ import pathops
 STEP, DEPTH, MIN_K, GAP_MIN, GAP_MARK, MAX_K = 10, 60, 10, 26, 60, 120   # R16e: khe mực tối thiểu 36 → 26 u
 BETA, BETA_Q = 0.6, 0.5
 HORN_GAP = 20
+FS_GAP = 20             # R16g
 TT_OPEN = 15             # TT: kern dương, hai thanh cách 30 u            # ươ: râu ư chỉ cần không chạm ơ     # phần trắng thừa được xoá: chữ / dấu chấm phẩy · nháy (đo từ 12 font display hẹp)
 PUNCT = set('.,:;…!?\'"‘’“”‚„-–—()[]{}/\\«»‹›')
 X_ZONE, C_ZONE = (0, 520), (0, 690)
@@ -171,6 +172,22 @@ def compute(glyphs):
                     if (cl, cr) == (hu, Rr): continue
                     lim = need_gap(dict(info[cl], mark=10 ** 6), dict(info[cr], mark=10 ** 6), HORN_GAP)
                     if lim is not None and k0 < lim: exc[(info[cl]['g'], info[cr]['g'])] = rnd(min(0, lim))
+    # R16g (designer 14/12: "kerning fs phải giống fa"): f + s = f + a (cùng giá trị). Ở 600/700 khe mực fs khi đó
+    # ~23 < GAP_MIN → riêng cặp này dùng sàn FS_GAP 20 (vẫn không chạm)
+    for L, Rr, ref_r in (('f', 's', 'a'), ('f', 'd', 'a')):        # R16g: fs, fd = fa
+        if L not in groups or Rr not in groups: continue
+        k0 = cls.get((L, ref_r), 0)
+        lim = need_gap(info[L], info[Rr], FS_GAP)
+        if lim is not None and k0 < lim: k0 = rnd(min(0, lim))
+        cls.pop((L, Rr), None)
+        if k0: cls[(L, Rr)] = k0
+        for cl in groups[L]:
+            for cr in groups[Rr]:
+                exc.pop((info[cl]['g'], info[cr]['g']), None)
+                if (cl, cr) == (L, Rr): continue
+                lim = need(info[cl], info[cr], 0) if (info[cl]['mark'] < 10 ** 6 or info[cr]['mark'] < 10 ** 6) \
+                    else need_gap(info[cl], info[cr], FS_GAP)
+                if lim is not None and k0 < lim: exc[(info[cl]['g'], info[cr]['g'])] = rnd(min(0, lim))
     # R16c TT (designer 13/12): hai thanh T chỉ cách 15 u (lề T 3 px) → nới thêm TT_OPEN để hai thanh không dính
     if 'T' in groups: cls[('T', 'T')] = TT_OPEN
     gl = {b: [info[c]['g'] for c in cs] for b, cs in groups.items()}

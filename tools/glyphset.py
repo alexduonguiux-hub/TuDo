@@ -432,7 +432,26 @@ def latin(P, G):
     put('µ', U(G['u'].path, R(0, 200, V, 347)), (S_, S_))
     rx, ry = 70, 76
     top_round = U(R(-10, ry, 400, 400), R(rx, -10, 400, 400), C.path(C.ellipse(0, 0, 2 * rx, 2 * ry, 0.5523, 0.5523)))
-    put('ß', D(I(G['B'].path, top_round), R(V, BASE - 60, V + 24, BASE + 10)), (S_, R_))
+    # R17h (designer 14/12: "ß khoét bụng trên nên vẽ lại cong theo nét ngoài"): nóc lòng bụng trên là nửa elip
+    # (κ 0.5523) tâm x = rx như góc ngoài, từ thân (cx0) qua đỉnh (rx, nóc lòng) tới thành phải (cx1) ở ngang giữa
+    # lòng; nửa dưới lòng giữ của B → vai trái cong theo nét ngoài, nối trơn G1
+    Bp = G['B'].path
+    cs_ = sorted(Bp.contours, key=lambda c: -(c.bounds[2] - c.bounds[0]) * (c.bounds[3] - c.bounds[1]))[1:]
+    cu = min(cs_, key=lambda c: c.bounds[1])                # lòng trên của B
+    cx0, cy0, cx1, cy1 = cu.bounds; ym_ = (cy0 + cy1) / 2; k5 = 0.5523
+    a1, a2, bb = rx - cx0, cx1 - rx, ym_ - cy0
+    top = C.path([('M', (cx0, ym_)), ('C', (cx0, ym_ - k5 * bb), (rx - k5 * a1, cy0), (rx, cy0)),
+                  ('C', (rx + k5 * a2, cy0), (cx1, ym_ - k5 * bb), (cx1, ym_)), ('L', (cx0, ym_))])
+    newc = U(I(cu, R(cx0 - 5, ym_, cx1 + 5, cy1 + 5)), top)
+    # R17h (designer: "phần đỉnh dư nét nhọn"): nóc ngoài là MỘT nửa elip từ thân trái (0, yo) qua đỉnh (rx, 0) tới
+    # điểm rộng nhất bụng trên của B (xm, yo) — hết mấu ở chỗ góc bo gặp vai B
+    yo, xm = max(((y, I(Bp, R(-10, y, 400, y + 1)).bounds[2]) for y in range(30, 110)), key=lambda t: (t[1], -t[0]))
+    a3, b3 = xm - rx, yo
+    cap_ = C.path([('M', (0, yo + 1)), ('L', (0, yo)), ('C', (0, yo - k5 * b3), (rx - k5 * rx, 0), (rx, 0)),
+                   ('C', (rx + 0.685 * a3, 0), (xm, yo - 0.448 * b3), (xm, yo)), ('L', (xm, yo + 1)), ('L', (0, yo + 1))])
+    top_out = U(I(Bp, R(-10, yo, 400, 400)), cap_)           # phần trên yo thay hẳn bằng nóc mới (cung phải theo vai B)
+    put('ß', D(U(top_out, I(cu, R(cx0 - 5, cy0 - 5, cx1 + 5, ym_ + 0.5))), newc,
+               R(V, BASE - 60, V + 24, BASE + 10)), (S_, R_))
     cx, cy = 70, 156
     rr = C.X(C.path(C.ellipse(cx - 50, cy - 50, cx + 50, cy + 50, 0.5523, 0.5523)),
              C.path(C.ellipse(cx - 50 + P.F(26), cy - 50 + P.F(26), cx + 50 - P.F(26), cy + 50 - P.F(26), 0.5523, 0.5523)))

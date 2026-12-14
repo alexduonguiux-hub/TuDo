@@ -77,6 +77,22 @@ def build(P, G, Glyph):
         return C.oring(key, P, lambda Q: (20 * Q.k(), y0, 94 + Q.V + dx, y1, C.K2(0.8446, 0.5402),
                                           path(rect(Q.V, y0 + Q.B, 94 + dx, y1 - Q.B, 60))))
 
+    def rbox(x0, y0, x1, y1, rx, ry):
+        """hộp: cạnh trái thẳng, hai góc phải ¼ elip (κ 0.5523) bán trục rx, ry"""
+        cx, cy = 0.5523 * rx, 0.5523 * ry
+        return path([('M', (x0, y0)), ('L', (x1 - rx, y0)), ('C', (x1 - rx + cx, y0), (x1, y0 + ry - cy), (x1, y0 + ry)),
+                     ('L', (x1, y1 - ry)), ('C', (x1, y1 - ry + cy), (x1 - rx + cx, y1), (x1 - rx, y1)),
+                     ('L', (x0, y1)), ('L', (x0, y0))])
+
+    def blobe(xo, y0, y1):
+        """R24f: bụng kiểu B / R cho chữ thường (в я). Lòng V..xo−V, y0+B..y1−B, cạnh sát thân thẳng, góc ngoài
+        ¼ tròn r = min(bề rộng, ½ chiều cao lòng). Vòng ngoài đồng tâm với lòng: góc rx = r + V, ry = r + B,
+        nên nét quanh bụng chuyển đều V → B. Trả về (ngoài, lòng)."""
+        cw, ch = xo - 2 * V, y1 - y0 - 2 * B
+        r = max(0, min(cw, ch / 2))
+        return (rbox(0, y0, xo, y1, r + V, min(r + B, (y1 - y0) / 2)),
+                rbox(V - 3, y0 + B, xo - V, y1 - B, r, r))
+
     def lcsoft(key, y0, dx):
         """ь: thân từ x-height tới 183 + khấc chân (như b) + bụng b thấp (nóc ở y0)"""
         return sh(U(R(0, 3, V, 183), C.notch(P, 0, 211, +1, -1), lcb(key, y0, 214, dx)), 0, 65)
@@ -174,8 +190,10 @@ def build(P, G, Glyph):
         if not cap:
             ym = yt + 0.46 * h
             ym = 3 + 0.46 * 208                       # R24b: в = b hai tầng (khấc nóc + khấc chân như b / p)
-            vv = U(R(0, 53, V, 183), C.notch(P, 0, 3, +1, +1), C.notch(P, 0, 211, +1, -1),
-                   lcb('cyvu', 0, ym + B / 2, -12), lcb('cyvl', ym - B / 2, 214, 0))
+            # R24f (designer 14/12): в liền mạch như B — thân thẳng 3..211 không khấc, hai bụng kiểu B (blobe),
+            # tầng trên hẹp hơn 12; eo dày B ở tâm ym
+            (ou, cu), (ol, cl) = blobe(94 + V - 12, 3, ym + B / 2), blobe(94 + V, ym - B / 2, 211)
+            vv = D(U(R(0, 3, V, 211), ou, ol), cu, cl)
             put('в', sh(vv, 0, 65), (SB_S, SB_R))
         # З (R24a): hoa = số 3 (SAME); thường = công thức số 3 (g_3) hạ xuống x-height:
         # vị trí (vòng, nhát cắt ngang 74/90 · 186/199, thanh 137) co theo chiều cao; nét V, B giữ bảng nét
@@ -200,19 +218,25 @@ def build(P, G, Glyph):
         else:
             y1 = 3 + 0.58 * 208                       # R24b: я = p lật (thân từ 31 + khấc nóc) + bụng b + chân chéo
             wl = C.slant_w(P, 56, 40, 211 - y1)
-            body = U(R(0, 31, V, 211), C.notch(P, 0, 3, +1, +1), lcb('cyya', 0, y1, -6),
-                     C.para(y1 - B, V + 30, 211, Wo + 2 - wl / 2, wl))
+            ob, cb = blobe(94 + V - 6, 3, y1)                # R24f: я = R lật, liền mạch, không khấc
+            body = D(U(R(0, 3, V, 211), ob, C.para(y1 - B, V + 30, 211, Wo + 2 - wl / 2, wl)), cb)
             put('я', mirror(sh(body, 0, 65)), (SB_D, SB_S))
         # Ж: K + K lật quanh tâm thân
         kk = G['K'].path if cap else out['к'].path
         mk = C._xf(kk, a=-1, e=V); off = -mk.bounds[0]
         put(L('Ж'), U(sh(kk, off, 0), sh(mk, off, 0)), (SB_D, SB_D))
-        # Ф: thân suốt + vòng hai lòng
-        cw = 30; Wf = 3 * V + 2 * cw
+        # Ф (R24c): thân suốt + vòng hai lòng. Mỗi lòng là lòng D: cạnh sát thân thẳng, góc vuông;
+        # phía ngoài hai góc ¼ tròn compa r = bề rộng lòng (như D Bold); bề rộng lòng = lòng D (38 + 2d)
+        cw = 38 + 2 * P.d; Wf = 3 * V + 2 * cw
         fy0, fy1 = (26, 250) if cap else (65, 279)
         st0, st1 = (0, 276) if cap else (0, 347)
-        ff = D(path(C.ellipse(0, fy0, Wf, fy1)), path(rect(V, fy0 + B, V + cw, fy1 - B, 60)),
-               path(rect(Wf - V - cw, fy0 + B, Wf - V, fy1 - B, 60)))
+        def dcounter(xs, xo, y0, y1):                    # xs: mép sát thân, xo: mép ngoài
+            r = min(abs(xo - xs), (y1 - y0) / 2); c = 0.5523 * r; sg = 1 if xo > xs else -1
+            return path([('M', (xs, y0)), ('L', (xo - sg * r, y0)), ('C', (xo - sg * (r - c), y0), (xo, y0 + r - c), (xo, y0 + r)),
+                         ('L', (xo, y1 - r)), ('C', (xo, y1 - r + c), (xo - sg * (r - c), y1), (xo - sg * r, y1)),
+                         ('L', (xs, y1)), ('L', (xs, y0))])
+        ff = D(path(C.ellipse(0, fy0, Wf, fy1)), dcounter(V + cw, V, fy0 + B, fy1 - B),
+               dcounter(Wf - V - cw, Wf - V, fy0 + B, fy1 - B))
         put(L('Ф'), U(ff, R(Wf / 2 - V / 2, st0, Wf / 2 + V / 2, st1)), (SB_R, SB_R))
     # Б chữ thường: o + nét lên ascender + cờ
     o = G['o'].path

@@ -733,64 +733,28 @@ Chưa đối chiếu được tư liệu ảnh (mạng chặn localfonts.eu / my
 Góp ý: "giảm độ dày của các dấu sans lại 1 chút (trừ ư ơ)". Mọi dấu Sans (sắc huyền mũ trăng ngã hỏi, nặng, móc dưới
 cedilla / ogonek, ngang / dblac) × **24/27** (Bold 27 → 24 px, các weight theo F). Râu ư ơ giữ nguyên. Vị trí / khe dấu giữ nguyên.
 
-### R24f — з ь ъ dạng Bulgaria (13/12)
-Yêu cầu: "làm thêm з ч ь ъ dạng Bulgaria luôn". Thêm vào locl BGR:
-- **з** = số 3 (= З hoa, R24a) hạ 65: nóc ở x-height, đáy chạm descender (dạng ʒ của chữ viết tay Bulgaria).
-- **ь** = ь thường (R24b: khấc chân, vòng b nóc 0,384 x-height) với **thân lên ascender**; **ъ** = ь đó + cờ ở ascender (dài 34, dày B).
-- **ч**: không có dạng Bulgaria riêng (các bộ locl BGR thông dụng giữ ч như tiếng Nga) → không thêm.
+### R24f — в я: liền mạch như B / R (2026-12-14)
 
-### R21x — k theo Figma 2541:15195 (13/12)
-- Tay k rộng 56 (trước 50) đo ngang ở Bold, tâm tay ở x-height lùi 3: Bold mặt trên tay 101…157, mép dưới gặp thân ở y 123,9, khớp 91…150 — trùng outline Figma.
-- Khớp 150…182, chân và cong bụng giữ nguyên; weight nhẹ suy theo `d` và `F(·)` như cũ.
+Lời designer:
+- "chữ B trong tiếng nga nên dựng giống phần negative của B" (в);
+- "я này cũng vậy";
+- "các chữ này độ dày hơi có vấn đề";
+- "яв không có khấc ở cạnh, liền mạch như B và R".
 
-### R17g — Æ: thanh A theo luật dựng (13/12)
-- Lỗi: Æ Bold có khối lồi ngoài chân A, do dò thanh bằng giao dải, bắt nhầm phần chồng đỉnh A (R21h).
-- Luật: thanh lấy thẳng từ luật g_A (tâm 210, dày B), không dò.
-- QA Q13: mép mực trái của Æ phải chạy tuyến tính theo chân, lệch ≤ 6 u.
+Luật mới:
+- **Thân:** thẳng 3..211, bỏ khấc nóc / chân (trước đây kiểu b / p).
+- **Bụng (blobe):** cạnh trái thẳng, nằm trong thân.
+  - Lòng: V..xo−V, y0+B..y1−B. Cạnh sát thân thẳng, góc vuông; phía ngoài hai góc ¼ tròn r = min(bề rộng lòng, ½ chiều cao lòng).
+  - Vòng ngoài đồng tâm với lòng: góc ¼ elip rx = r + V, ry = r + B (κ 0.5523). Nét quanh bụng chuyển đều V → B, không dày ở vai như elip b cũ.
+- **в:** hai bụng; tầng trên hẹp hơn 12; eo dày B ở tâm ym = 3 + 0.46·208.
+- **я:** R lật. Bụng 3..3 + 0.58·208, chân chéo giữ nguyên.
+- Bản locl в (R24e, ϐ) chưa đổi.
 
-### R25 — Số trên / dưới, phân số, Number Forms, Enclosed Alphanumerics (13/12)
-- Bản đậm hơn: dựng ở weight + 1 với nét × 1,15 rồi thu nhỏ, để số nhỏ giữ màu như chữ.
-- Số trên (⁰…⁹ ⁺⁻⁼⁽⁾ ⁱ ⁿ): tỉ lệ 0,6, đỉnh ở cap height. Số dưới / chữ dưới (₀…₉ ₐₑₒₓₕₖₗₘₙₚₛₜ): tỉ lệ 0,6, đáy ở baseline + 55.
-- ª º = a / o nhỏ + gạch dưới dày 0,6·1,15·B, cách 14 u dưới đáy số trên.
-- Phân số (¼ ½ ¾ ⅐…⅞ ⅟ ↉): tử ở vị trí số trên, '/' chồng 30, mẫu trên baseline; ⁄ = '/' với lề −30.
-- Số La Mã (Ⅰ…Ⅿ, ⅰ…ⅿ) ghép từ chữ thật; Ↄ ↄ = C / c lật.
-- Enclosed Alphanumerics chỉ 0–9 (designer 13/12): ⓪①…⑨, nền đặc ⓿, vòng kép ⓵…⓽, ngoặc ⑴…⑼, chấm ⒈…⒐. Không làm chữ khoanh và số 10–20.
-- Ngoặc / chấm tỉ lệ 0,7 quanh 138.
+## R17h — ß: lòng bụng trên cong theo nét ngoài (2026-12-14)
 
-### R25a — vòng khoanh oval đứng (13/12, theo mẫu designer; thay vòng tròn)
-- Số 0,6 cap (≈ 166) chiếm 0,55 chiều cao vòng → vòng cao 302, tâm 138 (vượt cap và baseline mỗi phía 13).
-- Lòng như lòng O: stadium; rộng 1,07 × cao số; thu vào một nét đứng hai bên, một nét ngang trên / dưới.
-- Nét vòng đứng = 0,9 × nét số (0,9·0,6·1,15·V); nét ngang = nét đứng × B/V.
-- Đường ngoài: elip κ 0,62 (κ 0,8187 của O khi nới rộng thành vai vuông; elip thật 0,5523 quá nhọn đầu).
-- Vòng kép ⓵…⓽: hai vòng 0,6 nét, khe 0,6 nét; số 0,46.
-- Chuỗi ghép từ nguồn nét dày (⑴ ⒈, phân số): mỗi mối ghép nới thêm (1,15 − 1)·V, đúng phần nét tăng.
-- 139 ký tự, không đưa vào kerning.
+Lời designer: "ß khoét bụng trên nên vẽ lại cong theo nét ngoài".
 
-### R25b — vòng khoanh nét đều (13/12, designer: "dùng nét đều bình thường")
-- Ghi đè phần tương phản V/B và lòng stadium của R25a; giữ kích thước, tỉ lệ số : vòng, độ dày 0,9 × nét số.
-- Ngoài: elip κ 0,62. Mọi biên trong (lòng, vòng kép) là elip thu đúng t với κ = 0,62 + 0,00058·t, dò sao cho khoảng cách tới đường ngoài bằng t ở mọi điểm (lệch < 0,2 u ở Regular và Bold).
-- Vòng kép ⓵…⓽: biên ở t = 0,6 / 1,2 / 1,8 nét.
-
-### R25c — gạch phân số mảnh theo số (13/12, designer: "thanh chéo dày hơn số")
-- Gạch trong ¼ ½ ¾ ⅐…⅞ ⅟ ↉ và ⁄ giữ hình '/' (cao 308, dốc 92 / 308), nhưng độ dày đo vuông góc = nét số nhỏ SC·HEAVY·V (trước: '/' cỡ thường).
-
-### R25d — 0 không gạch trong số khoanh (14/12, designer)
-- ⓪ ⓿ dùng `g_0plain`: chính vòng oval của 0 (cùng κ fit, cùng lòng), bỏ gạch chéo; dựng ở bảng nét nguồn (weight + 1) rồi thu như mọi số khoanh. Số 0 thường, số trên / dưới, phân số giữ 0 có gạch.
-
-> Figma (14/12): outline Bold của 142 ký tự R25 + k + Æ æ, xuất từ font đã build, đặt ở frame mới cạnh mỗi sheet — Sans 2559:2, Display 2563:47 (1 px = 2,5 u, cap 0…276 như sheet).
-
-## R21y — t f j: đầu nét khối, góc compa (2026-12-14, Figma 2516:9090)
-
-Lời designer: "cập nhật t, f, j" (khung 2516:9090, t 2516:9838, f 2557:16786, j 2516:9859).
-
-| Phần | Trước | Nay |
-|---|---|---|
-| Đầu nét t f j | vát: dày 52 ở mũi → 32 ở thân (F) | khối chữ nhật cao **E** (= thanh t f, = chấm i j), mép trong **nằm ngang** |
-| Góc ngoài (t trái-dưới, f trái-trên, j phải-dưới) | bo 51.4 × 53.8, co theo (1 − k) | **¼ vòng tròn compa r = 50·k**, κ 0.5523 |
-| Đỉnh f | −86 | **−81** |
-| Thân, mũi | thân 20..76−2d (t f), 38..38+V (j); mũi 114−2d | không đổi |
-| Thanh t f | 0..108−2d, y 3..3+E | không đổi |
-
-- Bold (k = 1, d = 0) trùng khít đường Figma.
-- ȷ ĵ ĳ dựng từ j nên theo luôn.
-- **Chữ ghép ft / tt / tf (theo designer):** f và t giữ đúng kích thước như chữ rời, chỉ đặt sát nhau (gốc chữ sau cách 94 − 2d), không kéo dài nét nào. Ở ft có bậc: ở Bold, góc dưới-phải khối cờ f chạm góc trên-trái thân t. Đây là chỗ chạm góc có chủ ý.
+- Trước đây góc trên-trái của ß được bo bằng elip tâm (70, 76), nhưng lòng bụng trên vẫn là lòng B với góc vuông ở thân, nên vai trái dày.
+- Nay nóc lòng bụng trên là nửa elip (κ 0.5523), tâm x = 70 như góc ngoài. Nó đi từ thân, qua đỉnh (70, nóc lòng), tới thành phải ở ngang giữa lòng; hai đầu tiếp tuyến đứng, nối trơn với thân và với nửa dưới lòng B (giữ nguyên).
+- Nóc ngoài (designer: "phần đỉnh dư nét nhọn"): phần trên y = yo (điểm rộng nhất bụng trên của B) thay bằng MỘT nửa elip. Cung trái là ¼ tròn tâm x = 70 (κ 0.5523), đi từ thân trái qua đỉnh (70, 0). Cung phải dùng tay nắm vai B (0.685 / 0.448), đi tới (xm, yo). Không còn mấu chỗ góc bo gặp vai B.
+- Phần còn lại của ß không đổi.
