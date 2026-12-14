@@ -1251,3 +1251,15 @@ Designer (ảnh ß cỡ lớn): "phần này bụng trên cong chưa tự nhiên
   - hai cung nóc lòng dùng tay nắm như cung phải của nóc ngoài: **0.685 ngang / 0.448 đứng** (vai vuông, cùng ngôn ngữ
     với lòng r19 của cả bộ). Nửa dưới lòng giữ của B; nóc ngoài không đổi.
 - **ẞ (U+1E9E)** trước đây chưa có trong font → thêm, dùng **chung hình ß** (ß của bộ vốn cao bằng chữ hoa).
+
+## R50 — ß thường và ẞ hoa: hai hình riêng theo Figma (2026-12-14) — thay R49
+
+Designer (Figma 2641:29): "1 bản thường và bản hoa". R49 (ẞ dùng chung ß, chỉnh lòng R17h) **bỏ**.
+
+- **ß** (Figma 2641:28): thân trái cao bằng hoa, vòm nóc tròn vượt 3; bụng trên lòng bo r ~32 (nóc 51, đáy 111,
+  thành phải 94), eo giữa dày B (111–159); bụng dưới 158 rộng, đuôi cắt dọc ở x 80 — khe 24 với thân, mép dưới 277.8.
+- **ẞ** (Figma 2641:49): thanh nóc 0–167 dày B; nét xéo song song (bề ngang 48) từ đầu phải thanh nóc xuống nóc
+  bụng dưới (y 108); bụng dưới tròn (lòng 156–228, nửa tròn r36 bên phải), khe 24 giữa thân và bụng.
+- Cả hai dựng từ path Bold (`C.ESZ_FIG`, `C.ESZC_FIG`); weight khác theo luật D (R21): mép trái mỗi nét đứng giữ,
+  mép phải −2d; mép ngoài nét ngang giữ, mép trong co h = 48 − B; eo giữa ß co đều hai phía (h/2).
+- Sidebearing (S, R) cho cả hai. So Figma ở Bold: **0.00 px**.

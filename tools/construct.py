@@ -1797,3 +1797,63 @@ def set_style(st):
             MARKS[k] = (lambda v: (lambda P: U(*(_shift(MARKS[n](P), x, y) for n, x, y in v))))(v)
     else:
         MARKS.update(_DISPLAY[0]); MARK_COMBO = dict(_DISPLAY[1])
+
+# ---------- R50 (Figma 2641:29): ß thường / ẞ hoa ----------
+def _svgc(d, dy=0):
+    """path SVG tuyệt đối M/L/C/Z (xuất từ Figma) → các contour dạng remap (khép kín: neo cuối = neo đầu)"""
+    import re
+    tk = re.findall(r'[MLCZ]|-?[\d.]+(?:e-?\d+)?', d); out, cur, i = [], None, 0
+    num = lambda: float(tk[i])
+    while i < len(tk):
+        t = tk[i]; i += 1
+        if t == 'M':
+            cur = [('M', (float(tk[i]), float(tk[i + 1]) + dy))]; i += 2; out.append(cur)
+        elif t == 'L':
+            cur.append(('L', (float(tk[i]), float(tk[i + 1]) + dy))); i += 2
+        elif t == 'C':
+            q = [(float(tk[i + 2 * k]), float(tk[i + 2 * k + 1]) + dy) for k in range(3)]; i += 6
+            cur.append(('C', q[0], q[1], q[2]))
+        elif t == 'Z':
+            if math.dist(cur[-1][-1], cur[0][1]) > 1e-3: cur.append(('L', cur[0][1]))
+    return out
+
+
+# ß: hai bụng, thân trái cao bằng hoa (đỉnh vòm vượt 3), đuôi bụng dưới cắt dọc cách thân 24
+ESZ_FIG = ("M 76 0 C 120.5 0 150 26.5 150 76 C 150 98.30705833435059 140.95209121704102 120.2757396697998 121.953125 "
+           "133.666015625 C 146.41214561462402 148.31864643096924 158 170.56585311889648 158 198 C 157.9999988245362 "
+           "238.02986907958984 133.33054733276367 271.27603483200073 80 277.8271484375 L 80 228.9375 C 96.9337100982666 "
+           "224.63150835037231 102 213.59461975097656 102 196 L 102 194 C 101.99999977447987 170.80404090881348 "
+           "93.19596099853516 159 60 159 C 58.65078639984131 159 57.316659331321716 159.06602752953768 56 159.1904296875 "
+           "L 56 279 L 0 279 L 0 69 C 0 32.5 31.5 0 76 0 Z M 77.6748046875 51.1416015625 C 68.50006103515625 "
+           "51.1416015625 55.99999999999909 63.5 56 83 L 56 111 C 86.98682022094727 111 94 96.98682022094727 94 84 "
+           "L 94 79 C 93.99999984132722 68.45476245880127 94 51.14164472273842 77.6748046875 51.1416015625 Z")
+# ẞ: thanh nóc 0–167, nét xéo xuống nóc bụng dưới (108), bụng dưới tròn, khe 24 giữa thân và bụng
+ESZC_FIG = ("M 167 48 L 128 108 C 140 108 182 138.5 182 184 C 182 234.8101921081543 140.8101921081543 275.9999958761978 "
+            "90 276 L 80 276 L 80 228 L 90 228 C 109.88224983215332 228 126 211.88224983215332 126 192 C "
+            "126 172.11775016784668 109.88224983215332 156 90 156 L 80 156 L 80 108 L 119 48 L 56 48 L 56 276 L 0 276 "
+            "L 0 0 L 167 0 L 167 48 Z")
+
+
+def _wmap(cs, offs):
+    """weight: mép trái mỗi nét đứng giữ, mép phải −2d; mép ngoài nét ngang giữ, mép trong co h (như D, R21)"""
+    return U(*[path(remap(c, o)) for c, o in zip(cs, offs)]) if len(cs) == 1 else \
+        D(path(remap(cs[0], offs[0])), *[path(remap(c, o)) for c, o in zip(cs[1:], offs[1:])])
+
+
+def g_eszett(P):
+    d, h = P.d, _hB(P); R2, m, H2 = -2 * d, -d, h / 2
+    cs = _svgc(ESZ_FIG, -3)
+    outer = [(m, 0), (R2, 0), (R2, 0), (R2, 0), (0, 0), (0, h), (0, 0), (0, 0), (R2, -H2), (R2, -H2), (R2, 0),
+             (0, 0), (0, 0), (m, 0)]
+    cnt = [(m, -h), (R2, -h), (R2, H2), (0, H2), (0, -h), (m, -h)]
+    assert len(outer) == len(cs[0]) and len(cnt) == len(cs[1])
+    return _wmap(cs, [outer, cnt])
+
+
+def g_Eszett(P):
+    d, h = P.d, _hB(P); R2 = -2 * d
+    cs = _svgc(ESZC_FIG)
+    o = [(R2, -h), (R2, 0), (R2, 0), (0, 0), (0, 0), (0, h), (0, h), (0, 0), (0, -h), (0, -h), (0, 0), (0, -h),
+         (R2, -h), (R2, 0), (0, 0), (0, 0), (R2, 0), (R2, -h)]
+    assert len(o) == len(cs[0])
+    return _wmap(cs, [o])
