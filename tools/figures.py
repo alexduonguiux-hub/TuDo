@@ -43,6 +43,9 @@ def build(P, G, H, Glyph):
     sh = C._shift
     R = lambda x0, y0, x1, y1: C.path(C.rect(x0, y0, x1, y1))
     out = {}
+    # R25d: số khoanh dùng 0 không gạch, dựng ở bảng nét nguồn (weight + 1)
+    # R25e (designer 14/12: "các số 0 nhỏ thì có thể bỏ gạch xéo"): mọi số nhỏ (trên, dưới, phân số) cũng dùng 0 này
+    Hz = dict(H); z = H['0']; Hz['0'] = Glyph(C.g_0plain(C.P(P.w + 1)), z.body, z.sb)
 
     def scale(p, s, yb, cy=None):
         """thu s: theo chân (đưa chân 276 về yb) hoặc quanh tâm cy"""
@@ -50,13 +53,13 @@ def build(P, G, H, Glyph):
         return C._xf(p, a=s, d=s, f=yb - s * 276)
 
     def small(ch, s, yb, pad=2):
-        g = H[ch]
+        g = Hz[ch]
         return Glyph(scale(g.path, s, yb), (g.body[0] * s, g.body[1] * s), (g.sb[0] * s + pad, g.sb[1] * s + pad))
 
     def run(text, s, yb=None, cy=None, src=None):
         """chuỗi chữ nguồn ghép theo advance (lề × s), thu s → (path, x1 cuối mực)"""
         tk = (HEAVY - 1) * P.V if src is None else 0          # R25a: nguồn nét dày → nới mỗi mối ghép đúng phần nét tăng
-        src = src or H; x = 0; parts = []
+        src = src or Hz; x = 0; parts = []
         for i, ch in enumerate(text):
             g = src[ch]; l, r = g.sb
             if i: x += l + tk
@@ -116,8 +119,6 @@ def build(P, G, H, Glyph):
     def centered_x(p):
         b = p.bounds; return sh(p, cx - (b[0] + b[2]) / 2, 0)
 
-    # R25d: số khoanh dùng 0 không gạch, dựng ở bảng nét nguồn (weight + 1)
-    Hz = dict(H); z = H['0']; Hz['0'] = Glyph(C.g_0plain(C.P(P.w + 1)), z.body, z.sb)
 
     def content(text, lower=False):
         """chữ / số trong vòng: một ký tự thu SC, hai ký tự SC2; tâm hộp cap (hoa, số) / hộp 0…347 (thường)"""

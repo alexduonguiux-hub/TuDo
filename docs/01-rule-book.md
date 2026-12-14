@@ -769,3 +769,17 @@ Lời designer: "thử như này xem" (khung 2570:16946).
 - Thay cho bản cũ (a một tầng + e dời aw − V/2).
 
 Figma: khung **2573:2** "Sans · æ ß в я Ф ф (R17h R17i R24c R24f, 400–700, build 14/12)" ở (21010, −35534), bên phải khung t f j 2569:2.
+
+## R25e — số 0 nhỏ không gạch (2026-12-14)
+
+Lời designer: "các số 0 nhỏ thì có thể bỏ gạch xéo".
+
+- Mọi số 0 thu nhỏ dùng 0 không gạch (g_0plain, như số khoanh R25d): ⁰ ₀, tử và mẫu phân số (↉ ⅒ …), số khoanh.
+- Số 0 cỡ thường vẫn có gạch.
+
+## R25f — gạch số 0 mỏng hơn (2026-12-14, Figma 2572:16947)
+
+Lời designer: "giảm độ dày gạch xéo số 0".
+
+- Gạch chéo trong lòng 0 giữ đường tâm (55, 128) → (94, 148). Độ dày đo đứng giảm từ 48 xuống **40** ở Bold.
+- Các weight khác co theo F như mọi nét chéo (slant_w): 400 từ 31.7 xuống 27.4.

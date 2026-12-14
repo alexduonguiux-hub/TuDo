@@ -698,9 +698,9 @@ def _rot180(p, W, H=276):
 
 
 def g_0(P):
-    """0 = vòng O dẹt (oval 150 × 282) + gạch chéo trong lòng: tâm (55, 128) → (94, 148), dày đứng B"""
+    """0 = vòng O dẹt (oval 150 × 282) + gạch chéo trong lòng: tâm (55, 128) → (94, 148), dày đứng 40 ở Bold (R25f, Figma 2572:16947; trước 48)"""
     V, W = P.V, 94 + P.V
-    h = slant_w(P, 48, 20, 39) / 2; xl = V - 1
+    h = slant_w(P, 40, 20, 39) / 2; xl = V - 1
     yl = 128 + (148 - 128) * (xl - 55) / 39                # đường tâm gạch đứng yên
     slash = path(poly((94, 148 - h), (xl, yl - h), (xl, yl + h), (94, 148 + h)))
     return U(oring('0', P, lambda P: (0, -3, 94 + P.V, 279, K2(0.8187), path(rect(P.V, -3 + P.B, 94, 279 - P.B, 60)))), slash)
