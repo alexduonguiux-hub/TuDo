@@ -446,9 +446,13 @@ def latin(P, G):
     cs_ = sorted(Bp.contours, key=lambda c: -(c.bounds[2] - c.bounds[0]) * (c.bounds[3] - c.bounds[1]))[1:]
     cu = min(cs_, key=lambda c: c.bounds[1])                # lòng trên của B
     cx0, cy0, cx1, cy1 = cu.bounds; ym_ = (cy0 + cy1) / 2; k5 = 0.5523
-    a1, a2, bb = rx - cx0, cx1 - rx, ym_ - cy0
-    top = C.path([('M', (cx0, ym_)), ('C', (cx0, ym_ - k5 * bb), (rx - k5 * a1, cy0), (rx, cy0)),
-                  ('C', (rx + k5 * a2, cy0), (cx1, ym_ - k5 * bb), (cx1, ym_)), ('L', (cx0, ym_))])
+    # R49 (designer: "bụng trên cong chưa tự nhiên"): đỉnh lòng dời về GIỮA lòng (trước: x = rx, lệch trái → vai trái
+    # chỉ rộng 14 ở Bold, lòng nhọn như giọt nước); tay nắm theo cung phải của nóc ngoài (0.685 / 0.448) → vai vuông
+    pk = (cx0 + cx1) / 2
+    kx_, ky_ = 0.685, 0.448
+    a1, a2, bb = pk - cx0, cx1 - pk, ym_ - cy0
+    top = C.path([('M', (cx0, ym_)), ('C', (cx0, ym_ - ky_ * bb), (pk - kx_ * a1, cy0), (pk, cy0)),
+                  ('C', (pk + kx_ * a2, cy0), (cx1, ym_ - ky_ * bb), (cx1, ym_)), ('L', (cx0, ym_))])
     newc = U(I(cu, R(cx0 - 5, ym_, cx1 + 5, cy1 + 5)), top)
     # R17h (designer: "phần đỉnh dư nét nhọn"): nóc ngoài là MỘT nửa elip từ thân trái (0, yo) qua đỉnh (rx, 0) tới
     # điểm rộng nhất bụng trên của B (xm, yo) — hết mấu ở chỗ góc bo gặp vai B
@@ -459,6 +463,7 @@ def latin(P, G):
     top_out = U(I(Bp, R(-10, yo, 400, 400)), cap_)           # phần trên yo thay hẳn bằng nóc mới (cung phải theo vai B)
     put('ß', D(U(top_out, I(cu, R(cx0 - 5, cy0 - 5, cx1 + 5, ym_ + 0.5))), newc,
                R(V, BASE - 60, V + 24, BASE + 10)), (S_, R_))
+    out['ẞ'] = out['ß']                                    # R49: ẞ hoa dùng chung hình ß (designer)
     cx, cy = 70, 156
     rr = C.X(C.path(C.ellipse(cx - 50, cy - 50, cx + 50, cy + 50, 0.5523, 0.5523)),
              C.path(C.ellipse(cx - 50 + P.F(26), cy - 50 + P.F(26), cx + 50 - P.F(26), cy + 50 - P.F(26), 0.5523, 0.5523)))

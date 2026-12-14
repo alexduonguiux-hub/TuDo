@@ -1240,3 +1240,14 @@ Designer (Figma 2541:14824 → 2623:96): "update w". Bề ngang w **224 → 204*
   (Bold 54 → 49.7 ở đáy khe), đúng như bản vẽ Figma.
 - Weight khác: mọi bề ngang theo `slant_w`, độ sâu khe tính lại theo cùng phép dựng.
 - Dẫn xuất ŵ ẁ ẃ ẅ theo. So Figma ở Bold: lệch **0.25 px**.
+
+## R49 — ß: lòng bụng trên tự nhiên hơn; ẞ dùng chung ß (2026-12-14)
+
+Designer (ảnh ß cỡ lớn): "phần này bụng trên cong chưa tự nhiên"; "chữ đó viết hoa và thường nên dùng cùng 1 chữ".
+
+- **Lòng bụng trên**: nóc lòng (R17h) có đỉnh ở x = rx = 70 (tâm góc ngoài) — lệch hẳn về trái vì lòng bắt đầu ở
+  mép thân (Bold 56): vai trái lòng chỉ rộng 14, vai phải ~50 → lòng nhọn như giọt nước. Nay:
+  - đỉnh lòng ở **giữa lòng** (cx0 + cx1) / 2;
+  - hai cung nóc lòng dùng tay nắm như cung phải của nóc ngoài: **0.685 ngang / 0.448 đứng** (vai vuông, cùng ngôn ngữ
+    với lòng r19 của cả bộ). Nửa dưới lòng giữ của B; nóc ngoài không đổi.
+- **ẞ (U+1E9E)** trước đây chưa có trong font → thêm, dùng **chung hình ß** (ß của bộ vốn cao bằng chữ hoa).
