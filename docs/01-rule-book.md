@@ -1202,3 +1202,28 @@ Designer (ảnh chữ a rộng): "cân nhắc các chữ bụng tròn nên làm 
 Designer: "huỷ plan làm sans", rồi "xoá luôn wide.py và proof sans". Không dựng family ZenDS Sans. R45 / R45c chỉ
 còn là ghi chép: `tools/wide.py` và hai proof `zends-sans-*.png` đã xoá; `construct.WIDE` (rỗng) không được build
 dùng; ZenDS và ZenDS Display không bị ảnh hưởng.
+
+## R46 — góc lòng D, P vuông hơn (2026-12-14)
+
+Designer (Figma 2541:14824): "update D và P. Và các glyph sinh từ chúng". Vòng ngoài D, P giữ nguyên; chỉ đổi lòng:
+
+- Góc lòng bên phải r38, tay nắm **21 → 22.987** (κ 0.5523 → **0.6049**, `KDP`) → lòng D, P vuông vai hơn.
+- D: `D_IN` (hai góc phải). P: lòng `rect(…, r60 → 38, κ KDP)` chỉ cho bụng P (`Pbowl26`). R giữ lòng r30 κ 0.5523
+  (Figma R không đổi).
+- Dẫn xuất theo: Đ Ð Ď (từ D), Р Cyrillic, Þ … (từ P) — dựng lại tự động.
+- So Figma ở Bold: lệch lớn nhất **0.00 px** (D, P).
+
+## R47 — M, W, w: nách chéo mới (2026-12-14)
+
+Designer (Figma 2575:17164): "UPDATE luôn M, W và w".
+
+- **W / w**: hai chéo ngoài giữ nguyên. Hai chéo trong thành **một khối λ ngược**: mép ngoài như cũ
+  (đỉnh chung 96–128, đáy 62–94 / 130–162), mép trong từ đáy (94 / 130) đi lên về phía điểm
+  112 − wi/2 + **1.4005 · wi** trên đỉnh → nách giữa nâng lên: W **y 169.88** (trước 129.9), w **128.03** (từ đỉnh x).
+  `_w_inner`, `W_IN_R = 1.40054`; mọi số theo bề ngang chéo trong `wi` nên co theo weight.
+- **M**: hai thân V, rộng 203. Hai chéo loe dần xuống: đầu trên rộng **36** mọc từ mép trong thân, đáy chung rộng
+  **36.19** giữa chữ trên đường chân; mép trong hai chéo gặp nhau thành nách ở **y 157.76** (sâu 118.24 từ chân).
+  Weight khác: bề ngang và độ sâu nách nhân cùng hệ số `slant_w / 36.19`.
+  Figma lệch tâm 0.4 px (đáy 83–119.19, nách x 101.09) → dựng **đối xứng quanh W / 2** (lệch 0.99 px).
+- Dẫn xuất: Ŵ Ẁ Ẃ Ẅ ŵ ẁ ẃ ẅ, М Cyrillic … dựng lại tự động.
+- So Figma ở Bold: W, w **0.00 px**, M **0.99 px** (do đối xứng).

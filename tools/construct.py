@@ -53,8 +53,11 @@ def ellipse(x0, y0, x1, y1, kx=0.8187, ky=0.5404):
             ('C', (x0, cy - ky * ry), (cx - kx * rx, y0), (cx, y0))]
 
 
-def rect(x0, y0, x1, y1, r=0):
-    return T.rect_contour(min(x0, x1), min(y0, y1), max(x0, x1), max(y0, y1), (r, r, r, r))
+def rect(x0, y0, x1, y1, r=0, k=None):
+    if k is None: return T.rect_contour(min(x0, x1), min(y0, y1), max(x0, x1), max(y0, y1), (r, r, r, r))
+    k0 = T.KAPPA; T.KAPPA = k
+    try: return T.rect_contour(min(x0, x1), min(y0, y1), max(x0, x1), max(y0, y1), (r, r, r, r))
+    finally: T.KAPPA = k0
 
 
 def poly(*pts):
@@ -458,7 +461,9 @@ def g_C(P):
 
 D_OUT = [('M', (56, 0)), ('C', (140.448, 0), (150, 61.785), (150, 138)), ('C', (150, 214.215), (140.448, 276), (56, 276)),   # R38 (Figma 2541:14950): tay nắm ngang bụng D 74.448 → 84.448, vai vuông hơn (R32: 130.448)
          ('L', (0, 276)), ('L', (0, 0)), ('L', (56, 0))]
-D_IN = [('M', (56, 228)), ('C', (77, 228), (94, 211), (94, 190)), ('L', (94, 86)), ('C', (94, 65), (77, 48), (56, 48)),
+KDP = 22.98681831359863 / 38   # R46 (Figma 2541:14950 / 14952): góc lòng D, P r38 vuông hơn — tay nắm 21 → 22.987 (κ 0.6049)
+D_IN = [('M', (56, 228)), ('C', (56 + 38 * KDP, 228), (94, 190 + 38 * KDP), (94, 190)), ('L', (94, 86)),
+        ('C', (94, 86 - 38 * KDP), (56 + 38 * KDP, 48), (56, 48)),
         ('L', (56, 228))]
 
 
@@ -553,13 +558,15 @@ def g_L(P):
 
 
 def g_M(P):
-    """R28c (Figma 2575:17164, lần 3): rộng 203, hai thân V, hai chéo bề ngang 36 (Bold) mọc từ góc trong trên
-    của thân, xuống tới chân và gặp nhau thành đáy bằng (rộng = bề ngang chéo) giữa chữ trên đường chân; không khấc"""
+    """R47 (Figma 2575:17164 / 2623:85): rộng 203, hai thân V. Hai chéo loe dần xuống: đầu trên rộng 36 (Bold) mọc từ
+    mép trong thân, đáy chung rộng 36.19 trên đường chân giữa chữ; mép trong hai chéo dốc hơn, gặp nhau thành nách ở
+    y 157.76 (sâu 118.24 tính từ chân, co theo nét). Bản Figma lệch tâm 0.4 px → dựng đối xứng quanh W / 2."""
     V, d = P.V, P.d
     W = 203 - 2 * d; c = W / 2
-    w = slant_w(P, 36, 63.5, 276)
-    return U(path(rect(0, 0, V, 276)), path(rect(W - V, 0, W, 276)),
-             para(0, V - w / 2, 276, c, w), para(0, W - V + w / 2, 276, c, w))
+    wb = slant_w(P, 36.19, 63.5, 276); s = wb / 36.19
+    a = 36 * s; yk = 276 - 118.24 * s
+    vee = path(poly((V - a, 0), (V, 0), (c, yk), (W - V, 0), (W - V + a, 0), (c + wb / 2, 276), (c - wb / 2, 276)))
+    return U(path(rect(0, 0, V, 276)), path(rect(W - V, 0, W, 276)), vee)
 
 
 def g_N(P):
@@ -577,7 +584,7 @@ def _bowlP(P, tall=0, key='Pbowl'):
     V, d, h = P.V, P.d, _hB(P)
     xc = V; xr = 150 - 2 * d; rx = xr - xc
     geo = lambda P: (P.V - 94, 0, 94 + P.V, 150 + tall - _hB(P) / 2, K2(0.6856, 0.5523),
-                     path(rect(2 * P.V - 94, P.B, 94, 126 + tall - P.B / 2, 60)))
+                     path(rect(2 * P.V - 94, P.B, 94, 126 + tall - P.B / 2, 60, KDP if key == 'Pbowl26' else None)))   # R46: chỉ P
     return D(oring(key, P, geo), path(rect(xc - rx - 50, -50, V, 330)))
 
 
@@ -657,8 +664,18 @@ def g_V(P):
 def g_W(P):
     w = slant_w(P, 54, 40, 276); wi = slant_w(P, 32, 34, 276)
     # R21h: đáy hai chéo chung mép (94 bên trái, 130 bên phải) — giữ mép chung, phần chồng co theo V/56
-    return U(para(0, 27, 276, 94 - w / 2, w), para(0, 112, 276, 94 - wi / 2, wi),
-             para(0, 112, 276, 130 + wi / 2, wi), para(0, 197, 276, 130 + w / 2, w))
+    return U(para(0, 27, 276, 94 - w / 2, w), *_w_inner(wi, 0, 276), para(0, 197, 276, 130 + w / 2, w))
+
+
+W_IN_R = 1.40054   # R47 (Figma 2623:84 / 2623:98): đầu trên chéo trong W w rộng 1.40 × đáy → nách giữa nâng lên (W y 169.9, w 128.0)
+
+
+def _w_inner(wi, y0, y1):
+    """hai chéo trong W / w thành một khối chữ λ ngược: mép ngoài như cũ (đỉnh chung 112 ± wi/2 → đáy 94 − wi / 130 + wi),
+    mép trong từ đáy (94 / 130) đi lên hướng tới điểm 112 − wi/2 + W_IN_R·wi trên đỉnh, gặp nhau ở nách giữa x 112"""
+    xt = 112 - wi / 2 + W_IN_R * wi
+    yk = y1 - (y1 - y0) * 18 / (xt - 94)
+    return (path(poly((112 - wi / 2, y0), (112 + wi / 2, y0), (130 + wi, y1), (130, y1), (112, yk), (94, y1), (94 - wi, y1))),)
 
 
 def g_X(P):
@@ -1002,8 +1019,7 @@ def g_y(P):
 
 def g_w(P):
     w = slant_w(P, 54, 40, 208); wi = slant_w(P, 32, 34, 208)
-    return U(para(3, 27, 211, 94 - w / 2, w), para(3, 112, 211, 94 - wi / 2, wi),
-             para(3, 112, 211, 130 + wi / 2, wi), para(3, 197, 211, 130 + w / 2, w))
+    return U(para(3, 27, 211, 94 - w / 2, w), *_w_inner(wi, 3, 211), para(3, 197, 211, 130 + w / 2, w))
 
 
 def g_x(P):
