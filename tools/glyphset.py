@@ -392,8 +392,11 @@ def latin(P, G):
     sE = 95.6 - 2 * d
     put('Æ', U(leg, R(20, Ab[1], sE + 11, Ab[3]), sh(Ep, sE)), (D_, 5))
     put('Œ', U(I(O, R(-10, -10, 94.5, 300)), sh(Ep, 94)), (R_, 5))
-    aw = G['a'].body[1]
-    put('æ', U(a, sh(e, aw - V / 2)), (R_, 5))
+    # R17i (designer 14/12, Figma 2570:16946): æ = e xoay 180° (a móc) + e, e sau dời 94 → hai vòng chồng đúng
+    # một nét V; không khấc chân
+    ex0, _, ex1, _ = e.bounds
+    er = C._xf(e, a=-1, d=-1, e=ex0 + ex1, f=LCY + 279)
+    put('æ', U(er, sh(e, 94)), (R_, 5))
     put('œ', U(o, sh(e, 94)), (R_, 5))
 
     def slash(x0, y0, x1, y1, t):

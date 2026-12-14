@@ -758,3 +758,12 @@ Lời designer: "ß khoét bụng trên nên vẽ lại cong theo nét ngoài".
 - Nay nóc lòng bụng trên là nửa elip (κ 0.5523), tâm x = 70 như góc ngoài. Nó đi từ thân, qua đỉnh (70, nóc lòng), tới thành phải ở ngang giữa lòng; hai đầu tiếp tuyến đứng, nối trơn với thân và với nửa dưới lòng B (giữ nguyên).
 - Nóc ngoài (designer: "phần đỉnh dư nét nhọn"): phần trên y = yo (điểm rộng nhất bụng trên của B) thay bằng MỘT nửa elip. Cung trái là ¼ tròn tâm x = 70 (κ 0.5523), đi từ thân trái qua đỉnh (70, 0). Cung phải dùng tay nắm vai B (0.685 / 0.448), đi tới (xm, yo). Không còn mấu chỗ góc bo gặp vai B.
 - Phần còn lại của ß không đổi.
+
+## R17i — æ: e xoay + e (2026-12-14, Figma 2570:16946)
+
+Lời designer: "thử như này xem" (khung 2570:16946).
+
+- æ = e xoay 180° (đóng vai a hai tầng: móc trên, bụng dưới khoét như e) ∪ e.
+- e thứ hai dời 94, nên hai vòng chồng đúng một nét V ở mọi weight. Không có khấc chân.
+- Bold khớp khung Figma (rộng 244).
+- Thay cho bản cũ (a một tầng + e dời aw − V/2).
