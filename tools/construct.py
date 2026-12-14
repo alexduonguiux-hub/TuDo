@@ -1841,19 +1841,54 @@ def _wmap(cs, offs):
 
 
 def g_eszett(P):
+    """R50 + R51: khe đuôi bụng dưới giữ 24 mọi weight (đuôi theo mép phải thân, −2d); weight mỏng: tay nắm lòng bụng
+    trên dò lại (như kfit) để độ dày quanh vòm nóc = F(độ dày Bold tại cùng chỗ) — hết vai trái mỏng / vai phải nặng"""
     d, h = P.d, _hB(P); R2, m, H2 = -2 * d, -d, h / 2
     cs = _svgc(ESZ_FIG, -3)
-    outer = [(m, 0), (R2, 0), (R2, 0), (R2, 0), (0, 0), (0, h), (0, 0), (0, 0), (R2, -H2), (R2, -H2), (R2, 0),
+    outer = [(m, 0), (R2, 0), (R2, 0), (R2, 0), (R2, 0), (R2, h), (0, 0), (0, 0), (R2, -H2), (R2, -H2), (R2, 0),
              (0, 0), (0, 0), (m, 0)]
     cnt = [(m, -h), (R2, -h), (R2, H2), (0, H2), (0, -h), (m, -h)]
     assert len(outer) == len(cs[0]) and len(cnt) == len(cs[1])
-    return _wmap(cs, [outer, cnt])
+    o_ = remap(cs[0], outer); c_ = remap(cs[1], cnt)
+    k = _esz_fit(P, cs, outer, cnt) if P.w != 700 else (1.0,) * 6
+    return D(path(o_), path(hscale(c_, k)))
+
+
+def _esz_arch(contour):
+    """vòm nóc ngoài của ß: đoạn cuối (thân trái → đỉnh) + hai đoạn đầu (đỉnh → cực phải bụng trên → eo)"""
+    return [('M', contour[-2][-1]), contour[-1], contour[1], contour[2]]
+
+
+def _esz_fit(P, cs, outer, cnt):
+    ck = ('esz', P.w)
+    if ck in _KFIT: return _KFIT[ck]
+    bo = _esz_arch(cs[0]); need = np.array([P.F(t) for t in _prof(bo, _sample(cs[1], 24))])
+    ao = _esz_arch(remap(cs[0], outer)); c0 = remap(cs[1], cnt)
+    def err(k):
+        r = np.abs(_prof(ao, _sample(hscale(c0, k), 24)) - need); return float(r.max() + r.mean())
+    k = [1.0] * 6; e = err(k); step = 0.08
+    while step > 0.002:
+        imp = False
+        for i in (0, 1, 4, 5):                                # chỉ hai cung nóc lòng; cung đáy-phải giữ
+            for sg in (step, -step):
+                kk = list(k); kk[i] = min(max(kk[i] + sg, 0.7), 1.5); ee = err(kk)
+                if ee < e - 1e-6: k, e, imp = kk, ee, True
+        if not imp: step /= 2
+    _KFIT[ck] = tuple(k)
+    return _KFIT[ck]
 
 
 def g_Eszett(P):
+    """R50 + R51: khe giữa thân và bụng giữ 24 (bụng theo mép phải thân, −2d). Nét xéo dày vuông góc 0.9 V (Figma 40.2
+    = 0.72 V, mảnh hơn mọi chéo khác của bộ): hai mép song song, mép phải từ đầu thanh nóc, mép trái chạm góc khe
+    (80 − 2d, 108); bề ngang wh giải sao cho độ dày vuông góc = 0.9 V → chân phải nét xéo (nóc bụng) dời ra 80 − 2d + wh"""
     d, h = P.d, _hB(P); R2 = -2 * d
     cs = _svgc(ESZC_FIG)
-    o = [(R2, -h), (R2, 0), (R2, 0), (0, 0), (0, 0), (0, h), (0, h), (0, 0), (0, -h), (0, -h), (0, 0), (0, -h),
-         (R2, -h), (R2, 0), (0, 0), (0, 0), (R2, 0), (R2, -h)]
+    Ax, Ay, xs, dy = 167 + R2, 48 - h, 80 + R2, 108 - (48 - h)
+    t = 0.9 * P.V; wh = t
+    for _ in range(60):                                     # perp(wh) = wh · cos(atan((Ax − wh − xs) / dy)) = t
+        wh = t / math.cos(math.atan2(Ax - wh - xs, dy))
+    o = [(R2, -h), (xs + wh - 128, 0), (R2, 0), (R2, 0), (R2, 0), (R2, h), (R2, h), (0, 0), (R2, -h), (R2, -h),
+         (R2, 0), (Ax - wh - 119, -h), (R2, -h), (R2, 0), (0, 0), (0, 0), (R2, 0), (R2, -h)]
     assert len(o) == len(cs[0])
-    return _wmap(cs, [o])
+    return path(remap(cs[0], o))

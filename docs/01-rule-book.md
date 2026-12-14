@@ -1263,3 +1263,16 @@ Designer (Figma 2641:29): "1 bản thường và bản hoa". R49 (ẞ dùng chun
 - Cả hai dựng từ path Bold (`C.ESZ_FIG`, `C.ESZC_FIG`); weight khác theo luật D (R21): mép trái mỗi nét đứng giữ,
   mép phải −2d; mép ngoài nét ngang giữ, mép trong co h = 48 − B; eo giữa ß co đều hai phía (h/2).
 - Sidebearing (S, R) cho cả hai. So Figma ở Bold: **0.00 px**.
+
+## R51 — ß / ẞ: nét xéo ẞ, vòm ß weight mỏng, khe đuôi cố định (2026-12-14)
+
+Designer: "độ dày thanh xéo hơi lỗi"; "nét cong bụng trên chữ thường không tự nhiên — của bản Regular, bản Bold ok";
+"càng weight mỏng thì chỗ bụng cắt dưới không nên xa ra".
+
+- **Khe đuôi / khe bụng giữ 24 ở mọi weight** (ß: đuôi bụng dưới; ẞ: khe giữa thân và bụng). R50 để mép trái đuôi /
+  bụng đứng yên trong khi thân mỏng đi → khe 24 + 2d (Regular 45). Nay mép đó theo mép phải thân (−2d).
+- **Nét xéo ẞ** dày vuông góc **0.9 V** (Figma 40.2 = 0.72 V, mảnh hơn mọi chéo khác của bộ — K 0.89 V, V 0.96 V).
+  Hai mép song song; mép phải từ đầu thanh nóc (167 − 2d), mép trái chạm góc khe (80 − 2d, 108); bề ngang giải theo
+  độ dày → chân phải nét xéo (nóc bụng) dời ra (Bold 128 → 136.5). Bold khác Figma ở chỗ này (chủ ý).
+- **Vòm bụng trên ß, weight < 700**: tay nắm hai cung nóc lòng dò lại (như kfit R21j) để độ dày quanh vòm =
+  F(độ dày Bold tại cùng chỗ); tay nắm trong [0.7, 1.5]. Bold giữ đúng Figma.
