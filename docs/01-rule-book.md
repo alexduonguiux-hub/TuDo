@@ -866,3 +866,17 @@ Quét mọi glyph ở 13 mức wght (400…700, bước 25):
 
 Kết quả 14/12 (sau R24g): 0 lỗi nội suy (1, 2, 4). Mục 3 còn báo, chờ designer quyết: `в я` (cả bản Bulgaria), `Ы`, `ø`,
 số 8 nhỏ (`⁸ ₈ ⅛ ⅜ ⅝ ⅞ ⑧ ⓼ ⑻ ⒏`) và `ₑ`. Ngoại lệ chủ ý: `f_t` (R21z).
+
+## R27c — Đầu mũi tên theo mẫu designer (2026-12-14)
+
+Designer gửi ảnh mẫu: "tôi muốn đầu mũi tên vẽ như thế này". Ghi đè phần **Đầu** của R27; thân, dài A, liga giữ nguyên.
+
+| Phần | R27 (cũ) | R27c (đo từ mẫu) |
+|---|---|---|
+| Góc tay | 45° | dốc dy/dx = 137/100 = **1.37** (≈ 54°) |
+| Nhát cắt tay | đứng | **ngang** |
+| Độ dày tay | B đo vuông góc | bề ngang **1.03 B** (mẫu: tay 70 : thân 68) |
+| Chiều cao đầu | 150 cố định (= `< >`) | **4 B** (mẫu 273 : 68): 124 ở Regular, 192 ở Bold |
+
+- Thân dừng ở giữa tay, chồng vào đầu (không chạm mép ngoài).
+- `↕` = `↔` dựng đứng, dài A + 60. Ở Bold thò quá chữ hoa 17 mỗi phía, như ngoặc `( )`, để thân không bị hai đầu nuốt.

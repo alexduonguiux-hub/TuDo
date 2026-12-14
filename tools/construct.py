@@ -1265,17 +1265,18 @@ def _math(P):
     return g
 
 
-# R27 mũi tên: thân = thanh − (dày B, trục 138); đầu = chữ V nằm, tay 45°, dày B đo vuông góc, cao 150 như < >;
-# dài A = (94 + V) + 100 (tăng theo nét như ký hiệu toán). Đứng / chéo = xoay mũi tên ngang quanh tâm.
-ARW_H, ARW_X = 75, 100
+# R27 mũi tên: thân = thanh − (dày B, trục 138). R27c đầu theo mẫu designer (14/12): tay dốc dy/dx = 1.37 (≈ 54°),
+# cắt NGANG, bề ngang mỗi tay = 1.03 B (= thân, 70 : 68 trong mẫu), đầu cao 4 B (nửa 2 B).
+# Dài A = (94 + V) + 100 (tăng theo nét như ký hiệu toán). Đứng / chéo = xoay mũi tên ngang quanh tâm.
+ARW_X, ARW_S, ARW_HK, ARW_WK = 100, 1.37, 2.0, 1.03
 
 
 def _arrow_h(P, A, both=False):
-    B, h = P.B, ARW_H; tv = B * math.sqrt(2)                 # bề dày đứng của tay 45°
+    B = P.B; H = ARW_HK * B; w = ARW_WK * B; dx = H / ARW_S
     def head(xt):                                            # đầu nhọn tại x = xt, mở về bên trái
-        return path(poly((xt, 138), (xt - h, 138 - h), (xt - h, 138 - h + tv), (xt - tv, 138),
-                         (xt - h, 138 + h - tv), (xt - h, 138 + h)))   # cắt đứng như tay < >
-    parts = [head(A), path(rect(tv / 2 if both else 0, 138 - B / 2, A - tv / 2, 138 + B / 2))]
+        return path(poly((xt, 138), (xt - dx, 138 - H), (xt - dx - w, 138 - H), (xt - w, 138),
+                         (xt - dx - w, 138 + H), (xt - dx, 138 + H)))
+    parts = [head(A), path(rect(w / 2 if both else 0, 138 - B / 2, A - w / 2, 138 + B / 2))]
     if both: parts.append(_mirror_x(head(A), A))
     return U(*parts)
 
@@ -1301,7 +1302,7 @@ def _arrows(P):
     g['→'] = r; g['←'] = _mirror_x(r, A)
     g['↔'] = _arrow_h(P, A + 60, both=True)
     g['↓'] = _rot_c(r, 90, cx, 138); g['↑'] = _rot_c(r, -90, cx, 138)
-    g['↕'] = _rot_c(_arrow_h(P, A, both=True), 90, cx, 138)          # cao A, nằm trong chữ hoa
+    g['↕'] = _rot_c(_arrow_h(P, A + 60, both=True), 90, (A + 60) / 2, 138)   # = ↔ dựng đứng (thò như ngoặc)
     d = _arrow_h(P, A * 0.86); dc = A * 0.43
     for ch, deg in (('↘', 45), ('↙', 135), ('↖', -135), ('↗', -45)):
         q = _rot_c(d, deg, dc, 138); b = q.bounds; g[ch] = _shift(q, 0, 138 - (b[1] + b[3]) / 2)   # tâm hộp trên trục 138
