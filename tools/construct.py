@@ -408,10 +408,13 @@ def para(y0, c0, y1, c1, w):
 
 
 def g_A(P):
-    """R21h: đỉnh A — hai chéo chồng nhau 18 px (× V/56) quanh tâm chữ; chân giữ đường tâm"""
-    w = slant_w(P, 54, 30, 276); ov = 18 * P.k()
-    bar = path(rect(37, 210 - P.B / 2, 112, 210 + P.B / 2))
-    return U(para(0, 75 + ov / 2 - w / 2, 276, 27, w), para(0, 75 - ov / 2 + w / 2, 276, 123, w), bar)
+    """R29 (Figma 2575:17164): A đỉnh bằng — hình thang rộng 150 − 2d, mép ngoài dốc 21 / 276, chân bề ngang
+    56 (Bold, co theo F), mép trong song song mép ngoài; nóc dày B; thanh tâm 210 dày B (R17g)"""
+    W = 150 - 2 * P.d; wl = slant_w(P, 56, 21, 276)
+    leg_l = para(0, 21 + wl / 2, 276, wl / 2, wl); leg_r = para(0, W - 21 - wl / 2, 276, W - wl / 2, wl)
+    top = path(rect(21 + wl / 2, 0, W - 21 - wl / 2, P.B))
+    bar = path(rect(wl / 2, 210 - P.B / 2, W - wl / 2, 210 + P.B / 2))
+    return U(leg_l, leg_r, top, bar)
 
 
 B_OUT = [('M', (56, 0)), ('C', (120.4, 0), (150, 32.7), (150, 73)), ('C', (150, 95.3), (141, 115.3), (122, 128.7)),

@@ -37,6 +37,8 @@ def run(fam):
     V = TTFont(os.path.join(ROOT, 'fonts', 'variable', f'{fam}[wght].ttf'))
     gss = {w: V.getGlyphSet(location={'wght': w}) for w in W}
     err, warn = [], []
+    import unicodedata
+    base_a = {g for u, g in V.getBestCmap().items() if unicodedata.normalize('NFD', chr(u))[0] in 'AА'}   # R29: lòng A Bold theo Figma (đỉnh gần nhọn) — chủ ý
     ro = {w: shape(gss[w], 'o')[2][0] / shape(gss[400], 'o')[2][0] for w in W}
     for n in V.getGlyphOrder():
         if n in KNOWN: continue
@@ -52,7 +54,7 @@ def run(fam):
                 if abs(r[w][0] - e) > 0.03 * e:
                     err.append(f'{n}: diện tích {w} = {r[w][0]:.0f}, nội suy {e:.0f}'); break
         h0 = r[400][2]
-        if all(len(r[w][2]) == len(h0) for w in W):
+        if n not in base_a and all(len(r[w][2]) == len(h0) for w in W):
             for w in W:
                 for a0, a in zip(h0, r[w][2]):
                     if a0 > 0 and a / a0 < 0.7 * ro[w]:

@@ -921,3 +921,29 @@ Designer: "update M mới". Ghi đè phần M của R28 (N giữ nguyên).
 
 Mép trong mỗi chéo vẫn qua góc trong trên của thân. Khung Figma lệch nhẹ giữa hai chéo (đáy 78–114.2, đỉnh trong
 96.1); dựng đối xứng tuyệt đối: đáy 78.5–114.5, đỉnh trong (96.5, 191.1) ở Bold. М Cyrillic và Ⅿ tự theo.
+
+## R29 — A và Æ mới (2026-12-14, Figma 2575:17164)
+
+Designer: "update A và AE mới". Ghi đè A (R21h) và Æ (R17f).
+
+**A** — đỉnh bằng, hình thang:
+
+| Phần | Số đo (Bold) | Luật theo weight |
+|---|---|---|
+| Rộng | 150 | 150 − 2d |
+| Chân | bề ngang 56, mép ngoài dốc 21 / 276, mép trong song song | `slant_w(56, 21, 276)` |
+| Nóc | bằng, 21 → 129, dày 48 | dày B |
+| Lòng | đỉnh lòng gần nhọn (rộng 3.3 ở Bold), y 48 → 186 | tự ra từ chân + nóc |
+| Thanh | 186 → 234 | tâm 210, dày B (R17g giữ nguyên) |
+
+**Æ** — chân trái A nghiêng hơn + E:
+
+| Phần | Số đo (Bold) | Luật |
+|---|---|---|
+| Rộng | 236 | thân E ở 114 − 2d, tay E dài 66 (như E) |
+| Chân trái | bề ngang 56, mép ngoài dốc 41 / 276 | `slant_w(56, 41, 276)` |
+| Nóc | 41 → thân E, dày 48 | dày B |
+| Thanh A | 186 → 234, từ chân tới thân E | tâm 210, dày B |
+| E | thân 114 → 170, tay trên / giữa (108–156) / dưới tới 236 | E nguyên bản |
+
+Dựng ra khớp Figma từng điểm ở Bold. Chữ dẫn xuất tự theo: À Á Â Ã Ä Å Ā Ă Ą, Ấ Ầ Ẩ Ẫ Ậ Ắ Ằ Ẳ Ẵ Ặ, А (Cyrillic), Ǽ.

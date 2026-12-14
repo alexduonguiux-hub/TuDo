@@ -386,12 +386,13 @@ def latin(P, G):
 
     def put(ch, p, sb): out[ch] = Glyph(p, None, sb)
     A, Ep, O, o, e, a = (G[c].path for c in 'AEOoea')
-    # Æ: chân trái A + thanh A + E (R17f)
-    w = C.slant_w(P, 53.6, 59.6, 276)
-    leg = C.para(BASE, w / 2, CAPY, 59.6 + w / 2, w)
-    Ab = (0, 210 - P.B / 2, 0, 210 + P.B / 2)              # thanh A theo luật dựng (g_A: tâm 210, dày B) — R17g
-    sE = 95.6 - 2 * d
-    put('Æ', U(leg, R(20, Ab[1], sE + 11, Ab[3]), sh(Ep, sE)), (D_, 5))
+    # Æ (R29, Figma 2575:17164): chân trái A (dốc 41 / 276, bề ngang 56 Bold) + nóc dày B nối chân → thân E
+    # + thanh A (tâm 210, dày B — R17g) + E đặt thân ở 114 − 2d (tay E giữ 66)
+    w = C.slant_w(P, 56, 41, 276)
+    leg = C.para(BASE, w / 2, CAPY, 41 + w / 2, w)
+    sE = 114 - 2 * d
+    put('Æ', U(leg, R(41 + w / 2, CAPY, sE + 1, CAPY + P.B), R(w / 2, 210 - P.B / 2, sE + 1, 210 + P.B / 2), sh(Ep, sE)),
+        (D_, 5))
     put('Œ', U(I(O, R(-10, -10, 94.5, 300)), sh(Ep, 94)), (R_, 5))
     # R17i (designer 14/12, Figma 2570:16946): æ = e xoay 180° (a móc) + e, e sau dời 94 → hai vòng chồng đúng
     # một nét V; không khấc chân
