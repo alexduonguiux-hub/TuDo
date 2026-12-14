@@ -5,7 +5,7 @@
 3. lòng không bít: tỉ lệ co của mỗi lòng (weight w / 400) ≥ 0.7 × tỉ lệ co lòng o ở cùng weight
 4. tại master: diện tích variable = static ±1 % (bỏ qua lệch < 30 u²; dấu tổ hợp nhỏ chỉ cảnh báo)
 
-python3 tools/var_qa.py ZenDSSans  → in báo cáo, exit 1 nếu có lỗi
+python3 tools/var_qa.py ZenDS  → in báo cáo, exit 1 nếu có lỗi
 """
 import os, sys, pathops
 from fontTools.ttLib import TTFont
@@ -75,5 +75,5 @@ def run(fam):
 
 
 if __name__ == '__main__':
-    ok = all([run(f) for f in (sys.argv[1:] or ['ZenDSSans', 'ZenDSDisplay'])])
+    ok = all([run(f) for f in (sys.argv[1:] or ['ZenDS', 'ZenDSDisplay'])])
     sys.exit(0 if ok else 1)

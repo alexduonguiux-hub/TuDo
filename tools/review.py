@@ -6,8 +6,8 @@
 import html, os, unicodedata
 from fontTools.ttLib import TTFont
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FAMS = [('ZenDSDisplay', 'ZenDS Display'), ('ZenDSSans', 'ZenDS Sans')]
-f = TTFont(os.path.join(ROOT, 'fonts', 'ttf', 'ZenDSSans-Bold.ttf')); cmap = f.getBestCmap()
+FAMS = [('ZenDSDisplay', 'ZenDS Display'), ('ZenDS', 'ZenDS')]
+f = TTFont(os.path.join(ROOT, 'fonts', 'ttf', 'ZenDS-Bold.ttf')); cmap = f.getBestCmap()
 chars = [chr(u) for u in sorted(cmap) if u > 32 and u not in (0xA0, 0xAD)]
 cyr = [c for c in chars if 0x400 <= ord(c) < 0x530]
 chars = [c for c in chars if c not in cyr]
@@ -68,7 +68,7 @@ def fam_rows(txt, size=44):
                    for w, st in WEIGHTS for _, fn in FAMS)
 
 
-page = f"""<!doctype html><html lang="vi"><meta charset="utf-8"><title>ZenDS Display · ZenDS Sans — review</title>
+page = f"""<!doctype html><html lang="vi"><meta charset="utf-8"><title>ZenDS Display · ZenDS — review</title>
 <style>{faces}
 :root{{--w:700;--s:72px;--F:'{F0}'}}
 *{{box-sizing:border-box;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:geometricPrecision;font-kerning:normal}} body{{margin:0;font:14px/1.4 system-ui,sans-serif;color:#111;background:#fff}}

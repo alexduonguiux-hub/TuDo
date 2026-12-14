@@ -28,7 +28,7 @@ import glyphset as GS, compat as CP, kern as KR
 STYLE = (sys.argv[1] if len(sys.argv) > 1 else 'display').lower()
 assert STYLE in ('display', 'sans'), STYLE
 import construct as _C; _C.set_style(STYLE)
-FAMILY, PS = {'display': ('ZenDS Display', 'ZenDSDisplay'), 'sans': ('ZenDS Sans', 'ZenDSSans')}[STYLE]
+FAMILY, PS = {'display': ('ZenDS Display', 'ZenDSDisplay'), 'sans': ('ZenDS', 'ZenDS')}[STYLE]
 VENDOR, VERSION = 'DZAI', (0, 300)
 K = 2.5
 WEIGHTS = {400: 'Regular', 500: 'Medium', 600: 'SemiBold', 700: 'Bold'}

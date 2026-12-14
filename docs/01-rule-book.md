@@ -880,3 +880,16 @@ Designer gửi ảnh mẫu: "tôi muốn đầu mũi tên vẽ như thế này".
 
 - Thân dừng ở giữa tay, chồng vào đầu (không chạm mép ngoài).
 - `↕` = `↔` dựng đứng, dài A + 60. Ở Bold thò quá chữ hoa 17 mỗi phía, như ngoặc `( )`, để thân không bị hai đầu nuốt.
+
+## R23b — đổi tên ZenDS Sans → ZenDS (2026-12-14)
+
+Designer: "đóng gói lại đổi tên ZenDS Sans thành ZenDS thôi". Chỉ đổi tên, glyph không đổi.
+
+| | Cũ | Mới |
+|---|---|---|
+| Family (name ID 1 / 16) | ZenDS Sans | **ZenDS** |
+| PostScript / file | `ZenDSSans-Bold` | **`ZenDS-Bold`** (Regular, Medium, SemiBold, Bold) |
+| Variable | `ZenDSSans[wght]` | **`ZenDS[wght]`**, PS `ZenDS-Variable` |
+
+ZenDS Display giữ nguyên. Lệnh build vẫn là `python3 tools/build_r21.py sans`. QA: `ZEN=ZenDS`.
+File `ZenDSSans-*` cũ đã xoá khỏi repo. Ai đã cài bản cũ cần gỡ ZenDS Sans rồi cài ZenDS.
