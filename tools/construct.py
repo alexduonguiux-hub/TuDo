@@ -537,17 +537,14 @@ def g_L(P):
     return U(path(rect(0, 0, V, 276)), path(rect(0, 276 - P.B, V + 66, 276)))
 
 
-M_VY = 187                                                # R28: đáy M (0.678 chữ hoa), Figma 2575:17164
-
-
 def g_M(P):
-    """R28 (Figma 2575:17164): hai thân V, hai chéo bề ngang 36 (Bold) mọc từ góc trong trên của thân,
-    gặp nhau thành đáy bằng (rộng = bề ngang chéo) ở y 187 giữa chữ; không khấc"""
+    """R28b (Figma 2575:17164, lần 2): rộng 193, hai thân V, hai chéo bề ngang 36 (Bold) mọc từ góc trong trên
+    của thân, xuống tới chân và gặp nhau thành đáy bằng (rộng = bề ngang chéo) giữa chữ trên đường chân; không khấc"""
     V, d = P.V, P.d
-    W = 173 - 2 * d; c = W / 2
-    w = slant_w(P, 36, 48.5, M_VY)
+    W = 193 - 2 * d; c = W / 2
+    w = slant_w(P, 36, 58, 276)
     return U(path(rect(0, 0, V, 276)), path(rect(W - V, 0, W, 276)),
-             para(0, V - w / 2, M_VY, c, w), para(0, W - V + w / 2, M_VY, c, w))
+             para(0, V - w / 2, 276, c, w), para(0, W - V + w / 2, 276, c, w))
 
 
 def g_N(P):

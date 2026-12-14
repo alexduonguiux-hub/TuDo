@@ -908,3 +908,16 @@ Designer: "update MN mới". Đo khung Bold (px, chữ hoa 276), ghi đè M, N c
 
 Dựng ra ở Bold khớp Figma từng điểm (N: 56,0 · 97,147 · 56,129; M: 86.5,117.6 · 68.5–104.5,187 · 56,138.8).
 Glyph dẫn xuất tự theo: М (Cyrillic), И Й Ѝ (N lật), Ñ Ń Ň Ņ, Ŋ, №, Ⅿ.
+
+## R28b — M mới lần 2 (2026-12-14, Figma 2575:17164)
+
+Designer: "update M mới". Ghi đè phần M của R28 (N giữ nguyên).
+
+| | R28 | R28b |
+|---|---|---|
+| Rộng | 173 − 2d | **193 − 2d** |
+| Chéo | bề ngang 36, dốc 48.5 / 187 | bề ngang **36** (Bold, co theo F), dốc **58 / 276** |
+| Đáy chéo | đáy bằng ở y 187 (lơ lửng) | **xuống tới chân**: đáy bằng rộng = bề ngang chéo, giữa chữ, trên đường chân |
+
+Mép trong mỗi chéo vẫn qua góc trong trên của thân. Khung Figma lệch nhẹ giữa hai chéo (đáy 78–114.2, đỉnh trong
+96.1); dựng đối xứng tuyệt đối: đáy 78.5–114.5, đỉnh trong (96.5, 191.1) ở Bold. М Cyrillic và Ⅿ tự theo.
