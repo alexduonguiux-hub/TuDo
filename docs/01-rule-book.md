@@ -1277,11 +1277,13 @@ Designer: "độ dày thanh xéo hơi lỗi"; "nét cong bụng trên chữ thư
 - **Vòm bụng trên ß, weight < 700**: tay nắm hai cung nóc lòng dò lại (như kfit R21j) để độ dày quanh vòm =
   F(độ dày Bold tại cùng chỗ); tay nắm trong [0.7, 1.5]. Bold giữ đúng Figma.
 
-## R52 — ß: góc trong bụng dưới (2026-12-14)
+## R52 — ß: lòng bụng dưới cong theo mép ngoài (2026-12-14)
 
-Designer (ảnh góc trong bụng dưới ß): "góc này nét cong trong bụng hơi kỳ". Figma: cung từ thành phải lòng (x 102) xuống
-đầu đuôi (x 80) gắt (dx 22 / dy 33) và tới đầu đuôi còn dốc 0.26 → góc gãy khúc, đầu đuôi xệ.
+Designer: "góc này nét cong trong bụng hơi kỳ"; "chỗ này ngoài cong sao trong lại thẳng"; "kiểm tra cả bản bold".
+Figma: thành phải lòng bụng dưới gần thẳng đứng (cung nóc lòng tay nắm 0.79 / 0.60 + đoạn thẳng 194–196), cung xuống
+đầu đuôi gắt (dx 22 / dy 33), đầu đuôi dốc 0.26 → mép ngoài tròn mà mép trong thẳng, góc dưới gãy.
 
-- Nay là **¼ elip κ 0.5523, tâm (80, 196)**, bán trục 22 × 32.94: rời thành phải thẳng đứng, tới đầu đuôi **nằm ngang**
-  (mép ngoài đuôi dốc 0.12 → hai mép đầu đuôi gần song song).
-- Bold khác Figma ở cung này (chủ ý); weight khác theo remap R50/R51.
+- Cực phải lòng **(102, 198)** ngang cực phải mép ngoài (158, 198) → thành phải dày đúng V; **bỏ đoạn thẳng**.
+- Hai cung **¼ elip κ 0.5523**: lên nóc lòng (60, 159) — bán trục 42 × 39; xuống đầu đuôi (80, 228.94) — 22 × 30.94,
+  tới đầu đuôi **nằm ngang** (mép ngoài đuôi dốc 0.12 → hai mép đầu đuôi gần song song).
+- Áp mọi weight (Bold khác Figma ở lòng này — chủ ý); weight khác theo remap R50/R51.
