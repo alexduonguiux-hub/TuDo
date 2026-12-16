@@ -73,3 +73,26 @@ cùng metrics R44 (905 / −215).
   hơn (0.30 → 0.20 V, kiểu Didone)?
 - **Đầu nét chữ thường** (S6): ball (đề xuất) hay cắt dọc như ZenDS?
 - **Chân chữ thường trên** (S4): chân ngang (đề xuất) hay chân nêm nghiêng truyền thống?
+
+---
+
+## Control set v1 (2026-12-16) — duyệt concept: "theo đề xuất, dựng bộ chữ mẫu đi"
+
+Mã: `tools/serif.py` (ZenDS / ZenDS Display không đổi). Proof: `proof/serif-control-s1.png` (H O A V K S 2 ? n o ɑ e s u,
+4 weight, hàng mực + hàng dựng hình sinh từ code), `proof/serif-control-dau-s1.png` (á ầ ẩ ơ ư ố ể Ấ Ặ Ở).
+
+Đã dựng đúng như đề xuất: S1 (H = 0.42 → 0.32 V), S2, S4 (chân đầu trái chữ thường), S5 (chéo lên-phải 0.45 V: chân trái A,
+chéo phải V, tay K, chéo 2), S6 (đầu tròn Ø 1.05 V ở 2 ?), S7 (thanh H A e = H), chấm ? tròn Ø 1.05 V.
+
+**Hai luật phải chỉnh khi dựng (nguyên lý: chân không được chạm nhau):**
+
+- **S3b — chân ngắn lại.** Lòng H ZenDS Bold chỉ 32 px (0.57 V); hai chân trong 0.55 V + bracket 0.45 V sẽ dính thành
+  một tấm đáy. Chân dài **0.40 V** mỗi bên, bracket **r 0.30 V** (cung ¼ tròn tiếp tuyến cả mép thân và mặt chân, kể cả
+  mép chéo A V K), đoạn phẳng ở đầu chân ≥ 0.10 V.
+- **S11b — lòng rộng thêm Δ theo weight.** Δ = 1.415 (V − V₄₀₀) = **0 / 10.2 / 19.8 / 30.0** px (400 / 500 / 600 / 700),
+  cộng vào lòng mọi chữ (cả chữ tròn, để H : O giữ tỉ lệ ZenDS). Khe chân–chân trong H n ≥ 0.30 V ở mọi weight
+  (Bold 17.2 ≥ 16.8). Chữ dựng bằng remap (s S 2): điểm neo bên phải lòng dời +Δ, bên trái đứng yên, giữa nội suy.
+
+**Giữ từ ZenDS, chờ designer xem:** sống S / s giữ độ dày ZenDS (S 0.77 V, s 0.66 V) thay vì V; đầu S là đoạn đứng dày V
+sẵn có (đóng vai mỏ S6); ɑ / u giữ khấc ZenDS, thêm gai chân phải; dấu đang là dấu ZenDS với nét ngang H (S10 dấu mảnh dần
+và chấm nặng tròn làm ở vòng sau); đỉnh A giữ bằng.
