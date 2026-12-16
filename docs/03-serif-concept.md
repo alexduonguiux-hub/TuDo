@@ -96,3 +96,31 @@ chéo phải V, tay K, chéo 2), S6 (đầu tròn Ø 1.05 V ở 2 ?), S7 (thanh 
 **Giữ từ ZenDS, chờ designer xem:** sống S / s giữ độ dày ZenDS (S 0.77 V, s 0.66 V) thay vì V; đầu S là đoạn đứng dày V
 sẵn có (đóng vai mỏ S6); ɑ / u giữ khấc ZenDS, thêm gai chân phải; dấu đang là dấu ZenDS với nét ngang H (S10 dấu mảnh dần
 và chấm nặng tròn làm ở vòng sau); đỉnh A giữ bằng.
+
+---
+
+## v2 — Didone dựng lại khung (D1–D12, 2026-12-16)
+
+Designer xem v1: "Không đẹp". Chẩn đoán: chân Didone gắn lên khung grotesk hình học (vai vuông, lòng viên thuốc, khấc,
+A đỉnh bằng, ɑ) → hai hệ đánh nhau. Designer chọn **"Didone dựng lại khung"**. v1 (S3b, S11b) bỏ. Chỉ giữ của ZenDS: cao
+chữ hoa / x-height / đường chân, nét đứng V, chữ hẹp. Mã: `tools/serif.py` (viết lại). Proof: `proof/serif-didone-control.png`,
+`proof/serif-didone-dau.png`.
+
+- **D1 bảng nét.** V như ZenDS; H = V·(0.42 → 0.32) (400 → 700).
+- **D2 bề rộng theo lòng.** Lòng H = 50 + 0.15 (V − 34.8) (50 → 53.2, gần cố định: chữ rộng ra đúng bằng phần nét tăng).
+  H n = 2V + lòng (+2 n); O = +8; o = +4; A V = +26; K = +22; S = +4; s = −8; 2 = 0; ? = −6.
+- **D3 vòng trục đứng.** Elip ngoài (κ 0.62) trừ elip lòng (κ 0.66) thu vào V ở hông, H ở nóc / đáy. O −3..279, o 0..214.
+- **D4 chân.** Mảnh dày H, dài 0.35 V mỗi bên (đầu chữ thường trái 0.50 V), bracket cung tròn r 0.18 V tiếp tuyến mép nét
+  (cả mép chéo). Khe chân–chân trong H n ≥ 0.25 V.
+- **D5 nét ngòi nhọn.** Nét cong tự do (S s 2 ?) = offset của xương Bézier, dày t = H + (V − H)·sin²φ (φ góc tiếp tuyến
+  với phương ngang); sống S / s (nét xuống) dày V suốt. Biên khớp lại bằng Bézier bậc ba (tay nắm bình phương tối thiểu,
+  chia đôi tới khi lệch < 0.2 px), liền G1.
+- **D6 đầu nét.** Đầu tròn Ø 1.05 V, tâm ở giữa vết cắt hạ 0.2 r: 2 ? c a. Mỏ S s: cắt dọc ở 0.12 V từ mép ngoài, treo vạch
+  đứng dày 1.25 H, cao 0.9 V (s 0.8 V). e, c đuôi dưới: cắt dọc ở 0.80 W (đầu mảnh).
+- **D7 chéo.** Nét lên-phải mảnh 0.45 V (chân trái A, chéo phải V, tay K), nét xuống-phải dày V; A V nhọn (hai chéo gặp
+  nhau, đầu cắt bằng); chân K mọc từ mép phải tay.
+- **D8 không khấc.** Vòm n u rời thân bằng nét mảnh (elip ngoài chìm 0.4 V trong thân, lòng tiếp mép thân) → nách sâu.
+- **D9 thanh.** H mảnh ở 128; A mảnh ở 190; e mép dưới 112.
+- **D10 a hai tầng.** Móc trên = nửa vòng có đầu tròn; bụng dưới lệch trái (hông trái 0.95 V); thân phải V + gai chân phải.
+- **D11 dấu (chưa làm).** Hiện là dấu ZenDS với nét ngang H; vòng sau: dấu mảnh dần theo D5, chấm nặng tròn.
+- **D12 family.** Như S12.
