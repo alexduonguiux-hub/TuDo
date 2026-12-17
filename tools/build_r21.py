@@ -26,9 +26,11 @@ import glyphset as GS, compat as CP, kern as KR
 
 # R23: hai family dùng chung chữ, khác bộ dấu — python3 tools/build_r21.py [display|sans]
 STYLE = (sys.argv[1] if len(sys.argv) > 1 else 'display').lower()
-assert STYLE in ('display', 'sans'), STYLE
-import construct as _C; _C.set_style(STYLE)
-FAMILY, PS = {'display': ('ZenDS Display', 'ZenDSDisplay'), 'sans': ('ZenDS', 'ZenDS')}[STYLE]
+assert STYLE in ('display', 'sans', 'rounded'), STYLE
+import construct as _C; _C.set_style('sans' if STYLE == 'rounded' else STYLE)
+if STYLE == 'rounded': import rounded as _RD; _RD.install()          # RD7: dấu phẩy đầu tròn
+FAMILY, PS = {'display': ('ZenDS Display', 'ZenDSDisplay'), 'sans': ('ZenDS', 'ZenDS'),
+              'rounded': ('ZenDS Rounded', 'ZenDSRounded')}[STYLE]   # RD (docs/04-rounded.md): ZenDS + bo góc nhẹ
 VENDOR, VERSION = 'DZAI', (0, 300)
 K = 2.5
 WEIGHTS = {400: 'Regular', 500: 'Medium', 600: 'SemiBold', 700: 'Bold'}
@@ -72,7 +74,9 @@ def tt_clean(cs):
     """chiều contour TrueType (ngoài cùng chiều kim đồng hồ) + làm tròn, qua pathops"""
     p = pathops.simplify(as_path(cs), fix_winding=True, clockwise=True)
     out = pathops.Path(); pen = out.getPen(); draw(CP.contours(p), pen)
-    return CP.contours(pathops.simplify(out, fix_winding=True, clockwise=True))
+    out = pathops.simplify(out, fix_winding=True, clockwise=True)
+    if STYLE == 'rounded': out = GS.drop_slivers(out, 30.0)     # RD: mảnh vụn < 30 u² do làm tròn toạ độ cung bo nhỏ
+    return CP.contours(out)
 
 
 def depth_flags(cs):
@@ -175,6 +179,14 @@ def setup_common(fb, w, order, cmap, adv, bounds, fea, ymax, ymin, variable=Fals
 def main():
     print('dựng glyph…')
     GG = {w: GS.glyphs(w) for w in WEIGHTS}
+    if STYLE == 'rounded':
+        import rounded as RD
+        for w in WEIGHTS:
+            V = _C.P(w).V
+            done = set()                                   # Glyph dùng chung (A / А …): chỉ bo một lần
+            for c, g in GG[w].items():
+                if c in ("\ue000", "\ue001") or id(g) in done: continue   # logo giữ nguyên
+                g.path = RD.round_path(g.path, V); done.add(id(g))
     chars = list(GG[700])
     order = ['.notdef', 'space'] + [gname(c) for c in chars]
     cmap = {32: 'space', 0xA0: 'space'}
@@ -233,12 +245,19 @@ def main():
                 for g in order:
                     pen = TTGlyphPen(None); draw(clean[g], Cu2QuPen(pen, max_err=1.0, reverse_direction=False)); glyphs[g] = pen.glyph()
                 fb.setupGlyf(glyphs)
+                # lsb TTF = xMin của glyf (điểm quadratic), không phải bao cubic: trình hiển thị căn glyph theo lsb,
+                # lệch nhau (cung bo bản Rounded: 3–6 u) là dời cả glyph — Ibreve, Itilde, × * từng lệch
+                gl = fb.font['glyf']; tb = dict(bounds)
+                for g in order:
+                    gg = gl[g]
+                    if gg.numberOfContours: gg.recalcBounds(gl); tb[g] = (gg.xMin, gg.yMin, gg.xMax, gg.yMax)
             else:
+                tb = bounds
                 cs = {}
                 for g in order:
                     pen = T2CharStringPen(ADV[w][g], None); draw(clean[g], ReverseContourPen(pen)); cs[g] = pen.getCharString()
                 fb.setupCFF(f'{PS}-{style}', {'FullName': f'{FAMILY} {style}', 'Weight': style}, cs, {})
-            setup_common(fb, w, order, cmap, ADV[w], bounds, FEA[w], ymax, ymin)
+            setup_common(fb, w, order, cmap, ADV[w], tb, FEA[w], ymax, ymin)
             od = os.path.join(ROOT, 'fonts', flavor); os.makedirs(od, exist_ok=True)
             fn = os.path.join(od, f'{PS}-{style}.{flavor}'); fb.save(fn)
             if flavor == 'ttf':

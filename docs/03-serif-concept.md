@@ -1,4 +1,4 @@
-# ZenDS Serif — concept (S1–S12, chờ duyệt)
+# ZenDS Serif — HUỶ (2026-12-17: designer "bỏ đi"; code và proof đã xoá, giữ ghi chép)
 
 2026-12-16 · Designer: "dựa trên bản này có thể làm một bản serif được không?" → chọn **serif có tương phản**,
 **family riêng**. ZenDS và ZenDS Display giữ nguyên. Đơn vị px như rule book (1 px = 2.5 u, hoa 0–276).
