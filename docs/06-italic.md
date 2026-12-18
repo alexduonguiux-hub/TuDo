@@ -50,3 +50,14 @@ File: `fonts/variable/ZenDS[slnt,wght].ttf / .woff2`, `ZenDSRounded[slnt,wght].t
 - **Cài**: chỉ cài MỘT file `ZenDS[slnt,wght].ttf` (và / hoặc `ZenDSRounded[slnt,wght].ttf`); không cài cùng font tĩnh
   hay hai file variable riêng của cùng family (app sẽ thấy trùng tên). Web dùng `.woff2` với `font-weight: 400 700;
   font-style: oblique 0deg 10deg`.
+- **IT8e (18/12, designer: "kéo italic bị lỗi" — chân t méo ở mức nghiêng giữa)**: khớp điểm thẳng ↔ nghiêng trên bản
+  nghiêng đã BỎ nghiêng (cùng hình học với bản thẳng), khớp xong nghiêng lại. Khớp thẳng hình nghiêng với hình đứng làm
+  quy hoạch động ghép nhầm điểm (ZenDS 280, Rounded 718 glyph): đúng ở 0 / −10 nhưng méo ở −5.
+- **IT8f — điểm chèn** (`compat._split_inserted`): đoạn dài 0 được chèn để bù điểm thiếu thì tách đoạn kề (thẳng / cong)
+  đúng tỉ lệ như ở master có điểm thật, không để nằm ở góc (Ŧ, Ⅻ).
+- **IT8g — làm sạch trước khi khớp** (`compat.simplify`): bỏ đoạn dài 0 và điểm thừa thẳng hàng. Mỗi weight có điểm
+  thừa ở chỗ khác nhau (ч ZenDS: 600 ở đáy, 700 giữa thân) làm phép khớp ghép chéo → gờ ở 650 (sửa cả file [wght]).
+- **QA V5 — nội suy mượt** (`tools/qa_interp.py <file>`): ở mức giữa mỗi cặp master kề nhau (wght 450 / 550 / 650,
+  slnt −5; hai đầu slnt được nghiêng về ±5° trước khi so), hình không có mực nằm ngoài cả hai đầu, không hở chỗ cả hai
+  đầu đều có mực (raster 0.25 px/u, bỏ viền 1 px, > 8 px = lỗi). Kết quả: trục slnt 0 lỗi ở cả hai family. Trục wght
+  còn (có sẵn từ trước trong file [wght], chưa sửa): ZenDS ⑺ ↕ ⅐ ⅓ ⅕ (9–20 px); Rounded Italic Ⅷ (80 px ở 650) ⅓ ⑺ ⅐ ⅕.

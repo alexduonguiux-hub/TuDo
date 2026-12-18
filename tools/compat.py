@@ -122,8 +122,67 @@ def _line_to_curve(p0, s):
             (p0[0] + 2 * (p[0] - p0[0]) / 3, p0[1] + 2 * (p[1] - p0[1]) / 3), p)
 
 
+def _split_seg(p0, sg, u):
+    """tách đoạn (thẳng / cong bậc ba) tại tham số u (de Casteljau) → hai đoạn"""
+    lerp = lambda a, b: (a[0] + u * (b[0] - a[0]), a[1] + u * (b[1] - a[1]))
+    if sg[0] == 'L':
+        x = lerp(p0, sg[1]); return ('L', x), ('L', sg[1])
+    c1, c2, p3 = sg[1:]
+    a, b, c = lerp(p0, c1), lerp(c1, c2), lerp(c2, p3)
+    d, e = lerp(a, b), lerp(b, c); x = lerp(d, e)
+    return ('C', a, d, x), ('C', e, c, p3)
+
+
+def _split_inserted(cols, keys):
+    """IT8f: đoạn dài 0 được chèn (master k thiếu một điểm) → không để điểm chèn nằm ở góc mà tách đoạn kề (thẳng
+    hoặc cong) đúng tỉ lệ như ở master có điểm thật. Để ở góc thì khi nội suy điểm trượt dọc cạnh, cạnh bị gãy
+    (ч Rounded: điểm thừa giữa thân ghép vào góc chân → gờ ở mức nghiêng −5; Ŧ ț Ⅻ ẽ: góc bo)."""
+    L = len(cols[keys[0]])
+    end = lambda k, t: cols[k][t][-1]
+    zero = lambda k, t: all(math.dist(end(k, t - 1), q) < 1e-9 for q in cols[k][t][1:])
+    for k in keys:
+        for t in range(1, L):
+            if not zero(k, t): continue
+            src = next((o for o in keys if o != k and not zero(o, t)), None)
+            if src is None: continue
+            for nb in (t + 1, t - 1):                      # đoạn kề ở sau, rồi ở trước
+                if not 1 <= nb < L or zero(k, nb) or zero(src, nb): continue
+                a, b = (t, t + 1) if nb == t + 1 else (t - 1, t)
+                if b > L - 1 or a == L - 1: continue
+                la = math.dist(end(src, a - 1), end(src, a)); lb = math.dist(end(src, b - 1), end(src, b))
+                if la + lb < 1e-6: continue
+                u = la / (la + lb)
+                cols[k][a], cols[k][b] = _split_seg(end(k, a - 1), cols[k][nb], u)
+                break
+
+
+def simplify(c, tol=0.3):
+    """IT8g: bỏ đoạn dài 0 và điểm thừa thẳng hàng (L–L) — mỗi weight có điểm thừa ở chỗ khác nhau (ч: 600 ở đáy,
+    700 giữa thân) làm phép khớp ghép chéo, nội suy ra gờ"""
+    st, segs = c
+    pts = [st]; out = []
+    for sg in segs:
+        if all(math.dist(pts[-1], q) < 1e-6 for q in sg[1:]): continue
+        out.append(sg); pts.append(sg[-1])
+    changed = True
+    while changed and len(out) > 2:
+        changed = False
+        for i in range(len(out) - 1):
+            a, b = out[i], out[i + 1]
+            if a[0] != 'L' or b[0] != 'L': continue
+            p0 = out[i - 1][-1] if i else st; p1, p2 = a[1], b[1]
+            d = math.dist(p0, p2)
+            if d < 1e-6: continue
+            cr = abs((p1[0] - p0[0]) * (p2[1] - p0[1]) - (p1[1] - p0[1]) * (p2[0] - p0[0])) / d
+            dot = (p1[0] - p0[0]) * (p2[0] - p0[0]) + (p1[1] - p0[1]) * (p2[1] - p0[1])
+            if cr < tol and 0 < dot < d * d:
+                del out[i]; changed = True; break
+    return (st, out)
+
+
 def make_compatible(masters, ref):
     """masters: {key: [contour]} (cùng glyph) → {key: [contour]} cùng cấu trúc, hoặc None nếu số contour lệch"""
+    masters = {k: [simplify(c) for c in cs] for k, cs in masters.items()}
     keys = list(masters)
     if len({len(v) for v in masters.values()}) != 1: return None
     gbs = {}
@@ -173,6 +232,7 @@ def make_compatible(masters, ref):
                 else:
                     newk.append(('L', newk[-1][-1]))
             new[k] = newk; cols = new; done.append(k)
+        _split_inserted(cols, keys)
         # đồng bộ loại đoạn
         L = len(cols[ref])
         for t in range(1, L):

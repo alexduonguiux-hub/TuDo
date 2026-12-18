@@ -30,8 +30,8 @@ SL = -IT.ANGLE
 Y0U = (276 - IT.Y0) * K                           # tâm nghiêng IT2 trong đơn vị font (y lên)
 
 
-def shear_c(c):
-    f = lambda p: (p[0] + IT.T * (p[1] - Y0U), p[1])
+def shear_c(c, k=1):
+    f = lambda p: (p[0] + k * IT.T * (p[1] - Y0U), p[1])
     st, segs = c
     return (f(st), [(s[0],) + tuple(f(q) for q in s[1:]) for s in segs])
 
@@ -41,7 +41,10 @@ def main():
     I = pickle.load(open(os.path.join(ROOT, 'out', f'vfdump_{PS}Italic.pkl'), 'rb'))
     assert U['order'] == I['order'] and U['cmap'] == I['cmap'], 'glyph order lệch giữa thẳng và nghiêng'
     order = U['order']; KEYS = [(w, s) for s in (0, 1) for w in WEIGHTS]; REF = (700, 0)
-    src = {(w, 0): U['masters'][w] for w in WEIGHTS}; src.update({(w, 1): I['masters'][w] for w in WEIGHTS})
+    src = {(w, 0): U['masters'][w] for w in WEIGHTS}
+    # IT8e: khớp điểm trên bản nghiêng đã BỎ nghiêng (cùng hình học với bản thẳng), khớp xong nghiêng lại — khớp thẳng
+    # hình nghiêng với hình đứng làm quy hoạch động ghép nhầm điểm (chân t, dấu Ö …: đúng ở 0 / −10, méo ở −5)
+    src.update({(w, 1): {g: [shear_c(c, -1) for c in cs] for g, cs in I['masters'][w].items()} for w in WEIGHTS})
     M = {k: {} for k in KEYS}; sheared = []; fails = []
     overlap = U['overlap'] | I['overlap']
     for g in order:
@@ -52,11 +55,13 @@ def main():
         r = None
         if g not in overlap: r = CP.make_compatible(ms, REF)
         if r is None:                                  # IT8a: bản nghiêng = bản thẳng nghiêng thuần
-            ms = {k: (src[(k[0], 0)][g] if k[1] == 0 else [shear_c(c) for c in src[(k[0], 0)][g]]) for k in KEYS}
+            ms = {k: src[(k[0], 0)][g] for k in KEYS}
             if g in overlap: r = ms                    # các master thẳng đã khớp sẵn (build_r21 R21z)
             else: r = CP.make_compatible(ms, REF)
             if r is None: fails.append(g); r = {k: src[(700, 0)][g] for k in KEYS}
             else: sheared.append(g)
+        for k in KEYS:
+            if k[1]: r[k] = [shear_c(c) for c in r[k]]
         if g not in overlap:                           # IT8b
             outer = B.depth_flags(r[REF])
             for i, c in enumerate(r[REF]):

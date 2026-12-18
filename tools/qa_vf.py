@@ -90,6 +90,21 @@ for w in (400, 450, 500, 550, 600, 650, 700):
             x = x[1:-1, 1:-1] & x[:-2, 1:-1] & x[2:, 1:-1] & x[1:-1, :-2] & x[1:-1, 2:]   # bỏ viền 1 px (làm tròn toạ độ)
             if x.sum() > 20: bad3.append(g)
         (fails if bad3 else notes).append(f'V3 {w}: variable ≠ tĩnh {bad3[:12] if bad3 else "không"}')
+if VF2 and not IT:
+    # V4 (IT8e): điểm tương ứng giữa master thẳng và nghiêng — điểm nghiêng phải ≈ điểm thẳng nghiêng thuần 10° (IT1);
+    # lệch > 25 u = ghép nhầm điểm, mức nghiêng giữa (−5) sẽ méo dù hai đầu đúng
+    import math
+    T = math.tan(math.radians(10)); Y0U = (276 - (65 + 276) / 2) * 2.5; dev = {}
+    for w in (400, 700):
+        a = instantiateVariableFont(TTFont(vf), {'wght': w, 'slnt': 0})['glyf']
+        b = instantiateVariableFont(TTFont(vf), {'wght': w, 'slnt': -10})['glyf']
+        for g in a.keys():
+            if a[g].numberOfContours <= 0: continue
+            ca = a[g].getCoordinates(a)[0]; cb = b[g].getCoordinates(b)[0]
+            d = max(math.hypot(xb - xa - T * (ya - Y0U), yb - ya) for (xa, ya), (xb, yb) in zip(ca, cb))
+            if d > 25: dev[g] = max(dev.get(g, 0), round(d))
+    bad = sorted(dev, key=lambda g: -dev[g])
+    notes.append(f'V4 (tham khảo; quyết định là V5 qa_interp.py) điểm lệch nghiêng thuần > 25 u: {len(bad)} lỗi {[(g, dev[g]) for g in bad[:12]] if bad else ""}')
 for n in notes: print('  ✓', n)
 for f_ in fails: print('  ✗', f_)
 print(f'{len(notes)} đạt · {len(fails)} lỗi')
