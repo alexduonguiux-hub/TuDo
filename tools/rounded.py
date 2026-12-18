@@ -213,3 +213,5 @@ def install():
     """build_r21.py rounded: thay dấu phẩy ZenDS bằng RD7 trước khi dựng glyph"""
     import construct as C
     C._comma = comma
+    import tucap as TC                                  # TC13: chấm nặng tròn to hơn chấm vuông → ss01 nâng chân theo Ø
+    TC.DOT_H = lambda w, h: K_DOT * math.sqrt(w * h)

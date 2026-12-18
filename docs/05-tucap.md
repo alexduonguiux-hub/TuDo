@@ -41,3 +41,30 @@ Duyệt control set: giữ **mỗi chữ một chiều cao** (thụt đúng theo
   chân râu (y ≈ 20, nằm trong thân đứng U đang co) nên dời ít hơn đỉnh thân → râu treo cao hơn nóc thân, gãy nét ở
   chỗ nối. Nay râu giữ hình và dời đúng bằng độ hạ của đỉnh thân (f(đỉnh) − đỉnh = Δ); chân râu cắm sâu hơn vào thân,
   chỗ nối liền như bản gốc. Áp cho Ớ Ờ Ở Ỡ Ợ Ứ Ừ Ử Ữ Ự ở mọi weight, ZenDS và Rounded.
+
+## TC13 — dấu nặng thụt ở Rounded (18/12)
+
+- Lỗi: TC11 nâng chân theo chấm vuông ZenDS; Rounded thay chấm vuông bằng chấm tròn Ø 1.128·√(w·h) (RD6) lớn hơn, nên
+  chấm chạm chân (Bold: dính thành 1 contour → bản variable phải dùng hình Bold thay cho 9 chữ Ẹ Ệ Ị Ọ Ộ Ợ Ụ Ự Ỵ).
+- Luật: chân nâng = đáy chấm SAU CÙNG (rounded.install() đặt TC.DOT_H = Ø chấm tròn); chấm dời để đáy về đường chân
+  → khe chấm–chân như bản không thụt ở mọi weight.
+
+## TC14 — dấu không dính chữ khi thụt (18/12, designer: "lưu ý k để dấu dính vào chữ khi thụt")
+
+- Lỗi đo được: ZenDS Ồ Ố Ổ Ỗ Ộ ss01 khe dấu–chữ 28 → 24 u (vòng O co theo vùng mềm nên đỉnh vòng hạ ít hơn Δ); Display
+  Ĝ Ġ Ờ hụt 3–6 u.
+- Luật: khe nhỏ nhất dấu ↔ thân (kể cả râu ơ ư) của bản ss01 ≥ khe của bản thường. Hụt bao nhiêu, thân co thêm bấy
+  nhiêu (làm tròn lên đơn vị font); đỉnh dấu vẫn ở đường chữ hoa. Áp cho cả TC0 (bộ dấu Việt) và TC10 (dấu tách contour).
+- QA mới `tools/qa_ss01.py`: S1 số contour X.ss01 = X (không dấu nào nhập vào thân); S2 khe ≥ min(khe X, 30 u) − 2 u.
+
+## TC15 — I chấm trong ss01 (18/12, designer: "bật ss01 thì chữ I sẽ có dấu chấm giống i thường, nhưng giữ độ cao chứ k lùn như i")
+
+- I.ss01 = chấm của i (rộng V, cao E; Rounded: chấm tròn RD6) đỉnh ở đường chữ hoa + khe 20 px như i + thân I co theo
+  TC1–TC5 → cả chữ cao đúng chữ hoa. Display: i hiện như I nên ss01 cũng cho i có chấm.
+
+## TC16 — dấu bản thụt đúng vị trí ngang của bản thường (18/12)
+
+- Lỗi: Ĵ.ss01 đặt dấu mũ giữa hộp chữ J (lệch trái, xuống sát đầu thân: khe 61 → 32 u ZenDS, 51 → 17 u Rounded) trong
+  khi Ĵ thường đặt dấu trên thân.
+- Luật: dấu của bản thụt dời ngang về đúng tâm cụm dấu của glyph thật trong font (Ĵ dựng ở latin, không phải compose), trừ chữ có râu (râu dính thân). TC14 nhắm khe
+  ≥ khe bản thường + 0.4 px để làm tròn toạ độ khi xuất font không ăn vào khe.

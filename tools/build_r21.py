@@ -101,7 +101,14 @@ def tt_clean(cs):
 def depth_flags(cs):
     """mỗi contour: True nếu là viền ngoài (lồng chẵn lần)"""
     def inside(pt, c):
-        st, segs = c; poly = [st] + [s[-1] for s in segs]; x, y = pt; n = 0
+        st, segs = c; poly = [st]; x, y = pt; n = 0                  # DS26: làm phẳng cả đoạn cong (vòng oval 4 điểm ≠ hình thoi)
+        for sg in segs:
+            if sg[0] == 'C':
+                p0, (p1, p2, p3) = poly[-1], sg[1:4]
+                for k in range(1, 9):
+                    t = k / 8; m = 1 - t
+                    poly.append(tuple(m**3 * a + 3 * m * m * t * b + 3 * m * t * t * c_ + t**3 * d for a, b, c_, d in zip(p0, p1, p2, p3)))
+            else: poly.append(sg[-1])
         for i in range(len(poly)):
             (x1, y1), (x2, y2) = poly[i - 1], poly[i]
             if (y1 > y) != (y2 > y) and x < x1 + (y - y1) * (x2 - x1) / (y2 - y1): n += 1

@@ -172,7 +172,7 @@ def compose(ch, P, G):
     mod = next((m for m in marks if m in ('circ', 'breve')), None)
     tone = next((m for m in marks if m in ('grave', 'acute', 'hook', 'tilde')), None)
     key = '+'.join(x for x in (mod, tone) if x)
-    if key: parts.append(mark_place(key, P, xc, cap))
+    if key: parts.append(mark_clear_horn(mark_place(key, P, xc, cap), parts[1] if 'horn' in marks else None, cap, tone))
     if 'dotbelow' in marks:
         if b == 'y': parts.append(dot_below(P, left=g.path.bounds[2] - 31))
         else: parts.append(dot_below(P, xc=xc))
@@ -181,6 +181,19 @@ def compose(ch, P, G):
     sb = open_sb(g.sb, body, [m for m in parts[1:]] if 'horn' not in marks else parts[2:])
     return Glyph(q, body, sb)
 
+
+
+def mark_clear_horn(m, hn, cap, tone):
+    """R22k (18/12: Ỡ dấu ngã dính râu ơ): dấu thanh cách râu ít nhất bằng khe dấu–chữ của chính dấu đó;
+    thiếu thì nâng dấu lên đúng phần thiếu (giữ vị trí ngang)."""
+    if hn is None: return m
+    import tucap as TC
+    need = gap(cap, tone)
+    for _ in range(4):
+        g = TC._gap(m, hn)
+        if g >= need - 0.05: break
+        m = sh(m, 0, -(need - g + 0.1))
+    return m
 
 MARK_OVER = 11.8          # R14 (R23: 11.8 để làm tròn không vượt 30 u): dấu được thò ra ngoài lề tối đa 12 px (30 u)
 
@@ -220,6 +233,9 @@ def latin(P, G):
         M['dblac', cap] = at(U(par(-34), par(6)), cap)
         M['dot', cap] = at(R(-V / 2, 0, V / 2, E), cap)
     M['dot', False] = R(-V / 2, LCY - 17 - E, V / 2, LCY - 17)      # ˙ chữ thường = đúng chấm i
+    # R17j (designer 18/12: "Ġ các dấu chấm nên giống dấu nặng", "dày và gần thân quá"): chấm trên chữ hoa = dấu nặng
+    # lật lên: V × F(17), khe với đường chữ hoa = khe nặng–đường chân (DOT_TOP 16)
+    M['dot', True] = R(-V / 2, CAPY - DOT_TOP - P.F(17), V / 2, CAPY - DOT_TOP)
 
 
     # R22c: móc dưới dựng từ dấu hỏi + đoạn nối = nối dài đoạn chéo của chính dấu hỏi

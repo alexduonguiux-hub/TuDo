@@ -1317,3 +1317,17 @@ Designer chọn "nháy đầu tròn (dấu phẩy nâng lên)" cho dấu kia c�
   chấm nằm ở đường chữ hoa. **‘** = ’ xoay 180° trong cùng dải. **‚** = dấu phẩy. **” “ „** = cặp, đầu cách đầu V + 19 px.
 - Nháy thẳng **' "** (U+0027 / U+0022, kiểu máy chữ) giữ nêm cũ R22 — calt R53 đổi chúng thành ’ ‘ khi gõ.
 - Áp cho cả ba family, bản đứng và Italic.
+
+## R17j — chấm trên chữ hoa = dấu nặng (2026-12-18, designer: "Ġ các dấu chấm của các ký tự này nên giống dấu nặng chứ?", "ở bản chính cảm giác dày và gần thân quá")
+
+- Ċ Ė Ġ Ż İ (và bản ss01 của chúng): chấm = dấu nặng lật lên — rộng V, cao F(17) (trước: V × F(36), dày gấp đôi).
+- Khe chấm ↔ đường chữ hoa = khe dấu nặng ↔ đường chân = 16 px (trước: khe dấu chung 6.6 px).
+- Chữ thường ċ ė ġ ż giữ chấm i (V × E); I.ss01 (TC15) giữ chấm i như designer yêu cầu.
+- Rounded: chấm tròn RD6 cùng diện tích, giữ đáy.
+- (Code: `M['dot', True]` trong tools/glyphset.py; ghi R17j cho khớp số hiệu tài liệu.)
+
+## R22k — dấu thanh không chạm râu ơ ư (2026-12-18)
+
+- Lỗi đo được (QA ss01 mới): Ỡ dấu ngã dính râu ơ ở cả ZenDS, Rounded, Display (contour nhập làm một).
+- Luật: khe dấu thanh ↔ râu ≥ khe dấu–chữ của chính dấu đó; thiếu thì nâng dấu lên đúng phần thiếu, giữ vị trí ngang.
+  Áp cho bản thường và bản ss01.

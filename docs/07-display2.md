@@ -61,3 +61,18 @@ lưu trong lịch sử git.
 - kern.py: bản không có `n` thì không có vùng x-height; mọi cặp đo ở vùng chữ hoa (ref H|H).
 - qa.py (ZEN=ZenDSDisplay): bỏ cặp kinh điển có chữ thường (r. y. To Yo Ty), bỏ đo x-height / overshoot o, bỏ kiểm chạm dấu với ký tự thường (à → À đã đo qua À).
 - Kết quả: qa 11/11 × 4 weight, qa_weight 17/17; 637 glyph mỗi weight.
+
+## DS25 — chéo N nối góc ở mọi weight (18/12, designer: "N weight khác bị sai")
+
+- Lỗi: chéo N giữ tâm (·, 138) và dốc cũ; ở Bold (lòng 32) chéo chạy đúng góc trên thân trái → góc dưới thân phải, nhưng
+  ở weight nhẹ lòng rộng ra (88 − V) nên chéo hụt cả hai góc.
+- Luật: mép trên chéo qua (xa, 0), mép dưới qua (xb, 276) ở mọi weight; độ dày vuông góc t = F(31.2); độ dày đứng vt giải
+  từ t = vt·gw / hypot(gw, 276 − vt). Bold ra đúng hình Figma (vt = 138).
+
+## DS26 — bản variable: © ® bị tô kín (18/12, designer: "đổi weight cái vỡ glyph hết trơn")
+
+- Lỗi: build đặt chiều contour cho bản variable bằng phép thử "điểm nằm trong" trên đa giác chỉ gồm điểm neo; vòng oval
+  4 điểm neo thành hình thoi → lòng vòng © ® bị coi là viền ngoài → cùng chiều → tô kín ở mọi weight.
+- Luật: phép thử làm phẳng cả đoạn cong (8 đoạn / cung).
+- QA mới `tools/qa_vf.py` (V1–V3): không glyph nào dùng hình Bold thay; nonzero = evenodd ở 7 mức weight; raster bản
+  variable = bản tĩnh ở 400 / 500 / 600 / 700. qa.py chỉ đo font tĩnh nên không bắt được lớp lỗi này.

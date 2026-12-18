@@ -119,6 +119,38 @@ def compress(path, P, delta, db=0.0):
     return pathops.simplify(out, fix_winding=True, clockwise=False), f, k
 
 
+def _dense(path, step=0.5):
+    import numpy as np
+    out = []
+    for pts in _flat(CP.contours(path), 12):
+        for a, b in zip(pts, pts[1:] + pts[:1]):
+            n = max(1, int(((b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2) ** 0.5 / step))
+            for i in range(n): out.append((a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n))
+    return np.array(out)
+
+
+def _gap(a, b, win=30):
+    """TC14: khe nhỏ nhất giữa hai hình (px) — chỉ xét điểm trong dải ±win quanh chỗ hai hình gần nhau theo y"""
+    import numpy as np
+    A, B = _dense(a), _dense(b)
+    lo, hi = max(A[:, 1].min(), B[:, 1].min()) - win, min(A[:, 1].max(), B[:, 1].max()) + win
+    A = A[(A[:, 1] >= lo) & (A[:, 1] <= hi)]; B = B[(B[:, 1] >= lo) & (B[:, 1] <= hi)]
+    if not len(A) or not len(B): return 1e9
+    return float(np.sqrt(((A[:, None, :] - B[None, :, :]) ** 2).sum(-1)).min())
+
+
+def _keep_gap(build, mk, ref_body, delta):
+    """TC14 (designer 18/12: "không để dấu dính vào chữ khi thụt"): khe dấu ↔ thân của bản thụt không nhỏ hơn bản
+    thường. Thân co nốt phần hụt (đỉnh dấu vẫn ở đường chữ hoa). build(extra) → (thân để đo, kết quả)."""
+    g0 = _gap(mk, ref_body); extra = 0.0
+    for _ in range(5):
+        body, res = build(extra)
+        g1 = _gap(GS.sh(mk, 0, delta), body)
+        if g1 >= g0 + 0.4: break                        # +0.4 px: dư cho làm tròn toạ độ khi xuất font
+        extra += round((g0 - g1 + 0.4) * C.K + 0.5) / C.K
+    return res
+
+
 def compose_ss01(ch, P, G):
     """bản ss01 của chữ hoa có dấu trên: (Glyph, k) hoặc None"""
     import unicodedata
@@ -132,22 +164,45 @@ def compose_ss01(ch, P, G):
     key = '+'.join(x for x in (mod, tone) if x)
     gb = G[b]; xc = (gb.body[0] + gb.body[1]) / 2
     mk = GS.mark_place(key, P, xc, True) if key else None
+    if mk and 'horn' in marks:                           # R22k: dấu thanh không chạm râu (như bản thường)
+        raw0 = C.CAPS[b](P); hx, hy = C.horn_place(b, P, raw0)
+        mk = GS.mark_clear_horn(mk, GS.sh(C.MARKS['horn'](P), hx, hy), True, tone)
+    if mk and 'horn' not in marks:                       # TC16: dấu ngang đúng chỗ bản thường (Ĵ: dấu trên thân, không giữa chữ)
+        ymax = lambda c: max([c[0][1]] + [q[1] for sg in c[1] for q in sg[1:]])
+        top = [c for c in CP.contours((G[ch] if ch in G else g0).path) if ymax(c) < GS.CAPY - MARK_CLEAR]   # glyph thật (Ĵ dựng ở latin)
+        if top:
+            tb = _cpath(top).bounds; dx = (tb[0] + tb[2]) / 2 - (mk.bounds[0] + mk.bounds[2]) / 2
+            if abs(dx) > 0.01: mk = GS.sh(mk, dx, 0)
     delta = (GS.CAPY - mk.bounds[1]) if mk else 0.0     # TC: đỉnh dấu về đúng đường chữ hoa
     delta = round(delta * C.K) / C.K                     # TC9: hạ số nguyên đơn vị font → dấu làm tròn y như bản gốc
     db, dot = 0.0, None
     if 'dotbelow' in marks:                              # TC11: đáy dấu nặng về đúng đường chân, thân nâng theo
-        dot = GS.dot_below(P, xc=xc); db = round((dot.bounds[3] - GS.BASE) * C.K) / C.K
-    body, f, k = compress(gb.path, P, delta, db)
-    parts = [body]
+        dot = GS.dot_below(P, xc=xc); x0, y0, x1, y1 = dot.bounds
+        sd = round((y1 - GS.BASE) * C.K) / C.K          # dời chấm: đáy về đường chân
+        hd = DOT_H(x1 - x0, y1 - y0) if DOT_H else y1 - y0   # TC13: chấm sau cùng (Rounded: tròn Ø 1.128·√(w·h), giữ đáy)
+        db = round((y0 + hd - GS.BASE) * C.K) / C.K      # chân nâng = đáy chấm thật → khe chấm–chân như bản không thụt
+    hn = None
     if 'horn' in marks:
         raw = C.CAPS[b](P); dx, dy = C.horn_place(b, P, raw)
-        hn = GS.sh(C.MARKS['horn'](P), dx, dy); hb = hn.bounds
-        top = gb.path.bounds[1]                          # TC12: râu bám đỉnh thân → dời đúng bằng độ hạ của đỉnh thân
-        parts.append(GS.sh(hn, 0, f(top) - top))
-    if mk: parts.append(GS.sh(mk, 0, delta))
-    if dot: parts.append(GS.sh(dot, 0, -db))
-    q = GS.U(*parts)
-    return GS.Glyph(q, g0.body, g0.sb), k
+        hn = GS.sh(C.MARKS['horn'](P), dx, dy)
+    def build(extra):
+        body, f, k = compress(gb.path, P, delta + extra, db)
+        parts = [body]
+        if hn is not None:
+            top = gb.path.bounds[1]                      # TC12: râu bám đỉnh thân → dời đúng bằng độ hạ của đỉnh thân
+            parts.append(GS.sh(hn, 0, f(top) - top))
+        if mk: parts.append(GS.sh(mk, 0, delta))
+        if dot: parts.append(GS.sh(dot, 0, -sd))
+        return GS.U(*parts[:2]) if hn is not None else body, (GS.U(*parts), k)
+    if mk:
+        q, k = _keep_gap(build, mk, GS.U(gb.path, hn) if hn is not None else gb.path, delta)
+    else:
+        q, k = build(0.0)[1]
+    gr = G[ch] if ch in G else g0                        # TC16: bề rộng / lề của glyph thật (Ĵ mở lề cho dấu ở latin)
+    return GS.Glyph(q, gr.body, gr.sb), k
+
+
+DOT_H = None           # TC13: hàm (w, h) → chiều cao chấm nặng sau cùng; rounded.install() đặt
 
 
 MARK_CLEAR = 1.5        # TC10: contour dấu = nằm trọn trên đường chữ hoa, đáy cao hơn ít nhất 1.5 px
@@ -177,8 +232,12 @@ def compose_ss01_any(ch, P, G):
     if not mk or not bd: return None
     mp = _cpath(mk)
     delta = round((GS.CAPY - mp.bounds[1]) * C.K) / C.K   # TC9
-    body, f, k = compress(_cpath(bd), P, delta)
-    return GS.Glyph(GS.U(body, GS.sh(mp, 0, delta)), g.body, g.sb), k
+    bp = _cpath(bd)
+    def build(extra):
+        body, f, k = compress(bp, P, delta + extra)
+        return body, (GS.U(body, GS.sh(mp, 0, delta)), k)
+    q, k = _keep_gap(build, mp, bp, delta)                 # TC14
+    return GS.Glyph(q, g.body, g.sb), k
 
 
 def add_ss01(G, P):
@@ -188,4 +247,21 @@ def add_ss01(G, P):
         if len(c) != 1: continue
         r = compose_ss01(c, P, G) or compose_ss01_any(c, P, G)
         if r: G[c + '.ss01'] = r[0]; out.append(c)
+    if 'I' in G and 'I.ss01' not in G:
+        G['I.ss01'] = dotted_I(P, G); out.append('I')
     return out
+
+
+I_GAP = 20              # TC15: khe chấm–thân như i thường (chấm đáy −17, thân từ 3)
+
+
+def dotted_I(P, G):
+    """TC15 (designer 18/12: "bật ss01 thì chữ I có dấu chấm giống i thường, nhưng giữ độ cao chứ không lùn như i"):
+    chấm của i (rộng V, cao E) đặt đỉnh ở đường chữ hoa, khe chấm–thân 20 như i; thân I co theo TC1–TC5 cho vừa →
+    cả chữ cao đúng chữ hoa. Rounded: chấm tròn RD6 giữ đáy → đặt đáy ở Ø (DOT_H) để đỉnh chấm tròn vẫn ở đường chữ hoa."""
+    gI = G['I']; bp = gI.path; x0, _, x1, _ = bp.bounds; xc = (x0 + x1) / 2; V = P.V; E = P.E
+    hd = DOT_H(V, E) if DOT_H else E
+    delta = round((hd + I_GAP) * C.K) / C.K
+    body, f, k = compress(bp, P, delta)
+    dot = C.path(C.rect(xc - V / 2, hd - E, xc + V / 2, hd))
+    return GS.Glyph(GS.U(body, dot), gI.body, gI.sb)

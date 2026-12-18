@@ -231,13 +231,14 @@ def g_M(P):
 
 
 def g_N(P):
-    """DS13: N — hai thân V (lòng 32 cố định giữa hai mép trong… giãn theo DS3), chéo mảnh chỉ nằm trong lòng, dốc
-    lòng / 138, độ dày vuông góc = F(31.2)"""
+    """DS13 / DS25: N — hai thân V (lòng 88 − V, giãn theo DS3), chéo mảnh nằm trong lòng, luôn nối góc trên thân trái
+    (xa, 0) với góc dưới thân phải (xb, 276) ở mọi weight; độ dày vuông góc = F(31.2). Ở Bold (lòng 32) ra đúng hình Figma."""
     V = P.V; W = 88 + V; xa, xb = V, 88
     gw = xb - xa; t = P.F(32 * 138 / math.hypot(32, 138))
-    vt = t * math.hypot(gw, 138) / gw                             # độ dày theo phương đứng
-    s = gw / 138; yc = 138
-    top = lambda x: yc - vt / 2 + (x - (xa + xb) / 2) / s
+    vt = 138.0                                                    # độ dày theo phương đứng: giải t = vt·gw / hypot(gw, 276 − vt)
+    for _ in range(60): vt = t * math.hypot(gw, 276 - vt) / gw
+    s = gw / (276 - vt)
+    top = lambda x: (x - xa) / s
     band = path(poly((xa - 1, top(xa - 1)), (xb + 1, top(xb + 1)), (xb + 1, top(xb + 1) + vt), (xa - 1, top(xa - 1) + vt)))
     band = C.T.combine([band, path(rect(xa - 2, 0, xb + 2, 276))], 'INTERSECT')
     return U(path(rect(0, 0, V, 276)), path(rect(88, 0, W, 276)), band)
