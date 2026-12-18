@@ -1340,3 +1340,12 @@ Designer chọn "nháy đầu tròn (dấu phẩy nâng lên)" cho dấu kia c�
   thân đứng V giữa tâm 82 từ 186 xuống chân. Rộng 164.
 - Weight khác: độ dày vuông góc của chéo theo F (slant_w), thân Y = V; Bold khớp Figma (XOR 0).
 - Rounded dựng lại từ ZenDS → bo góc RD1–RD4 tự áp. Ý Ỳ Ỷ Ỹ Ỵ Ÿ Ŷ, Cyrillic Х У Ү … đi theo.
+
+### R16h — Y V W T cạnh chữ nét thẳng (2026-12-18)
+Góp ý: "UYỀN — kerning chỗ này hơi kì" → đồng ý "áp R16h cho cả hai bản".
+- Lỗi: Y đứng cạnh chữ nét thẳng trông thưa. Đo khoảng trắng muốn YE ≈ −15 u, nhưng đầu tay Y chỉ cách góc trên E 31 u;
+  sàn chống chạm 26 u (R16e) chặn kern về 0. Hai chữ chỉ gần nhau ở MỘT góc trên đường chữ hoa, bên dưới là khoảng trống tam giác.
+- Luật: cặp đầu tay chéo **Y V W T** + chữ viền trái thẳng (B D E F H I K L M N P R U), và chữ viền phải thẳng
+  (H I J M N U) + **Y V W T** — thân ↔ thân cách tối thiểu **16 u**; mọi dấu (thường và thụt ss01) **26 u** (thay 60 u)
+  để YỀ = YE và bật ss01 không nhảy. Chữ có dấu cùng gốc theo kern của gốc (R16), chỉ nới khi dấu cách < 26 u.
+- Code `kern.py` (TIP_GAP, tip_pair, need(…, body)); QA Q8 (`qa.py`) dùng cùng sàn cho các cặp này.

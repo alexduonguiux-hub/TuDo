@@ -78,7 +78,7 @@ for L in 'TYVWPFLA"‘“([/':
         if CAPS_ONLY and R.islower(): continue                  # DS21: à → glyph À, đã đo qua À
         k = kern_value(cmap[ord(L)], cmap[ord(R)])
         if not k: continue
-        n += 1; lim = KR.need(inf(L), inf(R), 0)
+        n += 1; lim = KR.need(inf(L), inf(R), 0, KR.TIP_GAP if KR.tip_pair(L, KR.base_of(R)) else None)   # R16h
         if lim is not None and k < lim - 1: hit.append(f'{L}{R} {k}<{lim:.0f}')
 (fails if (nok or hit) else notes).append(f'Q8 kerning: {len(classic) - len(nok)}/{len(classic)} cặp kinh điển, {n} cặp có dấu không chạm'
                                          + (f' — {nok} {hit[:8]}' if (nok or hit) else ''))

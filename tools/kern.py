@@ -26,6 +26,18 @@ FS_GAP = 20             # R16g
 TT_OPEN = 15             # TT: kern dương, hai thanh cách 30 u            # ươ: râu ư chỉ cần không chạm ơ     # phần trắng thừa được xoá: chữ / dấu chấm phẩy · nháy (đo từ 12 font display hẹp)
 PUNCT = set('.,:;…!?\'"‘’“”‚„-–—()[]{}/\\«»‹›')
 X_ZONE, C_ZONE = (0, 520), (0, 690)
+# R16h (designer 18/12: "UYỀN kerning chỗ này hơi kì", đồng ý khe 16 u): đầu tay chéo (Y V W T) cạnh chữ nét thẳng chỉ
+# gần nhau ở MỘT góc trên đường chữ hoa, bên dưới là khoảng trống tam giác → sàn 26 u chặn kern (YE đo −15, khe góc
+# 31 u → 0). Riêng các cặp này: thân chữ ↔ thân chữ cách tối thiểu TIP_GAP 16 u; mọi dấu (thường / thụt ss01) 26 u — để
+# YỀ = YE và bật ss01 không nhảy (dấu 60 u làm YỀ Regular 0 trong khi YE −15).
+TIP_GAP = 16
+TIP = set('YVWT')
+STRAIGHT_L = set('BDEFHIKLMNPRU')        # viền trái là nét đứng
+STRAIGHT_R = set('HIJMNU')               # viền phải là nét đứng
+
+
+def tip_pair(L, R):
+    return (L in TIP and R in STRAIGHT_L) or (L in STRAIGHT_R and R in TIP)
 Y0, Y1 = -320, 1000
 
 
@@ -75,7 +87,7 @@ def need_gap(a, b, gap):
     return lim
 
 
-def need(a, b, k):
+def need(a, b, k, body=None):
     """kern nhỏ nhất (âm nhất) được phép để mọi chỗ mực cách nhau đủ: GAP_MIN giữa thân chữ, GAP_MARK nếu một bên
     là dấu (lát nằm trên x-height + 20 với chữ thường có dấu, trên đường chữ hoa với chữ hoa có dấu).
     Khoảng cách đo 2D gần đúng: so lát y của chữ trước với lát y ± dy của chữ sau."""
@@ -85,6 +97,9 @@ def need(a, b, k):
             q = b['pr'].get(y + dy)
             if q is None: continue
             gap = GAP_MARK if (y >= a['mark'] or y + dy >= b['mark']) else GAP_MIN
+            if body is not None:                            # R16h: thân ↔ thân 16 u; mọi dấu (thường / thụt) 26 u
+                inmark = y >= min(a['mark'], a.get('tuck', 10 ** 6)) or y + dy >= min(b['mark'], b.get('tuck', 10 ** 6))
+                gap = GAP_MIN if inmark else body
             if abs(dy) >= gap: continue
             h = (a['adv'] - x1) + q[0]                      # khe ngang khi chưa kern
             req = (gap * gap - dy * dy) ** 0.5
@@ -117,7 +132,9 @@ def compute(glyphs):
     for c, d in info.items():
         accented = len(c) == 1 and len(unicodedata.normalize('NFD', c)) > 1 and c not in 'Đđ'
         d['mark'] = (540 if c.islower() else 700) if accented else 10 ** 6
-        if c.endswith('.ss01'): d['mark'] = 10 ** 6             # TC17: dấu thụt nằm trong vùng chữ hoa → khe như nét chữ (GAP_MIN)
+        if c.endswith('.ss01'):
+            d['mark'] = 10 ** 6                                     # TC17: dấu thụt nằm trong vùng chữ hoa → khe như nét chữ (GAP_MIN)
+            d['tuck'] = ss01_mark(glyphs[c][1])                     # R16h: dấu thụt giữ 26 u, không xuống 16 u
     ref = {X_ZONE: area(info['n'], info['n'], X_ZONE) if 'n' in info else None,   # DS21: bản chỉ hoa không có n
            C_ZONE: area(info['H'], info['H'], C_ZONE)}
     pun = lambda c: c in PUNCT or (c.endswith('.case') and c[:-5] in PUNCT)     # R16e: dấu câu bản hoa (calt cạnh hoa / số)
@@ -149,14 +166,15 @@ def compute(glyphs):
     cls, exc = {}, {}
     for (L, Rr), k in base_k.items():
         k0 = rnd(k)
-        lim = need(info[L], info[Rr], 0)
+        bg = TIP_GAP if tip_pair(L, Rr) else None
+        lim = need(info[L], info[Rr], 0, bg)
         if lim is not None and k0 < lim: k0 = rnd(min(0, lim))
         if k0 > -MIN_K: continue
         cls[(L, Rr)] = k0
         for cl in groups[L]:
             for cr in groups[Rr]:
                 if (cl, cr) == (L, Rr): continue
-                lim = need(info[cl], info[cr], 0)
+                lim = need(info[cl], info[cr], 0, bg)
                 if lim is not None and k0 < lim:
                     exc[(info[cl]['g'], info[cr]['g'])] = rnd(min(0, lim))
     # R16b ươ / ƯƠ: râu không được đẩy chữ sau ra xa — khoảng thân ư → ơ bằng u → o (designer 13/12).
