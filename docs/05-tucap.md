@@ -68,3 +68,11 @@ Duyệt control set: giữ **mỗi chữ một chiều cao** (thụt đúng theo
   khi Ĵ thường đặt dấu trên thân.
 - Luật: dấu của bản thụt dời ngang về đúng tâm cụm dấu của glyph thật trong font (Ĵ dựng ở latin, không phải compose), trừ chữ có râu (râu dính thân). TC14 nhắm khe
   ≥ khe bản thường + 0.4 px để làm tròn toạ độ khi xuất font không ăn vào khe.
+
+## TC17 — kerning chữ thụt không nhảy (18/12, designer: "Kerning khi thụt chữ bị nhảy", ảnh ƯỢC)
+
+- Lỗi: kern.py coi mọi thứ trên 440 u của bản ss01 là vùng dấu (đòi khe 60 u) → vai O, đỉnh thân bị tính như dấu:
+  ƯỢ ss01 giãn +35 u (ZenDS, Rounded), ỢC mất kern −10 (Display), LỜ giãn 5–10.
+- Luật: dấu đã thụt nằm trong vùng chữ hoa nên tính khe như nét chữ (≥ GAP_MIN 26 u), không đòi khe dấu 60 u. (Bản
+  thử "vùng dấu từ đáy dấu thật" vẫn để TÃ ÃT VÃ YÃ giãn +20…+35 vì dấu thụt nằm ngang tầm tay T V Y.)
+- QA S3 (qa_ss01.py): mọi cặp chữ hoa / số với chữ thụt, bật ss01 không giãn hơn tắt quá 5 u.

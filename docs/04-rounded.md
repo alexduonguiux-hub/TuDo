@@ -32,3 +32,10 @@ Font: `fonts/{ttf,otf,woff2}/ZenDSRounded-*`, `fonts/variable/ZenDSRounded[wght]
   glyph bị dời (Ibreve, Itilde, Lslash, × * ← →, ˘ ˜). Hai lỗi QA cũ là hệ quả của lỗi này: Q5 lề Ibreve −31 và Q8
   kern sâu hơn 1–2 u. Sửa: lsb = xMin của glyf, đúng như bản variable vẫn làm. Sau khi sửa, QA 13/13 cả 4 weight và
   qa_weight 17/17.
+
+## RD9 — chấm dấu to hơn một chút (2026-12-18, designer: "tăng size các chấm dấu lên một chút trừ chấm chữ i")
+
+- Chấm của dấu: dấu nặng, chấm trên chữ hoa (Ċ Ė Ġ Ż İ — dẹt V × F(17)) và hai chấm ¨ (vuông E × E, nhỏ hơn nét):
+  Ø = 1.128·√(w·h) × 1.15. Chấm giữ mép phía chữ (nặng giữ đỉnh, chấm trên giữ đáy) → khe dấu–chữ không đổi.
+- Giữ nguyên: chấm i / j / ˙ chữ thường (V × E), I chấm ss01 (TC15), chấm câu . : ; ! ? (V × V).
+- TC13 (nặng thụt) đọc Ø mới qua TC.DOT_H.

@@ -3,6 +3,7 @@
 
 S1 mỗi X.ss01 có đúng số contour như X (dấu không nhập vào thân, chấm nặng không nhập vào chân)
 S2 khe nhỏ nhất giữa các khối (dấu ↔ thân, dấu ↔ dấu) của X.ss01 ≥ min(khe của X, 30 u) − 2 u
+S3 (TC17) kerning không nhảy: với mọi chữ hoa / số L, cặp L X và X L khi bật ss01 không giãn hơn khi tắt quá 5 u
 
     ZEN=ZenDSRounded python3 tools/qa_ss01.py [Italic]
 """
@@ -55,6 +56,34 @@ for st in STY:
         if g0 is not None and (g1 is None or g1 < min(g0, 30) - 2): bad2.append(f'{g} {g0:.0f}→{(g1 or 0):.0f}')
     (fails if bad1 else notes).append(f'S1 {st}: {n} glyph ss01, dấu nhập vào thân: {bad1[:10] if bad1 else "không"}')
     (fails if bad2 else notes).append(f'S2 {st}: khe dấu hẹp hơn bản thường: {bad2[:10] if bad2 else "không"}')
+import uharfbuzz as hb
+for st in STY:
+    fn = os.path.join(ROOT, 'fonts', 'ttf', f'{PS}-{st}.ttf'); f = TTFont(fn); cm = f.getBestCmap(); go = set(f.getGlyphOrder())
+    font = hb.Font(hb.Face(hb.Blob.from_file_path(fn)))
+    def adv(txt, ss):
+        b = hb.Buffer(); b.add_str(txt); b.guess_segment_properties(); hb.shape(font, b, {'ss01': True} if ss else {})
+        return sum(p.x_advance for p in b.glyph_positions)
+    xs = [chr(u) for u, g in cm.items() if g + '.ss01' in go and chr(u).isupper() and chr(u) != 'I']
+    ns = [c for c in 'ABCDEFGHJKLMNOPQRSTUVWXYZ0123456789ƠƯ' if ord(c) in cm]
+    import pathops, kern as KR
+    gs = f.getGlyphSet(); prof = {}
+    def pr(g):
+        if g not in prof:
+            p = pathops.Path(); gs[g].draw(p.getPen()); prof[g] = KR.profile(p)
+        return prof[g]
+    def ink_gap(t):                                   # khe mực ngang nhỏ nhất giữa hai chữ khi bật ss01 (theo lát y)
+        b = hb.Buffer(); b.add_str(t); b.guess_segment_properties(); hb.shape(font, b, {'ss01': True})
+        (gl, gr), a = [font.glyph_to_string(i.codepoint) for i in b.glyph_infos], b.glyph_positions[0].x_advance
+        P, Q = pr(gl), pr(gr)
+        return min([a - P[y][1] + Q[y][0] for y in P if y in Q] or [999])
+    bad, floor = [], []
+    for X in xs:
+        for L in ns:
+            for t in (L + X, X + L):
+                d = adv(t, True) - adv(t, False)
+                if d > 5: (floor if ink_gap(t) <= KR.GAP_MIN + 10 else bad).append(f'{t} +{d}')
+    (fails if bad else notes).append(f'S3 {st}: {len(xs)}×{len(ns)}×2 cặp, giãn khi bật ss01: {bad[:10] if bad else "không"}'
+                                     + (f' · {len(floor)} cặp giãn để dấu không chạm (khe mực ≤ {KR.GAP_MIN + 10} u, đúng TC14), vd {floor[:4]}' if floor else ''))
 for x in notes: print('  ✓', x)
 for x in fails: print('  ✗', x)
 print(f'{len(notes)} đạt · {len(fails)} lỗi')

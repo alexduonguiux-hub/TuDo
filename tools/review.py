@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Trang review HTML chung cho ZenDS Display + ZenDS Sans + ZenDS Rounded (R23): gõ thử (variable, kéo weight / cỡ chữ), đủ mọi ký tự theo từng weight, chữ ghép, .case.
+"""Trang review HTML chung cho ZenDS + ZenDS Rounded (Display bỏ 18/12): gõ thử (variable, kéo weight / cỡ chữ), đủ mọi ký tự theo từng weight, chữ ghép, .case.
 
     python3 tools/review.py            → proof/review.html (mở trực tiếp trong trình duyệt)
 """
 import html, os, unicodedata
 from fontTools.ttLib import TTFont
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FAMS = [('ZenDSDisplay', 'ZenDS Display'), ('ZenDS', 'ZenDS'), ('ZenDSRounded', 'ZenDS Rounded')]   # RD: thêm Rounded
+FAMS = [('ZenDS', 'ZenDS'), ('ZenDSRounded', 'ZenDS Rounded')]   # 18/12: bỏ Display (designer)   # RD: thêm Rounded
 f = TTFont(os.path.join(ROOT, 'fonts', 'ttf', 'ZenDS-Bold.ttf')); cmap = f.getBestCmap()
 chars = [chr(u) for u in sorted(cmap) if u > 32 and u not in (0xA0, 0xAD)]
 cyr = [c for c in chars if 0x400 <= ord(c) < 0x530]
@@ -67,7 +67,7 @@ SAMPLE = ('ZenDS — Đìzai Studio\nTrăm năm trong cõi người ta, chữ t�
           'Съешь же ещё этих мягких французских булок · СЪЕШЬ ЖЕ ЕЩЁ ЭТИХ МЯГКИХ ФРАНЦУЗСКИХ БУЛОК')
 CMP = 'ẤẦẨẪẬ ẮẰẲẴẶ ỂỄ Ở Ừ ấầẩẫậ ắằẳẵặ ểễ ở ừ ỹ ţşç ąęųį'
 KERN = ['BA BAKERY BÁ', 'ko ke ka kc kq ks · xo vo yo', '1974 · 47 · 41 · 70 · 07 · 76 · 17 · 11', '7. 7, 1. .1 · -7 -1 (1) (4) 7/4 · 77,4%']
-F0 = FAMS[1][1]
+F0 = FAMS[0][1]
 
 
 def fam_rows(txt, size=44):
@@ -75,7 +75,7 @@ def fam_rows(txt, size=44):
                    for w, st in WEIGHTS for _, fn in FAMS)
 
 
-page = f"""<!doctype html><html lang="vi"><meta charset="utf-8"><title>ZenDS Display · ZenDS · ZenDS Rounded — review</title><meta name="claude:search" content="Trang thử chữ cho ba family ZenDS Display, ZenDS và ZenDS Rounded. Gõ thử với font variable, kéo weight 400–700 và cỡ chữ, so bộ dấu tiếng Việt, kerning, các weight và bảng đủ ký tự. Kiểu type specimen, nền trắng chữ đen."><meta name="viewport" content="width=device-width,initial-scale=1">
+page = f"""<!doctype html><html lang="vi"><meta charset="utf-8"><title>ZenDS · ZenDS Rounded — review</title><meta name="claude:search" content="Trang thử chữ cho hai family ZenDS và ZenDS Rounded. Gõ thử với font variable, kéo weight 400–700 và cỡ chữ, so bộ dấu tiếng Việt, kerning, các weight và bảng đủ ký tự. Kiểu type specimen, nền trắng chữ đen."><meta name="viewport" content="width=device-width,initial-scale=1">
 <style>{faces}
 :root{{--w:700;--s:72px;--F:'{F0}'}}
 *{{box-sizing:border-box;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:geometricPrecision;font-kerning:normal}} body{{margin:0;font:14px/1.4 system-ui,sans-serif;color:#111;background:#fff;font-synthesis:none}} header,h2,h3,.l{{font-style:normal}}
@@ -102,13 +102,13 @@ h3{{font-size:13px;color:#555;margin:22px 0 6px}} h3 small{{color:#aaa;font-weig
 <label>Weight <input id="w" type="range" min="400" max="700" step="1" value="700"><span class="out" id="wo">700</span></label>
 <label>Cỡ <input id="s" type="range" min="16" max="240" value="72"><span class="out" id="so">72</span></label>
 <label title="TC: thụt chữ hoa có dấu (ZenDS, ZenDS Rounded)"><input id="ss" type="checkbox"> ss01 thụt hoa có dấu</label>
-<label title="IT: oblique 10° (ZenDS, ZenDS Rounded; Display không có italic)"><input id="it" type="checkbox"> Italic</label>
+<label title="IT: oblique 10° (ZenDS, ZenDS Rounded)"><input id="it" type="checkbox"> Italic</label>
 <span class="tabs" id="tabs">Bảng ký tự: {''.join(f'<button data-v="{s}"{" class=on" if w == 700 else ""}>{w}</button>' for w, s in WEIGHTS)}</span>
 </header>
 <main>
 <h2>Gõ thử (font variable 400–700, family đang chọn)</h2>
 <textarea id="t" spellcheck="false">{html.escape(SAMPLE)}</textarea>
-<h2>So hai bộ dấu — Display (dấu mảnh, R21t) · Sans (dấu nét 27, R23)</h2>
+<h2>So bộ dấu — ZenDS · ZenDS Rounded</h2>
 <div class="ws">{fam_rows(CMP)}</div>
 <h2>Kerning (R16e) — BA · k + tròn · số</h2>
 <div class="ws">{''.join(f'<div class="l">{fn} Bold</div><div class="t" style="font-family:\'{fn} Bold\'" data-k>{html.escape(k)}</div>' for k in KERN for _, fn in FAMS)}</div>

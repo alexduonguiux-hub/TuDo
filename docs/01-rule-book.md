@@ -1331,3 +1331,12 @@ Designer chọn "nháy đầu tròn (dấu phẩy nâng lên)" cho dấu kia c�
 - Lỗi đo được (QA ss01 mới): Ỡ dấu ngã dính râu ơ ở cả ZenDS, Rounded, Display (contour nhập làm một).
 - Luật: khe dấu thanh ↔ râu ≥ khe dấu–chữ của chính dấu đó; thiếu thì nâng dấu lên đúng phần thiếu, giữ vị trí ngang.
   Áp cho bản thường và bản ss01.
+
+## R21x — X và Y mới (2026-12-18, Figma 2707:39, designer: "Update X và Y bản thường … update cho bản rounded luôn")
+
+- X: hai chữ V chồng đỉnh. Chéo bề ngang 56 (Bold), tâm trên 28 / 136 → tâm 77 / 87 ở y 138 (dốc 49 / 138, hai chéo
+  chồng nhau ở giữa: khớp X là dải 49–115), nửa dưới đối xứng. Rộng 164 (trước 156).
+- Y: hai tay chéo bề ngang 56, tâm trên 28 / 136 gặp đúng tâm 82 ở y 186 (dốc 54 / 186), nách ở (82, 89.6);
+  thân đứng V giữa tâm 82 từ 186 xuống chân. Rộng 164.
+- Weight khác: độ dày vuông góc của chéo theo F (slant_w), thân Y = V; Bold khớp Figma (XOR 0).
+- Rounded dựng lại từ ZenDS → bo góc RD1–RD4 tự áp. Ý Ỳ Ỷ Ỹ Ỵ Ÿ Ŷ, Cyrillic Х У Ү … đi theo.

@@ -76,3 +76,8 @@ lưu trong lịch sử git.
 - Luật: phép thử làm phẳng cả đoạn cong (8 đoạn / cung).
 - QA mới `tools/qa_vf.py` (V1–V3): không glyph nào dùng hình Bold thay; nonzero = evenodd ở 7 mức weight; raster bản
   variable = bản tĩnh ở 400 / 500 / 600 / 700. qa.py chỉ đo font tĩnh nên không bắt được lớp lỗi này.
+
+## Dừng (2026-12-18)
+
+Designer: "Bỏ luôn bản display vì lỗi nhiều quá. không tốn effort nữa". Display không còn build, QA hay nằm trên trang
+review. Mã (tools/display2.py), rule book DS1–DS26 và font cuối cùng giữ trong git để tra cứu.

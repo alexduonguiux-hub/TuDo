@@ -680,13 +680,17 @@ def _w_inner(wi, y0, y1, cx=112):
 
 
 def g_X(P):
-    w = slant_w(P, 54, 49, 138)
-    return U(para(0, 27, 138, 76, w), para(0, 129, 138, 80, w), para(138, 76, 276, 27, w), para(138, 80, 276, 129, w))
+    """R21x (Figma 2707:39, 18/12): hai chữ V chồng đỉnh — chéo bề ngang 56 (Bold), tâm trên 28 / 136 → tâm giữa 77 / 87
+    ở y 138 (dốc 49 / 138, hai chéo chồng nhau ở giữa), nửa dưới đối xứng; rộng 164. Weight khác: độ dày vuông góc theo F."""
+    w = slant_w(P, 56, 49, 138)
+    return U(para(0, 28, 138, 77, w), para(0, 136, 138, 87, w), para(138, 77, 276, 28, w), para(138, 87, 276, 136, w))
 
 
 def g_Y(P):
-    w = slant_w(P, 54, 50, 186)
-    return U(para(0, 27, 186, 77, w), para(0, 129, 186, 79, w), path(rect(77 - w / 2, 186, 79 + w / 2, 276)))   # thân = hai chéo
+    """R21y2 (Figma 2707:39, 18/12): hai tay chéo bề ngang 56 (Bold), tâm trên 28 / 136 gặp nhau đúng tâm 82 ở y 186
+    (dốc 54 / 186); thân đứng V giữa tâm 82 từ 186 xuống chân; rộng 164."""
+    w = slant_w(P, 56, 54, 186)
+    return U(para(0, 28, 186, 82, w), para(0, 136, 186, 82, w), path(rect(82 - P.V / 2, 186, 82 + P.V / 2, 276)))
 
 
 def g_Z(P):

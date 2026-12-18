@@ -97,13 +97,27 @@ def is_lc(ch):
     return len(ch) == 1 and ch.islower()
 
 
+
+def ss01_mark(path):
+    """TC17 (designer 18/12: "kerning khi thụt chữ bị nhảy"): bản thụt — vùng dấu = từ đáy contour dấu thấp nhất (contour
+    nằm trọn trên 300 u và không chạm chân) trở lên. Trước: cố định 440 → nửa trên thân (vai O, râu Ư) bị coi là dấu, ép
+    khe 60 u → cặp ƯỢ giãn +35, ỢC mất kern."""
+    ys = []
+    for c in path.contours:
+        b = pathops.Path(); pen = b.getPen()
+        for op, pts in c.segments: getattr(pen, op)(*pts)
+        bb = b.bounds
+        if bb and bb[1] > 300: ys.append(bb[1])
+    return (min(ys) - 1) if ys else 10 ** 6
+
+
 def compute(glyphs):
     """glyphs: {char: (gname, path, adv)} — trả về (kern dict {(gL, gR): v}, thống kê)."""
     info = {c: dict(g=g, pr=profile(p), adv=a) for c, (g, p, a) in glyphs.items()}
     for c, d in info.items():
         accented = len(c) == 1 and len(unicodedata.normalize('NFD', c)) > 1 and c not in 'Đđ'
         d['mark'] = (540 if c.islower() else 700) if accented else 10 ** 6
-        if c.endswith('.ss01'): d['mark'] = 440                 # TC: dấu nằm trong vùng chữ hoa (thân thấp nhất ≈ 64 % cap)
+        if c.endswith('.ss01'): d['mark'] = 10 ** 6             # TC17: dấu thụt nằm trong vùng chữ hoa → khe như nét chữ (GAP_MIN)
     ref = {X_ZONE: area(info['n'], info['n'], X_ZONE) if 'n' in info else None,   # DS21: bản chỉ hoa không có n
            C_ZONE: area(info['H'], info['H'], C_ZONE)}
     pun = lambda c: c in PUNCT or (c.endswith('.case') and c[:-5] in PUNCT)     # R16e: dấu câu bản hoa (calt cạnh hoa / số)

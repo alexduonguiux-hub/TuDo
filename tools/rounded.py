@@ -115,6 +115,17 @@ def _area(segs):
 
 ITALIC = False          # IT3 (build_r21 … italic)
 K_DOT = 1.128                  # RD6: chấm tròn cùng diện tích chấm vuông (Ø = 1.128·√(w·h))
+K_MARK = 1.15                  # RD9 (designer 18/12: "tăng size các chấm dấu lên một chút trừ chấm chữ i"): chấm dấu Ø × 1.15
+
+
+def is_mark_dot(w, h, V):
+    """RD9: chấm của dấu = chấm dẹt (nặng, chấm trên hoa: V × F(17)) hoặc vuông nhỏ hơn nét (hai chấm ¨: E × E).
+    Không phải: chấm i / j / ˙ thường (V × E), chấm câu (V × V)."""
+    return h < 0.6 * w or (abs(w - h) < 0.05 * max(w, h) and w < 0.85 * V)
+
+
+def dot_d(w, h, V):
+    return K_DOT * math.sqrt(w * h) * (K_MARK if is_mark_dot(w, h, V) else 1.0)
 
 
 def _dot(c, V):
@@ -134,12 +145,14 @@ def _dot(c, V):
     return None
 
 
-def dot_circle(b, base=276):
+def dot_circle(b, base=276, V=None):
     """chấm vuông → chấm tròn Ø = 1.128·√(w·h); chấm dẹt dưới đường chân (nặng) giữ mép trên, chấm dẹt trên chữ (i j,
     chấm trên) giữ mép dưới — khe chấm–chữ không đổi; chấm vuông giữ tâm (vượt như chữ tròn)"""
-    x0, y0, x1, y1 = b; w, h = x1 - x0, y1 - y0; d = K_DOT * math.sqrt(w * h); cx = (x0 + x1) / 2
-    if h < 0.95 * w and y0 >= base - 1: cy = y0 + d / 2
-    elif h < 0.95 * w: cy = y1 - d / 2
+    x0, y0, x1, y1 = b; w, h = x1 - x0, y1 - y0; cx = (x0 + x1) / 2
+    mark = V is not None and is_mark_dot(w, h, V)
+    d = dot_d(w, h, V) if V is not None else K_DOT * math.sqrt(w * h)
+    if (h < 0.95 * w or mark) and y0 >= base - 1: cy = y0 + d / 2
+    elif h < 0.95 * w or mark: cy = y1 - d / 2              # RD9: chấm dấu trên chữ giữ đáy → khe dấu–chữ không đổi
     else: cy = (y0 + y1) / 2
     r = d / 2; k = 0.5523 * r
     p = pathops.Path(); pen = p.getPen()
@@ -160,7 +173,7 @@ def round_path(path, V, ro=RO, ri=RI):
     out = pathops.Path(); pen = out.getPen(); dots = []
     for c in path.contours:
         b = _dot(c, V)
-        if b is not None: dots.append(dot_circle(b)); continue
+        if b is not None: dots.append(dot_circle(b, V=V)); continue
         segs = []; cur = st = None
         for op, pts in c.segments:
             if op == 'moveTo': cur = st = tuple(pts[0])
@@ -214,4 +227,4 @@ def install():
     import construct as C
     C._comma = comma
     import tucap as TC                                  # TC13: chấm nặng tròn to hơn chấm vuông → ss01 nâng chân theo Ø
-    TC.DOT_H = lambda w, h: K_DOT * math.sqrt(w * h)
+    TC.DOT_H = lambda w, h: dot_d(w, h, w)
