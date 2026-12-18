@@ -363,6 +363,9 @@ def main():
                 for w in WEIGHTS: r[w][i] = CP.reverse(r[w][i])
         for w in WEIGHTS: masters[w][g] = r[w]
     if fails: print('  ⚠ glyph không khớp contour giữa các weight:', fails)
+    import pickle                                           # IT8: dữ liệu master cho bản variable gộp thẳng + nghiêng (build_vf2.py)
+    pickle.dump(dict(masters=masters, overlap=OVERLAP, order=order, cmap=cmap, adv=ADV, fea=FEA, ymax=ymax, ymin=ymin),
+                open(os.path.join(ROOT, 'out', f'vfdump_{PS}{"Italic" if ITALIC else ""}.pkl'), 'wb'))
 
     # đổi sang bậc hai cùng lúc cho mọi master
     def quad_all(g):

@@ -30,3 +30,22 @@ Code: `tools/italic.py`, build `python3 tools/build_r21.py sans|rounded italic`.
   Italic. nameID 25 = ZenDS / ZenDSItalic (Rounded tương tự). Tên PS instance nghiêng: {PS}Italic-Variable-{kiểu}.
 - Trên trang review (trình duyệt), Italic vẫn kéo weight liên tục như trước.
 - Nếu máy đã cài bản cũ: gỡ cả hai file variable cũ rồi cài lại (macOS / Figma lưu đệm tên font).
+
+## IT8 — một file variable cho cả weight và nghiêng (2026-12-18, designer: "bình thường là cài 1 file vừa kéo được weight vừa italic mà?")
+
+Code: `tools/build_vf2.py sans|rounded` (sau `build_r21.py sans|rounded` và `… italic`, vốn ghi `out/vfdump_{PS}[Italic].pkl`).
+File: `fonts/variable/ZenDS[slnt,wght].ttf / .woff2`, `ZenDSRounded[slnt,wght].ttf / .woff2`. Hai file riêng
+`{PS}[wght]` và `{PS}-Italic[wght]` (IT7) vẫn giữ, cho ai cần tách.
+
+- **IT8a — tám master**: 4 weight × thẳng (slnt 0) / nghiêng (slnt −10 = IT1). Khớp cấu trúc điểm cả 8 master bằng
+  `compat.make_compatible` (chuẩn Bold thẳng). Glyph mà bản nghiêng lệch số contour so với bản thẳng → master nghiêng =
+  bản thẳng nghiêng thuần 10° quanh Y0 (IT1, IT2); lần này: ZenDS Q, f_t; Rounded f_t (khác bản nghiêng tĩnh < 1 px).
+- **IT8b — chiều contour** theo master Bold thẳng; chữ ghép chồng contour (R21z) giữ cờ OVERLAP.
+- **IT8c — kerning**: mỗi master giữ bảng kern của chính nó (IT6), varLib nội suy; ở 8 góc advance + kern khớp font tĩnh.
+- **IT8d — tên**: family ZenDS, instance Regular … Bold, Italic … Bold Italic (8); STAT wght + slnt (0 Upright lược bỏ,
+  nối tới −10 Italic); nameID 25 = ZenDS; PS instance `ZenDS-Variable-{kiểu}`.
+- **QA**: `VF2=1 qa_vf.py [Italic|Half]` — V1 không master nào phải thay hình, V2 nonzero = evenodd ở wght 400…700
+  (bước 50) × slnt 0 / −5 / −10, V3 raster ở 8 góc = font tĩnh. ZenDS 12 + 12 + 8 đạt, Rounded 12 + 12 + 8 đạt.
+- **Cài**: chỉ cài MỘT file `ZenDS[slnt,wght].ttf` (và / hoặc `ZenDSRounded[slnt,wght].ttf`); không cài cùng font tĩnh
+  hay hai file variable riêng của cùng family (app sẽ thấy trùng tên). Web dùng `.woff2` với `font-weight: 400 700;
+  font-style: oblique 0deg 10deg`.

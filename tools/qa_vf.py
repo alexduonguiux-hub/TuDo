@@ -6,6 +6,7 @@ V2 ở 400 / 500 / 600 / 700 và các mức giữa, mọi glyph tô nonzero = t�
 V3 ở 400 / 500 / 600 / 700, raster từng glyph bản variable = raster bản tĩnh cùng weight (lệch dày hơn 1 px ≤ 20 điểm)
 
     ZEN=ZenDSDisplay python3 tools/qa_vf.py [Italic]
+    VF2=1 python3 tools/qa_vf.py [Italic|Half]   IT8: file gộp {PS}[slnt,wght] ở slnt 0 / −10 (Half: −5, chỉ V2)
 """
 import json, os, sys
 import numpy as np
@@ -16,10 +17,11 @@ from PIL import Image, ImageDraw
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PS = os.environ.get('ZEN', 'ZenDS'); IT = len(sys.argv) > 1
 vx = '-Italic' if IT else ''
+VF2 = os.environ.get('VF2'); HALF = IT and sys.argv[1] == 'Half'
 fails, notes = [], []
 
-js = json.load(open(os.path.join(ROOT, 'out', f'build_{PS}{"Italic" if IT else ""}.json')))
-fb = js.get('variable_fallback', [])
+js = json.load(open(os.path.join(ROOT, 'out', f'build_{PS}{"VF2" if VF2 else "Italic" if IT else ""}.json')))
+fb = js.get('fallback' if VF2 else 'variable_fallback', [])
 (fails if fb else notes).append(f'V1 variable dùng hình Bold thay: {fb[:12] if fb else "không"}')
 
 
@@ -66,10 +68,12 @@ def raster(gs, g, rule):
     return wind != 0
 
 
-vf = os.path.join(ROOT, 'fonts', 'variable', f'{PS}{vx}[wght].ttf')
+vf = os.path.join(ROOT, 'fonts', 'variable', f'{PS}[slnt,wght].ttf' if VF2 else f'{PS}{vx}[wght].ttf')
 names = {400: 'Regular', 500: 'Medium', 600: 'SemiBold', 700: 'Bold'}
 for w in (400, 450, 500, 550, 600, 650, 700):
-    inst = instantiateVariableFont(TTFont(vf), {'wght': w}); gv = inst.getGlyphSet()
+    loc = {'wght': w}
+    if VF2: loc['slnt'] = -5 if HALF else (-10 if IT else 0)
+    inst = instantiateVariableFont(TTFont(vf), loc); gv = inst.getGlyphSet()
     bad2 = []
     G = inst['glyf']
     for g in inst.getGlyphOrder():
@@ -77,7 +81,7 @@ for w in (400, 450, 500, 550, 600, 650, 700):
         a, b = raster(gv, g, 'nonzero'), raster(gv, g, 'evenodd')
         if (a ^ b).sum() > 20: bad2.append(g)
     (fails if bad2 else notes).append(f'V2 {w}: lòng bị tô kín {bad2[:12] if bad2 else "không"}')
-    if w in names:
+    if w in names and not HALF:
         st = names[w] if not IT else ({'Regular': 'Italic'}.get(names[w], names[w] + 'Italic'))
         s = TTFont(os.path.join(ROOT, 'fonts', 'ttf', f'{PS}-{st}.ttf')); gs = s.getGlyphSet(); bad3 = []
         for g in s.getGlyphOrder():
