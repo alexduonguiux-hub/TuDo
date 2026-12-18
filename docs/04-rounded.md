@@ -39,3 +39,10 @@ Font: `fonts/{ttf,otf,woff2}/ZenDSRounded-*`, `fonts/variable/ZenDSRounded[wght]
   Ø = 1.128·√(w·h) × 1.15. Chấm giữ mép phía chữ (nặng giữ đỉnh, chấm trên giữ đáy) → khe dấu–chữ không đổi.
 - Giữ nguyên: chấm i / j / ˙ chữ thường (V × E), I chấm ss01 (TC15), chấm câu . : ; ! ? (V × V).
 - TC13 (nặng thụt) đọc Ø mới qua TC.DOT_H.
+
+## RD9b — mọi chấm dấu cùng một cỡ (2026-12-18, designer: "Sao chấm G còn nhỏ")
+
+- Lỗi: RD9 giữ diện tích chấm vuông gốc. Chấm trên chữ hoa / nặng gốc dẹt (V × F(17)) nên tròn ra chỉ Ø 39.6 (Bold),
+  nhỏ hơn hai chấm ¨ (Ø 46.7).
+- Luật: mọi chấm dấu (nặng, chấm trên Ċ Ė Ġ Ż İ, ¨) Ø = 1.128 · E · 1.15 — Bold 46.7, Regular 31.9 (chấm i: 50.6 / 33.0).
+  Giữ mép phía chữ như RD9.

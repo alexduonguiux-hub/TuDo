@@ -124,8 +124,22 @@ def is_mark_dot(w, h, V):
     return h < 0.6 * w or (abs(w - h) < 0.05 * max(w, h) and w < 0.85 * V)
 
 
+_EC = {}
+
+
+def _E(V):
+    """E (= F(36), cao chấm i / cạnh chấm ¨) của weight có nét V"""
+    if V not in _EC:
+        import construct as C
+        w = min(C.STEMS, key=lambda w: abs(C.P(w).V - V)); _EC[V] = C.P(w).E
+    return _EC[V]
+
+
 def dot_d(w, h, V):
-    return K_DOT * math.sqrt(w * h) * (K_MARK if is_mark_dot(w, h, V) else 1.0)
+    """RD9b (designer 18/12: "sao chấm G còn nhỏ"): mọi chấm dấu (nặng, chấm trên hoa, ¨) cùng một Ø = chấm ¨ đã tăng
+    = 1.128 · E · 1.15 — chấm dẹt V × F(17) không còn nhỏ hơn chấm ¨. Chấm i / chấm câu: cùng diện tích chấm vuông."""
+    if is_mark_dot(w, h, V): return K_DOT * K_MARK * _E(V)
+    return K_DOT * math.sqrt(w * h)
 
 
 def _dot(c, V):
