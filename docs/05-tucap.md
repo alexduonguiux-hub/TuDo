@@ -1,4 +1,4 @@
-# TC — thụt chữ hoa có dấu (ss01) · ZenDS + ZenDS Rounded — CONTROL SET, chờ duyệt (2026-12-18)
+# TC — thụt chữ hoa có dấu (ss01) · ZenDS + ZenDS Rounded — đã duyệt (2026-12-18, designer: "ok")
 
 Designer: "Thêm tính năng thụt chữ hoa có dấu xuống" → chọn: **đỉnh dấu = đường chữ hoa**, bật bằng **ss01**,
 áp cho **ZenDS** và **ZenDS Rounded**. Code: `tools/tucap.py`. Proof: `proof/tucap-control.png`.
@@ -17,5 +17,13 @@ Designer: "Thêm tính năng thụt chữ hoa có dấu xuống" → chọn: **�
 Hệ số Bold: Á 0.72 · É 0.61 · Ô 0.76 · Õ 0.73 · Ở 0.62 · Ấ 0.52 · Ể 0.45 / ngang 0.83.
 Chiều cao thân: dấu đơn ≈ 82 % cap, dấu chồng ≈ 69 %, Ể Ẩ ≈ 64 %.
 
-Còn chờ duyệt: (1) mỗi chữ một chiều cao (Ấ thấp hơn Á) hay (2) gom bậc — mọi chữ dấu đơn một chiều cao, mọi chữ dấu
-chồng một chiều cao. Sau khi duyệt: build ss01 (glyph `*.ss01`, kerning theo chữ gốc), QA, proof đủ 4 weight.
+Duyệt control set: giữ **mỗi chữ một chiều cao** (thụt đúng theo cụm dấu của nó, cách 1).
+
+- **TC6 — phạm vi**: mọi chữ hoa Latin dựng từ CAPS mà dấu đều thuộc bộ dấu Việt (huyền sắc hỏi ngã mũ trăng, nặng,
+  râu): 67 chữ Việt + Ĉ Ĝ Ĥ Ĵ Ŝ Ŵ Ŷ Ć Ĺ Ń Ŕ Ś Ź Ẃ Ẁ Ñ Ĩ Ũ Ĕ Ğ Ĭ Ŏ Ŭ… Chữ mang dấu khác (Ä Å Č Ā Ç…) không có bản ss01.
+- **TC7 — OpenType**: glyph `<tên>.ss01`, feature `ss01` (tên "Thụt chữ hoa có dấu"), chạy sau ccmp nên chuỗi tổ hợp
+  (A + ́) cũng được thụt. Advance và lề giữ như chữ gốc.
+- **TC8 — kerning**: bản ss01 vào cùng lớp kern với chữ gốc; vùng dấu tính từ 440 u (thân thấp nhất ≈ 64 % cap) nên
+  dấu nằm ngang vùng chữ hoa vẫn được chặn va chạm (khe ≥ GAP_MARK) với tay T, F, nóc 7…
+- **TC9 — Δ làm tròn về số nguyên đơn vị font** (0.4 px). Hạ lẻ đơn vị làm toạ độ dấu làm tròn khác bản gốc; Ể Regular
+  từng lệch 0.7 u, lề phải −30.26 vượt R14 (−30).

@@ -40,7 +40,10 @@ SPACE_U = 180
 
 
 def gname(c):
-    if len(c) > 1: return c if not c.endswith('.case') else gname(c[:-5]) + '.case'
+    if len(c) > 1:
+        for suf in ('.case', '.ss01'):
+            if c.endswith(suf): return gname(c[:-len(suf)]) + suf
+        return c
     if c == ' ': return 'space'
     return UV2AGL.get(ord(c)) or 'uni%04X' % ord(c)
 
@@ -93,6 +96,14 @@ def depth_flags(cs):
         dep = sum(1 for j, o in enumerate(cs) if j != i and inside(mids[0], o) and abs(CP.area(o)) > abs(CP.area(c)))
         out.append(dep % 2 == 0)
     return out
+
+
+def ss01_fea(src):
+    """TC: ss01 — chữ hoa có dấu thụt xuống, đỉnh dấu ở đường chữ hoa"""
+    if not src: return ''
+    nm = ''.join(ch if ord(ch) < 128 else '\\%04x' % ord(ch) for ch in 'Thụt chữ hoa có dấu')
+    return ('feature ss01 {\n  featureNames { name 3 1 0x0409 "%s"; };\n' % nm
+            + ''.join(f'  sub {gname(c)} by {gname(c)}.ss01;\n' for c in src) + '} ss01;\n')
 
 
 def features(names, has):
@@ -179,6 +190,10 @@ def setup_common(fb, w, order, cmap, adv, bounds, fea, ymax, ymin, variable=Fals
 def main():
     print('dựng glyph…')
     GG = {w: GS.glyphs(w) for w in WEIGHTS}
+    SS01 = []
+    if STYLE in ('sans', 'rounded'):                       # TC (docs/05-tucap.md): ss01 thụt chữ hoa có dấu
+        import tucap as TC
+        for w in WEIGHTS: SS01 = TC.add_ss01(GG[w], _C.P(w))
     if STYLE == 'rounded':
         import rounded as RD
         for w in WEIGHTS:
@@ -207,7 +222,7 @@ def main():
     R25 = set(FG.chars())                                  # R25: số trên/dưới, phân số, khoanh tròn… không kern
     for w in WEIGHTS:
         kin = {c: (gname(c), as_path(tt_clean(U[w][gname(c)])), ADV[w][gname(c)])
-               for c in chars if c not in R25 and ((len(c) == 1 and unicodedata.category(c) != 'Mn') or (c.endswith('.case') and len(c) == 6))}
+               for c in chars if c not in R25 and ((len(c) == 1 and unicodedata.category(c) != 'Mn') or (c.endswith('.case') and len(c) == 6) or c.endswith('.ss01'))}
         KW[w], kst = KR.compute(kin)
         print('  %d: %d cặp theo lớp, %d ngoại lệ' % (w, kst['base_pairs'], kst['exceptions']))
     gl = KW[700][2]
@@ -219,7 +234,7 @@ def main():
         cls, exc, _ = KW[w]
         c2 = {k: cls.get(k, 0) for k in cls_keys}
         e2 = {k: exc.get(k, cls.get((base_of.get(k[0]), base_of.get(k[1])), 0)) for k in exc_keys}
-        FEA[w] = features(order, chars) + KR.fea((c2, e2, gl), [g for g in GS.LIGA if g in order])
+        FEA[w] = features(order, chars) + KR.fea((c2, e2, gl), [g for g in GS.LIGA if g in order]) + ss01_fea(SS01)
     fea = None
 
     # metrics dọc chung cho cả họ

@@ -94,6 +94,7 @@ h3{{font-size:13px;color:#555;margin:22px 0 6px}} h3 small{{color:#aaa;font-weig
 <span class="tabs" id="fams">Family: {''.join(f'<button data-v="{fn}"{" class=on" if fn == F0 else ""}>{fn}</button>' for _, fn in FAMS)}</span>
 <label>Weight <input id="w" type="range" min="400" max="700" step="1" value="700"><span class="out" id="wo">700</span></label>
 <label>Cỡ <input id="s" type="range" min="16" max="240" value="72"><span class="out" id="so">72</span></label>
+<label title="TC: thụt chữ hoa có dấu (ZenDS, ZenDS Rounded)"><input id="ss" type="checkbox"> ss01 thụt hoa có dấu</label>
 <span class="tabs" id="tabs">Bảng ký tự: {''.join(f'<button data-v="{s}"{" class=on" if w == 700 else ""}>{w}</button>' for w, s in WEIGHTS)}</span>
 </header>
 <main>
@@ -116,6 +117,7 @@ h3{{font-size:13px;color:#555;margin:22px 0 6px}} h3 small{{color:#aaa;font-weig
 </div>
 </main>
 <script>
+document.getElementById("ss").onchange=e=>{{document.body.style.fontFeatureSettings=e.target.checked?"'ss01'":""}};
 const r=document.documentElement,w=document.getElementById('w'),s=document.getElementById('s');
 let F='{F0}',ST='Bold';
 function apply(){{document.getElementById('t').style.fontFamily="'"+F+" VF'";

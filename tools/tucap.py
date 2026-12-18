@@ -123,8 +123,9 @@ def compose_ss01(ch, P, G):
     """bản ss01 của chữ hoa có dấu trên: (Glyph, k) hoặc None"""
     import unicodedata
     nfd = unicodedata.normalize('NFD', ch); b = nfd[0]
-    marks = [GS.COMB[m] for m in nfd[1:] if m in GS.COMB]
-    if not b.isupper() or not [m for m in marks if m not in ('dotbelow', 'horn')]: return None
+    if b not in C.CAPS or any(m not in GS.COMB for m in nfd[1:]): return None   # TC0: chữ Latin hoa, dấu Việt (COMB)
+    marks = [GS.COMB[m] for m in nfd[1:]]
+    if not [m for m in marks if m not in ('dotbelow', 'horn')]: return None
     g0 = GS.compose(ch, P, G)
     mod = next((m for m in marks if m in ('circ', 'breve')), None)
     tone = next((m for m in marks if m in ('grave', 'acute', 'hook', 'tilde')), None)
@@ -132,6 +133,7 @@ def compose_ss01(ch, P, G):
     gb = G[b]; xc = (gb.body[0] + gb.body[1]) / 2
     mk = GS.mark_place(key, P, xc, True)
     delta = GS.CAPY - mk.bounds[1]                       # TC: đỉnh dấu về đúng đường chữ hoa
+    delta = round(delta * C.K) / C.K                     # TC9: hạ số nguyên đơn vị font → dấu làm tròn y như bản gốc
     body, f, k = compress(gb.path, P, delta)
     parts = [body]
     if 'horn' in marks:
@@ -142,3 +144,13 @@ def compose_ss01(ch, P, G):
     if 'dotbelow' in marks: parts.append(GS.dot_below(P, xc=xc))
     q = GS.U(*parts)
     return GS.Glyph(q, g0.body, g0.sb), k
+
+
+def add_ss01(G, P):
+    """TC: thêm 'X.ss01' cho mọi chữ hoa có dấu trên → danh sách ký tự gốc"""
+    out = []
+    for c in list(G):
+        if len(c) != 1: continue
+        r = compose_ss01(c, P, G)
+        if r: G[c + '.ss01'] = r[0]; out.append(c)
+    return out
