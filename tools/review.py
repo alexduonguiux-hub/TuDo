@@ -68,7 +68,7 @@ def fam_rows(txt, size=44):
                    for w, st in WEIGHTS for _, fn in FAMS)
 
 
-page = f"""<!doctype html><html lang="vi"><meta charset="utf-8"><title>ZenDS Display · ZenDS · ZenDS Rounded — review</title>
+page = f"""<!doctype html><html lang="vi"><meta charset="utf-8"><title>ZenDS Display · ZenDS · ZenDS Rounded — review</title><meta name="claude:search" content="Trang thử chữ cho ba family ZenDS Display, ZenDS và ZenDS Rounded. Gõ thử với font variable, kéo weight 400–700 và cỡ chữ, so bộ dấu tiếng Việt, kerning, các weight và bảng đủ ký tự. Kiểu type specimen, nền trắng chữ đen."><meta name="viewport" content="width=device-width,initial-scale=1">
 <style>{faces}
 :root{{--w:700;--s:72px;--F:'{F0}'}}
 *{{box-sizing:border-box;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:geometricPrecision;font-kerning:normal}} body{{margin:0;font:14px/1.4 system-ui,sans-serif;color:#111;background:#fff}}
