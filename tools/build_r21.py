@@ -422,19 +422,36 @@ def main():
         i = InstanceDescriptor(); i.familyName = FAMILY; i.styleName = SN(style); i.location = {'Weight': w}
         i.postScriptFontName = f'{PS}-{FS(style)}'; ds.addInstance(i)
     vf, _, _ = varLib.build(ds, exclude=['MVAR'])
-    from fontTools.otlLib.builder import buildStatTable
-    buildStatTable(vf, [dict(tag='wght', name='Weight', values=[
-        dict(value=w, name=s, flags=(2 if w == 400 else 0), **({'linkedValue': 700} if w == 400 else {})) for w, s in WEIGHTS.items()])])
-    n = vf['name']
-    vs = 'Italic' if ITALIC else 'Regular'; vx = '-Italic' if ITALIC else ''
-    n.setName(FAMILY, 1, 3, 1, 0x409); n.setName(vs, 2, 3, 1, 0x409)
-    n.setName(f'{PS}{vx}-Variable', 6, 3, 1, 0x409); n.setName(f'{FAMILY} {vs} Variable' if ITALIC else f'{FAMILY} Variable', 4, 3, 1, 0x409)
+    vf_names(vf, FAMILY, PS, ITALIC, WEIGHTS)
+    vx = '-Italic' if ITALIC else ''
     vd = os.path.join(ROOT, 'fonts', 'variable'); os.makedirs(vd, exist_ok=True)
     vf.save(os.path.join(vd, f'{PS}{vx}[wght].ttf'))
     vf.flavor = 'woff2'; vf.save(os.path.join(vd, f'{PS}{vx}[wght].woff2'))
     print(f'→ fonts/variable/{PS}{vx}[wght].ttf / .woff2 (master 400 / 500 / 600 / 700)')
     import json
     json.dump(dict(glyphs=len(order), variable_fallback=fails), open(os.path.join(ROOT, 'out', f'build_{PS}{"Italic" if ITALIC else ""}.json'), 'w'), ensure_ascii=False)
+
+
+
+def vf_names(vf, FAMILY, PS, ITALIC, WEIGHTS):
+    """IT7 (designer 18/12: "italic sao không variable"): bản variable nghiêng phải tự nhận là nghiêng trong app (Figma,
+    macOS, Adobe) — STAT có thêm trục ital (thẳng: Roman 0 lược bỏ, nối tới 1; nghiêng: Italic 1), tên PS biến thể
+    (nameID 25) riêng cho từng file. Thiếu trục ital, app gộp hai file variable cùng family và chỉ giữ một bản."""
+    from fontTools.otlLib.builder import buildStatTable
+    wv = [dict(value=w, name=s, flags=(2 if w == 400 else 0), **({'linkedValue': 700} if w == 400 else {}))
+          for w, s in WEIGHTS.items()]
+    iv = [dict(value=1, name='Italic')] if ITALIC else [dict(value=0, name='Roman', flags=2, linkedValue=1)]
+    buildStatTable(vf, [dict(tag='wght', name='Weight', values=wv), dict(tag='ital', name='Italic', values=iv)],
+                   elidedFallbackName='Italic' if ITALIC else 'Regular')
+    n = vf['name']
+    vs = 'Italic' if ITALIC else 'Regular'; vx = '-Italic' if ITALIC else ''
+    n.setName(FAMILY, 1, 3, 1, 0x409); n.setName(vs, 2, 3, 1, 0x409)
+    n.setName(f'{PS}{vx}-Variable', 6, 3, 1, 0x409); n.setName(f'{FAMILY} {vs} Variable' if ITALIC else f'{FAMILY} Variable', 4, 3, 1, 0x409)
+    n.setName(f'{PS}Italic' if ITALIC else PS, 25, 3, 1, 0x409)
+    if ITALIC:
+        for ins in vf['fvar'].instances:                   # tên PS instance khác font tĩnh để app không coi là trùng
+            nm = n.getDebugName(ins.subfamilyNameID).replace(' ', '')
+            ins.postscriptNameID = n.addName(f'{PS}Italic-Variable-{nm}')
 
 
 if __name__ == '__main__':

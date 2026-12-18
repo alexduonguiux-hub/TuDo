@@ -20,3 +20,13 @@ Code: `tools/italic.py`, build `python3 tools/build_r21.py sans|rounded italic`.
   (`qa.py Italic`, `ITALIC=1 qa_weight.py`). Q5 (lề, R14) đo trên trục nghiêng: bỏ nghiêng quanh Y0 rồi mới đo —
   chữ nghiêng đổ ra ngoài ô theo chiều đứng là đúng. Dung sai −30.5 u thay −30 u: toạ độ nguyên sau khi nghiêng lệch
   tối đa 0.5 u khi đo lại trên trục nghiêng (Î Ĵ Ể Ĭ từng −30.03 … −30.38).
+
+## IT7 — bản variable nghiêng tự nhận là nghiêng (2026-12-18, designer: "italic sao không variable")
+
+- Lỗi: STAT của hai file variable chỉ có trục wght. Khi cài cùng lúc ZenDS[wght] và ZenDS-Italic[wght] (cùng family
+  "ZenDS"), app (Figma, macOS) không phân biệt được bản nghiêng có trục weight, gộp lại và chỉ giữ một bản; tên PS các
+  instance nghiêng lại trùng font tĩnh (ZenDS-Italic …).
+- Luật: STAT thêm trục ital — thẳng: Roman = 0 (lược bỏ, nối tới 1); nghiêng: Italic = 1; elidedFallbackName Regular /
+  Italic. nameID 25 = ZenDS / ZenDSItalic (Rounded tương tự). Tên PS instance nghiêng: {PS}Italic-Variable-{kiểu}.
+- Trên trang review (trình duyệt), Italic vẫn kéo weight liên tục như trước.
+- Nếu máy đã cài bản cũ: gỡ cả hai file variable cũ rồi cài lại (macOS / Figma lưu đệm tên font).
