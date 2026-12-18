@@ -166,8 +166,11 @@ def features(names, has):
     apos = ''
     if all(c in has for c in "'’‘"):
         w = sorted({gname(c) for c in has if c[0].isalnum() or c[0] in '.,!?)]}»’”%'})
+        dq = ('    sub [%s] quotedbl\' by quotedblright;\n    sub quotedbl\' by quotedblleft;\n' % ' '.join(w)
+              if all(c in has for c in '"”“') else '')     # R53b (designer 18/12): " → ” / “ cùng luật
         apos = ('  lookup calt_apos {\n    lookupflag IgnoreMarks;\n'
-                '    sub [%s] quotesingle\' by quoteright;\n    sub quotesingle\' by quoteleft;\n  } calt_apos;\n') % ' '.join(w)
+                '    sub [%s] quotesingle\' by quoteright;\n    sub quotesingle\' by quoteleft;\n' % ' '.join(w)
+                + dq + '  } calt_apos;\n')
     fea += ('feature calt {\n' + apos +
             '  lookup calt_fwd {\n    lookupflag IgnoreMarks;\n    sub [@UC @PC] @P\' by @PC;\n'
             '    sub @UC space @D\' space @UC by @DC;\n  } calt_fwd;\n'

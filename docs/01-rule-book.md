@@ -1307,6 +1307,8 @@ Figma và trình duyệt không tự đổi nháy thẳng như Word, nên đổi
 - ' ở chỗ khác (đầu từ, sau khoảng trắng) → **‘** ('hello' → ‘hello’).
 - Bỏ qua dấu tổ hợp (IgnoreMarks); áp cho cả ba family, bản đứng và Italic. Muốn giữ ' thẳng (mã, phút 5'): tắt calt.
 - Glyph U+0027 không đổi hình — chỉ thay khi hiển thị, chữ gõ / copy vẫn là '.
+- **R53b** (designer 18/12: "cho cả nháy kép " tự đổi thành “ ” nữa"): " cùng luật — sau chữ, số, dấu đóng → **”**,
+  còn lại → **“** ("Xin chào" → “Xin chào”). Tắt calt để giữ " thẳng (inch, mã).
 
 ### R54 — nháy cong = dấu phẩy nâng lên (2026-12-18)
 

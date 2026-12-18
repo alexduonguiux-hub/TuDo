@@ -83,7 +83,7 @@ header{{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid 
 header b{{font-size:16px}} label{{display:flex;gap:8px;align-items:center;color:#555}} input[type=range]{{width:180px}}
 .out{{font-variant-numeric:tabular-nums;min-width:3ch;color:#111}}
 main{{padding:16px 24px 80px}}
-textarea{{width:100%;min-height:260px;border:1px solid #ddd;border-radius:6px;padding:16px;
+textarea{{font-style:inherit;font-feature-settings:inherit;width:100%;min-height:260px;border:1px solid #ddd;border-radius:6px;padding:16px;
  font-weight:var(--w);font-variation-settings:"wght" var(--w);font-size:var(--s);line-height:1.15;resize:vertical;color:#000}}
 .ws{{display:grid;grid-template-columns:130px 1fr;gap:4px 16px;align-items:baseline;margin:20px 0}}
 .ws .l{{color:#888;font-size:12px;line-height:1.2}} .ws .t{{font-size:44px;line-height:1.2;white-space:nowrap;overflow:hidden}}
