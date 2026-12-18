@@ -81,9 +81,9 @@ def zones(path, P):
     return m
 
 
-def remap_fn(path, P, delta):
-    """f: y → y' sao cho đỉnh thân hạ delta, chân giữ nguyên"""
-    top = path.bounds[1]; bot = GS.BASE
+def remap_fn(path, P, delta, db=0.0):
+    """f: y → y' sao cho đỉnh thân hạ delta, chân nâng db (TC11: dấu nặng thụt; db = 0: chân giữ nguyên)"""
+    top = path.bounds[1]; bot = GS.BASE; delta = delta + db
     rig = [(max(a, top), min(b, bot)) for a, b in zones(path, P) if b > top and a < bot]
     free = (bot - top) - sum(b - a for a, b in rig)
     R = (bot - top) - free
@@ -94,15 +94,15 @@ def remap_fn(path, P, delta):
     def fp(y):
         return kr if any(a <= y <= b for a, b in rig) else k
     def f(y):
-        if y >= bot: return y
+        if y >= bot: return y - db
         # tích phân f' từ chân lên
         L = bot - y; rl = sum(max(0.0, min(b, bot) - max(a, y)) for a, b in rig)
-        return bot - (kr * rl + k * (L - rl))
+        return bot - db - (kr * rl + k * (L - rl))
     return f, fp, (k, kr), rig
 
 
-def compress(path, P, delta):
-    f, fp, k, rig = remap_fn(path, P, delta)
+def compress(path, P, delta, db=0.0):
+    f, fp, k, rig = remap_fn(path, P, delta, db)
     def h(node, hd):                       # tay nắm theo hệ số tại điểm neo, phía của tay nắm
         s = fp(node[1] + (0.01 if hd[1] > node[1] else -0.01))
         return (hd[0], f(node[1]) + s * (hd[1] - node[1]))
@@ -125,23 +125,27 @@ def compose_ss01(ch, P, G):
     nfd = unicodedata.normalize('NFD', ch); b = nfd[0]
     if b not in C.CAPS or any(m not in GS.COMB for m in nfd[1:]): return None   # TC0: chữ Latin hoa, dấu Việt (COMB)
     marks = [GS.COMB[m] for m in nfd[1:]]
-    if not [m for m in marks if m not in ('dotbelow', 'horn')]: return None
+    if not [m for m in marks if m != 'horn']: return None   # TC11: chỉ có dấu nặng (Ạ Ọ Ụ) cũng thụt
     g0 = GS.compose(ch, P, G)
     mod = next((m for m in marks if m in ('circ', 'breve')), None)
     tone = next((m for m in marks if m in ('grave', 'acute', 'hook', 'tilde')), None)
     key = '+'.join(x for x in (mod, tone) if x)
     gb = G[b]; xc = (gb.body[0] + gb.body[1]) / 2
-    mk = GS.mark_place(key, P, xc, True)
-    delta = GS.CAPY - mk.bounds[1]                       # TC: đỉnh dấu về đúng đường chữ hoa
+    mk = GS.mark_place(key, P, xc, True) if key else None
+    delta = (GS.CAPY - mk.bounds[1]) if mk else 0.0     # TC: đỉnh dấu về đúng đường chữ hoa
     delta = round(delta * C.K) / C.K                     # TC9: hạ số nguyên đơn vị font → dấu làm tròn y như bản gốc
-    body, f, k = compress(gb.path, P, delta)
+    db, dot = 0.0, None
+    if 'dotbelow' in marks:                              # TC11: đáy dấu nặng về đúng đường chân, thân nâng theo
+        dot = GS.dot_below(P, xc=xc); db = round((dot.bounds[3] - GS.BASE) * C.K) / C.K
+    body, f, k = compress(gb.path, P, delta, db)
     parts = [body]
     if 'horn' in marks:
         raw = C.CAPS[b](P); dx, dy = C.horn_place(b, P, raw)
         hn = GS.sh(C.MARKS['horn'](P), dx, dy); hb = hn.bounds
-        parts.append(GS.sh(hn, 0, f(hb[3]) - hb[3]))     # chân râu theo thân
-    parts.append(GS.sh(mk, 0, delta))
-    if 'dotbelow' in marks: parts.append(GS.dot_below(P, xc=xc))
+        top = gb.path.bounds[1]                          # TC12: râu bám đỉnh thân → dời đúng bằng độ hạ của đỉnh thân
+        parts.append(GS.sh(hn, 0, f(top) - top))
+    if mk: parts.append(GS.sh(mk, 0, delta))
+    if dot: parts.append(GS.sh(dot, 0, -db))
     q = GS.U(*parts)
     return GS.Glyph(q, g0.body, g0.sb), k
 

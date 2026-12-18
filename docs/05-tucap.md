@@ -32,3 +32,12 @@ Duyệt control set: giữ **mỗi chữ một chiều cao** (thụt đúng theo
   contour dấu ngay trên glyph đã dựng: contour nằm trọn trên đường chữ hoa (đáy cao hơn ≥ 1.5 px) là dấu, còn lại là
   thân; thân co theo TC1–TC5, dấu hạ Δ (TC9). Ľ (nêm nháy cạnh thân, không nằm trên) không có bản ss01. Chữ chỉ có
   dấu dưới (Ç Ą Ș) giữ nguyên. Hệ số Bold: Ä 0.76 · Å 0.68 · Č 0.75 · Ā 0.83 · Ě 0.65 (thấp nhất) — không cần TC5.
+- **TC11 — dấu nặng cũng thụt** (designer 18/12: "dấu nặng cũng phải thụt nha", mẫu THỤT): chữ hoa có dấu nặng
+  (Ạ Ẹ Ị Ọ Ụ Ỵ, Ặ Ậ Ệ Ộ Ợ Ự…) — đáy dấu nặng về đúng đường chân (y 276 / 0 u), thân nâng lên đúng bằng phần dấu
+  thò dưới chân (db, làm tròn đơn vị font theo TC9), khe thân–dấu giữ như bản gốc (16 px). Thân co theo TC1–TC5 với
+  tổng độ co Δ + db (đỉnh hạ Δ, chân nâng db). Chữ chỉ có dấu nặng (Ạ Ọ Ụ) nay cũng có bản ss01; râu ơ ư theo thân.
+  Hệ số Bold: Ạ 0.78 · Ụ 0.83 · Ỵ 0.86 · Ợ 0.78 · Ộ 0.55 · Ặ 0.54. Proof: `proof/tucap-tc11.png`.
+- **TC12 — râu ơ ư bám đỉnh thân** (designer 18/12: "Chữ Ứ thụt bị lỗi nét chỗ sừng"): trước đây râu dời theo f tại
+  chân râu (y ≈ 20, nằm trong thân đứng U đang co) nên dời ít hơn đỉnh thân → râu treo cao hơn nóc thân, gãy nét ở
+  chỗ nối. Nay râu giữ hình và dời đúng bằng độ hạ của đỉnh thân (f(đỉnh) − đỉnh = Δ); chân râu cắm sâu hơn vào thân,
+  chỗ nối liền như bản gốc. Áp cho Ớ Ờ Ở Ỡ Ợ Ứ Ừ Ử Ữ Ự ở mọi weight, ZenDS và Rounded.
