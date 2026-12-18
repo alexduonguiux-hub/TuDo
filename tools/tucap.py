@@ -146,11 +146,42 @@ def compose_ss01(ch, P, G):
     return GS.Glyph(q, g0.body, g0.sb), k
 
 
+MARK_CLEAR = 1.5        # TC10: contour dấu = nằm trọn trên đường chữ hoa, đáy cao hơn ít nhất 1.5 px
+
+
+def _cpath(cs):
+    out = pathops.Path(); pen = out.getPen()
+    for st, segs in cs:
+        pen.moveTo(st)
+        for sg in segs:
+            if sg[0] == 'L': pen.lineTo(sg[1])
+            else: pen.curveTo(*sg[1:])
+        pen.closePath()
+    return out
+
+
+def compose_ss01_any(ch, P, G):
+    """TC10: chữ hoa mang dấu trên ngoài bộ dấu Việt (Ä Å Č Ā Ő Ż …, Cyrillic Ё Й Ї …): tách contour dấu (nằm trọn trên
+    đường chữ hoa) khỏi thân ngay trên glyph đã dựng, thân co theo TC1–TC5, dấu hạ Δ. Dấu cạnh thân (Ď Ľ Ť nêm nháy)
+    không nằm trọn trên đường chữ hoa → không có bản ss01."""
+    import unicodedata
+    if not ch.isupper() or not any(unicodedata.combining(m) == 230 for m in unicodedata.normalize('NFD', ch)[1:]):
+        return None
+    g = G[ch]; cs = CP.contours(g.path)
+    ymax = lambda c: max([c[0][1]] + [q[1] for sg in c[1] for q in sg[1:]])
+    mk = [c for c in cs if ymax(c) < GS.CAPY - MARK_CLEAR]; bd = [c for c in cs if c not in mk]
+    if not mk or not bd: return None
+    mp = _cpath(mk)
+    delta = round((GS.CAPY - mp.bounds[1]) * C.K) / C.K   # TC9
+    body, f, k = compress(_cpath(bd), P, delta)
+    return GS.Glyph(GS.U(body, GS.sh(mp, 0, delta)), g.body, g.sb), k
+
+
 def add_ss01(G, P):
     """TC: thêm 'X.ss01' cho mọi chữ hoa có dấu trên → danh sách ký tự gốc"""
     out = []
     for c in list(G):
         if len(c) != 1: continue
-        r = compose_ss01(c, P, G)
+        r = compose_ss01(c, P, G) or compose_ss01_any(c, P, G)
         if r: G[c + '.ss01'] = r[0]; out.append(c)
     return out

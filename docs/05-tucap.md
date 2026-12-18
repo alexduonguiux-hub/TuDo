@@ -20,10 +20,15 @@ Chiều cao thân: dấu đơn ≈ 82 % cap, dấu chồng ≈ 69 %, Ể Ẩ ≈
 Duyệt control set: giữ **mỗi chữ một chiều cao** (thụt đúng theo cụm dấu của nó, cách 1).
 
 - **TC6 — phạm vi**: mọi chữ hoa Latin dựng từ CAPS mà dấu đều thuộc bộ dấu Việt (huyền sắc hỏi ngã mũ trăng, nặng,
-  râu): 67 chữ Việt + Ĉ Ĝ Ĥ Ĵ Ŝ Ŵ Ŷ Ć Ĺ Ń Ŕ Ś Ź Ẃ Ẁ Ñ Ĩ Ũ Ĕ Ğ Ĭ Ŏ Ŭ… Chữ mang dấu khác (Ä Å Č Ā Ç…) không có bản ss01.
+  râu): 67 chữ Việt + Ĉ Ĝ Ĥ Ĵ Ŝ Ŵ Ŷ Ć Ĺ Ń Ŕ Ś Ź Ẃ Ẁ Ñ Ĩ Ũ Ĕ Ğ Ĭ Ŏ Ŭ… Chữ mang dấu khác: xem TC10.
 - **TC7 — OpenType**: glyph `<tên>.ss01`, feature `ss01` (tên "Thụt chữ hoa có dấu"), chạy sau ccmp nên chuỗi tổ hợp
   (A + ́) cũng được thụt. Advance và lề giữ như chữ gốc.
 - **TC8 — kerning**: bản ss01 vào cùng lớp kern với chữ gốc; vùng dấu tính từ 440 u (thân thấp nhất ≈ 64 % cap) nên
   dấu nằm ngang vùng chữ hoa vẫn được chặn va chạm (khe ≥ GAP_MARK) với tay T, F, nóc 7…
 - **TC9 — Δ làm tròn về số nguyên đơn vị font** (0.4 px). Hạ lẻ đơn vị làm toạ độ dấu làm tròn khác bản gốc; Ể Regular
   từng lệch 0.7 u, lề phải −30.26 vượt R14 (−30).
+- **TC10 — mọi dấu trên khác** (designer 18/12: "thêm ss01 cho Ä Å Č Ā nữa"): chữ hoa có dấu trên (lớp kết hợp 230)
+  ngoài bộ dấu Việt — Ä Ë Ï Ö Ü Ÿ Ẅ Å Ů Ā Ē Ī Ō Ū Ċ Ė Ġ Ż İ Č Ď Ě Ň Ř Š Ť Ž Ő Ű và Cyrillic Ё Й Ѓ Ќ Ў Ї Ѐ Ѝ. Tách
+  contour dấu ngay trên glyph đã dựng: contour nằm trọn trên đường chữ hoa (đáy cao hơn ≥ 1.5 px) là dấu, còn lại là
+  thân; thân co theo TC1–TC5, dấu hạ Δ (TC9). Ľ (nêm nháy cạnh thân, không nằm trên) không có bản ss01. Chữ chỉ có
+  dấu dưới (Ç Ą Ș) giữ nguyên. Hệ số Bold: Ä 0.76 · Å 0.68 · Č 0.75 · Ā 0.83 · Ě 0.65 (thấp nhất) — không cần TC5.
