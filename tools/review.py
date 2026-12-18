@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Trang review HTML chung cho ZenDS Display + ZenDS Sans (R23): gõ thử (variable, kéo weight / cỡ chữ), đủ mọi ký tự theo từng weight, chữ ghép, .case.
+"""Trang review HTML chung cho ZenDS Display + ZenDS Sans + ZenDS Rounded (R23): gõ thử (variable, kéo weight / cỡ chữ), đủ mọi ký tự theo từng weight, chữ ghép, .case.
 
     python3 tools/review.py            → proof/review.html (mở trực tiếp trong trình duyệt)
 """
 import html, os, unicodedata
 from fontTools.ttLib import TTFont
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FAMS = [('ZenDSDisplay', 'ZenDS Display'), ('ZenDS', 'ZenDS')]
+FAMS = [('ZenDSDisplay', 'ZenDS Display'), ('ZenDS', 'ZenDS'), ('ZenDSRounded', 'ZenDS Rounded')]   # RD: thêm Rounded
 f = TTFont(os.path.join(ROOT, 'fonts', 'ttf', 'ZenDS-Bold.ttf')); cmap = f.getBestCmap()
 chars = [chr(u) for u in sorted(cmap) if u > 32 and u not in (0xA0, 0xAD)]
 cyr = [c for c in chars if 0x400 <= ord(c) < 0x530]
@@ -68,7 +68,7 @@ def fam_rows(txt, size=44):
                    for w, st in WEIGHTS for _, fn in FAMS)
 
 
-page = f"""<!doctype html><html lang="vi"><meta charset="utf-8"><title>ZenDS Display · ZenDS — review</title>
+page = f"""<!doctype html><html lang="vi"><meta charset="utf-8"><title>ZenDS Display · ZenDS · ZenDS Rounded — review</title>
 <style>{faces}
 :root{{--w:700;--s:72px;--F:'{F0}'}}
 *{{box-sizing:border-box;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:geometricPrecision;font-kerning:normal}} body{{margin:0;font:14px/1.4 system-ui,sans-serif;color:#111;background:#fff}}
