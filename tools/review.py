@@ -32,15 +32,14 @@ def _b64(p): return 'data:font/woff2;base64,' + base64.b64encode(open(os.path.jo
 # nhúng font vào trang (mở file đơn lẻ / app / tải về vẫn đúng font, không bị cache bản cũ)
 faces = ''.join(f'@font-face{{font-family:"{fn} {s}";src:url({_b64(f"fonts/woff2/{ps}-{s}.woff2")}) format("woff2")}}\n'
                 for ps, fn in FAMS for _, s in WEIGHTS)
-faces += ''.join(f'@font-face{{font-family:"{fn} VF";src:url({_b64(f"fonts/variable/{ps}[wght].woff2")}) format("woff2");font-weight:400 700}}\n'
+# IT8: ô gõ thử dùng file variable gộp {PS}[slnt,wght] — thanh Weight + thanh Nghiêng điều khiển thẳng hai trục
+faces += ''.join(f'@font-face{{font-family:"{fn} VF";src:url({_b64(f"fonts/variable/{ps}[slnt,wght].woff2")}) format("woff2");font-weight:400 700}}\n'
                  for ps, fn in FAMS)
 # IT: bản nghiêng (ZenDS, ZenDS Rounded) cùng tên family, font-style italic — nút "Italic" ở thanh trên
 ITF = [(ps, fn) for ps, fn in FAMS if ps in ('ZenDS', 'ZenDSRounded')]
 _its = lambda s: 'Italic' if s == 'Regular' else s + 'Italic'
 faces += ''.join(f'@font-face{{font-family:"{fn} {s}";font-style:italic;src:url({_b64(f"fonts/woff2/{ps}-{_its(s)}.woff2")}) format("woff2")}}\n'
                  for ps, fn in ITF for _, s in WEIGHTS)
-faces += ''.join(f'@font-face{{font-family:"{fn} VF";font-style:italic;src:url({_b64(f"fonts/variable/{ps}-Italic[wght].woff2")}) format("woff2");font-weight:400 700}}\n'
-                 for ps, fn in ITF)
 
 
 def cells(cs):
@@ -77,14 +76,14 @@ def fam_rows(txt, size=44):
 
 page = f"""<!doctype html><html lang="vi"><meta charset="utf-8"><title>ZenDS · ZenDS Rounded — review</title><meta name="claude:search" content="Trang thử chữ cho hai family ZenDS và ZenDS Rounded. Gõ thử với font variable, kéo weight 400–700 và cỡ chữ, so bộ dấu tiếng Việt, kerning, các weight và bảng đủ ký tự. Kiểu type specimen, nền trắng chữ đen."><meta name="viewport" content="width=device-width,initial-scale=1">
 <style>{faces}
-:root{{--w:700;--s:72px;--F:'{F0}'}}
+:root{{--w:700;--s:72px;--sl:0;--F:'{F0}'}}
 *{{box-sizing:border-box;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:geometricPrecision;font-kerning:normal}} body{{margin:0;font:14px/1.4 system-ui,sans-serif;color:#111;background:#fff;font-synthesis:none}} header,h2,h3,.l{{font-style:normal}}
 header{{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #ddd;padding:12px 24px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}}
 header b{{font-size:16px}} label{{display:flex;gap:8px;align-items:center;color:#555}} input[type=range]{{width:180px}}
 .out{{font-variant-numeric:tabular-nums;min-width:3ch;color:#111}}
 main{{padding:16px 24px 80px}}
-textarea{{font-style:inherit;font-feature-settings:inherit;width:100%;min-height:260px;border:1px solid #ddd;border-radius:6px;padding:16px;
- font-weight:var(--w);font-variation-settings:"wght" var(--w);font-size:var(--s);line-height:1.15;resize:vertical;color:#000}}
+textarea{{font-style:normal;font-feature-settings:inherit;width:100%;min-height:260px;border:1px solid #ddd;border-radius:6px;padding:16px;
+ font-weight:var(--w);font-variation-settings:"wght" var(--w),"slnt" calc(var(--sl) * -1);font-size:var(--s);line-height:1.15;resize:vertical;color:#000}}
 .ws{{display:grid;grid-template-columns:130px 1fr;gap:4px 16px;align-items:baseline;margin:20px 0}}
 .ws .l{{color:#888;font-size:12px;line-height:1.2}} .ws .t{{font-size:44px;line-height:1.2;white-space:nowrap;overflow:hidden}}
 h2{{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#888;margin:36px 0 8px}}
@@ -100,13 +99,14 @@ h3{{font-size:13px;color:#555;margin:22px 0 6px}} h3 small{{color:#aaa;font-weig
 <header><b>ZenDS v0.300</b>
 <span class="tabs" id="fams">Family: {''.join(f'<button data-v="{fn}"{" class=on" if fn == F0 else ""}>{fn}</button>' for _, fn in FAMS)}</span>
 <label>Weight <input id="w" type="range" min="400" max="700" step="1" value="700"><span class="out" id="wo">700</span></label>
+<label title="IT8: trục slnt của file variable gộp (0 = thẳng, 10 = Italic)">Nghiêng <input id="sl" type="range" min="0" max="10" step="0.1" value="0" style="width:120px"><span class="out" id="slo">0°</span></label>
 <label>Cỡ <input id="s" type="range" min="16" max="240" value="72"><span class="out" id="so">72</span></label>
 <label title="TC: thụt chữ hoa có dấu (ZenDS, ZenDS Rounded)"><input id="ss" type="checkbox"> ss01 thụt hoa có dấu</label>
 <label title="IT: oblique 10° (ZenDS, ZenDS Rounded)"><input id="it" type="checkbox"> Italic</label>
 <span class="tabs" id="tabs">Bảng ký tự: {''.join(f'<button data-v="{s}"{" class=on" if w == 700 else ""}>{w}</button>' for w, s in WEIGHTS)}</span>
 </header>
 <main>
-<h2>Gõ thử (font variable 400–700, family đang chọn)</h2>
+<h2>Gõ thử (file variable gộp [slnt,wght]: weight 400–700 × nghiêng 0–10°, family đang chọn)</h2>
 <textarea id="t" spellcheck="false">{html.escape(SAMPLE)}</textarea>
 <h2>So bộ dấu — ZenDS · ZenDS Rounded</h2>
 <div class="ws">{fam_rows(CMP)}</div>
@@ -125,7 +125,10 @@ h3{{font-size:13px;color:#555;margin:22px 0 6px}} h3 small{{color:#aaa;font-weig
 </div>
 </main>
 <script>
-document.getElementById("it").onchange=e=>{{document.body.style.fontStyle=e.target.checked?"italic":""}};
+const sl=document.getElementById('sl');
+function slant(v){{sl.value=v;document.documentElement.style.setProperty('--sl',v);document.getElementById('slo').textContent=(+v).toFixed(1).replace('.0','')+'°'}}
+sl.oninput=()=>slant(sl.value);
+document.getElementById("it").onchange=e=>{{document.body.style.fontStyle=e.target.checked?"italic":"";slant(e.target.checked?10:0)}};
 document.getElementById("ss").onchange=e=>{{document.body.style.fontFeatureSettings=e.target.checked?"'ss01'":""}};
 const r=document.documentElement,w=document.getElementById('w'),s=document.getElementById('s');
 let F='{F0}',ST='Bold';

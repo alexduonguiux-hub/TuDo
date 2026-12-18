@@ -46,6 +46,7 @@ File: `fonts/variable/ZenDS[slnt,wght].ttf / .woff2`, `ZenDSRounded[slnt,wght].t
   nối tới −10 Italic); nameID 25 = ZenDS; PS instance `ZenDS-Variable-{kiểu}`.
 - **QA**: `VF2=1 qa_vf.py [Italic|Half]` — V1 không master nào phải thay hình, V2 nonzero = evenodd ở wght 400…700
   (bước 50) × slnt 0 / −5 / −10, V3 raster ở 8 góc = font tĩnh. ZenDS 12 + 12 + 8 đạt, Rounded 12 + 12 + 8 đạt.
+- **Review**: ô gõ thử của proof/review.html dùng file gộp; thanh Nghiêng 0–10° điều khiển trục slnt, nút Italic đặt nghiêng 10°.
 - **Cài**: chỉ cài MỘT file `ZenDS[slnt,wght].ttf` (và / hoặc `ZenDSRounded[slnt,wght].ttf`); không cài cùng font tĩnh
   hay hai file variable riêng của cùng family (app sẽ thấy trùng tên). Web dùng `.woff2` với `font-weight: 400 700;
   font-style: oblique 0deg 10deg`.
