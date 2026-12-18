@@ -27,7 +27,8 @@ import glyphset as GS, compat as CP, kern as KR
 # R23: hai family dùng chung chữ, khác bộ dấu — python3 tools/build_r21.py [display|sans]
 STYLE = (sys.argv[1] if len(sys.argv) > 1 else 'display').lower()
 assert STYLE in ('display', 'sans', 'rounded'), STYLE
-import construct as _C; _C.set_style('sans' if STYLE == 'rounded' else STYLE)
+import construct as _C; _C.set_style('sans')   # DS1: Display v2 dùng bộ dấu ZenDS (designer 18/12)
+if STYLE == 'display': import display2 as _D2; _D2.install()     # DS (docs/07-display2.md): chữ hoa + số theo Figma 2496:1347
 if STYLE == 'rounded': import rounded as _RD; _RD.install()          # RD7: dấu phẩy đầu tròn
 ITALIC = len(sys.argv) > 2 and sys.argv[2].lower() == 'italic'    # IT (docs/06-italic.md): build_r21.py sans|rounded italic
 assert not (ITALIC and STYLE == 'display'), 'IT: italic chỉ cho ZenDS / ZenDS Rounded'
@@ -151,6 +152,8 @@ def features(names, has):
                       for a, b in ((':zen:', 'uniE000'), (':Zen:', 'uniE000'), (':ZEN:', 'uniE001'))
                       if '\ue000' in has and all(c in has for c in a))
             + '} liga;\n')
+    if STYLE == 'display' and 'ß' in has and 'S' in has:   # DS21: ß → SS
+        fea += 'feature ccmp {\n  sub germandbls by S S;\n} ccmp;\n'
     fea += 'feature dlig {\n' + ''.join(f'  sub {n.replace("_", " ")} by {n};\n' for n in GS.DLIG) + '} dlig;\n'
     fea += 'feature case {\n' + ''.join(f'  sub {gname(c)} by {gname(c)}.case;\n' for c in GS.CASE if c + '.case' in has)
     fea += '  sub uniE000 by uniE001;\n} case;\n'
@@ -218,10 +221,11 @@ def setup_common(fb, w, order, cmap, adv, bounds, fea, ymax, ymin, variable=Fals
 def main():
     print('dựng glyph…')
     GG = {w: GS.glyphs(w) for w in WEIGHTS}
-    SS01 = []
-    if STYLE in ('sans', 'rounded'):                       # TC (docs/05-tucap.md): ss01 thụt chữ hoa có dấu
-        import tucap as TC
-        for w in WEIGHTS: SS01 = TC.add_ss01(GG[w], _C.P(w))
+    SS01 = []; ALIAS = {}
+    if STYLE == 'display':                                 # DS21: chỉ chữ hoa — mã chữ thường trỏ vào glyph chữ hoa
+        for w in WEIGHTS: ALIAS = _D2.caps_only(GG[w])
+    import tucap as TC                                     # TC (docs/05-tucap.md): ss01 thụt chữ hoa có dấu (DS22: cả Display)
+    for w in WEIGHTS: SS01 = TC.add_ss01(GG[w], _C.P(w))
     if STYLE == 'rounded':
         import rounded as RD
         for w in WEIGHTS:
@@ -236,6 +240,7 @@ def main():
     order = ['.notdef', 'space'] + [gname(c) for c in chars]
     cmap = {32: 'space', 0xA0: 'space'}
     cmap.update({ord(c): gname(c) for c in chars if len(c) == 1})
+    cmap.update({ord(c): gname(u) for c, u in ALIAS.items()})   # DS21
     cmap[0xAD] = gname('-')
     U = {w: {} for w in WEIGHTS}; ADV = {w: {} for w in WEIGHTS}
     for w in WEIGHTS:

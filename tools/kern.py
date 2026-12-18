@@ -104,13 +104,14 @@ def compute(glyphs):
         accented = len(c) == 1 and len(unicodedata.normalize('NFD', c)) > 1 and c not in 'Đđ'
         d['mark'] = (540 if c.islower() else 700) if accented else 10 ** 6
         if c.endswith('.ss01'): d['mark'] = 440                 # TC: dấu nằm trong vùng chữ hoa (thân thấp nhất ≈ 64 % cap)
-    ref = {X_ZONE: area(info['n'], info['n'], X_ZONE), C_ZONE: area(info['H'], info['H'], C_ZONE)}
+    ref = {X_ZONE: area(info['n'], info['n'], X_ZONE) if 'n' in info else None,   # DS21: bản chỉ hoa không có n
+           C_ZONE: area(info['H'], info['H'], C_ZONE)}
     pun = lambda c: c in PUNCT or (c.endswith('.case') and c[:-5] in PUNCT)     # R16e: dấu câu bản hoa (calt cạnh hoa / số)
     bases = sorted({base_of(c) for c in info if base_of(c) in info and (base_of(c).isalnum() or pun(base_of(c)))})
     base_k = {}
     for L in bases:
         for Rr in bases:
-            zone = X_ZONE if (is_lc(L) and is_lc(Rr)) else C_ZONE
+            zone = X_ZONE if (is_lc(L) and is_lc(Rr) and ref[X_ZONE] is not None) else C_ZONE
             if not (L.isalnum() or Rr.isalnum()): continue          # dấu câu + dấu câu: bỏ
             if is_lc(L) and len(Rr) == 1 and (Rr.isupper() or Rr.isdigit()): continue   # thường → hoa / số: hiếm gặp, bỏ
             if (L.endswith('.case') and is_lc(Rr)) or (Rr.endswith('.case') and is_lc(L)): continue  # .case chỉ cạnh hoa / số

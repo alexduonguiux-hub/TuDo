@@ -33,7 +33,8 @@ for nm in NAMES:
     (fails if bad2 else notes).append(f'W2 {nm}: ' + (' '.join(bad2[:20]) if bad2 else 'chiều contour đúng'))
     def bb(c): b = BoundsPen(gs); gs[cm[ord(c)]].draw(b); return b.bounds
     h, x = bb('H'), bb('x')
-    ok = abs(h[3] - 690) <= 1 and abs(x[3] - 520) <= 1 and abs(h[1]) <= 1
+    XH = 690 if os.environ.get('ZEN') == 'ZenDSDisplay' else 520    # DS21: Display chỉ hoa — x = chữ hoa
+    ok = abs(h[3] - 690) <= 1 and abs(x[3] - XH) <= 1 and abs(h[1]) <= 1
     (notes if ok else fails).append(f'W4 {nm}: H {h[3]:g} x {x[3]:g} chân {h[1]:g}')
     # nét thân: lát cắt ngang giữa H
     hp = pathops.Path(); gs[cm[ord('H')]].draw(hp.getPen())

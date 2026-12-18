@@ -35,11 +35,12 @@ for fr in f['GSUB'].table.FeatureList.FeatureRecord:
         for st in f['GSUB'].table.LookupList.Lookup[li].SubTable:
             m = getattr(st, 'mapping', None) or {}
             lig = getattr(st, 'ligatures', None) or {}
-            gsub.setdefault(fr.FeatureTag, set()).update(m.values())
+            gsub.setdefault(fr.FeatureTag, set()).update(g for v in m.values() for g in ([v] if isinstance(v, str) else v))
             for v in lig.values(): gsub[fr.FeatureTag].update(l.LigGlyph for l in v)
 cases = [g for g in f.getGlyphOrder() if g.endswith('.case')]
 orph = [g for g in cases if g not in gsub.get('case', set())]
-ligs = [g for g in ('f_t', 't_t', 't_f') if g not in gsub.get('liga', set())] + [g for g in ('T_T',) if g not in gsub.get('dlig', set())]
+CAPS_ONLY = os.environ.get('ZEN') == 'ZenDSDisplay'     # DS21: Display chỉ chữ hoa — không có ft tt tf
+ligs = [] if CAPS_ONLY else [g for g in ('f_t', 't_t', 't_f') if g not in gsub.get('liga', set())] + [g for g in ('T_T',) if g not in gsub.get('dlig', set())]
 ligs += [g for g in ('T_T',) if g in gsub.get('liga', set())]
 bad = orph + ligs + ([] if 'calt' in gsub else ['calt'])
 (fails if bad else notes).append(f'Q7 OpenType: {len(cases)} bản .case trong case, liga ft tt tf, dlig TT, calt' + (f' — thiếu {bad}' if bad else ' — đủ'))
@@ -61,6 +62,7 @@ def kern_value(L, R):
 def gpath(g):
     p = pathops.Path(); gs[g].draw(p.getPen()); return p
 classic = ['AV', 'VA', 'To', 'TA', 'LT', 'LY', 'Yo', 'PA', 'P.', 'T.', 'r.', 'y.', 'Ty', 'WA']
+if CAPS_ONLY: classic = [p for p in classic if not any(ch.islower() for ch in p)]   # DS21: thường = hoa (alias cmap)
 nok = [p for p in classic if kern_value(cmap[ord(p[0])], cmap[ord(p[1])]) >= 0]
 info = {}
 def inf(c):
@@ -73,6 +75,7 @@ hit, n = [], 0
 for L in 'TYVWPFLA"‘“([/':
     for R in B.vn_chars():
         if len(unicodedata.normalize('NFD', R)) < 2: continue
+        if CAPS_ONLY and R.islower(): continue                  # DS21: à → glyph À, đã đo qua À
         k = kern_value(cmap[ord(L)], cmap[ord(R)])
         if not k: continue
         n += 1; lim = KR.need(inf(L), inf(R), 0)
@@ -84,10 +87,10 @@ for L in 'TYVWPFLA"‘“([/':
 def bb(g):
     p = BoundsPen(gs); gs[g].draw(p); return p.bounds
 H, O, x, o = bb(cmap[ord('H')]), bb(cmap[ord('O')]), bb(cmap[ord('x')]), bb(cmap[ord('o')])
-chk = [('cap H', H[3], 690), ('x-height x', x[3], 520), ('chân H', H[1], 0)]
+chk = [('cap H', H[3], 690), ('chân H', H[1], 0)] + ([] if CAPS_ONLY else [('x-height x', x[3], 520)])
 for name, v, want in chk:
     (notes if abs(v - want) <= 1 else fails).append(f'Q2 {name} = {v:g} (chuẩn {want})')
-for name, v, ref in (('overshoot O', O[3] - 690, 8), ('overshoot o', o[3] - 520, 8)):
+for name, v, ref in (('overshoot O', O[3] - 690, 8),) + (() if CAPS_ONLY else (('overshoot o', o[3] - 520, 8),)):
     (notes if 0 < v <= ref else fails).append(f'Q2 {name} = {v:g} u')
 
 # Q3 dấu chạm chữ: dựng lại draft, tách thân / từng dấu, đo giao
