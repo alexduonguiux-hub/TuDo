@@ -1297,3 +1297,21 @@ nghiêng.
   thành phải dày đúng V; góc trái dưới vẫn vuông ở thân (56, 111).
 - Ba cung **¼ elip κ 0.5523**: trên-trái 20 × 31.86, trên-phải 18 × 24.86, dưới-phải 38 × 35 (tới thân nằm ngang).
 - Bỏ phần dò tay nắm R51 — lòng đã đều nét theo vòm ở mọi weight. Bold khác Figma ở lòng này (chủ ý).
+
+### R53 — nháy đơn ' gõ ra thành ’ / ‘ (calt, 2026-12-18)
+
+Designer: "Mặc định dấu ' trong figma đang là dấu này. tôi muốn nó mặc định nhận lúc gõ là dấu kia" (DON'T → DON’T).
+Figma và trình duyệt không tự đổi nháy thẳng như Word, nên đổi ngay trong font, tính năng `calt` (Figma bật sẵn):
+
+- ' đứng sau chữ, số, dấu đóng (. , ! ? ) ] } » ’ ” %) → **’** (DON’T, it’s, rock’n’roll, 5’).
+- ' ở chỗ khác (đầu từ, sau khoảng trắng) → **‘** ('hello' → ‘hello’).
+- Bỏ qua dấu tổ hợp (IgnoreMarks); áp cho cả ba family, bản đứng và Italic. Muốn giữ ' thẳng (mã, phút 5'): tắt calt.
+- Glyph U+0027 không đổi hình — chỉ thay khi hiển thị, chữ gõ / copy vẫn là '.
+
+### R54 — nháy cong = dấu phẩy nâng lên (2026-12-18)
+
+Designer chọn "nháy đầu tròn (dấu phẩy nâng lên)" cho dấu kia của R53 (' gõ ra ’).
+- **’** = chính dấu phẩy của family (R22b: đầu chấm + đuôi chéo 22/44; Rounded RD7: đầu tròn), nâng cho đỉnh đầu
+  chấm nằm ở đường chữ hoa. **‘** = ’ xoay 180° trong cùng dải. **‚** = dấu phẩy. **” “ „** = cặp, đầu cách đầu V + 19 px.
+- Nháy thẳng **' "** (U+0027 / U+0022, kiểu máy chữ) giữ nêm cũ R22 — calt R53 đổi chúng thành ’ ‘ khi gõ.
+- Áp cho cả ba family, bản đứng và Italic.

@@ -161,7 +161,14 @@ def features(names, has):
     dash = [c for c in '-–—' if c + '.case' in has]
     fea += '@I = [%s];\n@IC = [%s];\n' % (' '.join(gname(c) for c in inv), ' '.join(gname(c) + '.case' for c in inv))
     fea += '@D = [%s];\n@DC = [%s];\n' % (' '.join(gname(c) for c in dash), ' '.join(gname(c) + '.case' for c in dash))
-    fea += ('feature calt {\n'
+    # R53 (designer 18/12: "dấu ' mặc định nhận lúc gõ là dấu kia"): Figma / web không tự đổi nháy thẳng → calt đổi
+    # ' sau chữ, số, dấu đóng thành ’ (DON’T, it’s, 5’), còn lại (đầu từ) thành ‘. Tắt calt để giữ ' thẳng.
+    apos = ''
+    if all(c in has for c in "'’‘"):
+        w = sorted({gname(c) for c in has if c[0].isalnum() or c[0] in '.,!?)]}»’”%'})
+        apos = ('  lookup calt_apos {\n    lookupflag IgnoreMarks;\n'
+                '    sub [%s] quotesingle\' by quoteright;\n    sub quotesingle\' by quoteleft;\n  } calt_apos;\n') % ' '.join(w)
+    fea += ('feature calt {\n' + apos +
             '  lookup calt_fwd {\n    lookupflag IgnoreMarks;\n    sub [@UC @PC] @P\' by @PC;\n'
             '    sub @UC space @D\' space @UC by @DC;\n  } calt_fwd;\n'
             '  lookup calt_rev {\n    lookupflag IgnoreMarks;\n    rsub @P\' [@UC @PC] by @PC;\n'

@@ -1448,9 +1448,15 @@ def _punct(P):
     g['…'] = U(*(_shift(_period(P), k * (P.V + 32), 0) for k in range(3)))
     g['!'] = _excl(P); g['¡'] = _rot180(_excl(P), P.V, 344)
     g['¿'] = _rot180(g_quest(P), 94 + P.V, 344)
-    rq = _wedge(P, 0); lq = _rot(rq); lo = _wedge(P, 228)
-    g["'"] = g['’'] = rq; g['‘'] = lq; g['"'] = g['”'] = _pair(P, rq); g['“'] = _pair(P, lq)
-    g['‚'] = lo; g['„'] = _pair(P, lo)
+    rq = _wedge(P, 0)
+    g["'"] = rq; g['"'] = _pair(P, rq)                  # nháy thẳng (máy chữ) giữ nêm
+    # R54 (designer 18/12: chọn "nháy đầu tròn — dấu phẩy nâng lên"): ’ = chính dấu phẩy (R22b; Rounded RD7 đầu tròn)
+    # nâng cho đỉnh đầu chấm ở đường chữ hoa; ‘ = ’ xoay 180° trong cùng dải; ‚ = dấu phẩy; cặp “ ” „ cách nhau 19 px
+    cm = _comma(P); cb = cm.bounds
+    rq2 = _shift(cm, 0, -cb[1]); lq2 = _rot180(rq2, cb[0] + cb[2], cb[3] - cb[1])
+    pr = lambda q: U(q, _shift(q, P.V + 19, 0))
+    g['’'] = rq2; g['‘'] = lq2; g['”'] = pr(rq2); g['“'] = pr(lq2)
+    g['‚'] = cm; g['„'] = pr(cm)
     hy = lambda w: path(rect(0, 172 - P.B / 2, w, 172 + P.B / 2))
     g['-'], g['–'], g['—'] = hy(80 - 2 * P.d), hy(150), hy(300)
     g['_'] = path(rect(0, 348 - P.B, 150, 348))
