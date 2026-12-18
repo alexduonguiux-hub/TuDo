@@ -127,15 +127,25 @@ for g in f.getGlyphOrder():
 
 # Q5
 neg = []
+# IT6: bản nghiêng đo lề theo trục nghiêng (post.italicAngle): bỏ nghiêng quanh giữa vùng x-height (IT2) rồi mới đo
+_ia = f['post'].italicAngle
+if _ia:
+    import math
+    from fontTools.pens.transformPen import TransformPen
+    _t = math.tan(math.radians(-_ia)); _y0 = (276 - (65 + 276) / 2) * 2.5
+    def bb5(g):
+        p = BoundsPen(gs); gs[g].draw(TransformPen(p, (1, 0, -_t, 1, _t * _y0, 0))); return p.bounds
+else: bb5 = bb
+LIM5 = -30.5 if _ia else -30          # IT6: toạ độ nguyên sau nghiêng lệch ≤ 0.5 u khi đo trên trục nghiêng
 rev = {v: chr(k) for k, v in cmap.items()}
 MARKS = {g for g, c in rev.items() if unicodedata.category(c) == 'Mn'}          # R17: dấu tổ hợp rộng 0
 for g in f.getGlyphOrder():
-    adv, lsb = f['hmtx'][g]; b = bb(g)
+    adv, lsb = f['hmtx'][g]; b = bb5(g)
     if g in MARKS:
         if adv != 0: neg.append(f'{g} dấu tổ hợp adv {adv} ≠ 0')
         continue
     if adv <= 0: neg.append(f'{g} adv {adv}')
-    if b and (b[0] < -30 or adv - b[2] < -30) and not any(k in g for k in ('horn', 'dcroat', 'Dcroat', 'uni1EF5', 'j', 'uni0237', 'uni0458', 'fraction', 'slash')): neg.append(f'{g} lề {b[0]:g}/{adv - b[2]:g}')
+    if b and (b[0] < LIM5 or adv - b[2] < LIM5) and not any(k in g for k in ('horn', 'dcroat', 'Dcroat', 'uni1EF5', 'j', 'uni0237', 'uni0458', 'fraction', 'slash')): neg.append(f'{g} lề {b[0]:g}/{adv - b[2]:g}')
 (fails if neg else notes).append('Q5 metrics: ' + (', '.join(neg) if neg else 'advance > 0, không lề âm bất thường'))
 
 # Q13 (R17g): chữ ghép chân chéo (Æ): mép trái mực đi thẳng theo chân — không khối nào thò ra ngoài chân

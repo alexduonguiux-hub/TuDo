@@ -113,6 +113,7 @@ def _area(segs):
     return a
 
 
+ITALIC = False          # IT3 (build_r21 … italic)
 K_DOT = 1.128                  # RD6: chấm tròn cùng diện tích chấm vuông (Ø = 1.128·√(w·h))
 
 
@@ -145,6 +146,8 @@ def dot_circle(b, base=276):
     pen.moveTo((cx, cy - r)); pen.curveTo((cx + k, cy - r), (cx + r, cy - k), (cx + r, cy))
     pen.curveTo((cx + r, cy + k), (cx + k, cy + r), (cx, cy + r)); pen.curveTo((cx - k, cy + r), (cx - r, cy + k), (cx - r, cy))
     pen.curveTo((cx - r, cy - k), (cx - k, cy - r), (cx, cy - r)); pen.closePath()
+    if ITALIC:                                             # IT3: dựng sẵn nghiêng ngược → sau phép nghiêng vẫn tròn
+        import italic as IT; p = IT.unshear_about(p, cx, cy)
     return p
 
 

@@ -34,6 +34,13 @@ faces = ''.join(f'@font-face{{font-family:"{fn} {s}";src:url({_b64(f"fonts/woff2
                 for ps, fn in FAMS for _, s in WEIGHTS)
 faces += ''.join(f'@font-face{{font-family:"{fn} VF";src:url({_b64(f"fonts/variable/{ps}[wght].woff2")}) format("woff2");font-weight:400 700}}\n'
                  for ps, fn in FAMS)
+# IT: bản nghiêng (ZenDS, ZenDS Rounded) cùng tên family, font-style italic — nút "Italic" ở thanh trên
+ITF = [(ps, fn) for ps, fn in FAMS if ps in ('ZenDS', 'ZenDSRounded')]
+_its = lambda s: 'Italic' if s == 'Regular' else s + 'Italic'
+faces += ''.join(f'@font-face{{font-family:"{fn} {s}";font-style:italic;src:url({_b64(f"fonts/woff2/{ps}-{_its(s)}.woff2")}) format("woff2")}}\n'
+                 for ps, fn in ITF for _, s in WEIGHTS)
+faces += ''.join(f'@font-face{{font-family:"{fn} VF";font-style:italic;src:url({_b64(f"fonts/variable/{ps}-Italic[wght].woff2")}) format("woff2");font-weight:400 700}}\n'
+                 for ps, fn in ITF)
 
 
 def cells(cs):
@@ -71,7 +78,7 @@ def fam_rows(txt, size=44):
 page = f"""<!doctype html><html lang="vi"><meta charset="utf-8"><title>ZenDS Display · ZenDS · ZenDS Rounded — review</title><meta name="claude:search" content="Trang thử chữ cho ba family ZenDS Display, ZenDS và ZenDS Rounded. Gõ thử với font variable, kéo weight 400–700 và cỡ chữ, so bộ dấu tiếng Việt, kerning, các weight và bảng đủ ký tự. Kiểu type specimen, nền trắng chữ đen."><meta name="viewport" content="width=device-width,initial-scale=1">
 <style>{faces}
 :root{{--w:700;--s:72px;--F:'{F0}'}}
-*{{box-sizing:border-box;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:geometricPrecision;font-kerning:normal}} body{{margin:0;font:14px/1.4 system-ui,sans-serif;color:#111;background:#fff}}
+*{{box-sizing:border-box;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:geometricPrecision;font-kerning:normal}} body{{margin:0;font:14px/1.4 system-ui,sans-serif;color:#111;background:#fff;font-synthesis:none}} header,h2,h3,.l{{font-style:normal}}
 header{{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #ddd;padding:12px 24px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}}
 header b{{font-size:16px}} label{{display:flex;gap:8px;align-items:center;color:#555}} input[type=range]{{width:180px}}
 .out{{font-variant-numeric:tabular-nums;min-width:3ch;color:#111}}
@@ -95,6 +102,7 @@ h3{{font-size:13px;color:#555;margin:22px 0 6px}} h3 small{{color:#aaa;font-weig
 <label>Weight <input id="w" type="range" min="400" max="700" step="1" value="700"><span class="out" id="wo">700</span></label>
 <label>Cỡ <input id="s" type="range" min="16" max="240" value="72"><span class="out" id="so">72</span></label>
 <label title="TC: thụt chữ hoa có dấu (ZenDS, ZenDS Rounded)"><input id="ss" type="checkbox"> ss01 thụt hoa có dấu</label>
+<label title="IT: oblique 10° (ZenDS, ZenDS Rounded; Display không có italic)"><input id="it" type="checkbox"> Italic</label>
 <span class="tabs" id="tabs">Bảng ký tự: {''.join(f'<button data-v="{s}"{" class=on" if w == 700 else ""}>{w}</button>' for w, s in WEIGHTS)}</span>
 </header>
 <main>
@@ -117,6 +125,7 @@ h3{{font-size:13px;color:#555;margin:22px 0 6px}} h3 small{{color:#aaa;font-weig
 </div>
 </main>
 <script>
+document.getElementById("it").onchange=e=>{{document.body.style.fontStyle=e.target.checked?"italic":""}};
 document.getElementById("ss").onchange=e=>{{document.body.style.fontFeatureSettings=e.target.checked?"'ss01'":""}};
 const r=document.documentElement,w=document.getElementById('w'),s=document.getElementById('s');
 let F='{F0}',ST='Bold';

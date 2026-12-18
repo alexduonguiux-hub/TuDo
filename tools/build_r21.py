@@ -29,6 +29,10 @@ STYLE = (sys.argv[1] if len(sys.argv) > 1 else 'display').lower()
 assert STYLE in ('display', 'sans', 'rounded'), STYLE
 import construct as _C; _C.set_style('sans' if STYLE == 'rounded' else STYLE)
 if STYLE == 'rounded': import rounded as _RD; _RD.install()          # RD7: dấu phẩy đầu tròn
+ITALIC = len(sys.argv) > 2 and sys.argv[2].lower() == 'italic'    # IT (docs/06-italic.md): build_r21.py sans|rounded italic
+assert not (ITALIC and STYLE == 'display'), 'IT: italic chỉ cho ZenDS / ZenDS Rounded'
+import italic as IT
+if ITALIC and STYLE == 'rounded': _RD.ITALIC = True               # IT3: chấm / đầu phẩy dựng sẵn nghiêng ngược
 FAMILY, PS = {'display': ('ZenDS Display', 'ZenDSDisplay'), 'sans': ('ZenDS', 'ZenDS'),
               'rounded': ('ZenDS Rounded', 'ZenDSRounded')}[STYLE]   # RD (docs/04-rounded.md): ZenDS + bo góc nhẹ
 VENDOR, VERSION = 'DZAI', (0, 300)
@@ -36,6 +40,17 @@ K = 2.5
 WEIGHTS = {400: 'Regular', 500: 'Medium', 600: 'SemiBold', 700: 'Bold'}
 ASC, DESC = 905, -215          # R44: chữ hoa giữa hộp dòng (905 − 690 = 215); tổng 1120 giữ nguyên (R14: 880 / −240)
 TS = timestampFromString('Sun Dec 13 00:00:00 2026')
+
+
+def SN(style):
+    """tên kiểu: Regular / Bold … (đứng); Italic / Bold Italic / Medium Italic … (IT5)"""
+    if not ITALIC: return style
+    return 'Italic' if style == 'Regular' else style + ' Italic'
+
+
+def FS(style):
+    """đuôi tên file / PostScript: Regular, Bold … ; Italic, BoldItalic, MediumItalic …"""
+    return SN(style).replace(' ', '')
 SPACE_U = 180
 
 
@@ -166,25 +181,28 @@ LICENSE = ('© 2026 Đìzai Studio. All rights reserved. This font software is n
 
 
 def setup_common(fb, w, order, cmap, adv, bounds, fea, ymax, ymin, variable=False):
-    style = WEIGHTS[w]; ribbi = style in ('Regular', 'Bold')
+    style = WEIGHTS[w]; ribbi = style in ('Regular', 'Bold'); sn = SN(style)
     fb.setupHorizontalMetrics({g: (adv[g], bounds[g][0] if bounds[g] else 0) for g in order})
     fb.setupHorizontalHeader(ascent=ASC, descent=DESC)
     ver = '%d.%03d' % VERSION
-    names = dict(familyName=FAMILY if ribbi else f'{FAMILY} {style}', styleName=style if ribbi else 'Regular',
-                 uniqueFontIdentifier=f'{ver};{VENDOR};{PS}-{style}', fullName=f'{FAMILY} {style}',
-                 psName=f'{PS}-{style}', version='Version ' + ver, copyright='© 2026 Đìzai Studio. All rights reserved.',
+    names = dict(familyName=FAMILY if ribbi else f'{FAMILY} {style}',
+                 styleName=sn if ribbi else ('Italic' if ITALIC else 'Regular'),
+                 uniqueFontIdentifier=f'{ver};{VENDOR};{PS}-{FS(style)}', fullName=f'{FAMILY} {sn}',
+                 psName=f'{PS}-{FS(style)}', version='Version ' + ver, copyright='© 2026 Đìzai Studio. All rights reserved.',
                  licenseDescription=LICENSE,
                  manufacturer='Đìzai Studio', designer='Đìzai Studio')
-    if not ribbi: names.update(typographicFamily=FAMILY, typographicSubfamily=style)
+    if not ribbi: names.update(typographicFamily=FAMILY, typographicSubfamily=sn)
     fb.setupNameTable(names)
-    fsel = (0x20 if style == 'Bold' else 0x40) | 0x80
+    fsel = (0x20 if style == 'Bold' else (0 if ITALIC else 0x40)) | 0x80 | (0x01 if ITALIC else 0)   # IT5: bit italic
     fb.setupOS2(sTypoAscender=ASC, sTypoDescender=DESC, sTypoLineGap=0, usWinAscent=max(ASC, round(ymax)),
                 usWinDescent=max(-DESC, -round(ymin)), sxHeight=round(208 * K), sCapHeight=round(276 * K),
                 achVendID=VENDOR, fsType=0, version=4, usWeightClass=w, fsSelection=fsel)
     fb.addOpenTypeFeatures(fea)
-    fb.setupPost()
+    fb.setupPost(italicAngle=-IT.ANGLE if ITALIC else 0)
+    if ITALIC:                                             # IT5: con trỏ nghiêng theo chữ
+        fb.font['hhea'].caretSlopeRise = 1000; fb.font['hhea'].caretSlopeRun = round(1000 * IT.T)
     fb.setupHead(unitsPerEm=1000, fontRevision=VERSION[0] + VERSION[1] / 1000, created=TS, modified=TS,
-                 macStyle=1 if style == 'Bold' else 0)
+                 macStyle=(1 if style == 'Bold' else 0) | (2 if ITALIC else 0))
 
 
 def main():
@@ -202,6 +220,8 @@ def main():
             for c, g in GG[w].items():
                 if c in ("\ue000", "\ue001") or id(g) in done: continue   # logo giữ nguyên
                 g.path = RD.round_path(g.path, V); done.add(id(g))
+    if ITALIC:                                             # IT1–IT4: nghiêng sau cùng (sau ss01, sau bo góc)
+        for w in WEIGHTS: IT.apply(GG[w])
     chars = list(GG[700])
     order = ['.notdef', 'space'] + [gname(c) for c in chars]
     cmap = {32: 'space', 0xA0: 'space'}
@@ -271,14 +291,14 @@ def main():
                 cs = {}
                 for g in order:
                     pen = T2CharStringPen(ADV[w][g], None); draw(clean[g], ReverseContourPen(pen)); cs[g] = pen.getCharString()
-                fb.setupCFF(f'{PS}-{style}', {'FullName': f'{FAMILY} {style}', 'Weight': style}, cs, {})
+                fb.setupCFF(f'{PS}-{FS(style)}', {'FullName': f'{FAMILY} {SN(style)}', 'Weight': style}, cs, {})
             setup_common(fb, w, order, cmap, ADV[w], tb, FEA[w], ymax, ymin)
             od = os.path.join(ROOT, 'fonts', flavor); os.makedirs(od, exist_ok=True)
-            fn = os.path.join(od, f'{PS}-{style}.{flavor}'); fb.save(fn)
+            fn = os.path.join(od, f'{PS}-{FS(style)}.{flavor}'); fb.save(fn)
             if flavor == 'ttf':
                 f = TTFont(fn); f.flavor = 'woff2'; wd = os.path.join(ROOT, 'fonts', 'woff2'); os.makedirs(wd, exist_ok=True)
-                f.save(os.path.join(wd, f'{PS}-{style}.woff2'))
-        print('→', style, len(order), 'glyph')
+                f.save(os.path.join(wd, f'{PS}-{FS(style)}.woff2'))
+        print('→', SN(style), len(order), 'glyph')
 
     # ---------- variable ----------
     print('variable…')
@@ -369,29 +389,30 @@ def main():
             gg = gl[g]; gg.recalcBounds(gl) if gg.numberOfContours else None
             bounds[g] = (gg.xMin, gg.yMin, gg.xMax, gg.yMax) if gg.numberOfContours else None
         setup_common(fb, w, order, cmap, ADV[w], bounds, FEA[w], ymax, ymin, variable=True)
-        fb.save(os.path.join(tmp, f'{PS}-{style}.ttf'))
+        fb.save(os.path.join(tmp, f'{PS}-{FS(style)}.ttf'))
     ds = DesignSpaceDocument()
     ax = AxisDescriptor(); ax.tag, ax.name, ax.minimum, ax.default, ax.maximum = 'wght', 'Weight', 400, 400, 700
     ds.addAxis(ax)
     for w, style in WEIGHTS.items():
-        s = SourceDescriptor(); s.path = os.path.join(tmp, f'{PS}-{style}.ttf'); s.location = {'Weight': w}
+        s = SourceDescriptor(); s.path = os.path.join(tmp, f'{PS}-{FS(style)}.ttf'); s.location = {'Weight': w}
         if w == 400: s.copyInfo = s.copyLib = s.copyGroups = s.copyFeatures = True
         ds.addSource(s)
-        i = InstanceDescriptor(); i.familyName = FAMILY; i.styleName = style; i.location = {'Weight': w}
-        i.postScriptFontName = f'{PS}-{style}'; ds.addInstance(i)
+        i = InstanceDescriptor(); i.familyName = FAMILY; i.styleName = SN(style); i.location = {'Weight': w}
+        i.postScriptFontName = f'{PS}-{FS(style)}'; ds.addInstance(i)
     vf, _, _ = varLib.build(ds, exclude=['MVAR'])
     from fontTools.otlLib.builder import buildStatTable
     buildStatTable(vf, [dict(tag='wght', name='Weight', values=[
         dict(value=w, name=s, flags=(2 if w == 400 else 0), **({'linkedValue': 700} if w == 400 else {})) for w, s in WEIGHTS.items()])])
     n = vf['name']
-    n.setName(FAMILY, 1, 3, 1, 0x409); n.setName('Regular', 2, 3, 1, 0x409)
-    n.setName(f'{PS}-Variable', 6, 3, 1, 0x409); n.setName(f'{FAMILY} Variable', 4, 3, 1, 0x409)
+    vs = 'Italic' if ITALIC else 'Regular'; vx = '-Italic' if ITALIC else ''
+    n.setName(FAMILY, 1, 3, 1, 0x409); n.setName(vs, 2, 3, 1, 0x409)
+    n.setName(f'{PS}{vx}-Variable', 6, 3, 1, 0x409); n.setName(f'{FAMILY} {vs} Variable' if ITALIC else f'{FAMILY} Variable', 4, 3, 1, 0x409)
     vd = os.path.join(ROOT, 'fonts', 'variable'); os.makedirs(vd, exist_ok=True)
-    vf.save(os.path.join(vd, f'{PS}[wght].ttf'))
-    vf.flavor = 'woff2'; vf.save(os.path.join(vd, f'{PS}[wght].woff2'))
-    print(f'→ fonts/variable/{PS}[wght].ttf / .woff2 (master 400 / 500 / 600 / 700)')
+    vf.save(os.path.join(vd, f'{PS}{vx}[wght].ttf'))
+    vf.flavor = 'woff2'; vf.save(os.path.join(vd, f'{PS}{vx}[wght].woff2'))
+    print(f'→ fonts/variable/{PS}{vx}[wght].ttf / .woff2 (master 400 / 500 / 600 / 700)')
     import json
-    json.dump(dict(glyphs=len(order), variable_fallback=fails), open(os.path.join(ROOT, 'out', f'build_{PS}.json'), 'w'), ensure_ascii=False)
+    json.dump(dict(glyphs=len(order), variable_fallback=fails), open(os.path.join(ROOT, 'out', f'build_{PS}{"Italic" if ITALIC else ""}.json'), 'w'), ensure_ascii=False)
 
 
 if __name__ == '__main__':

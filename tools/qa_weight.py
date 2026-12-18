@@ -16,8 +16,10 @@ NAMES = ['Regular', 'Medium', 'SemiBold', 'Bold']
 STEM = dict(zip(NAMES, (87, 105, 122, 140)))
 fails, notes = [], []
 area = {}
+IT = os.environ.get('ITALIC') == '1'                       # IT: QA bản Italic (Italic, MediumItalic …)
+FN = lambda nm: ('Italic' if nm == 'Regular' else nm + 'Italic') if IT else nm
 for nm in NAMES:
-    f = TTFont(os.path.join(ROOT, 'fonts', 'ttf', f'{os.environ.get("ZEN", "ZenDSDisplay")}-{nm}.ttf')); gs = f.getGlyphSet(); cm = f.getBestCmap()
+    f = TTFont(os.path.join(ROOT, 'fonts', 'ttf', f'{os.environ.get("ZEN", "ZenDSDisplay")}-{FN(nm)}.ttf')); gs = f.getGlyphSet(); cm = f.getBestCmap()
     bad1, bad2 = [], []
     for g in f.getGlyphOrder():
         p = pathops.Path(); gs[g].draw(p.getPen())
