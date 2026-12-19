@@ -125,6 +125,7 @@ summary:hover{padding-left:6px;transition:padding .2s}
 .grp button{transition:transform .12s}
 .grp button:hover{transform:scale(1.12)}
 #gch.pop{animation:pop .22s ease}
+#gch .bl{display:inline-block;width:0;height:0;vertical-align:baseline}
 @keyframes pop{from{opacity:.3;transform:translateY(4px)}to{opacity:1;transform:none}}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:var(--paper);padding:10px 16px;font:600 16px/1 var(--d);text-transform:uppercase;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;z-index:9}
 .toast.on{opacity:1;transform:translate(-50%,0)}
@@ -325,11 +326,11 @@ TRỜI TRONG XANH</textarea>
      <div class="box" role="group" aria-label="Glyph weight" id="gw"><button data-w="400" aria-pressed="false"><i>400</i></button><button data-w="500" aria-pressed="false"><i>500</i></button><button data-w="600" aria-pressed="false"><i>600</i></button><button data-w="700" aria-pressed="true"><i>700</i></button></div>
     </div>
     <figure class="gfig" aria-live="polite">
-     <div class="ml" style="--y:.905"><span>Baseline 0</span></div>
-     <div class="ml" style="--y:.385"><span>x-height 520</span></div>
-     <div class="ml" style="--y:.215"><span>Cap height 690</span></div>
-     <div class="ml" style="--y:1.083"><span>Descender −178</span></div>
-     <span id="gch">Đ</span>
+     <div class="ml" data-v="0" style="--y:.905"><span>Baseline 0</span></div>
+     <div class="ml" data-v="520" style="--y:.385"><span>x-height 520</span></div>
+     <div class="ml" data-v="690" style="--y:.215"><span>Cap height 690</span></div>
+     <div class="ml" data-v="-178" style="--y:1.083"><span>Descender −178</span></div>
+     <span id="gch"><span id="gtx">Đ</span><i class="bl" aria-hidden="true"></i></span>
     </figure>
     <div class="ginfo z"><span id="gcode">U+0110</span><span id="ggrp">Vietnamese</span></div>
    </div>
@@ -487,7 +488,7 @@ const bins=groups.map(()=>[]);
 for(const c of ALL){const i=groups.findIndex(g=>g[1](c));bins[i].push(c)}
 $('groups').innerHTML=groups.map((g,i)=>bins[i].length?`<div class="grp"><h3><span>${g[0]}</span><span>${bins[i].length}</span></h3><ul>${bins[i].map(c=>`<li><button type="button" data-g="${i}" aria-label="${esc(c)}">${esc(c)}</button></li>`).join('')}</ul></div>`:'').join('');
 let sel=null;
-function showG(b){$('gch').textContent=b.textContent;$('gcode').textContent='U+'+b.textContent.codePointAt(0).toString(16).toUpperCase().padStart(4,'0');$('ggrp').textContent=groups[+b.dataset.g][0]}
+function showG(b){$('gtx').textContent=b.textContent;$('gcode').textContent='U+'+b.textContent.codePointAt(0).toString(16).toUpperCase().padStart(4,'0');$('ggrp').textContent=groups[+b.dataset.g][0]}
 const gr=$('groups');
 gr.addEventListener('mouseover',e=>{const b=e.target.closest('button');if(b)showG(b)});
 gr.addEventListener('mouseleave',()=>{if(sel)showG(sel)});
@@ -548,6 +549,12 @@ function glide(el){stop();const mb=document.querySelector('.mbar');const off=mb&
 window.glide=glide;
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.metaKey||e.ctrlKey)return;const id=a.getAttribute('href').slice(1);const el=id?document.getElementById(id):document.body;if(!el)return;e.preventDefault();glide(el);history.replaceState(null,'','#'+id)});
 })();
+
+/* metric lines follow the glyph's real baseline, measured, not estimated */
+function placeMetrics(){const fig=document.querySelector('.gfig'),bl=document.querySelector('#gch .bl');if(!fig||!bl)return;
+ const fs=parseFloat(getComputedStyle(document.getElementById('gch')).fontSize),y0=bl.getBoundingClientRect().top-fig.getBoundingClientRect().top-fig.clientTop;
+ for(const m of fig.querySelectorAll('.ml'))m.style.top=(y0-(+m.dataset.v)/1000*fs)+'px'}
+new ResizeObserver(placeMetrics).observe(document.querySelector('.gfig'));document.fonts.ready.then(placeMetrics);
 </script>
 </body>
 </html>
