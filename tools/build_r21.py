@@ -36,7 +36,7 @@ import italic as IT
 if ITALIC and STYLE == 'rounded': _RD.ITALIC = True               # IT3: chấm / đầu phẩy dựng sẵn nghiêng ngược
 FAMILY, PS = {'display': ('ZenDS Display', 'ZenDSDisplay'), 'sans': ('ZenDS', 'ZenDS'),
               'rounded': ('ZenDS Rounded', 'ZenDSRounded')}[STYLE]   # RD (docs/04-rounded.md): ZenDS + bo góc nhẹ
-VENDOR, VERSION = 'DZAI', (0, 300)
+VENDOR, VERSION = 'DZAI', (0, 301)
 K = 2.5
 WEIGHTS = {400: 'Regular', 500: 'Medium', 600: 'SemiBold', 700: 'Bold'}
 ASC, DESC = 905, -215          # R44: chữ hoa giữa hộp dòng (905 − 690 = 215); tổng 1120 giữ nguyên (R14: 880 / −240)

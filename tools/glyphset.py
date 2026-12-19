@@ -295,7 +295,37 @@ def latin(P, G):
         for e in [i * 0.5 for i in range(61)]:
             h = sh(_hook(cont, tops, e), x + dx, BASE); ty = h.bounds[1]
             if _area(D(I(h, R(-999, ty, 999, ty + 1.5)), letter)) < 0.05: break
-        return I(h, U(letter, R(-999, BASE, 999, BASE + 400)))   # không lấn lên trên chân ngoài mực chữ (giữ khấc)
+        g = I(h, U(letter, R(-999, BASE, 999, BASE + 400)))   # không lấn lên trên chân ngoài mực chữ (giữ khấc)
+        return U(g, _joint(h, letter))
+
+    def _hull(pts):                                 # bao lồi (monotone chain)
+        pts = sorted(set((round(x, 3), round(y, 3)) for x, y in pts))
+        if len(pts) < 3: return pts
+        def cr(o, a, b): return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+        lo, up = [], []
+        for q in pts:
+            while len(lo) >= 2 and cr(lo[-2], lo[-1], q) <= 0: lo.pop()
+            lo.append(q)
+        for q in reversed(pts):
+            while len(up) >= 2 and cr(up[-2], up[-1], q) <= 0: up.pop()
+            up.append(q)
+        return lo[:-1] + up[:-1]
+
+    def _joint(h, letter, notch=False):
+        """R22i: lấp khe nhọn giữa móc và chữ ở chỗ nối (đáy tròn U u, bụng a e …): bao lồi của
+        phần móc và phần mực chữ ngay trên nó, trong dải từ đường chân tới đáy mực chữ + 3 px."""
+        hb = I(h, R(-999, BASE - 1, 999, BASE + 1)).bounds
+        if not hb: return h
+        w = hb[2] - hb[0]; m = 0.45 * w
+        lb_all = I(letter, R(hb[0] - m, BASE - 12, hb[2] + m, BASE + 60)).bounds
+        if not lb_all: return h
+        ly = lb_all[3]
+        y0 = BASE if notch else BASE - 12          # chữ có khấc chân (u a): giữ khấc, chỉ lấp dưới đường chân
+        band = R(-999, y0, 999, ly)
+        pts = list(map(tuple, C._flat(I(h, band), 8))) + list(map(tuple, C._flat(I(letter, R(hb[0] - m, y0, hb[2] + m, ly)), 8)))
+        hl = _hull(pts)
+        if len(hl) < 3: return h
+        return I(poly(*hl), band)
 
     def _sc(seq): return seq[0], seq[1:]
 
@@ -362,7 +392,7 @@ def latin(P, G):
     SW = C.S_MK * P.F(27)                                # R23k
     def S_CEDH(x): return sh(C.stroke(*_sc(C.S_CED), SW), x - C.S_CED[0][0], BASE - 9)
     def S_OGOH(x): return sh(C.stroke(*_sc(C.S_OGO), SW), x - C.S_OGO[0][0], BASE - 9)
-    def S_ATTACH(h, letter): return I(U(letter, h), U(letter, R(-999, BASE, 999, BASE + 400)))
+    def S_ATTACH(h, letter, notch=False): return U(I(U(letter, h), U(letter, R(-999, BASE, 999, BASE + 400))), _joint(h, letter, notch))   # R22i
     if C.STYLE == 'sans':
         for b in 'CcSsTt':
             ch = unicodedata.normalize('NFC', b + '̧'); (x0, x1), xc, sb = body(b)
@@ -373,7 +403,7 @@ def latin(P, G):
             rx = ink(G[b].path, BASE - 6, BASE)[2]
             if b == 'A':
                 fx = I(G['A'].path, R((x0 + x1) / 2, BASE - 2, 1000, BASE)).bounds; rx = (fx[0] + fx[2]) / 2 + 9
-            out[ch] = Glyph(S_ATTACH(S_OGOH(rx - 12.62), G[b].path), (x0, x1), sb)
+            out[ch] = Glyph(S_ATTACH(S_OGOH(rx - 12.62), G[b].path, b in 'au'), (x0, x1), sb)
     for b in ('' if C.STYLE == 'sans' else 'CcSsTt'):
         ch = unicodedata.normalize('NFC', b + '̧'); (x0, x1), xc, sb = body(b)
         bi = ink(G[b].path, BASE - 40, BASE)           # tâm vết cắt = tâm mực 40 px chân chữ (khung ţ 2541:14794)

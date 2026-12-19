@@ -96,7 +96,7 @@ h3{{font-size:13px;color:#555;margin:22px 0 6px}} h3 small{{color:#aaa;font-weig
 .tabs button{{border:1px solid #ccc;background:#fff;padding:4px 10px;border-radius:4px;cursor:pointer}} .tabs button.on{{background:#111;color:#fff;border-color:#111}}
 .big{{font-family:var(--fam);font-size:220px;line-height:1.1;margin:10px 0}}
 </style>
-<header><b>ZenDS v0.300</b>
+<header><b>ZenDS v0.301</b>
 <span class="tabs" id="fams">Family: {''.join(f'<button data-v="{fn}"{" class=on" if fn == F0 else ""}>{fn}</button>' for _, fn in FAMS)}</span>
 <label>Weight <input id="w" type="range" min="400" max="700" step="1" value="700"><span class="out" id="wo">700</span></label>
 <label title="IT8: trục slnt của file variable gộp (0 = thẳng, 10 = Italic)">Nghiêng <input id="sl" type="range" min="0" max="10" step="0.1" value="0" style="width:120px"><span class="out" id="slo">0°</span></label>

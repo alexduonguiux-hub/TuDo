@@ -603,6 +603,16 @@ Góp ý: "móc dưới chữ u và U có hở nét", "kiểm tra lại các móc
    ngay đường chân — không còn mẩu móc chen vào khấc (gãy ở 400–600). Ở 700 góc móc trùng chân khấc như khung.
 Kiểm: phóng 14× chỗ nối Ç ç Ş ş Ţ ţ Ą ą Ę ę Į į Ų ų ở 400 / 500 / 700.
 
+### R22i — lấp khe nhọn ở chỗ nối móc dưới (19/12)
+Góp ý (ảnh Ų): "lỗi glyph". Móc ˛ / ¸ cắm vào đáy tròn (U u, bụng e, c, s …) để lại hai khe trắng nhọn giữa mép móc và
+đường cong đáy chữ — chỗ nối thắt lại như dính một điểm.
+1. Ở chỗ nối, lấy **bao lồi** của phần móc và phần mực chữ ngay trên nó (x trong bề ngang đầu móc ± 0,45 bề ngang đó),
+   trong dải từ 12 px trên đường chân tới đáy mực chữ ở vùng đó; hợp dải này vào glyph. Hai khe nhọn thành một mặt
+   vát liền từ đường cong đáy chữ xuống móc. Chữ đáy phẳng (E I A …) không đổi: dải dừng đúng ở đáy mực.
+2. Chữ có khấc chân thân có chủ ý (u a — R22g): chỉ lấp phần dưới đường chân, khấc giữ nguyên.
+3. Áp cho cả hai family, mọi weight, thẳng và nghiêng (móc dựng trước khi xiên).
+Kiểm: render phóng to Ą ą Ę ę Į į Ų ų Ç ç Ş ş Ţ ţ ở 400 / 700; số contour mỗi glyph = 1 (không mẩu rời).
+
 ### R22h — dấu xa chữ thêm 4 px (13/12)
 Góp ý: "cho dấu xa chữ thêm 1 chút". R22a ghi đè: dấu hoa cách đường hoa **13 px** (trước 9), dấu thường cách
 đỉnh vượt x **8 px** (trước 4). Áp cho mọi dấu trên (Việt + Latin: ¨ ˚ ˇ ¯ ˝ ˙, ģ). Dấu dưới không đổi.
