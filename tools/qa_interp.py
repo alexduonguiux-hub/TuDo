@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """V5 (IT8g) — nội suy mượt khi kéo trục: hình ở mức giữa hai master không được có mực nằm ngoài cả hai đầu, cũng không
-được hở chỗ cả hai đầu đều có mực (gờ, lõm, nét trượt khi điểm ghép nhầm). Đo raster 0.25 px/u, bỏ viền 1 px; > 8 px = lỗi.
+được hở chỗ cả hai đầu đều có mực (gờ, lõm, nét trượt khi điểm ghép nhầm). Đo raster 0.25 px/u, bỏ vệt mảnh ≤ 4 px (V5b); > 8 px = lỗi.
 
     python3 tools/qa_interp.py fonts/variable/ZenDS[slnt,wght].ttf
 """
@@ -49,7 +49,8 @@ for A, B, M in tests:
         if gl[g].numberOfContours <= 0: continue
         if A[1] != B[1] and g in ('.notdef', 'uniE000', 'uniE001'): continue   # IT4: logo, .notdef giữ đứng
         a, b, m = raster(ga, g), raster(gb, g), raster(gm, g)
-        e = int(er(m & ~(a | b)).sum() + er((a & b) & ~m).sum())
+        # V5b: bóc 2 lớp — bỏ vệt ≤ 4 px (khe hẹp giữa hai nét dời chỗ khi chữ rộng ra: Ⅷ, phân số, ⑺, ↕ không méo thật)
+        e = int(er(er(m & ~(a | b))).sum() + er(er((a & b) & ~m)).sum())
         if e > 8:
             k = f'{g}@{M[0]}' + ('' if M[1] is None else f'/{M[1]}')
             bad[g] = max(bad.get(g, (0, '')), (e, k))

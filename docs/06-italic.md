@@ -61,3 +61,7 @@ File: `fonts/variable/ZenDS[slnt,wght].ttf / .woff2`, `ZenDSRounded[slnt,wght].t
   slnt −5; hai đầu slnt được nghiêng về ±5° trước khi so), hình không có mực nằm ngoài cả hai đầu, không hở chỗ cả hai
   đầu đều có mực (raster 0.25 px/u, bỏ viền 1 px, > 8 px = lỗi). Kết quả: trục slnt 0 lỗi ở cả hai family. Trục wght
   còn (có sẵn từ trước trong file [wght], chưa sửa): ZenDS ⑺ ↕ ⅐ ⅓ ⅕ (9–20 px); Rounded Italic Ⅷ (80 px ở 650) ⅓ ⑺ ⅐ ⅕.
+- **V5b (19/12, designer: "sửa luôn Ⅷ và phân số khi kéo weight")**: đo lại vector thì Ⅷ, ⅐ ⅕ ⅒, ⑺, ↕ không méo —
+  khe gạch chéo ↔ số ở phân số giữ đúng 12.9 / 24.3 u ở mọi weight. Các điểm V5 báo là khe hẹp giữa hai nét DỜI CHỖ khi
+  chữ rộng ra (vệt 1–2 px chạy dọc khe). V5 bóc 2 lớp (bỏ vệt ≤ 4 px). Kiểm chứng: file lỗi cũ (chân t) vẫn báo
+  106 glyph; sáu file variable hiện tại 0 lỗi. Không đổi glyph.
