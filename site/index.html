@@ -14,7 +14,7 @@
  --d:"ZenDS",Impact,"Arial Narrow",sans-serif;--r:"ZenDS Rounded","ZenDS",Impact,sans-serif;--t:"ZenDS Rounded","ZenDS",system-ui,sans-serif;--g:clamp(16px,2.4vw,40px);--side:clamp(260px,24vw,340px);--side-bg:#fffef9;--tone:rgba(13,13,13,.055)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:16px}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.4 var(--t);letter-spacing:.012em;overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.25 var(--t);letter-spacing:.012em;overflow-x:clip}
 a{color:inherit}
 button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid currentColor;outline-offset:3px}
@@ -234,6 +234,18 @@ input[type=range]::-moz-range-thumb{width:10px;height:24px;background:var(--ink)
 .ot i{font:700 clamp(36px,4vw,64px)/1.15 var(--d);font-style:normal;color:var(--mute)}
 @media(max-width:700px){.ot{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}.ot .tg{grid-column:1/-1}}
 
+
+/* playground: perspective carousel */
+.car{--n:8;--cw:clamp(210px,24vw,400px);--r:calc(var(--cw)*1.38);perspective:calc(var(--cw)*4.2);height:calc(var(--cw)*1.2);display:grid;place-items:center;overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;outline-offset:-3px}
+.car.drag{cursor:grabbing}
+.ring{position:relative;width:var(--cw);height:var(--cw);transform-style:preserve-3d;transform:translateZ(calc(var(--r)*-1)) rotateX(-6deg) rotateY(calc(var(--a,0)*1deg))}
+.card{position:absolute;inset:0;margin:0;transform:rotateY(calc(var(--i)*45deg)) translateZ(var(--r));backface-visibility:hidden;transition:filter .3s}
+.card img{display:block;width:100%;height:100%;pointer-events:none}
+.carctl{display:flex;justify-content:center;align-items:center;gap:20px;margin-top:8px;font:600 20px/1 var(--d)}
+.cb{background:var(--tone);border:0;width:52px;height:44px;cursor:pointer;font:700 24px/1 var(--d);color:var(--ink);transition:background .2s}
+.cb:hover{background:var(--side-bg)}
+@media(max-width:600px){.car{--cw:56vw;--r:calc(var(--cw)*1.3)}}
+
 /* licence */
 .lic .amt{font:700 clamp(150px,24vw,380px)/.8 var(--d);margin:0 0 clamp(20px,3vw,36px)}
 .lic ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
@@ -273,7 +285,7 @@ footer .row{display:flex;justify-content:space-between;gap:12px;margin-bottom:12
   <dt>Version</dt><dd>0.300 · 2026</dd>
  </dl>
  <nav class="idx z" aria-label="Sections">
-  <a href="#tester">Type tester</a><a href="#styles">Styles</a><a href="#glyphs">Glyphs</a><a href="#families">Families</a><a href="#vietnamese">Tiếng Việt</a><a href="#languages">Languages</a><a href="#opentype">OpenType</a><a href="#licence">Licence</a><a href="#faq">FAQ</a>
+  <a href="#tester">Type tester</a><a href="#styles">Styles</a><a href="#glyphs">Glyphs</a><a href="#families">Families</a><a href="#vietnamese">Tiếng Việt</a><a href="#languages">Languages</a><a href="#opentype">OpenType</a><a href="#playground">Playground</a><a href="#licence">Licence</a><a href="#faq">FAQ</a>
  </nav>
  <div class="buy"><a class="btn solid" href="#licence"><span>Buy the family</span><span>$79</span></a><a class="btn" href="#trial"><span>Free trial</span><span>↓</span></a></div>
 </aside>
@@ -374,8 +386,14 @@ TRỜI TRONG XANH</textarea>
  <div class="ots"><div class="ot"><div class="tg"><b>slnt</b><span>Slant axis, 0 to −10° in the same file</span></div><em style="font-variation-settings:'wght' 700,'slnt' 0">Italic</em><i>→</i><em class="lg" style="font-variation-settings:'wght' 700,'slnt' -10">Italic</em></div><div class="ot"><div class="tg"><b>ss01</b><span>Tucked capital accents</span></div><em style="">ẤN ĐỘ · KHỔ</em><i>→</i><em class="lg" style="font-feature-settings:'ss01'">ẤN ĐỘ · KHỔ</em></div><div class="ot"><div class="tg"><b>case</b><span>Punctuation raised for capitals</span></div><em style="">(HÀ-NỘI)</em><i>→</i><em class="lg" style="font-feature-settings:'case'">(HÀ-NỘI)</em></div><div class="ot"><div class="tg"><b>locl</b><span>Bulgarian letterforms</span></div><em style="">вгдзийк</em><i>→</i><em lang="bg" class="lg" style="">вгдзийк</em></div><div class="ot"><div class="tg"><b>liga</b><span>The studio mark, lowercase or capital</span></div><em style="font-variant-ligatures:none">:zen: :ZEN:</em><i>→</i><em class="lg" style="">:zen: :ZEN:</em></div><div class="ot"><div class="tg"><b>figures</b><span>Fractions, Roman, circled, super and subscript</span></div><em>1/2 8 (7) x2</em><i>→</i><em>½ Ⅷ ⑦ x²</em></div></div>
 </section>
 
+<section id="playground" aria-labelledby="pg-h">
+ <div class="sh rh"><span class="no">07</span><h2 id="pg-h">Playground</h2><p>Posters set in ZenDS. Drag to spin, or use the arrows.</p></div>
+ <div class="car" id="car" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Posters set in ZenDS"><div class="ring" id="ring"><figure class="card" style="--i:0"><img src="play/p1.webp" alt="ZenDS Typeface poster, Default and Rounded, coral" width="900" height="900" loading="lazy" draggable="false"></figure><figure class="card" style="--i:1"><img src="play/p2.webp" alt="Bánh mì poster in ZenDS Rounded with a photo of four baguettes" width="900" height="900" loading="lazy" draggable="false"></figure><figure class="card" style="--i:2"><img src="play/p3.webp" alt="Bánh mì advert: Les saveurs de la culture culinaire Vietnamienne" width="900" height="900" loading="lazy" draggable="false"></figure><figure class="card" style="--i:3"><img src="play/p4.webp" alt="Coral poster filled with the ZenDS alphabet and symbols" width="900" height="900" loading="lazy" draggable="false"></figure><figure class="card" style="--i:4"><img src="play/p5.webp" alt="ZenDS Weather poster: HCM City 32–36°C" width="900" height="900" loading="lazy" draggable="false"></figure><figure class="card" style="--i:5"><img src="play/p6.webp" alt="ZenDS Airline ticket poster: SGN to HAN, flight VN254" width="900" height="900" loading="lazy" draggable="false"></figure><figure class="card" style="--i:6"><img src="play/p7.webp" alt="Cream poster in brown ZenDS: Bánh mì de M. Vu est désormais disponible à Paris" width="900" height="900" loading="lazy" draggable="false"></figure><figure class="card" style="--i:7"><img src="play/p8.webp" alt="Cream poster in coral ZenDS Rounded: Bánh mì de M. Vu est désormais disponible à Paris" width="900" height="900" loading="lazy" draggable="false"></figure></div></div>
+ <div class="carctl"><button class="cb" id="car-p" aria-label="Previous poster">←</button><span id="carn" aria-live="polite">01 / 08</span><button class="cb" id="car-n" aria-label="Next poster">→</button></div>
+</section>
+
 <section class="lic" id="licence" aria-labelledby="lc-h">
- <div class="sh rh"><span class="no">07</span><h2 id="lc-h">Licence</h2><p>ZenDS Complete · one-time payment</p></div>
+ <div class="sh rh"><span class="no">08</span><h2 id="lc-h">Licence</h2><p>ZenDS Complete · one-time payment</p></div>
  <div class="amt">$79</div>
  <ul>
   <li>Both families, all 16 styles</li><li>OTF, TTF, WOFF2, variable</li>
@@ -388,7 +406,7 @@ TRỜI TRONG XANH</textarea>
 </section>
 
 <section id="faq" aria-labelledby="fq-h">
- <div class="sh rh"><span class="no">08</span><h2 id="fq-h">FAQ</h2><p>The licence in plain words</p></div>
+ <div class="sh rh"><span class="no">09</span><h2 id="fq-h">FAQ</h2><p>The licence in plain words</p></div>
  <div>
   <details><summary>What can I do with the licence?</summary><p>Anything except redistribute the fonts. Use them in print, logos, packaging, websites, PDFs, apps, games, video and broadcast, for your own projects and for client work, with no limits on projects, print runs or page views.</p></details>
   <details><summary>How many people can use it?</summary><p>Everyone in your organisation, on as many computers as you need. There is one price for a freelancer and for a company.</p></details>
@@ -554,6 +572,29 @@ function placeMetrics(){const fig=document.querySelector('.gfig'),bl=document.qu
  const fs=parseFloat(getComputedStyle(document.getElementById('gch')).fontSize),y0=bl.getBoundingClientRect().top-fig.getBoundingClientRect().top-fig.clientTop;
  for(const m of fig.querySelectorAll('.ml'))m.style.top=(y0-(+m.dataset.v)/1000*fs)+'px'}
 new ResizeObserver(placeMetrics).observe(document.querySelector('.gfig'));document.fonts.ready.then(placeMetrics);
+
+/* playground carousel: drag, arrows, keys, slow idle spin */
+(function(){const car=document.getElementById('car'),ring=document.getElementById('ring');if(!car)return;
+ const cards=[...ring.children],N=cards.length,step=360/N,red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let a=0,v=0,target=null,drag=null,hover=false,last=performance.now(),idle=0;
+ const front=()=>((Math.round(-a/step)%N)+N)%N;
+ function paint(){ring.style.setProperty('--a',a.toFixed(3));const f=front();
+  cards.forEach((c,i)=>{let d=Math.abs((((i*step+a)%360)+540)%360-180);c.style.filter=`brightness(${1-Math.min(d,180)/180*.45})`});
+  document.getElementById('carn').textContent=String(f+1).padStart(2,'0')+' / '+String(N).padStart(2,'0')}
+ function go(dir){const base=Math.round(a/step)*step;target=(target!==null?target:base)-dir*step;idle=0}
+ function tick(t){const dt=Math.min(50,t-last);last=t;idle+=dt;
+  if(drag){}else if(target!==null){a+=(target-a)*Math.min(1,dt/90);if(Math.abs(target-a)<.05){a=target;target=null}}
+  else if(Math.abs(v)>.01){a+=v*dt;v*=Math.pow(.94,dt/16);if(Math.abs(v)<.01){target=Math.round(a/step)*step}}
+  else if(!red&&!hover&&idle>1500){a-=dt*.006}
+  paint();requestAnimationFrame(tick)}
+ car.addEventListener('pointerdown',e=>{drag={x:e.clientX,a,t:e.timeStamp,px:e.clientX};target=null;v=0;car.setPointerCapture(e.pointerId);car.classList.add('drag')});
+ car.addEventListener('pointermove',e=>{if(!drag)return;const k=step/(car.querySelector('.card').offsetWidth*.9);a=drag.a+(e.clientX-drag.x)*k;const dt=e.timeStamp-drag.t;if(dt>0){v=(e.clientX-drag.px)*k/dt}drag.t=e.timeStamp;drag.px=e.clientX});
+ const up=()=>{if(!drag)return;drag=null;idle=0;car.classList.remove('drag');if(Math.abs(v)<.02){v=0;target=Math.round(a/step)*step}};
+ car.addEventListener('pointerup',up);car.addEventListener('pointercancel',up);
+ car.addEventListener('pointerenter',()=>hover=true);car.addEventListener('pointerleave',()=>{hover=false});
+ document.getElementById('car-p').onclick=()=>go(-1);document.getElementById('car-n').onclick=()=>go(1);
+ car.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){go(-1);e.preventDefault()}if(e.key==='ArrowRight'){go(1);e.preventDefault()}});
+ paint();requestAnimationFrame(tick)})();
 </script>
 </body>
 </html>
