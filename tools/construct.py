@@ -558,20 +558,16 @@ def g_L(P):
 
 
 def g_M(P):
-    """R53 (Figma 2575:17164, 19/12): rộng 203, hai thân V. Hai chéo là dải song song bề ngang 36 (Bold), mép trên
-    mọc từ góc trong-trên của thân; hai mép dưới gặp đường chân thành đáy phẳng rộng đúng một nét chéo, giữa chữ.
-    Mép trên hai chéo gặp nhau thành nách (Bold y 197.76, sâu 78.24 tính từ chân). Độ dốc giải theo weight để đáy
-    luôn rộng đúng một nét: k = (c − V + w/2) / 276."""
+    """R54 (Figma 2575:17164 / 2744:13, 19/12): rộng 203, hai thân V. Hai chéo là một khối chữ V: mép dưới dốc
+    63.5 / 276, gặp đường chân ở c ∓ f/2 (đáy phẳng f = nét mảnh E, Bold 36); chéo bề ngang wd (Bold 46), mép trên
+    hai chéo gặp nhau thành nách (Bold y 154.30). Nóc thân kéo dài tới mép trên chéo (Bold 66 / 137)."""
     V, d = P.V, P.d
-    W = 203 - 2 * d; c = W / 2
-    w = 36.0
-    for _ in range(4):                       # bề ngang chéo phụ thuộc độ dốc, độ dốc phụ thuộc bề ngang
-        k = (c - V + w / 2) / 276
-        w = slant_w(P, 36, 276 * k, 276) if P.w != 700 else 36.0
-    k = (c - V + w / 2) / 276; yk = (c - V) / k
-    left = path(poly((V - w, 0), (V, 0), (V + k * 276, 276), (V - w + k * 276, 276)))
-    right = path(poly((W - V, 0), (W - V + w, 0), (W - V + w - k * 276, 276), (W - V - k * 276, 276)))
-    return U(path(rect(0, 0, V, 276)), path(rect(W - V, 0, W, 276)), left, right)
+    W = 203 - 2 * d; c = W / 2; H = 276; kH = 63.5
+    wd = slant_w(P, 46, kH, H); f = P.E
+    xl = c - f / 2 - kH                               # mép dưới chéo trái trên đỉnh (trong thân)
+    yk = (c - (xl + wd)) / (kH / H)
+    vee = path(poly((xl, 0), (xl + wd, 0), (c, yk), (W - xl - wd, 0), (W - xl, 0), (c + f / 2, H), (c - f / 2, H)))
+    return U(path(rect(0, 0, V, H)), path(rect(W - V, 0, W, H)), vee)
 
 
 def g_N(P):
@@ -666,8 +662,27 @@ def g_V(P):
     return U(para(0, 27, 276, 78 + e / 2 + ov / 2 - w / 2, w), para(0, 129 + e, 276, 78 + e / 2 - ov / 2 + w / 2, w))
 
 
+def g_W(P):
+    """R54 (Figma 2575:17164 / 2744:34, 19/12): rộng 223. Chéo ngoài bề ngang 56 (Bold), tâm trên 28 → tâm chân 58
+    (phải đối xứng quanh 111.5). Hai chéo trong là một khối chữ Λ: đỉnh phẳng f = nét mảnh E (Bold 36) giữa chữ,
+    chéo bề ngang wd (Bold 46); mép trong chéo trong chạm đúng góc trong chân chéo ngoài (Bold 86 / 137). Nách giữa
+    (Bold y 144.45) là chỗ hai mép trong gặp nhau."""
+    H = 276; c = 111.5
+    w = slant_w(P, 56, 30, H); f = P.E
+    foot = 58 + w / 2                                   # góc trong chân chéo ngoài trái
+    wd = 46.0
+    for _ in range(4):
+        kH = c - f / 2 + wd - foot
+        wd = slant_w(P, 46, kH, H) if P.w != 700 else 46.0
+    kH = c - f / 2 + wd - foot
+    yk = H - (c - foot) * H / kH
+    lam = path(poly((c - f / 2, 0), (c + f / 2, 0), (c + f / 2 + kH, H), (2 * c - foot, H), (c, yk), (foot, H),
+                    (c - f / 2 - kH, H)))
+    return U(para(0, 28, H, 58, w), lam, para(0, 2 * c - 28, H, 2 * c - 58, w))
+
+
 def _Wshape(P, y0, y1):
-    """R53 (Figma 2575:17164, 19/12): W / w cùng một phép dựng, rộng 223 (Bold), cao y0 → y1.
+    """R53 (Figma 2575:17164 / 2740:992, 19/12): w (R54: W tách riêng) — phép dựng, rộng 223 (Bold), cao y0 → y1.
     Nhóm Figma xoay 180° → W là M lật dọc. Chéo ngoài bề ngang 56: tâm trên 28 → tâm chân 68 (phải đối xứng quanh
     111.5). Chéo trong là dải song song bề ngang 36, mép dưới mọc từ góc trong-dưới của chéo ngoài (96 / 127 trên
     đường chân); hai mép trên gặp nhau ở đỉnh thành mặt phẳng rộng đúng một nét chéo, giữa chữ — cùng luật M (R53).
@@ -684,10 +699,6 @@ def _Wshape(P, y0, y1):
     inL = path(poly((xa - wi, t), (xa, t), (xa + k * h, b), (xa - wi + k * h, b)))
     inR = path(poly((2 * c - xa, t), (2 * c - xa + wi, t), (2 * c - xa + wi - k * h, b), (2 * c - xa - k * h, b)))
     return U(para(t, 68, b, 28, w), inL, inR, para(t, 2 * c - 68, b, 2 * c - 28, w))
-
-
-def g_W(P):
-    return _Wshape(P, 0, 276)
 
 
 def g_X(P):
@@ -1034,7 +1045,7 @@ def g_y(P):
 
 
 def g_w(P):
-    """R53: w = W ở x-height (y 3 → 211), cùng bề ngang 223 và cùng phép dựng (thay R47 / R48 cũ)"""
+    """R53: w ở x-height (y 3 → 211), rộng 223 — giữ phép dựng R53 (Figma 2740:992 chưa đổi)"""
     return _Wshape(P, 3, 211)
 
 

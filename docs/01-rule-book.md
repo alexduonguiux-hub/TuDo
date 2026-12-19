@@ -1451,3 +1451,18 @@ một nét: **k = (c − x_góc + w/2) / h**; nách = (c − x_góc) / k.
   Nách cao **96.24** trên đường chân.
 - Rounded dựng tự động từ cùng hình. Dẫn xuất tự dựng lại: М Cyrillic, Ŵ Ẁ Ẃ Ẅ ŵ ẁ ẃ ẅ. ™ giữ M nhỏ riêng (R14).
 - So Figma ở Bold: M, W, w khớp đúng từng điểm (0.00 px).
+
+## R54 — M, W mới (2026-12-19, thay phần M W của R53; w giữ R53)
+
+Designer (Figma 2575:17164, nhóm 2744:13 M / 2744:34 W): "build lại M W và w". Nhóm w (2740:992) không đổi → giữ R53.
+
+- **Luật chung:** hai chéo trong là **một khối** (V ở M, Λ ở W) với chéo **bề ngang 46** (Bold) và mặt phẳng ở mũi
+  rộng **f = nét mảnh E** (Bold 36). Hai mép trong gặp nhau thành nách. Weight khác: chéo `slant_w(46, …)` co theo F,
+  f = P.E.
+- **M**: hai thân V, rộng 203 (−2d). Mép dưới chéo dốc 63.5 / 276, gặp đường chân ở c ∓ f/2 (Bold 83.5–119.5); mép
+  trên cách mép dưới 46 → nóc thân kéo dài tới 66 / 137; nách **y 154.30** (R53: 197.76). Mép dưới gặp thân ở y 156.47.
+- **W** (không còn xoay): rộng 223. Chéo ngoài bề ngang 56, tâm trên 28 → tâm chân 58 (chân 30–86), đối xứng quanh
+  111.5. Khối Λ: đỉnh phẳng 93.5–129.5; mép trong chéo trong chạm đúng **góc trong chân chéo ngoài** (Bold 86 / 137);
+  nách **y 144.45** (cao 131.55 trên chân). Chéo trong cắt mép trong chéo ngoài ở y 123.95.
+- **w**: giữ R53 (M lật dọc ở x-height, rộng 223).
+- So Figma ở Bold: M, W, w khớp đúng từng điểm (0.00 px).
