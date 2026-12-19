@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ZenDS typeface</title>
-<meta name="claude:search" content="Type specimen and sales page for ZenDS and ZenDS Rounded, a condensed display typeface by Đìzai Studio. Each section is set like a typographic poster in cream and coral with brick-red ink, with all-caps condensed lettering, boxed on/off switches, rotated glyph walls and stepped lines. Visitors try the variable fonts live, browse weights, Vietnamese accents and the glyph set, then buy one licence or download a free trial.">
+<meta name="claude:search" content="Type specimen and sales page for ZenDS and ZenDS Rounded, a condensed display typeface by Đìzai Studio. Sections open with large condensed titles and are set like typographic posters in cream and coral with brick-red ink, with all-caps condensed lettering, boxed on/off switches, rotated glyph walls and stepped lines. Visitors try the variable fonts live, browse weights, Vietnamese accents and the glyph set, then buy one licence or download a free trial.">
 <meta name="description" content="ZenDS and ZenDS Rounded — a condensed display typeface family by Đìzai Studio. Variable weight 400–700 and italic, full Vietnamese, Latin and Cyrillic. One licence for every use.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -61,8 +61,8 @@ nav .box>*{min-height:36px}
 
 /* tester */
 .tester{padding-bottom:clamp(28px,4vw,56px)}
-.tester .top{text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
-.ctrls{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.ctrls{display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:600px){.ctrls>*{width:100%}.ctrls .box>*{flex:1;justify-content:center}.ctrls .box>span{flex:none}.sl input{flex:1;width:auto}}
 .sl{display:flex;align-items:center;gap:12px;border:1.5px solid currentColor;padding:0 14px;min-height:44px}
 .sl label{font-family:var(--d);font-weight:600;text-transform:uppercase;font-size:clamp(16px,1.5vw,20px);white-space:nowrap}
 .sl output{font-family:var(--d);font-weight:600;font-size:clamp(16px,1.5vw,20px);min-width:3ch;text-align:right}
@@ -71,9 +71,9 @@ input[type=range]::-webkit-slider-runnable-track{height:1.5px;background:current
 input[type=range]::-moz-range-track{height:1.5px;background:currentColor}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:10px;height:24px;margin-top:-11px;background:var(--coral);border:0}
 input[type=range]::-moz-range-thumb{width:10px;height:24px;background:var(--coral);border:0;border-radius:0}
-#tt{display:block;width:100%;background:none;border:0;color:var(--brick);text-align:center;resize:none;overflow:hidden;padding:.32em 0 .22em;margin:clamp(16px,3vw,48px) 0 0;line-height:1.12;font-family:var(--d)}
+#tt{display:block;width:100%;background:none;border:0;color:var(--brick);text-align:left;resize:none;overflow:hidden;padding:.32em 0 .22em;margin:clamp(12px,2vw,32px) 0 0;border-top:1.5px solid var(--brick);line-height:1.12;font-family:var(--d)}
 #tt:focus-visible{outline:0}
-.presets{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 10px;margin-top:6px}
+.presets{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:10px}
 .presets button{background:none;border:0;min-height:44px;padding:0 4px;cursor:pointer}
 .presets button:hover{color:var(--coral)}
 .presets span{align-self:center}
@@ -85,8 +85,15 @@ input[type=range]::-moz-range-thumb{width:10px;height:24px;background:var(--cora
 .wall .tag{position:absolute;left:var(--g);bottom:clamp(18px,2.4vw,32px);background:var(--coral);z-index:1}
 .wall .tag2{position:absolute;right:var(--g);top:clamp(18px,2.4vw,32px);background:var(--coral);z-index:1}
 
+/* section header */
+.sh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 24px;margin-bottom:clamp(20px,3vw,40px)}
+.sh .gh{margin:0}
+.sh p{margin:0;max-width:44ch;text-align:right}
+@media(max-width:700px){.sh p{text-align:left}}
+.box.big>*{min-height:56px;padding:0 22px;font-size:clamp(18px,1.7vw,22px)}
+
 /* glyph explorer (layout after foundry specimen pages: sticky preview + all groups listed) */
-.gh{font:700 clamp(72px,11vw,170px)/.85 var(--d);text-transform:uppercase;margin:0 0 clamp(20px,3vw,40px)}
+.gh{font:700 clamp(64px,9vw,140px)/.85 var(--d);text-transform:uppercase;margin:0 0 clamp(20px,3vw,40px)}
 .gh sup{font-size:.22em;vertical-align:top;margin-left:.15em;position:relative;top:.25em}
 .gx{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,48px);align-items:start;--gw:700;--gf:var(--d)}
 .gl{align-self:stretch}
@@ -106,10 +113,13 @@ input[type=range]::-moz-range-thumb{width:10px;height:24px;background:var(--cora
 @media(max-width:780px){.gx{grid-template-columns:minmax(0,1fr)}.gl{position:sticky;top:52px;z-index:2;background:var(--cream);padding:8px 0 4px;align-self:start}.gstick{position:static}.gfig{--fs:110px}.gctl{margin-bottom:6px}.gctl .box>*{padding:0 10px;min-height:40px}.ginfo{padding-top:6px}}
 
 /* weights */
-.wts{overflow:hidden;padding-top:.2em;margin-top:clamp(8px,2vw,24px);font-family:var(--d);text-transform:uppercase;line-height:.9;font-size:clamp(52px,9.4vw,150px)}
-.wts div{white-space:nowrap}
-.wts b{font-weight:inherit;color:var(--coral)}
-.wts small{font:600 clamp(14px,1.3vw,18px)/1 var(--d);vertical-align:top;margin-right:.6em}
+.srow{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:16px;align-items:baseline;border-top:1.5px solid;padding:8px 0 4px}
+.srow:last-child{border-bottom:1.5px solid}
+.srow .nm{font:600 clamp(15px,1.4vw,19px)/1.2 var(--d);text-transform:uppercase}
+.srow .nm span{display:block;opacity:.6}
+.srow .tx{font-size:clamp(40px,6.4vw,96px);line-height:1.12;white-space:nowrap;overflow:hidden;text-overflow:clip;padding-top:.06em}
+.srow:hover .tx{color:var(--coral)}
+@media(max-width:600px){.srow{grid-template-columns:minmax(0,1fr);gap:0}}
 
 /* families */
 .fam{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
@@ -119,19 +129,22 @@ input[type=range]::-moz-range-thumb{width:10px;height:24px;background:var(--cora
 .fam .say{font-size:clamp(30px,3.6vw,52px);line-height:1;font-weight:600}
 
 /* vietnamese */
-.vn{text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;padding-bottom:clamp(28px,4vw,56px)}
-.vn .q{font:700 clamp(46px,8.2vw,132px)/1.06 var(--d);text-transform:uppercase;margin:clamp(28px,5vw,72px) 0;transition:color .2s}
+.vn{padding-bottom:clamp(28px,4vw,56px)}
+.vn .q{font:700 clamp(46px,8.2vw,132px)/1.06 var(--d);text-transform:uppercase;margin:0 0 clamp(20px,3vw,40px);border-top:1.5px solid;padding-top:.2em;transition:color .2s}
 .vn .q.on{color:var(--coral)}
-.vn p{font:400 16px/1.55 var(--t);max-width:58ch;margin:0 auto}
+.vn p{font:400 17px/1.55 var(--t);max-width:58ch;margin:0}
 
 /* languages */
-.langs{font:700 clamp(40px,6.4vw,104px)/.98 var(--d);text-transform:uppercase;margin:clamp(24px,4vw,56px) 0}
+.langs{font:700 clamp(40px,6.4vw,104px)/.98 var(--d);text-transform:uppercase;margin:0;border-top:1.5px solid;padding-top:.15em}
 .langs span{white-space:nowrap}
 .langs em{font-style:normal;margin:0 .12em}
-.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1.5px solid}
-@media(max-width:780px){.feats{grid-template-columns:minmax(0,1fr)}}
-.feats div{border-bottom:1.5px solid;padding:14px 16px 14px 0;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-.feats em{font:600 clamp(26px,2.6vw,36px)/1 var(--d);font-style:normal;color:var(--coral)}
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1.5px solid;border-left:1.5px solid}
+@media(max-width:900px){.feats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.feats{grid-template-columns:minmax(0,1fr)}}
+.feats div{border-right:1.5px solid;border-bottom:1.5px solid;padding:clamp(16px,2vw,24px);display:flex;flex-direction:column;gap:4px;min-height:clamp(180px,18vw,240px)}
+.feats em{font:700 clamp(48px,5vw,76px)/1.1 var(--d);font-style:normal;margin-bottom:auto;padding-bottom:16px}
+.feats b{font:600 clamp(16px,1.5vw,20px)/1 var(--d);text-transform:uppercase;color:var(--coral)}
+.feats span{font-size:15px}
 
 /* licence */
 .lic .price{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-top:clamp(14px,2vw,24px)}
@@ -144,9 +157,7 @@ input[type=range]::-moz-range-thumb{width:10px;height:24px;background:var(--cora
 .lic .acts .box.o{background:none;color:var(--cream)}
 
 /* faq */
-.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 48px;margin-top:clamp(20px,3vw,40px)}
-@media(max-width:780px){.faq{grid-template-columns:minmax(0,1fr)}}
-.faq h2{font:700 clamp(56px,8vw,120px)/.9 var(--d);text-transform:uppercase;margin:0}
+.faq{display:block}
 details{border-top:1.5px solid}
 details:last-child{border-bottom:1.5px solid}
 summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:14px 0;font:600 clamp(22px,2.4vw,32px)/1.05 var(--d);text-transform:uppercase}
@@ -171,24 +182,20 @@ footer .fit{color:var(--cream)}
  <h1><span class="fit">ZenDS</span><span class="fit anim" style="font-family:var(--r)">Rounded too</span><span class="fit s" style="font-weight:500">400 → 700 + italic</span></h1>
  <div class="row">
   <p>A condensed display typeface in two families. Same skeleton, square or round ends, one variable file each, with full Vietnamese, Latin and Cyrillic.</p>
-  <div class="acts"><div class="box"><a href="#licence">Buy the family</a></div><div class="box o"><a href="#trial">Free trial</a></div></div>
+  <div class="acts"><div class="box big"><a href="#licence">Buy the family</a></div><div class="box big o"><a href="#trial">Free trial</a></div></div>
  </div>
  <div class="c z" style="margin-top:18px"><span>Designed by Đìzai Studio</span><span>2 families * 16 styles * 881 glyphs</span></div>
 </header>
 
-<section class="poster tester" id="tester" aria-label="Type tester">
- <div class="top">
-  <div class="z">Type anything * drag the weight * flip the switches</div>
-  <div class="ctrls">
-   <div class="box" role="group" aria-label="Family"><span>Family</span><button id="f-d" aria-pressed="true"><i>Default</i></button><button id="f-r" aria-pressed="false"><i>Rounded</i></button></div>
-   <div class="box" role="group" aria-label="Tucked capital accents"><span>Tucked capital accent</span><button id="ss-on" aria-pressed="false"><i>On</i></button><button id="ss-off" aria-pressed="true"><i>Off</i></button></div>
-   <div class="box" role="group" aria-label="Case"><span>Case</span><button id="c-u" aria-pressed="false"><i>Caps</i></button><button id="c-n" aria-pressed="true"><i>As typed</i></button></div>
-  </div>
-  <div class="ctrls">
-   <div class="sl"><label for="wg">Weight</label><input id="wg" type="range" min="400" max="700" step="1" value="700"><output id="wg-o">700</output></div>
-   <div class="sl"><label for="sl">Slant</label><input id="sl" type="range" min="0" max="10" step="0.5" value="0"><output id="sl-o">0°</output></div>
-   <div class="sl"><label for="sz">Size</label><input id="sz" type="range" min="24" max="260" step="1" value="150"><output id="sz-o">150</output></div>
-  </div>
+<section class="poster tester" id="tester" aria-labelledby="tt-h">
+ <div class="sh"><h2 class="gh" id="tt-h">Type tester</h2><p class="z">Type anything, drag the weight, flip the switches</p></div>
+ <div class="ctrls">
+  <div class="box" role="group" aria-label="Family"><span>Family</span><button id="f-d" aria-pressed="true"><i>Default</i></button><button id="f-r" aria-pressed="false"><i>Rounded</i></button></div>
+  <div class="box" role="group" aria-label="Tucked capital accents"><span>Tucked capital accent</span><button id="ss-on" aria-pressed="false"><i>On</i></button><button id="ss-off" aria-pressed="true"><i>Off</i></button></div>
+  <div class="box" role="group" aria-label="Case"><span>Case</span><button id="c-u" aria-pressed="false"><i>Caps</i></button><button id="c-n" aria-pressed="true"><i>As typed</i></button></div>
+  <div class="sl"><label for="wg">Weight</label><input id="wg" type="range" min="400" max="700" step="1" value="700"><output id="wg-o">700</output></div>
+  <div class="sl"><label for="sl">Slant</label><input id="sl" type="range" min="0" max="10" step="0.5" value="0"><output id="sl-o">0°</output></div>
+  <div class="sl"><label for="sz">Size</label><input id="sz" type="range" min="24" max="260" step="1" value="150"><output id="sz-o">150</output></div>
  </div>
  <div class="presets z" id="presets"></div>
  <textarea id="tt" spellcheck="false" aria-label="Type tester text" rows="2">MỘT SÁNG
@@ -201,7 +208,7 @@ TRỜI TRONG XANH</textarea>
 </section>
 
 <section class="poster" id="glyphs" aria-labelledby="gl-h">
- <h2 class="gh" id="gl-h">Glyphs<sup>881</sup></h2>
+ <div class="sh"><h2 class="gh" id="gl-h">Glyphs<sup>881</sup></h2><p class="z">Hover to preview, tap to pin. Lines show the real metrics of the font.</p></div>
  <div class="gx">
   <div class="gl">
    <div class="gstick">
@@ -223,10 +230,9 @@ TRỜI TRONG XANH</textarea>
  </div>
 </section>
 
-<section class="poster rule" id="weights" aria-label="Weights and styles">
- <div class="c z"><span>Sixteen styles</span><div class="box" role="group" aria-label="Family for styles"><button id="s-d" aria-pressed="true"><i>Default</i></button><button id="s-r" aria-pressed="false"><i>Rounded</i></button></div></div>
+<section class="poster rule" id="weights" aria-labelledby="st-h">
+ <div class="sh"><h2 class="gh" id="st-h">Styles<sup>16</sup></h2><div class="box" role="group" aria-label="Family for styles"><button id="s-d" aria-pressed="true"><i>Default</i></button><button id="s-r" aria-pressed="false"><i>Rounded</i></button></div></div>
  <div class="wts" id="wts"></div>
- <div class="c z" style="margin-top:28px"><span>Upright + italic, slant 0 to −10°</span><span>One variable file per family</span></div>
 </section>
 
 <section class="fam rule" id="families" aria-label="The two families">
@@ -242,24 +248,26 @@ TRỜI TRONG XANH</textarea>
  </div>
 </section>
 
-<section class="poster vn rule" id="vietnamese" aria-label="Vietnamese">
- <div class="z">134 Vietnamese letters * drawn, not assembled * one stroke system</div>
- <div class="box" role="group" aria-label="Tucked capital accents"><span>Tucked capital accent</span><button id="v-on" aria-pressed="false"><i>On</i></button><button id="v-off" aria-pressed="true"><i>Off</i></button></div>
+<section class="poster vn rule" id="vietnamese" aria-labelledby="vn-h">
+ <div class="sh"><h2 class="gh" id="vn-h">Tiếng Việt<sup>134</sup></h2><div class="box" role="group" aria-label="Tucked capital accents"><span>Tucked capital accent</span><button id="v-on" aria-pressed="false"><i>On</i></button><button id="v-off" aria-pressed="true"><i>Off</i></button></div></div>
  <div class="q" id="vq">Nguyễn Huệ<br>Thứ Bảy Ấm Áp<br>Phở Đỏ Ối Ớt</div>
- <p>Marks share the stroke of the letters, stacked accents sit to the right of the circumflex, and ơ and ư share one horn. Switch on stylistic set 1 to tuck capital accents down for tight headlines.</p>
+ <p>All 134 Vietnamese letters are drawn, not assembled. Marks share the stroke of the letters, stacked accents sit to the right of the circumflex, and ơ and ư share one horn. Switch on stylistic set 1 to tuck capital accents down for tight headlines.</p>
 </section>
 
-<section class="poster rule" aria-label="Languages and OpenType">
- <div class="c z"><span>Languages</span><span>Latin * Vietnamese * Cyrillic</span></div>
+<section class="poster rule" aria-labelledby="lg-h">
+ <div class="sh"><h2 class="gh" id="lg-h">Languages<sup>15+</sup></h2><p class="z">Latin, Vietnamese and Cyrillic, with Bulgarian local forms</p></div>
  <div class="langs"><span>Tiếng Việt</span><em>*</em> <span>English</span><em>*</em> <span>Français</span><em>*</em> <span>Deutsch</span><em>*</em> <span>Español</span><em>*</em> <span>Polski</span><em>*</em> <span>Čeština</span><em>*</em> <span>Magyar</span><em>*</em> <span>Română</span><em>*</em> <span>Türkçe</span><em>*</em> <span>Latviešu</span><em>*</em> <span>Русский</span><em>*</em> <span>Українська</span><em>*</em> <span lang="bg">Български</span><em>*</em> <span>Српски</span></div>
- <div class="c z" style="margin-bottom:12px"><span>OpenType</span><span>Features on board</span></div>
- <div class="feats z">
-  <div><span>Italic axis</span><em style="font-variation-settings:'wght' 700,'slnt' -10">Italic</em></div>
-  <div><span>ss01 tucked accents</span><em style="font-feature-settings:'ss01'">ẤN ĐỘ</em></div>
-  <div><span>case punctuation</span><em style="font-feature-settings:'case'">(HÀ-NỘI)</em></div>
-  <div><span>locl Bulgarian</span><em lang="bg" style="text-transform:none">вгдзийк</em></div>
-  <div><span>liga studio mark</span><em class="lg">:zen:</em></div>
-  <div><span>Figures</span><em>½ ⅔ Ⅷ ⑦ x²</em></div>
+</section>
+
+<section class="poster rule" aria-labelledby="ot-h">
+ <div class="sh"><h2 class="gh" id="ot-h">OpenType</h2><p class="z">Features that work in every modern app</p></div>
+ <div class="feats">
+  <div><em style="font-variation-settings:'wght' 700,'slnt' -10">Italic</em><b>slnt axis</b><span>Slant 0 to −10° in the same file</span></div>
+  <div><em style="font-feature-settings:'ss01'">ẤN ĐỘ</em><b>ss01</b><span>Tucked capital accents</span></div>
+  <div><em style="font-feature-settings:'case'">(HÀ-NỘI)</em><b>case</b><span>Punctuation raised for capitals</span></div>
+  <div><em lang="bg">вгдзийк</em><b>locl BGR</b><span>Bulgarian letterforms</span></div>
+  <div><em class="lg">:zen:</em><b>liga</b><span>Type :zen: for the studio mark</span></div>
+  <div><em>½ ⅔ Ⅷ ⑦ x²</em><b>Figures</b><span>Fractions, Roman, circled, super and subscript</span></div>
  </div>
 </section>
 
@@ -272,14 +280,13 @@ TRỜI TRONG XANH</textarea>
   <div style="padding-left:24%"><b>Unlimited</b> users</div>
   <div style="padding-left:36%">Free updates <b>forever</b></div>
  </div>
- <div class="acts"><div class="box"><a href="mailto:hello@dizai.studio?subject=ZenDS%20licence">Buy licence</a></div><div class="box o" id="trial"><a href="ZenDS-v0.300-Trial.zip">Free trial · Regular · 283 KB</a></div></div>
+ <div class="acts"><div class="box big"><a href="mailto:hello@dizai.studio?subject=ZenDS%20licence">Buy licence</a></div><div class="box big o" id="trial"><a href="ZenDS-v0.300-Trial.zip">Free trial · Regular · 283 KB</a></div></div>
  <div class="c z"><span>Orders: hello@dizai.studio</span><span>Trial: personal, non-commercial use</span></div>
 </section>
 
-<section class="poster" id="faq" aria-label="Questions">
- <div class="c z"><span>Questions</span><span>Licence in plain words</span></div>
+<section class="poster rule" id="faq" aria-labelledby="fq-h">
+ <div class="sh"><h2 class="gh" id="fq-h">FAQ<sup>7</sup></h2><p class="z">The licence in plain words</p></div>
  <div class="faq">
-  <h2>Ask<br>us</h2>
   <div>
   <details><summary>What can I do with the licence?</summary><p>Anything except redistribute the fonts. Use them in print, logos, packaging, websites, PDFs, apps, games, video and broadcast, for your own projects and for client work, with no limits on projects, print runs or page views.</p></details>
   <details><summary>How many people can use it?</summary><p>Everyone in your organisation, on as many computers as you need. There is one price for a freelancer and for a company.</p></details>
@@ -334,16 +341,15 @@ $('presets').innerHTML=presets.map((p,i)=>(i?'<span>*</span>':'')+`<button type=
 $('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tt.value=presets[+b.dataset.i][1];grow()});
 paint();document.fonts.ready.then(grow);
 
-/* weights: stepped lines */
+/* weights: specimen rows */
 const W=[['Regular',400],['Medium',500],['SemiBold',600],['Bold',700]];
-const words=['Mưa <b>rào</b> chiều','Đèn <b>neon</b> sáng','Phố <b>đông</b> người','Gió <b>đổi</b> hướng'];
+const words=['Mưa rào chiều thứ Bảy','Đèn neon sáng phố cũ','Phố đông người qua lại','Gió đổi hướng về khuya'];
 let sf='d';
 function wts(){
  const out=[];
  for(const it of [0,1]) W.forEach(([n,w],i)=>{
   const name=it?(n==='Regular'?'Italic':n+' Italic'):n;
-  const k=it*4+i, pad=[0,14,28,8,22,4,18,32][k];
-  out.push(`<div style="padding-left:${pad}%;font-family:${famVar(sf)};font-variation-settings:'wght' ${w},'slnt' ${it?-10:0};font-weight:${w}"><small>${name} ${w}</small>${words[(i+it)%4]}</div>`);
+  out.push(`<div class="srow"><div class="nm">${name}<span>${w}${it?' · −10°':''}</span></div><div class="tx" style="font-family:${famVar(sf)};font-variation-settings:'wght' ${w},'slnt' ${it?-10:0};font-weight:${w}">${words[(i+it)%4]}</div></div>`);
  });
  $('wts').innerHTML=out.join('');pr('s-d','s-r',sf==='d');
 }
