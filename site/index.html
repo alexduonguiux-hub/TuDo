@@ -9,7 +9,7 @@
 <style>
 @font-face{font-family:"ZenDS";src:url("fonts/ZenDS-VF.woff2") format("woff2");font-weight:400 700;font-display:block}
 @font-face{font-family:"ZenDS Rounded";src:url("fonts/ZenDSRounded-VF.woff2") format("woff2");font-weight:400 700;font-display:block}
-:root{color-scheme:light;--ink:#0d0d0d;--paper:#fff8e0;--mute:#6e675a;--line:#0d0d0d;
+:root{color-scheme:light;--ink:#0d0d0d;--paper:#fffef9;--mute:#6e675a;--line:#0d0d0d;
  --brick:var(--ink);--coral:var(--ink);--cream:var(--paper);--bgc:var(--paper);
  --d:"ZenDS",Impact,"Arial Narrow",sans-serif;--r:"ZenDS Rounded","ZenDS",Impact,sans-serif;--t:"ZenDS Rounded","ZenDS",system-ui,sans-serif;--g:clamp(16px,2.4vw,40px);--side:clamp(260px,24vw,340px);--side-bg:#fffef9;--tone:rgba(13,13,13,.055)}
 *{box-sizing:border-box;min-width:0}
@@ -111,6 +111,13 @@ section{padding:clamp(40px,5vw,88px) var(--g) clamp(28px,4vw,64px)}
 
 
 .box>*{transition:background .18s}
+.box{position:relative;isolation:isolate}
+.box>button{position:relative;z-index:1;transition:color .25s,background .18s}
+.box>b.knob{position:absolute;top:3px;bottom:3px;left:0;width:0;padding:0;margin:0;min-height:0;flex:none;background:var(--side-bg);z-index:0;pointer-events:none;transition:transform .38s cubic-bezier(.3,1.25,.4,1),width .38s cubic-bezier(.3,1.25,.4,1)}
+.box.k [aria-pressed=true]{background:none}
+.box.k button:active i{transform:scale(.94)}
+.box i{display:inline-block;transition:transform .15s}
+@media(prefers-reduced-motion:reduce){.box>b.knob{transition:none}}
 .box button:not([aria-pressed=true]):hover{background:rgba(127,127,127,.15)}
 .srow{cursor:pointer;transition:padding .25s}
 .srow .tx{transition:transform .3s}
@@ -597,6 +604,16 @@ new ResizeObserver(placeMetrics).observe(document.querySelector('.gfig'));docume
  document.getElementById('car-p').onclick=()=>go(-1);document.getElementById('car-n').onclick=()=>go(1);
  car.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){go(-1);e.preventDefault()}if(e.key==='ArrowRight'){go(1);e.preventDefault()}});
  paint();requestAnimationFrame(tick)})();
+</script>
+<script>
+(function(){const boxes=[...document.querySelectorAll('.box')];
+ function place(b,anim){const on=b.querySelector('[aria-pressed=true]'),k=b._k;if(!on||!on.offsetWidth){k.style.opacity=0;return}
+  if(!anim){k.style.transition='none'}k.style.opacity=1;k.style.width=on.offsetWidth+'px';k.style.transform=`translateX(${on.offsetLeft}px)`;
+  if(!anim){k.offsetWidth;k.style.transition=''}}
+ boxes.forEach(b=>{if(!b.querySelector('button'))return;const k=document.createElement('b');k.className='knob';k.setAttribute('aria-hidden','true');b.prepend(k);b._k=k;b.classList.add('k');place(b,false);
+  new MutationObserver(()=>place(b,true)).observe(b,{subtree:true,attributes:true,attributeFilter:['aria-pressed']});
+  new ResizeObserver(()=>place(b,false)).observe(b)});
+ document.fonts&&document.fonts.ready.then(()=>boxes.forEach(b=>b._k&&place(b,false)))})();
 </script>
 </body>
 </html>
