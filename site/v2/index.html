@@ -271,7 +271,7 @@ summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:repeat
 summary::-webkit-details-marker{display:none}
 summary .n{grid-column:1/4;color:var(--mute)}
 summary .t{grid-column:4/12;font-size:var(--M);line-height:1;font-weight:400;letter-spacing:0;text-transform:none}
-summary::after{content:"+";grid-column:12/13;justify-self:end;font-size:var(--M);line-height:1;transition:transform .25s}
+summary::after{content:"";grid-column:12/13;justify-self:end;align-self:center;font-size:var(--M);width:.56em;height:.56em;background:linear-gradient(currentColor,currentColor) center/100% .09em no-repeat,linear-gradient(currentColor,currentColor) center/.09em 100% no-repeat;transition:transform .25s}
 details[open] summary::after{transform:rotate(45deg)}
 details p{display:grid;margin:0 0 18px;padding-left:calc((100% - 11*var(--gut))/4 + 3*var(--gut));max-width:calc(62ch + 9%);text-transform:none;letter-spacing:0;font-size:var(--M);line-height:1;font-weight:400}
 details[open] p{animation:fd .3s ease}
