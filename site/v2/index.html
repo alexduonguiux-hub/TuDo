@@ -295,6 +295,9 @@ footer .base>:last-child{grid-column:7/13}
 @media(max-width:900px){.gridov i:nth-child(3n+1){border-left-color:rgba(156,66,52,.18)}.gridov i:nth-child(6n+1){border-left-color:rgba(156,66,52,.7)}}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:var(--paper);padding:10px 16px;font-weight:700;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;z-index:9}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* one weight for all small text (500); size and position carry the hierarchy. Only the logo keeps its two weights. */
+:is(.sh h2,.btn,.btn *,.top .buy,.box,.box *,.grp h3,.grp h3 *,.carctl,.carctl *,.cb,.toast,#ax-wv,#ax-sv,.ctrls,.ctrls *,.mbtn,.mbtn *,.stk b,.ot .tg,.ot .tg *){font-weight:500;font-variation-settings:normal}
 </style>
 </head>
 <body>
