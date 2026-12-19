@@ -1452,7 +1452,7 @@ một nét: **k = (c − x_góc + w/2) / h**; nách = (c − x_góc) / k.
 - Rounded dựng tự động từ cùng hình. Dẫn xuất tự dựng lại: М Cyrillic, Ŵ Ẁ Ẃ Ẅ ŵ ẁ ẃ ẅ. ™ giữ M nhỏ riêng (R14).
 - So Figma ở Bold: M, W, w khớp đúng từng điểm (0.00 px).
 
-## R54 — M, W mới (2026-12-19, thay phần M W của R53; w giữ R53)
+## R54 — M, N, W mới (2026-12-19, thay phần M W của R53 và N của R28; w giữ R53)
 
 Designer (Figma 2575:17164, nhóm 2744:13 M / 2744:34 W): "build lại M W và w". Nhóm w (2740:992) không đổi → giữ R53.
 
@@ -1464,5 +1464,7 @@ Designer (Figma 2575:17164, nhóm 2744:13 M / 2744:34 W): "build lại M W và w
 - **W** (không còn xoay): rộng 223. Chéo ngoài bề ngang 56, tâm trên 28 → tâm chân 58 (chân 30–86), đối xứng quanh
   111.5. Khối Λ: đỉnh phẳng 93.5–129.5; mép trong chéo trong chạm đúng **góc trong chân chéo ngoài** (Bold 86 / 137);
   nách **y 144.45** (cao 131.55 trên chân). Chéo trong cắt mép trong chéo ngoài ở y 123.95.
+- **N** (nhóm 2744:40, "update luôn N"): chéo **bề ngang 46** (R28: 36) nối góc trong trên-trái → góc trong dưới-phải;
+  Bold nách y 130.07 (phải) / 145.93 (trái). Rộng 153 (−2d) như cũ. Dẫn xuất: Ñ Ń Ň Ņ Ŋ…, И Cyrillic (nếu dựng từ N).
 - **w**: giữ R53 (M lật dọc ở x-height, rộng 223).
-- So Figma ở Bold: M, W, w khớp đúng từng điểm (0.00 px).
+- So Figma ở Bold: M, N, W, w khớp đúng từng điểm (0.00 px).
