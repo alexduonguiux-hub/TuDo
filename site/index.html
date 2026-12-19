@@ -6,18 +6,15 @@
 <title>ZenDS typeface</title>
 <meta name="claude:search" content="Cream and black type foundry product page for ZenDS and ZenDS Rounded, a condensed display typeface by Đìzai Studio. A fixed left column holds the name, specs, section index and buy buttons while specimens scroll on the right: a live type tester, sixteen styles, a glyph explorer with metric lines, Vietnamese accents, languages, OpenType features, licence and FAQ.">
 <meta name="description" content="ZenDS and ZenDS Rounded — a condensed display typeface family by Đìzai Studio. Variable weight 400–700 and italic, full Vietnamese, Latin and Cyrillic. One licence for every use.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
 @font-face{font-family:"ZenDS";src:url("fonts/ZenDS-VF.woff2") format("woff2");font-weight:400 700;font-display:block}
 @font-face{font-family:"ZenDS Rounded";src:url("fonts/ZenDSRounded-VF.woff2") format("woff2");font-weight:400 700;font-display:block}
 :root{color-scheme:light;--ink:#0d0d0d;--paper:#fff8e0;--mute:#6e675a;--line:#0d0d0d;
  --brick:var(--ink);--coral:var(--ink);--cream:var(--paper);--bgc:var(--paper);
- --d:"ZenDS",Impact,"Arial Narrow",sans-serif;--r:"ZenDS Rounded","ZenDS",Impact,sans-serif;--t:Inter,system-ui,sans-serif;--g:clamp(16px,2.4vw,40px);--side:clamp(260px,24vw,340px)}
+ --d:"ZenDS",Impact,"Arial Narrow",sans-serif;--r:"ZenDS Rounded","ZenDS",Impact,sans-serif;--t:"ZenDS Rounded","ZenDS",system-ui,sans-serif;--g:clamp(16px,2.4vw,40px);--side:clamp(260px,24vw,340px)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:16px}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--t);overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.4 var(--t);letter-spacing:.012em;overflow-x:clip}
 a{color:inherit}
 button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid currentColor;outline-offset:3px}
@@ -45,7 +42,7 @@ aside .logo{font:700 clamp(52px,5vw,72px)/.85 var(--d);text-transform:uppercase;
 aside .logo small{display:block;font-weight:500}
 aside p{margin:0;font-size:15px}
 dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);border-top:1.5px solid}
-dt,dd{margin:0;padding:5px 0;border-bottom:1px solid rgba(13,13,13,.18);font-size:14px}
+dt,dd{margin:0;padding:5px 0;border-bottom:1px solid rgba(13,13,13,.18);font-size:16px}
 dt{color:var(--mute);padding-right:12px}
 dd{text-align:right}
 .idx{display:flex;flex-direction:column}
@@ -54,9 +51,16 @@ dd{text-align:right}
 .idx a.on::after{content:"←"}
 aside .buy{margin-top:auto;display:flex;flex-direction:column;gap:8px}
 main{min-width:0}
-section{padding:clamp(28px,4vw,64px) var(--g);border-bottom:1.5px solid var(--line)}
+section{padding:clamp(40px,5vw,88px) var(--g) clamp(28px,4vw,64px)}
 .sh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 24px;margin-bottom:clamp(20px,3vw,40px)}
 .sh .gh{margin:0}
+.rh{display:grid;grid-template-columns:3.2em auto minmax(0,1fr);align-items:baseline;gap:8px 16px;border-top:1.5px solid;padding-top:10px}
+.rh .no{font:500 18px/1 var(--d);color:var(--mute)}
+.rh h2{margin:0;font:600 clamp(20px,1.8vw,26px)/1 var(--d);text-transform:uppercase;letter-spacing:.01em}
+.rh>p,.rh>.box{justify-self:end;text-align:right}
+.rh>p{color:var(--mute)}
+.rh>p{max-width:46ch;font-size:16px;line-height:1.3}
+@media(max-width:700px){.rh{grid-template-columns:2.4em minmax(0,1fr)}.rh>p,.rh>.box{grid-column:1/-1;justify-self:start;text-align:left}}
 .sh p{margin:0;max-width:40ch;text-align:right}
 .mbar{display:none}
 @media(max-height:900px) and (min-width:901px){aside>p{display:none}dt,dd{padding:3px 0}.idx a{padding:1px 0}aside .btn{min-height:46px}aside .logo{font-size:52px}}
@@ -108,14 +112,6 @@ section{padding:clamp(28px,4vw,64px) var(--g);border-bottom:1.5px solid var(--li
 .srow:hover .tx{transform:translateX(12px)}
 .srow .nm::after{content:"Try in tester →";display:block;margin-top:4px;font-size:12px;opacity:0;transition:opacity .2s}
 .srow:hover .nm::after{opacity:.7}
-.langs span{transition:background .2s,color .2s,box-shadow .2s}
-.langs span:hover{background:var(--ink);color:var(--paper);box-shadow:0 0 0 .06em var(--ink)}
-.feats div{transition:background .2s}
-.feats div:hover{background:rgba(13,13,13,.05)}
-.feats div em{transition:opacity .2s}
-.feats div:hover em[data-off]{font-feature-settings:normal!important;font-variation-settings:'wght' 700!important}
-.feats div em[data-off]::after{content:attr(data-off);display:block;font:500 12px/1.4 var(--t);opacity:0;transition:opacity .2s}
-.feats div:hover em[data-off]::after{opacity:.6}
 summary::after{transition:transform .25s}
 details[open] summary::after{content:"+";transform:rotate(45deg)}
 details[open] p{animation:fd .3s ease}
@@ -209,18 +205,25 @@ input[type=range]::-moz-range-thumb{width:10px;height:24px;background:var(--ink)
 @media(max-width:600px){.stk{grid-template-columns:repeat(2,minmax(0,1fr))}.vrow{grid-template-columns:1fr}.vrow cite{text-align:left}}
 
 /* languages */
-.langs{font:700 clamp(38px,5.4vw,92px)/.98 var(--d);text-transform:uppercase;margin:0;border-top:1.5px solid;padding-top:.15em}
-.langs span{white-space:nowrap}
-.langs em{font-style:normal;margin:0 .12em}
+.langs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(20px,3vw,48px)}
+.langs div{border-top:1px solid rgba(13,13,13,.25);padding:10px 0 22px}
+.langs b{display:block;font:500 15px/1 var(--t);color:var(--mute);margin-bottom:8px}
+.langs p{margin:0;font:600 clamp(24px,2.3vw,36px)/1.08 var(--d);transition:font-variation-settings .4s}
+.langs div:first-child{grid-column:1/-1}
+.langs div:first-child p{font-size:clamp(40px,5.4vw,92px);line-height:1.02;font-weight:700;max-width:16ch}
+.src{color:var(--mute);font-size:15px;margin:8px 0 0}
+@media(max-width:1000px){.langs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.langs{grid-template-columns:minmax(0,1fr)}}
 
 /* opentype */
-.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1.5px solid;border-left:1.5px solid}
-@media(max-width:1100px){.feats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.feats{grid-template-columns:minmax(0,1fr)}}
-.feats div{border-right:1.5px solid;border-bottom:1.5px solid;padding:clamp(16px,2vw,24px);display:flex;flex-direction:column;gap:4px;min-height:clamp(170px,16vw,230px)}
-.feats em{font:700 clamp(44px,4.4vw,70px)/1.1 var(--d);font-style:normal;margin-bottom:auto;padding-bottom:16px}
-.feats b{font:600 clamp(15px,1.3vw,18px)/1 var(--d);text-transform:uppercase}
-.feats span{font-size:15px;color:var(--mute)}
+.ot{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) auto minmax(0,1fr);gap:16px;align-items:end;border-top:1px solid rgba(13,13,13,.25);padding:8px 0 10px}
+.ot:last-child{border-bottom:1px solid rgba(13,13,13,.25)}
+.ot .tg b{display:block;font:600 20px/1 var(--d);text-transform:lowercase}
+.ot .tg span{color:var(--mute);font-size:15px;line-height:1.2}
+.ot em{font:700 clamp(36px,4vw,64px)/1.15 var(--d);font-style:normal;white-space:nowrap;overflow:hidden}
+.ot em:first-of-type{color:var(--mute);opacity:.55}
+.ot i{font-style:normal;color:var(--mute);font-size:22px}
+@media(max-width:700px){.ot{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}.ot .tg{grid-column:1/-1}}
 
 /* licence */
 .lic .amt{font:700 clamp(150px,24vw,380px)/.8 var(--d);margin:0 0 clamp(20px,3vw,36px)}
@@ -232,9 +235,9 @@ input[type=range]::-moz-range-thumb{width:10px;height:24px;background:var(--ink)
 .lic .note{color:rgba(255,248,224,.65);font-size:14px;margin:14px 0 0}
 
 /* faq */
-details{border-top:1.5px solid}
-details:last-child{border-bottom:1.5px solid}
-summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:14px 0;font:600 clamp(22px,2.2vw,30px)/1.05 var(--d);text-transform:uppercase}
+details{border-top:1px solid rgba(13,13,13,.25)}
+details:last-child{border-bottom:1px solid rgba(13,13,13,.25)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:14px 0;font:600 clamp(24px,2.4vw,34px)/1.1 var(--d)}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"+"}
 details[open] summary::after{content:"−"}
@@ -282,13 +285,10 @@ footer .row{display:flex;justify-content:space-between;gap:12px;margin-bottom:12
    <a class="btn solid" href="#licence"><span>Buy the family</span><span class="ar">$79 →</span></a>
   </div>
  </div>
- <div class="row z">
-  <div><b>2</b>families</div><div><b>16</b>styles</div><div><b>881</b>glyphs</div><div><b>400–700</b>weight axis</div>
- </div>
 </section>
 
 <section id="tester" aria-labelledby="tt-h">
- <div class="sh"><h2 class="gh" id="tt-h">Type tester</h2><p class="z">Type anything, drag the weight, flip the switches</p></div>
+ <div class="sh rh"><span class="no">01</span><h2 id="tt-h">Type tester</h2><p>Type anything, drag the weight, flip the switches</p></div>
  <div class="ctrls">
   <div class="box" role="group" aria-label="Family"><span>Family</span><button id="f-d" aria-pressed="true"><i>Default</i></button><button id="f-r" aria-pressed="false"><i>Rounded</i></button></div>
   <div class="box" role="group" aria-label="Tucked capital accents"><span>Tucked accent</span><button id="ss-on" aria-pressed="false"><i>On</i></button><button id="ss-off" aria-pressed="true"><i>Off</i></button></div>
@@ -303,12 +303,12 @@ TRỜI TRONG XANH</textarea>
 </section>
 
 <section id="styles" aria-labelledby="st-h">
- <div class="sh"><h2 class="gh" id="st-h">Styles<sup>16</sup></h2><div class="box" role="group" aria-label="Family for styles"><button id="s-d" aria-pressed="true"><i>Default</i></button><button id="s-r" aria-pressed="false"><i>Rounded</i></button></div></div>
+ <div class="sh rh"><span class="no">02</span><h2 id="st-h">Styles</h2><div class="box" role="group" aria-label="Family for styles"><button id="s-d" aria-pressed="true"><i>Default</i></button><button id="s-r" aria-pressed="false"><i>Rounded</i></button></div></div>
  <div id="wts"></div>
 </section>
 
 <section id="glyphs" aria-labelledby="gl-h">
- <div class="sh"><h2 class="gh" id="gl-h">Glyphs<sup>881</sup></h2><p class="z">Hover to preview, tap to pin. Lines show the real metrics of the font.</p></div>
+ <div class="sh rh"><span class="no">03</span><h2 id="gl-h">Glyphs</h2><p>Hover to preview, tap to pin. Lines show the real metrics of the font.</p></div>
  <div class="gx">
   <div class="gl">
    <div class="gstick">
@@ -346,7 +346,7 @@ TRỜI TRONG XANH</textarea>
 </section>
 
 <section class="vn" id="vietnamese" aria-labelledby="vn-h">
- <div class="sh"><h2 class="gh" id="vn-h">Tiếng Việt<sup>134</sup></h2><div class="box" role="group" aria-label="Tucked capital accents"><span>Tucked accent</span><button id="v-on" aria-pressed="false"><i>On</i></button><button id="v-off" aria-pressed="true"><i>Off</i></button></div></div>
+ <div class="sh rh"><span class="no">04</span><h2 id="vn-h">Tiếng Việt</h2><div class="box" role="group" aria-label="Tucked capital accents"><span>Tucked accent</span><button id="v-on" aria-pressed="false"><i>On</i></button><button id="v-off" aria-pressed="true"><i>Off</i></button></div></div>
  <div id="vq">
  <blockquote class="q">Trăm năm trong cõi người ta,<br>chữ tài chữ mệnh khéo là ghét nhau.</blockquote>
  <div class="vrow"><p class="vlow">Trải qua một cuộc bể dâu,<br>những điều trông thấy mà đau đớn lòng.</p><cite class="z">Nguyễn Du · Truyện Kiều · 1820</cite></div>
@@ -356,24 +356,18 @@ TRỜI TRONG XANH</textarea>
 </section>
 
 <section id="languages" aria-labelledby="lg-h">
- <div class="sh"><h2 class="gh" id="lg-h">Languages</h2><p class="z">Latin, Vietnamese and Cyrillic, with Bulgarian local forms</p></div>
- <div class="langs"><span>Tiếng Việt</span><em>*</em> <span>English</span><em>*</em> <span>Français</span><em>*</em> <span>Deutsch</span><em>*</em> <span>Español</span><em>*</em> <span>Polski</span><em>*</em> <span>Čeština</span><em>*</em> <span>Magyar</span><em>*</em> <span>Română</span><em>*</em> <span>Türkçe</span><em>*</em> <span>Latviešu</span><em>*</em> <span>Русский</span><em>*</em> <span>Українська</span><em>*</em> <span lang="bg">Български</span><em>*</em> <span>Српски</span></div>
+ <div class="sh rh"><span class="no">05</span><h2 id="lg-h">Languages</h2><p>Latin, Vietnamese and Cyrillic, with Bulgarian local forms</p></div>
+ <div class="langs"><div lang="vi"><b>Tiếng Việt</b><p>Tất cả mọi người sinh ra đều được tự do và bình đẳng về nhân phẩm và quyền.</p></div><div lang="en"><b>English</b><p>All human beings are born free and equal in dignity and rights.</p></div><div lang="fr"><b>Français</b><p>Tous les êtres humains naissent libres et égaux en dignité et en droits.</p></div><div lang="de"><b>Deutsch</b><p>Alle Menschen sind frei und gleich an Würde und Rechten geboren.</p></div><div lang="es"><b>Español</b><p>Todos los seres humanos nacen libres e iguales en dignidad y derechos.</p></div><div lang="pl"><b>Polski</b><p>Wszyscy ludzie rodzą się wolni i równi pod względem swej godności i swych praw.</p></div><div lang="cs"><b>Čeština</b><p>Všichni lidé rodí se svobodní a sobě rovní co do důstojnosti a práv.</p></div><div lang="hu"><b>Magyar</b><p>Minden emberi lény szabadon születik és egyenlő méltósága és joga van.</p></div><div lang="ro"><b>Română</b><p>Toate ființele umane se nasc libere și egale în demnitate și în drepturi.</p></div><div lang="tr"><b>Türkçe</b><p>Bütün insanlar hür, haysiyet ve haklar bakımından eşit doğarlar.</p></div><div lang="lv"><b>Latviešu</b><p>Visi cilvēki piedzimst brīvi un vienlīdzīgi savā pašcieņā un tiesībās.</p></div><div lang="ru"><b>Русский</b><p>Все люди рождаются свободными и равными в своем достоинстве и правах.</p></div><div lang="uk"><b>Українська</b><p>Всі люди народжуються вільними і рівними у своїй гідності та правах.</p></div><div lang="bg"><b>Български</b><p>Всички хора се раждат свободни и равни по достойнство и права.</p></div><div lang="sr"><b>Српски</b><p>Сва људска бића рађају се слободна и једнака у достојанству и правима.</p></div></div>
+ <p class="src">Article 1, Universal Declaration of Human Rights, in fifteen of the languages ZenDS covers.</p>
 </section>
 
 <section id="opentype" aria-labelledby="ot-h">
- <div class="sh"><h2 class="gh" id="ot-h">OpenType</h2><p class="z">Features that work in every modern app</p></div>
- <div class="feats">
-  <div><em style="font-variation-settings:'wght' 700,'slnt' -10" data-off="Hover: upright">Italic</em><b>slnt axis</b><span>Slant 0 to −10° in the same file</span></div>
-  <div><em style="font-feature-settings:'ss01'" data-off="Hover: ss01 off">ẤN ĐỘ</em><b>ss01</b><span>Tucked capital accents</span></div>
-  <div><em style="font-feature-settings:'case'" data-off="Hover: case off">(HÀ-NỘI)</em><b>case</b><span>Punctuation raised for capitals</span></div>
-  <div><em lang="bg">вгдзийк</em><b>locl BGR</b><span>Bulgarian letterforms</span></div>
-  <div><em class="lg">:zen: :ZEN:</em><b>liga</b><span>Type :zen: or :ZEN: for the studio mark, lowercase or capital</span></div>
-  <div><em>½ ⅔ Ⅷ ⑦ x²</em><b>Figures</b><span>Fractions, Roman, circled, super and subscript</span></div>
- </div>
+ <div class="sh rh"><span class="no">06</span><h2 id="ot-h">OpenType</h2><p>Features that work in every modern app</p></div>
+ <div class="ots"><div class="ot"><div class="tg"><b>slnt</b><span>Slant axis, 0 to −10° in the same file</span></div><em style="font-variation-settings:'wght' 700,'slnt' 0">Italic</em><i>→</i><em class="lg" style="font-variation-settings:'wght' 700,'slnt' -10">Italic</em></div><div class="ot"><div class="tg"><b>ss01</b><span>Tucked capital accents</span></div><em style="">ẤN ĐỘ · KHỔ</em><i>→</i><em class="lg" style="font-feature-settings:'ss01'">ẤN ĐỘ · KHỔ</em></div><div class="ot"><div class="tg"><b>case</b><span>Punctuation raised for capitals</span></div><em style="">(HÀ-NỘI)</em><i>→</i><em class="lg" style="font-feature-settings:'case'">(HÀ-NỘI)</em></div><div class="ot"><div class="tg"><b>locl</b><span>Bulgarian letterforms</span></div><em style="">вгдзийк</em><i>→</i><em lang="bg" class="lg" style="">вгдзийк</em></div><div class="ot"><div class="tg"><b>liga</b><span>The studio mark, lowercase or capital</span></div><em style="font-variant-ligatures:none">:zen: :ZEN:</em><i>→</i><em class="lg" style="">:zen: :ZEN:</em></div><div class="ot"><div class="tg"><b>figures</b><span>Fractions, Roman, circled, super and subscript</span></div><em>1/2 8 (7) x2</em><i>→</i><em>½ Ⅷ ⑦ x²</em></div></div>
 </section>
 
 <section class="lic inv" id="licence" aria-labelledby="lc-h">
- <div class="sh"><h2 class="gh" id="lc-h">Licence</h2><p class="z">ZenDS Complete · one-time payment</p></div>
+ <div class="sh rh"><span class="no">07</span><h2 id="lc-h">Licence</h2><p>ZenDS Complete · one-time payment</p></div>
  <div class="amt">$79</div>
  <ul>
   <li>Both families, all 16 styles</li><li>OTF, TTF, WOFF2, variable</li>
@@ -386,7 +380,7 @@ TRỜI TRONG XANH</textarea>
 </section>
 
 <section id="faq" aria-labelledby="fq-h">
- <div class="sh"><h2 class="gh" id="fq-h">FAQ<sup>7</sup></h2><p class="z">The licence in plain words</p></div>
+ <div class="sh rh"><span class="no">08</span><h2 id="fq-h">FAQ</h2><p>The licence in plain words</p></div>
  <div>
   <details><summary>What can I do with the licence?</summary><p>Anything except redistribute the fonts. Use them in print, logos, packaging, websites, PDFs, apps, games, video and broadcast, for your own projects and for client work, with no limits on projects, print runs or page views.</p></details>
   <details><summary>How many people can use it?</summary><p>Everyone in your organisation, on as many computers as you need. There is one price for a freelancer and for a company.</p></details>
