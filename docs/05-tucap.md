@@ -21,7 +21,7 @@ Duyệt control set: giữ **mỗi chữ một chiều cao** (thụt đúng theo
 
 - **TC6 — phạm vi**: mọi chữ hoa Latin dựng từ CAPS mà dấu đều thuộc bộ dấu Việt (huyền sắc hỏi ngã mũ trăng, nặng,
   râu): 67 chữ Việt + Ĉ Ĝ Ĥ Ĵ Ŝ Ŵ Ŷ Ć Ĺ Ń Ŕ Ś Ź Ẃ Ẁ Ñ Ĩ Ũ Ĕ Ğ Ĭ Ŏ Ŭ… Chữ mang dấu khác: xem TC10.
-- **TC7 — OpenType**: glyph `<tên>.ss01`, feature `ss01` (tên "Thụt chữ hoa có dấu"), chạy sau ccmp nên chuỗi tổ hợp
+- **TC7 — OpenType**: glyph `<tên>.ss01`, feature `ss01` (tên: xem TC7b), chạy sau ccmp nên chuỗi tổ hợp
   (A + ́) cũng được thụt. Advance và lề giữ như chữ gốc.
 - **TC8 — kerning**: bản ss01 vào cùng lớp kern với chữ gốc; vùng dấu tính từ 440 u (thân thấp nhất ≈ 64 % cap) nên
   dấu nằm ngang vùng chữ hoa vẫn được chặn va chạm (khe ≥ GAP_MARK) với tay T, F, nóc 7…
@@ -76,3 +76,5 @@ Duyệt control set: giữ **mỗi chữ một chiều cao** (thụt đúng theo
 - Luật: dấu đã thụt nằm trong vùng chữ hoa nên tính khe như nét chữ (≥ GAP_MIN 26 u), không đòi khe dấu 60 u. (Bản
   thử "vùng dấu từ đáy dấu thật" vẫn để TÃ ÃT VÃ YÃ giãn +20…+35 vì dấu thụt nằm ngang tầm tay T V Y.)
 - QA S3 (qa_ss01.py): mọi cặp chữ hoa / số với chữ thụt, bật ss01 không giãn hơn tắt quá 5 u.
+
+- **TC7b — Tên ss01 (19/12/2026)**: designer hỏi "Sao không dùng tiếng Anh". Tên mặc định (name 3 1 0x0409, ứng dụng nào cũng đọc) là "Tucked capital accents". Kèm tên tiếng Việt "Thụt dấu chữ hoa" ở 0x042A, chỉ hiện khi giao diện ứng dụng là tiếng Việt.

@@ -124,8 +124,10 @@ def depth_flags(cs):
 def ss01_fea(src):
     """TC: ss01 — chữ hoa có dấu thụt xuống, đỉnh dấu ở đường chữ hoa"""
     if not src: return ''
-    nm = ''.join(ch if ord(ch) < 128 else '\\%04x' % ord(ch) for ch in 'Thụt chữ hoa có dấu')
-    return ('feature ss01 {\n  featureNames { name 3 1 0x0409 "%s"; };\n' % nm
+    # TC7b: tên mặc định tiếng Anh (0x0409), kèm bản tiếng Việt (0x042A)
+    vi = ''.join(ch if ord(ch) < 128 else '\\%04x' % ord(ch) for ch in 'Thụt dấu chữ hoa')
+    return ('feature ss01 {\n  featureNames {\n    name 3 1 0x0409 "Tucked capital accents";\n'
+            '    name 3 1 0x042A "%s";\n  };\n' % vi
             + ''.join(f'  sub {gname(c)} by {gname(c)}.ss01;\n' for c in src) + '} ss01;\n')
 
 
