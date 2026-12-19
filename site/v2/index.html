@@ -126,7 +126,7 @@ section{padding:calc(var(--u)*14) 0 calc(var(--u)*6)}
 .cols p+p{margin-top:2px}
 .cols .btn{margin-top:4px}
 @media(max-width:900px){.cols>.cbuy{grid-column:span 6}.h2row .a{grid-column:1/7}.h2row .c{grid-column:7/13;grid-row:1}.h2row .b{grid-column:1/13;grid-row:2;margin-top:16px}.h3row .big{grid-column:1/13}.cols>div{grid-column:span 6}.hero .meta>*{grid-column:span 6}}
-@media(max-width:600px){.hero{min-height:0}.cols>div{grid-column:1/13}}
+@media(max-width:600px){.hero{min-height:0}.cols>div,.cols>.cbuy{grid-column:1/13}}
 
 /* ── tester ── */
 .ctrls{grid-column:1/13;display:flex;flex-wrap:wrap;gap:8px}
@@ -300,6 +300,13 @@ footer .base>:last-child{grid-column:7/13}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:var(--paper);padding:10px 16px;font-weight:600;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;z-index:9}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
+
+/* faint keylines, always on, behind everything: K1–K4 on desktop, K1–K2 at 900 and below, plus the right margin */
+.kl{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.kl i{border-left:1px solid rgba(156,66,52,.07)}
+.kl i:nth-child(3n+1){border-left-color:rgba(156,66,52,.16)}
+.kl i:last-child{border-right:1px solid rgba(156,66,52,.16)}
+@media(max-width:900px){.kl i:nth-child(3n+1){border-left-color:rgba(156,66,52,.07)}.kl i:nth-child(6n+1){border-left-color:rgba(156,66,52,.16)}}
 </style>
 </head>
 <body>
@@ -454,6 +461,7 @@ Every use, every user</span></div><span class="ds">ZenDS Complete</span></div>
  <div class="g base"><span>© 2026 Đìzai Studio</span><span>Version 1.000</span></div>
 </footer>
 </main>
+<div class="g kl" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div class="g gridov" id="gridov" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div class="toast" id="toast" role="status"></div>
 <script>
