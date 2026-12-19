@@ -1349,3 +1349,11 @@ Góp ý: "UYỀN — kerning chỗ này hơi kì" → đồng ý "áp R16h cho c
   (H I J M N U) + **Y V W T** — thân ↔ thân cách tối thiểu **16 u**; mọi dấu (thường và thụt ss01) **26 u** (thay 60 u)
   để YỀ = YE và bật ss01 không nhảy. Chữ có dấu cùng gốc theo kern của gốc (R16), chỉ nới khi dấu cách < 26 u.
 - Code `kern.py` (TIP_GAP, tip_pair, need(…, body)); QA Q8 (`qa.py`) dùng cùng sàn cho các cặp này.
+
+### R24h — в Bulgaria: lòng tầng trên không bít (2026-12-19)
+Designer gửi ảnh `uni0432.loclBGR` Bold hỏi "này đúng ký tự thật chưa". Hình ϐ (R24e) đúng dạng в Bulgaria
+(thân lên ascender, tầng trên nhỏ, bụng dưới cao x-height), nhưng lòng tầng trên co theo weight: Regular 43 × 37 px → Bold
+22 × 20 px (gần thành chấm), vi phạm luật "lòng nhỏ cố định theo Regular".
+- Lòng tầng trên **cố định 43 × 37 px** (số Regular); riêng bề ngang Bold còn 38 px vì tầng trên không được rộng hơn bụng dưới.
+- Cao: đáy tầng trên hạ đúng phần hai nét ngang dày thêm (yj = B − B₄₀₀, Bold 17 px); nóc bụng dưới hạ theo, hai tầng vẫn chung một nét ngang B.
+- Ngang: tầng trên nới đúng phần nét đứng dày thêm (dx = −16 + V − V₄₀₀), không rộng hơn bụng dưới (dx ≤ 0).

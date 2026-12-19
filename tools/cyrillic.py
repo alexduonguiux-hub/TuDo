@@ -277,7 +277,10 @@ def build(P, G, Glyph):
     kk = G['k'].path; mk = C._xf(kk, a=-1, e=V); off = -mk.bounds[0]
     LC('ж', U(sh(kk, off, 0), sh(mk, off, 0)), (SB_D, SB_D))                # ж = k + k lật, thân lên ascender
     # R24e: в = b + tầng trên lên ascender (ϐ) · г = s lật ngang (ƨ) · ю = thân lên ascender + thanh + o
-    vb = U(R(0, -65, V, 183), C.notch(P, 0, 211, +1, -1), lcb('cyvbl', 0, 214, 0), lcb('cyvbu', -68, B, -16))
+    # R24h: lòng tầng trên cố định theo Regular (43 × 37 px) — weight đậm hạ đáy tầng trên đúng phần hai nét ngang
+    # dày thêm (bụng dưới nhường lại), nới bề ngang đúng phần nét đứng dày thêm, không rộng hơn bụng dưới
+    P4 = C.P(400); yj = B - P4.B; dxu = min(0, -16 + (V - P4.V))
+    vb = U(R(0, -65, V, 183), C.notch(P, 0, 211, +1, -1), lcb('cyvbl', yj, 214, 0), lcb('cyvbu', -68, B + yj, dxu))
     LC('в', sh(vb, 0, 65), (SB_S, SB_R))
     LC('г', mirror(G['s'].path), G['s'].sb)
     yc_ = 172
