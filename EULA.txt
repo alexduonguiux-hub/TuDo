@@ -1,0 +1,137 @@
+ĐÌZAI STUDIO — GIẤY PHÉP SỬ DỤNG FONT (EULA) · BẢN NHÁP
+ĐÌZAI STUDIO — FONT END USER LICENSE AGREEMENT (EULA) · DRAFT
+ZenDS · ZenDS Rounded
+© 2026 Đìzai Studio. All rights reserved. · hello@dizai.studio
+
+(Bản nháp để tham khảo, cần luật sư xem lại trước khi dùng chính thức.
+Draft for reference; have it reviewed by a lawyer before use.)
+
+══════════════════════════════════════════════
+TIẾNG VIỆT
+══════════════════════════════════════════════
+
+1. ĐỊNH NGHĨA
+- "Font": mọi file OTF, TTF, WOFF2 và variable của ZenDS và ZenDS Rounded (mọi weight,
+  chữ đứng và chữ nghiêng) kèm theo giấy phép này, và các bản cập nhật Đìzai Studio cung cấp.
+- "Người được cấp phép": cá nhân hoặc tổ chức đứng tên trên Giấy chứng nhận license
+  (hoá đơn / xác nhận đơn hàng).
+- "Tổ chức" gồm công ty và các nhân viên, cộng tác viên đang làm việc cho tổ chức đó.
+
+2. CẤP QUYỀN — MUA MỘT LẦN, DÙNG CHO MỌI MỤC ĐÍCH
+Sau khi thanh toán một lần, Người được cấp phép có quyền vĩnh viễn, không độc quyền,
+không chuyển nhượng để dùng Font cho mọi mục đích, cá nhân lẫn thương mại, không giới hạn
+số dự án, số bản in hay lượt xem, gồm:
+  a) Máy tính (desktop): cài trên các máy của Người được cấp phép, tối đa [__] người dùng
+     (nếu là Tổ chức), để thiết kế in ấn, bao bì, quảng cáo, logo, nhận diện thương hiệu,
+     ảnh, video, sản phẩm bán ra (áo, ly, poster…).
+  b) Web: nhúng file WOFF2 vào website bằng @font-face trên các tên miền của Người được cấp
+     phép, không giới hạn lượt xem.
+  c) PDF, ebook, tài liệu số: nhúng Font vào PDF, ebook, slide, file thiết kế gửi cho khách
+     hoặc nhà in (cờ nhúng "Installable").
+  d) Ứng dụng, game, phần mềm: nhúng Font vào app / game / phần mềm của Người được cấp phép.
+  e) Video, phim, truyền hình, mạng xã hội, quảng cáo ngoài trời: không giới hạn.
+  f) Logo và nhãn hiệu: Người được cấp phép được đăng ký nhãn hiệu cho logo / chữ thiết kế
+     làm từ Font (nhưng không đăng ký chính Font).
+
+3. NHỮNG ĐIỀU KHÔNG ĐƯỢC PHÉP
+  a) Chia sẻ, phát tán, cho mượn, bán lại hoặc tải file Font lên nơi người khác có thể tải
+     về (kể cả kho chung, mạng xã hội, ổ đĩa dùng chung ngoài Tổ chức).
+  b) Đưa file Font vào sản phẩm bán lại mà người mua sau có thể tách lấy Font: template,
+     mockup, theme, bộ kit thiết kế, phần mềm tạo chữ / tạo logo cho người dùng cuối tự gõ
+     chữ bằng Font.
+  c) Sửa, chuyển đổi, đổi tên hoặc tạo font phái sinh từ Font để phát hành; được chuyển
+     định dạng (vd. sang WOFF / SVG) chỉ để dùng nội bộ theo mục 2.
+  d) Gỡ bỏ thông tin bản quyền trong file Font.
+  e) Dùng Font hoặc tên "ZenDS" để tạo, quảng bá hay bán một font khác.
+
+4. KHÁCH HÀNG VÀ NHÀ IN
+Người được cấp phép (vd. studio thiết kế) được gửi file thiết kế, PDF có nhúng Font cho
+khách hàng / nhà in. Nếu khách hàng cần tự cài Font để chỉnh sửa, khách hàng phải mua
+license riêng.
+
+5. QUYỀN SỞ HỮU
+Font thuộc quyền sở hữu của Đìzai Studio. Giấy phép này chỉ cấp quyền sử dụng, không
+chuyển giao quyền sở hữu hay bản quyền.
+
+6. CẬP NHẬT
+Người được cấp phép được nhận miễn phí các bản cập nhật của Font trong cùng phiên bản lớn
+(vd. 1.x). [Tuỳ chọn: hoặc mọi bản cập nhật về sau.]
+
+7. CHẤM DỨT
+Giấy phép tự chấm dứt nếu Người được cấp phép vi phạm điều khoản; khi đó phải xoá mọi bản
+sao Font. Các sản phẩm đã tạo hợp lệ trước khi vi phạm được giữ nguyên.
+
+8. KHÔNG BẢO HÀNH
+Font được cung cấp "nguyên trạng", không kèm bảo hành dưới bất kỳ hình thức nào. Đìzai
+Studio không chịu trách nhiệm về thiệt hại phát sinh từ việc sử dụng Font.
+
+9. LUẬT ÁP DỤNG
+Giấy phép này chịu sự điều chỉnh của pháp luật Việt Nam. [Cần luật sư xác định cơ quan
+giải quyết tranh chấp.]
+
+Liên hệ: hello@dizai.studio
+
+══════════════════════════════════════════════
+ENGLISH
+══════════════════════════════════════════════
+
+1. DEFINITIONS
+- "Font": all OTF, TTF, WOFF2 and variable files of ZenDS and ZenDS Rounded (all weights,
+  upright and italic) supplied with this licence, and any updates provided by Đìzai Studio.
+- "Licensee": the individual or organisation named on the licence certificate (invoice /
+  order confirmation).
+- "Organisation" includes the company and its employees and contractors working for it.
+
+2. GRANT — ONE-TIME PURCHASE, ALL USES
+Upon a single payment, the Licensee is granted a perpetual, non-exclusive,
+non-transferable licence to use the Font for any personal or commercial purpose, with no
+limit on projects, print runs or views, including:
+  a) Desktop: install on the Licensee's computers, up to [__] users (for Organisations),
+     for print, packaging, advertising, logos, branding, images, video and merchandise.
+  b) Web: embed the WOFF2 files via @font-face on the Licensee's domains, unlimited views.
+  c) PDF, e-books, digital documents: embed the Font in PDFs, e-books, slides and design
+     files sent to clients or printers ("Installable" embedding).
+  d) Apps, games, software: embed the Font in the Licensee's own apps / games / software.
+  e) Video, film, broadcast, social media, outdoor advertising: unlimited.
+  f) Logos and trademarks: the Licensee may register trademarks for logos / lettering made
+     with the Font (but not for the Font itself).
+
+3. RESTRICTIONS
+  a) Do not share, distribute, lend, resell or upload the font files where others can
+     download them (including public repositories, social media, drives shared outside the
+     Organisation).
+  b) Do not include the font files in products for resale from which the Font can be
+     extracted: templates, mock-ups, themes, design kits, or text / logo generators that
+     let end users type with the Font.
+  c) Do not modify, convert, rename or create derivative fonts for distribution; format
+     conversion (e.g. to WOFF / SVG) is allowed only for the Licensee's own use under
+     section 2.
+  d) Do not remove copyright information from the font files.
+  e) Do not use the Font or the name "ZenDS" to create, promote or sell another font.
+
+4. CLIENTS AND PRINTERS
+The Licensee (e.g. a design studio) may send design files and PDFs with the Font embedded
+to clients and printers. Clients who need to install the Font to edit must purchase their
+own licence.
+
+5. OWNERSHIP
+The Font remains the property of Đìzai Studio. This licence grants usage rights only and
+does not transfer ownership or copyright.
+
+6. UPDATES
+The Licensee receives free updates to the Font within the same major version (e.g. 1.x).
+[Optional: or all future updates.]
+
+7. TERMINATION
+This licence terminates automatically if the Licensee breaches its terms; all copies of
+the Font must then be deleted. Products lawfully created before the breach may remain.
+
+8. NO WARRANTY
+The Font is provided "as is", without warranty of any kind. Đìzai Studio is not liable for
+any damages arising from its use.
+
+9. GOVERNING LAW
+This licence is governed by the laws of Vietnam. [Dispute venue to be confirmed by a
+lawyer.]
+
+Contact: hello@dizai.studio
