@@ -1388,3 +1388,7 @@ Designer: "thêm LICENSE.txt vào zip, giữ Installable". File `LICENSE.txt` (g
 R26 (all rights reserved, cấm dùng / sao chép / sửa / phân phối khi chưa có văn bản cho phép), ghi rõ v0.300 là bản thử
 gửi riêng để góp ý. Cờ nhúng giữ **fsType 0 (Installable)**; LICENSE ghi rõ cờ nhúng không tự cấp quyền dùng font.
 Mọi zip phát hành kèm LICENSE.txt ở thư mục gốc của gói.
+
+### R26c — Liên hệ license (2026-12-19)
+Designer: "email hello@dizai.studio". Mọi font: name ID 13 thêm "Licensing: hello@dizai.studio", name ID 14 (License
+Info URL) = `mailto:hello@dizai.studio`. LICENSE.txt hai thứ tiếng ghi email liên hệ xin quyền.

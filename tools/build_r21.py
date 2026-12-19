@@ -199,7 +199,8 @@ def notdef():
 
 # R26 license: giữ toàn quyền (designer 14/12: "ghi all rights reserved trước")
 LICENSE = ('© 2026 Đìzai Studio. All rights reserved. This font software is not licensed for use, copying, '
-           'modification or distribution without prior written permission from Đìzai Studio.')
+           'modification or distribution without prior written permission from Đìzai Studio. '
+           'Licensing: hello@dizai.studio')   # R26c
 
 
 def setup_common(fb, w, order, cmap, adv, bounds, fea, ymax, ymin, variable=False):
@@ -211,7 +212,7 @@ def setup_common(fb, w, order, cmap, adv, bounds, fea, ymax, ymin, variable=Fals
                  styleName=sn if ribbi else ('Italic' if ITALIC else 'Regular'),
                  uniqueFontIdentifier=f'{ver};{VENDOR};{PS}-{FS(style)}', fullName=f'{FAMILY} {sn}',
                  psName=f'{PS}-{FS(style)}', version='Version ' + ver, copyright='© 2026 Đìzai Studio. All rights reserved.',
-                 licenseDescription=LICENSE,
+                 licenseDescription=LICENSE, licenseInfoURL='mailto:hello@dizai.studio',
                  manufacturer='Đìzai Studio', designer='Đìzai Studio')
     if not ribbi: names.update(typographicFamily=FAMILY, typographicSubfamily=sn)
     fb.setupNameTable(names)

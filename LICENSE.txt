@@ -17,7 +17,7 @@ Font được đặt cờ nhúng "Installable": khi đã được Đìzai Studio
 thể nhúng font vào tài liệu (PDF, file thiết kế) để người khác xem và in đúng chữ. Cờ nhúng
 này không tự cấp quyền sử dụng font.
 
-Để xin quyền sử dụng, vui lòng liên hệ Đìzai Studio.
+Để xin quyền sử dụng, vui lòng liên hệ Đìzai Studio: hello@dizai.studio
 
 ──────────────────────────────────────────────
 ENGLISH
@@ -35,6 +35,6 @@ The fonts carry the "Installable" embedding flag: once Đìzai Studio has grante
 licence, you may embed the fonts in documents (PDF, design files) so that others can view
 and print them as intended. The embedding flag does not by itself grant any licence.
 
-To request a licence, please contact Đìzai Studio.
+To request a licence, please contact Đìzai Studio: hello@dizai.studio
 
 THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
