@@ -273,7 +273,7 @@ summary .n{grid-column:1/4;color:var(--mute)}
 summary .t{grid-column:4/12;font-size:var(--M);line-height:1;font-weight:400;letter-spacing:0;text-transform:none}
 summary::after{content:"";grid-column:12/13;justify-self:end;align-self:center;font-size:var(--M);width:.56em;height:.56em;background:linear-gradient(currentColor,currentColor) center/100% .09em no-repeat,linear-gradient(currentColor,currentColor) center/.09em 100% no-repeat;transition:transform .25s}
 details[open] summary::after{transform:rotate(45deg)}
-details p{display:grid;margin:0 0 18px;padding-left:calc((100% - 11*var(--gut))/4 + 3*var(--gut));max-width:calc((100% - 11*var(--gut))/4 + 3*var(--gut) + 30em);text-transform:none;letter-spacing:0;font-size:var(--S);line-height:1.3;font-weight:400}
+details p{display:grid;margin:0 0 18px;padding-left:calc((100% - 11*var(--gut))/4 + 3*var(--gut));max-width:calc((100% - 11*var(--gut))/4 + 3*var(--gut) + 30em);text-transform:none;letter-spacing:0;font-size:clamp(20px,1.9vw,28px);line-height:1.2;font-weight:400}
 details[open] p{animation:fd .3s ease}
 @keyframes fd{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 summary:hover .t{padding-left:6px;transition:padding .2s}
