@@ -447,7 +447,7 @@ def latin(P, G):
     # bụng mọc tiếp lên rồi uốn cong sang trái (không phải nét xéo thẳng ghép vào vai). Đường tâm: Bézier bậc ba từ
     # tâm thành phải (W_o − V/2, y 172 = xích đạo o), tiếp tuyến đứng, tới đỉnh (0.14 W_o, y 0), tiếp tuyến nghiêng
     # 72° về trái (như Oswald / Roboto Condensed: đầu nét vươn qua phía trên bên trái bụng); dày V ở chân → 0.85 V ở đầu, đầu cắt vuông góc nét. Lòng o giữ nguyên (trừ lòng khỏi nét).
-    # Thanh: nghiêng −22°, dài 0.56 W_o, dày 0.9 E, tâm trên đường tâm nét; nâng dần tới khi cách bụng ≥ 0.5 B Regular.
+    # Thanh: nghiêng −34° (R53b), dài 0.56 W_o, dày 0.9 E, tâm trên đường tâm nét; nâng dần tới khi cách bụng ≥ 0.5 B Regular.
     geo_o = lambda Q: (0, 0, 94 + Q.V, 214, C.K2(0.6853), C.path(C.rect(Q.V, Q.B, 94, 214 - Q.B, 60)))
     oo, oc = C.fring('o', P, geo_o); ob = o.bounds
     ddx, ddy = ob[0] - oo.bounds[0], ob[1] - oo.bounds[1]; sil, cnt = sh(oo, ddx, ddy), sh(oc, ddx, ddy)
@@ -470,8 +470,8 @@ def latin(P, G):
         return (pts_l[best][0] + pts_r[best][0]) / 2
     gp_ = 0.5 * C.P(400).B; Lb = 0.56 * W_o; tb = 0.9 * E
     cy = 30.0
-    while cy > 6 and I(C._rbar(cl(cy), cy, Lb + 2 * gp_, tb + 2 * gp_, -22), sil).area > 0.5: cy -= 1
-    put('ð', U(o, stem, C._rbar(cl(cy), cy, Lb, tb, -22)), (R_, R_))
+    while cy > 6 and I(C._rbar(cl(cy), cy, Lb + 2 * gp_, tb + 2 * gp_, -34), sil).area > 0.5: cy -= 1
+    put('ð', U(o, stem, C._rbar(cl(cy), cy, Lb, tb, -34)), (R_, R_))
     out['Ð'] = G['Đ']
     put('Ŀ', U(G['L'].path, R(V + 20, 138 - V / 2, 2 * V + 20, 138 + V / 2)), (S_, 4))
     put('ŀ', U(G['l'].path, R(V + 20, 172 - V / 2, 2 * V + 20, 172 + V / 2)), (S_, S_))

@@ -1378,3 +1378,7 @@ phần nét nằm trên bụng.
   Lòng o giữ nguyên (trừ lòng khỏi nét).
 - **Thanh**: nghiêng −22°, dài 0.56 W_o, dày 0.9 E, tâm nằm trên đường tâm nét; vị trí dò từ y 30 lên tới khi thanh
   cách bụng ≥ 0.5 B Regular (15 px) ở mọi phía.
+
+### R53b — ð: thanh dốc hơn (2026-12-19)
+Designer: "cho thanh xéo nghiêng xíu nữa để khi bold không mất nét". Thanh ð −22° → **−34°** (gần vuông góc nét lên ở
+chỗ cắt), giữ dài 0.56 W_o, dày 0.9 E, luật cách bụng ≥ 15 px. Ở Bold, đầu nét lên phía trên thanh không còn bị thanh che.
