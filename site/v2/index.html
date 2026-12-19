@@ -216,6 +216,13 @@ input[type=range]::-moz-range-thumb{width:9px;height:22px;background:var(--ink);
 .card img{display:block;width:100%;height:100%;pointer-events:none}
 .car::before,.car::after{content:"";position:absolute;top:0;bottom:0;width:15%;z-index:2;pointer-events:none;
  -webkit-backdrop-filter:blur(9px) brightness(1.12) saturate(1.15);backdrop-filter:blur(9px) brightness(1.12) saturate(1.15)}
+.car.lens::before{-webkit-backdrop-filter:url(#lensL);backdrop-filter:url(#lensL);-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+.car.lens::after{-webkit-backdrop-filter:url(#lensR);backdrop-filter:url(#lensR);-webkit-mask-image:linear-gradient(270deg,#000 85%,transparent);mask-image:linear-gradient(270deg,#000 85%,transparent)}
+.pr{position:absolute;top:0;bottom:0;width:15%;z-index:3;pointer-events:none;mix-blend-mode:screen;opacity:.45;
+ background:linear-gradient(90deg,transparent 0,rgba(255,40,60,.0) 8%,rgba(255,60,80,.55) 16%,rgba(255,170,40,.55) 24%,rgba(240,240,60,.5) 32%,rgba(60,230,120,.5) 40%,rgba(40,170,255,.55) 48%,rgba(120,80,255,.55) 56%,transparent 66%);
+ background-size:100% 100%;filter:blur(6px)}
+.pr.l{left:0;-webkit-mask-image:linear-gradient(90deg,#000 30%,transparent);mask-image:linear-gradient(90deg,#000 30%,transparent);transform:translateX(calc(sin(var(--a,0)*1deg)*8px))}
+.pr.r{right:0;transform:scaleX(-1);-webkit-mask-image:linear-gradient(90deg,#000 30%,transparent);mask-image:linear-gradient(90deg,#000 30%,transparent)}
 .car::before{left:0;-webkit-mask-image:linear-gradient(90deg,#000 20%,transparent);mask-image:linear-gradient(90deg,#000 20%,transparent);background:linear-gradient(90deg,rgba(255,254,249,.35),transparent)}
 .car::after{right:0;-webkit-mask-image:linear-gradient(270deg,#000 20%,transparent);mask-image:linear-gradient(270deg,#000 20%,transparent);background:linear-gradient(270deg,rgba(255,254,249,.35),transparent)}
 .carctl{grid-column:1/13;display:flex;justify-content:center;align-items:center;gap:20px;margin-top:8px;font-weight:700;font-size:18px}
@@ -381,7 +388,8 @@ Slant:    0 / −10°</span></div>
 <section id="playground" aria-labelledby="pg-h">
  <div class="sh"><span class="no">08</span><h2 id="pg-h">Playground</h2><span class="ds">Drag or swipe to spin</span><span class="meta">Posters set in ZenDS</span></div>
  <div class="g">
- <div class="car" id="car" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Posters set in ZenDS"><div class="ring" id="ring"><figure class="card" style="--i:0"><img src="../play/p1.webp" alt="ZenDS Typeface poster, Default and Rounded, coral" width="900" height="900" draggable="false"></figure><figure class="card" style="--i:1"><img src="../play/p2.webp" alt="Bánh mì poster in ZenDS Rounded with a photo of four baguettes" width="900" height="900" draggable="false"></figure><figure class="card" style="--i:2"><img src="../play/p3.webp" alt="Bánh mì advert: Les saveurs de la culture culinaire Vietnamienne" width="900" height="900" draggable="false"></figure><figure class="card" style="--i:3"><img src="../play/p4.webp" alt="Coral poster filled with the ZenDS alphabet and symbols" width="900" height="900" draggable="false"></figure><figure class="card" style="--i:4"><img src="../play/p5.webp" alt="ZenDS Weather poster: HCM City 32–36°C over a sun drawing" width="900" height="900" draggable="false"></figure><figure class="card" style="--i:5"><img src="../play/p6.webp" alt="ZenDS Airline ticket poster over a plane silhouette: SGN to HAN, flight VN254" width="900" height="900" draggable="false"></figure><figure class="card" style="--i:6"><img src="../play/p7.webp" alt="Cream poster in brown ZenDS: Bánh mì de M. Vu est désormais disponible à Paris" width="900" height="900" draggable="false"></figure><figure class="card" style="--i:7"><img src="../play/p8.webp" alt="Cream poster in coral ZenDS Rounded: Bánh mì de M. Vu est désormais disponible à Paris" width="900" height="900" draggable="false"></figure></div></div>
+ <div class="car" id="car" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Posters set in ZenDS"><div class="ring" id="ring"><figure class="card" style="--i:0"><img src="../play/p1.webp" alt="ZenDS Typeface poster, Default and Rounded, coral" width="900" height="900" draggable="false"></figure><figure class="card" style="--i:1"><img src="../play/p2.webp" alt="Bánh mì poster in ZenDS Rounded with a photo of four baguettes" width="900" height="900" draggable="false"></figure><figure class="card" style="--i:2"><img src="../play/p3.webp" alt="Bánh mì advert: Les saveurs de la culture culinaire Vietnamienne" width="900" height="900" draggable="false"></figure><figure class="card" style="--i:3"><img src="../play/p4.webp" alt="Coral poster filled with the ZenDS alphabet and symbols" width="900" height="900" draggable="false"></figure><figure class="card" style="--i:4"><img src="../play/p5.webp" alt="ZenDS Weather poster: HCM City 32–36°C over a sun drawing" width="900" height="900" draggable="false"></figure><figure class="card" style="--i:5"><img src="../play/p6.webp" alt="ZenDS Airline ticket poster over a plane silhouette: SGN to HAN, flight VN254" width="900" height="900" draggable="false"></figure><figure class="card" style="--i:6"><img src="../play/p7.webp" alt="Cream poster in brown ZenDS: Bánh mì de M. Vu est désormais disponible à Paris" width="900" height="900" draggable="false"></figure><figure class="card" style="--i:7"><img src="../play/p8.webp" alt="Cream poster in coral ZenDS Rounded: Bánh mì de M. Vu est désormais disponible à Paris" width="900" height="900" draggable="false"></figure></div><i class="pr l" aria-hidden="true"></i><i class="pr r" aria-hidden="true"></i></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="lensdefs"></defs></svg>
  <div class="carctl"><button class="cb" id="car-p" aria-label="Previous poster">←</button><span id="carn" aria-live="polite">01 / 08</span><button class="cb" id="car-n" aria-label="Next poster">→</button></div>
  </div>
 </section>
@@ -614,6 +622,26 @@ new ResizeObserver(placeMetrics).observe(document.querySelector('.gfig'));docume
 <script>
 (()=>{const b=document.querySelector('.top .buy'),h=document.querySelector('.hero .cols .btn');if(!b||!h)return;
 new IntersectionObserver(([e])=>b.classList.toggle('solid',!e.isIntersecting&&e.boundingClientRect.top<0)).observe(h)})();
+</script>
+<script>
+/* Spherical-lens edges: barrel magnification + chromatic split (R/G/B displaced by different amounts). Chromium supports url() in backdrop-filter; elsewhere the blur fallback stays. */
+(()=>{const car=document.getElementById('car'),defs=document.getElementById('lensdefs');if(!car||!defs)return;
+ if(!(CSS.supports('backdrop-filter','url(#x)')||CSS.supports('-webkit-backdrop-filter','url(#x)'))||!/Chrom/.test(navigator.userAgent))return;
+ function map(w,h,right){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d'),im=g.createImageData(w,h),d=im.data;
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){let u=x/w;if(right)u=1-u;const t=1-u,k=t*t*(3-2*t);/* 1 at outer edge, 0 inside */
+   const yy=(y-h/2)/(h/2);let dx=k*.9;if(right)dx=-dx;const dy=-yy*k*.55;
+   const i=(y*w+x)*4;d[i]=128+dx*127;d[i+1]=128+dy*127;d[i+2]=128;d[i+3]=255}
+  g.putImageData(im,0,0);return c.toDataURL()}
+ function filt(id,w,h,right,S){const ch=(n,sc,m)=>`<feDisplacementMap in="SourceGraphic" in2="m" scale="${sc}" xChannelSelector="R" yChannelSelector="G" result="d${n}"/><feColorMatrix in="d${n}" type="matrix" values="${m}" result="c${n}"/>`;
+  return `<filter id="${id}" x="0" y="0" width="${w}" height="${h}" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+  <feImage href="${map(w,h,right)}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="none" result="m"/>
+  ${ch('r',S*1.07,'1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0')}${ch('g',S,'0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0')}${ch('b',S*.93,'0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0')}
+  <feComposite in="cr" in2="cg" operator="arithmetic" k2="1" k3="1" result="rg"/><feComposite in="rg" in2="cb" operator="arithmetic" k2="1" k3="1" result="rgb"/>
+  <feGaussianBlur in="rgb" stdDeviation="1.1" result="bl"/>
+  <feComponentTransfer in="bl"><feFuncR type="linear" slope="1.08" intercept=".02"/><feFuncG type="linear" slope="1.08" intercept=".02"/><feFuncB type="linear" slope="1.08" intercept=".02"/><feFuncA type="linear" slope="1"/></feComponentTransfer></filter>`}
+ function build(){const W=car.clientWidth,H=car.clientHeight,w=Math.round(W*.15);if(!w||!H)return;const S=Math.round(w*.9);
+  defs.innerHTML=filt('lensL',w,H,false,S)+filt('lensR',w,H,true,S);car.classList.add('lens')}
+ let t;new ResizeObserver(()=>{clearTimeout(t);t=setTimeout(build,120)}).observe(car);build()})();
 </script>
 </body>
 </html>
