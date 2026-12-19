@@ -57,9 +57,9 @@ main{min-width:0}
 section{padding:clamp(40px,5vw,88px) var(--g) clamp(28px,4vw,64px)}
 .sh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 24px;margin-bottom:clamp(20px,3vw,40px)}
 .sh .gh{margin:0}
-.rh{display:grid;grid-template-columns:3.2em auto minmax(0,1fr);align-items:baseline;gap:8px 16px;border-top:1px solid;padding-top:10px}
-.rh .no{font:500 18px/1 var(--d);color:var(--mute)}
-.rh h2{margin:0;font:600 clamp(20px,1.8vw,26px)/1 var(--d);text-transform:uppercase;letter-spacing:.01em}
+.rh{--hs:clamp(20px,1.8vw,26px);display:grid;grid-template-columns:3.2em auto minmax(0,1fr);align-items:start;gap:8px 16px;border-top:1px solid;padding-top:10px}
+.rh .no{font:500 18px/1 var(--d);color:var(--mute);padding-top:calc((var(--hs) - 18px)*.155)}  /* đỉnh số = đỉnh chữ hoa tiêu đề */
+.rh h2{margin:0;font:600 var(--hs)/1 var(--d);text-transform:uppercase;letter-spacing:.01em}
 .rh>p,.rh>.box{justify-self:end;text-align:right}
 .rh>p{color:var(--mute)}
 .rh>p{max-width:46ch;font-size:16px;line-height:1.3}
@@ -291,7 +291,7 @@ footer .row{display:flex;justify-content:space-between;gap:12px;margin-bottom:12
   <dt>Glyphs</dt><dd>881</dd>
   <dt>Scripts</dt><dd>Latin, Tiếng Việt, Cyrillic</dd>
   <dt>Formats</dt><dd>OTF, TTF, WOFF2, VF</dd>
-  <dt>Version</dt><dd>0.300 · 2026</dd>
+  <dt>Version</dt><dd>0.301 · 2026</dd>
  </dl>
  <nav class="idx z" aria-label="Sections">
   <a href="#tester">Type tester</a><a href="#styles">Styles</a><a href="#glyphs">Glyphs</a><a href="#families">Families</a><a href="#vietnamese">Tiếng Việt</a><a href="#languages">Languages</a><a href="#opentype">OpenType</a><a href="#playground">Playground</a><a href="#licence">Licence</a><a href="#faq">FAQ</a>
@@ -410,7 +410,7 @@ TRỜI TRONG XANH</textarea>
   <li>PDFs, e-books, apps, games</li><li>Video, broadcast, social</li>
   <li>Unlimited users</li><li>Free updates forever</li>
  </ul>
- <div class="acts"><a class="btn solid" href="mailto:hello@dizai.studio?subject=ZenDS%20licence"><span>Buy licence</span><span>$79</span></a><a class="btn" id="trial" href="ZenDS-v0.300-Trial.zip"><span>Free trial · Regular</span><span>283 KB</span></a></div>
+ <div class="acts"><a class="btn solid" href="mailto:hello@dizai.studio?subject=ZenDS%20licence"><span>Buy licence</span><span>$79</span></a><a class="btn" id="trial" href="ZenDS-v0.301-Trial.zip"><span>Free trial · Regular</span><span>283 KB</span></a></div>
  <p class="note">Placeholder price. Orders: hello@dizai.studio. The trial is for personal, non-commercial use.</p>
 </section>
 

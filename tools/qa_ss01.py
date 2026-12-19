@@ -75,7 +75,9 @@ for st in STY:
         b = hb.Buffer(); b.add_str(t); b.guess_segment_properties(); hb.shape(font, b, {'ss01': True})
         (gl, gr), a = [font.glyph_to_string(i.codepoint) for i in b.glyph_infos], b.glyph_positions[0].x_advance
         P, Q = pr(gl), pr(gr)
-        return min([a - P[y][1] + Q[y][0] for y in P if y in Q] or [999])
+        # khe 2D gần đúng như kern.need (lát y của chữ trước ± dy của chữ sau) — QA v0.301: 6Ỷ nghiêng chỉ gần nhau theo đường chéo
+        return min([((a - P[y][1] + Q[y + dy][0]) ** 2 + dy * dy) ** 0.5 if a - P[y][1] + Q[y + dy][0] > 0 else a - P[y][1] + Q[y + dy][0]
+                    for y in P for dy in range(-KR.GAP_MIN // 10 * 10, KR.GAP_MIN // 10 * 10 + 1, 10) if y + dy in Q] or [999])
     bad, floor = [], []
     for X in xs:
         for L in ns:
