@@ -1392,3 +1392,11 @@ Mọi zip phát hành kèm LICENSE.txt ở thư mục gốc của gói.
 ### R26c — Liên hệ license (2026-12-19)
 Designer: "email hello@dizai.studio". Mọi font: name ID 13 thêm "Licensing: hello@dizai.studio", name ID 14 (License
 Info URL) = `mailto:hello@dizai.studio`. LICENSE.txt hai thứ tiếng ghi email liên hệ xin quyền.
+
+### R26d — EULA bán (nháp, 2026-12-19)
+Designer: "muốn bán dễ 1 lần cho tất cả các hạng mục web, pdf…", "không giới hạn người dùng, cập nhật miễn phí mãi mãi".
+`EULA.txt` (gốc repo, song ngữ, bản nháp chờ luật sư): **một gói duy nhất**, mua một lần, vĩnh viễn, mọi mục đích (desktop,
+web, PDF / ebook, app / game, video / broadcast, logo / nhãn hiệu), **không giới hạn người dùng** (kể cả tổ chức),
+**cập nhật miễn phí mãi mãi**. Cấm: phát tán / bán lại file, đưa font vào sản phẩm bán lại tách được font, phát hành
+font phái sinh, gỡ bản quyền. Bản build để bán (khi bắt đầu bán): name ID 13 → "licensed under the Đìzai Studio EULA",
+zip thay LICENSE.txt bằng EULA.txt. Còn mở: nơi giải quyết tranh chấp (mục 9).

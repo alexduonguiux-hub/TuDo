@@ -21,8 +21,8 @@ TIẾNG VIỆT
 Sau khi thanh toán một lần, Người được cấp phép có quyền vĩnh viễn, không độc quyền,
 không chuyển nhượng để dùng Font cho mọi mục đích, cá nhân lẫn thương mại, không giới hạn
 số dự án, số bản in hay lượt xem, gồm:
-  a) Máy tính (desktop): cài trên các máy của Người được cấp phép, tối đa [__] người dùng
-     (nếu là Tổ chức), để thiết kế in ấn, bao bì, quảng cáo, logo, nhận diện thương hiệu,
+  a) Máy tính (desktop): cài trên mọi máy của Người được cấp phép, không giới hạn số người
+     dùng (kể cả khi là Tổ chức), để thiết kế in ấn, bao bì, quảng cáo, logo, nhận diện thương hiệu,
      ảnh, video, sản phẩm bán ra (áo, ly, poster…).
   b) Web: nhúng file WOFF2 vào website bằng @font-face trên các tên miền của Người được cấp
      phép, không giới hạn lượt xem.
@@ -54,8 +54,8 @@ Font thuộc quyền sở hữu của Đìzai Studio. Giấy phép này chỉ c�
 chuyển giao quyền sở hữu hay bản quyền.
 
 6. CẬP NHẬT
-Người được cấp phép được nhận miễn phí các bản cập nhật của Font trong cùng phiên bản lớn
-(vd. 1.x). [Tuỳ chọn: hoặc mọi bản cập nhật về sau.]
+Người được cấp phép được nhận miễn phí mọi bản cập nhật của Font về sau, không giới hạn
+thời gian và phiên bản.
 
 7. CHẤM DỨT
 Giấy phép tự chấm dứt nếu Người được cấp phép vi phạm điều khoản; khi đó phải xoá mọi bản
@@ -86,8 +86,8 @@ ENGLISH
 Upon a single payment, the Licensee is granted a perpetual, non-exclusive,
 non-transferable licence to use the Font for any personal or commercial purpose, with no
 limit on projects, print runs or views, including:
-  a) Desktop: install on the Licensee's computers, up to [__] users (for Organisations),
-     for print, packaging, advertising, logos, branding, images, video and merchandise.
+  a) Desktop: install on all of the Licensee's computers, with no limit on the number of
+     users (including Organisations), for print, packaging, advertising, logos, branding, images, video and merchandise.
   b) Web: embed the WOFF2 files via @font-face on the Licensee's domains, unlimited views.
   c) PDF, e-books, digital documents: embed the Font in PDFs, e-books, slides and design
      files sent to clients or printers ("Installable" embedding).
@@ -119,8 +119,8 @@ The Font remains the property of Đìzai Studio. This licence grants usage right
 does not transfer ownership or copyright.
 
 6. UPDATES
-The Licensee receives free updates to the Font within the same major version (e.g. 1.x).
-[Optional: or all future updates.]
+The Licensee receives all future updates to the Font free of charge, with no limit on
+time or version.
 
 7. TERMINATION
 This licence terminates automatically if the Licensee breaches its terms; all copies of
