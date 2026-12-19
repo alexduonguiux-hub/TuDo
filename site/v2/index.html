@@ -113,8 +113,8 @@ section{padding:calc(var(--u)*14) 0 calc(var(--u)*6)}
 .word span span{display:inline-block;font-variation-settings:'wght' var(--w,700),'slnt' var(--s,0)}
 .h2row{align-items:start;margin-top:calc(var(--u)*2)}
 .h2row .big{font-weight:700;line-height:.8;letter-spacing:0;font-size:var(--hb,var(--L))}
-.h2row .a{grid-column:1/7}
-.h2row .b{grid-column:7/10;padding-top:.2em}
+.h2row .a{grid-column:1/4}
+.h2row .b{grid-column:4/10;padding-top:.2em}
 .h2row .c{grid-column:10/13}
 .h3row{margin-top:calc(var(--u)*1)}
 .h3row .big{grid-column:4/13}
@@ -124,9 +124,10 @@ section{padding:calc(var(--u)*14) 0 calc(var(--u)*6)}
 .axes b{text-align:right}
 .cols{margin-top:calc(var(--u)*5);row-gap:24px}
 .cols>div{grid-column:span 3}
+.cols>.cbuy{grid-column:10/13}
 .cols p+p{margin-top:2px}
 .cols .btn{margin-top:4px}
-@media(max-width:900px){.h2row .a{grid-column:1/7}.h2row .c{grid-column:7/13;grid-row:1}.h2row .b{grid-column:1/13;grid-row:2;margin-top:16px}.h3row .big{grid-column:1/13}.cols>div{grid-column:span 6}.hero .meta>*{grid-column:span 6}}
+@media(max-width:900px){.cols>.cbuy{grid-column:span 6}.h2row .a{grid-column:1/7}.h2row .c{grid-column:7/13;grid-row:1}.h2row .b{grid-column:1/13;grid-row:2;margin-top:16px}.h3row .big{grid-column:1/13}.cols>div{grid-column:span 6}.hero .meta>*{grid-column:span 6}}
 @media(max-width:600px){.hero{min-height:0}.cols>div{grid-column:1/13}}
 
 /* ── tester ── */
@@ -322,10 +323,9 @@ footer .base>:last-child{grid-column:7/13}
   <div class="c big">VN</div>
  </div>
  <div class="g cols">
-  <div><p>A condensed display typeface</p><p class="mute">Two families on one skeleton, square or round ends</p></div>
   <div><p>16 styles · 881 glyphs</p><p class="mute">Weight 400–700<br>Italic 0 to −10°</p></div>
   <div><p>Latin · Tiếng Việt · Cyrillic</p><p class="mute">OTF, TTF, WOFF2, variable</p></div>
-  <div><a class="btn solid" href="#licence"><span>Buy the family</span><span>$79 →</span></a></div>
+  <div class="cbuy"><a class="btn solid" href="#licence"><span>Buy the family</span><span>$79 →</span></a></div>
  </div>
 </section>
 
