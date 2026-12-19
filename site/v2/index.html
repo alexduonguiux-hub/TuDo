@@ -45,7 +45,7 @@ b,strong{font-weight:600}
 
 /* top bar: Menu at keyline 1, logo centred, Buy at the right edge. The section list drops from Menu. */
 .top{position:sticky;top:0;z-index:6;background:var(--paper);height:48px;align-items:center}
-.top .logo{grid-column:1/13;grid-row:1;justify-self:center;font-weight:600;font-size:20px;letter-spacing:0;text-decoration:none;white-space:nowrap}
+.top .logo{grid-column:4/10;grid-row:1;justify-self:start;font-weight:600;font-size:20px;letter-spacing:0;text-decoration:none;white-space:nowrap}
 .top .logo small,.flogo small{font-size:inherit;font-weight:400;font-variation-settings:"wght" 400}
 .mbtn{grid-column:1/4;grid-row:1;justify-self:start;position:relative;z-index:1;background:none;border:0;padding:12px 0;font:inherit;font-weight:600;color:var(--ink);cursor:pointer}
 .mbtn span:last-child{display:none}.top.open .mbtn span:first-child{display:none}.top.open .mbtn span:last-child{display:inline}
@@ -61,6 +61,7 @@ b,strong{font-weight:600}
 .top nav a:hover{padding-left:6px}
 .top nav a::before{content:counter(mn,decimal-leading-zero);font-size:var(--S);letter-spacing:.03em}
 .top nav a.on::before{content:"→"}
+@media(max-width:900px){.top .logo{grid-column:7/10}}
 @media(max-width:800px){
  .top nav{right:0;width:auto;height:calc(100dvh - 48px);max-height:none;padding-top:calc(var(--u)*2)}
  .top nav a{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--gut);padding:12px 0;font-size:var(--M)}
