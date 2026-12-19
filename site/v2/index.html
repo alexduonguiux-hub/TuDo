@@ -74,15 +74,15 @@ p{margin:0}
 /* section head: number + name left, descriptor right, hairline over the whole width */
 section{padding:calc(var(--u)*14) 0 calc(var(--u)*6)}
 .sh{border-top:1px solid;padding-top:10px;margin:0 var(--m) calc(var(--u)*5);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);row-gap:2px;align-items:start}
-.sh .box{margin-top:12px}
+
 .sh .no{grid-column:1/4}
-.sh h2{grid-column:4/7;margin:0;font:inherit;font-weight:700}
+.sh .ht{grid-column:4/7;display:flex;flex-direction:column;gap:2px}
+.sh h2{margin:0;font:inherit;font-weight:700}
 .sh .ds{grid-column:7/13}
-.sh .meta{grid-column:4/7;color:var(--mute);white-space:pre}
-.sh h2{font-variation-settings:"wght" 700}
+.sh .meta{color:var(--mute);white-space:pre}
 .sh .box{grid-column:7/13;justify-self:start}
-@media(max-width:900px){.sh .no{grid-column:1/7}.sh h2,.sh .meta,.sh .ds,.sh .box{grid-column:7/13}}
-@media(max-width:600px){.sh .ds,.sh .box,.sh .meta{grid-column:1/13}.sh .ds{margin-top:10px}}
+@media(max-width:900px){.sh .no{grid-column:1/7}.sh .ht,.sh .ds,.sh .box{grid-column:7/13}.sh .box{margin-top:12px}}
+@media(max-width:600px){.sh .ds,.sh .box{grid-column:1/13}.sh .ds{margin-top:10px}}
 
 /* segmented controls and buttons (unchanged behaviour) */
 .box{display:inline-flex;background:var(--tint);padding:3px;gap:2px;position:relative;isolation:isolate}
@@ -330,8 +330,8 @@ footer .base>:last-child{grid-column:7/13}
 </section>
 
 <section id="tester" aria-labelledby="tt-h">
- <div class="sh"><span class="no">01</span><h2 id="tt-h">Type tester</h2><span class="ds">Type anything</span><span class="meta">Style:  Default + Rounded
-Size:   24—260 px</span></div>
+ <div class="sh"><span class="no">01</span><div class="ht"><h2 id="tt-h">Type tester</h2><span class="meta">Style:  Default + Rounded
+Size:   24—260 px</span></div><span class="ds">Type anything</span></div>
  <div class="g">
  <div class="ctrls">
   <div class="box" role="group" aria-label="Family"><span>Family</span><button id="f-d" aria-pressed="true"><i>Default</i></button><button id="f-r" aria-pressed="false"><i>Rounded</i></button></div>
@@ -348,13 +348,13 @@ TRỜI TRONG XANH</textarea>
 </section>
 
 <section id="styles" aria-labelledby="st-h">
- <div class="sh"><span class="no">02</span><h2 id="st-h">Styles</h2><div class="box" role="group" aria-label="Family for styles"><button id="s-d" aria-pressed="true"><i>Default</i></button><button id="s-r" aria-pressed="false"><i>Rounded</i></button></div><span class="meta">Weights:  400 / 500 / 600 / 700
-Slant:    0 / −10°</span></div>
+ <div class="sh"><span class="no">02</span><div class="ht"><h2 id="st-h">Styles</h2><span class="meta">Weights:  400 / 500 / 600 / 700
+Slant:    0 / −10°</span></div><div class="box" role="group" aria-label="Family for styles"><button id="s-d" aria-pressed="true"><i>Default</i></button><button id="s-r" aria-pressed="false"><i>Rounded</i></button></div></div>
  <div class="g" id="wts"></div>
 </section>
 
 <section id="glyphs" aria-labelledby="gl-h">
- <div class="sh"><span class="no">03</span><h2 id="gl-h">Glyphs</h2><span class="ds">Hover to preview, tap to pin</span><span class="meta">Lines show the real metrics</span></div>
+ <div class="sh"><span class="no">03</span><div class="ht"><h2 id="gl-h">Glyphs</h2><span class="meta">Lines show the real metrics</span></div><span class="ds">Hover to preview, tap to pin</span></div>
  <div class="gx">
   <div class="gl">
    <div class="gstick">
@@ -377,7 +377,7 @@ Slant:    0 / −10°</span></div>
 </section>
 
 <section class="fam" id="families" aria-labelledby="fm-h">
- <div class="sh"><span class="no">04</span><h2 id="fm-h">Families</h2><span class="ds">One skeleton, two ends</span><span class="meta">Square cut / Round cap</span></div>
+ <div class="sh"><span class="no">04</span><div class="ht"><h2 id="fm-h">Families</h2><span class="meta">Square cut / Round cap</span></div><span class="ds">One skeleton, two ends</span></div>
  <div class="g">
   <div class="f"><span class="mute">Family 01 · ZenDS</span><div class="L rule" style="font-family:var(--d)"><span>Default</span></div><p class="say">Square cuts. Straight talk. Built for signs, tickets and timetables.</p></div>
   <div class="f"><span class="mute">Family 02 · ZenDS Rounded</span><div class="L rule" style="font-family:var(--r)"><span>Rounded</span></div><p class="say" style="font-family:var(--r)">Soft corners on the same bones. Friendly on packaging, menus and screens.</p></div>
@@ -385,7 +385,7 @@ Slant:    0 / −10°</span></div>
 </section>
 
 <section class="vn" id="vietnamese" aria-labelledby="vn-h">
- <div class="sh"><span class="no">05</span><h2 id="vn-h">Tiếng Việt</h2><div class="box" role="group" aria-label="Tucked capital accents"><span>Tucked accent</span><button id="v-on" aria-pressed="false"><i>On</i></button><button id="v-off" aria-pressed="true"><i>Off</i></button></div><span class="meta">134 letters, drawn, not assembled</span></div>
+ <div class="sh"><span class="no">05</span><div class="ht"><h2 id="vn-h">Tiếng Việt</h2><span class="meta">134 letters, drawn, not assembled</span></div><div class="box" role="group" aria-label="Tucked capital accents"><span>Tucked accent</span><button id="v-on" aria-pressed="false"><i>On</i></button><button id="v-off" aria-pressed="true"><i>Off</i></button></div></div>
  <div class="g">
  <div id="vq">
   <blockquote class="q"><span>Trăm năm</span><span>trong cõi người ta,</span><span>chữ tài chữ mệnh</span><span>khéo là ghét nhau.</span></blockquote>
@@ -397,7 +397,7 @@ Slant:    0 / −10°</span></div>
 </section>
 
 <section id="languages" aria-labelledby="lg-h">
- <div class="sh"><span class="no">06</span><h2 id="lg-h">Languages</h2><span class="ds">Latin, Vietnamese, Cyrillic</span><span class="meta">With Bulgarian local forms</span></div>
+ <div class="sh"><span class="no">06</span><div class="ht"><h2 id="lg-h">Languages</h2><span class="meta">With Bulgarian local forms</span></div><span class="ds">Latin, Vietnamese, Cyrillic</span></div>
  <div class="g">
   <div class="lnum">01—15</div>
   <p class="ltext"><span lang="vi"><b>Tiếng Việt</b><sup>VI</sup>Tất cả mọi người sinh ra đều được tự do và bình đẳng về nhân phẩm và quyền. </span><span lang="en"><b>English</b><sup>EN</sup>All human beings are born free and equal in dignity and rights. </span><span lang="fr"><b>Français</b><sup>FR</sup>Tous les êtres humains naissent libres et égaux en dignité et en droits. </span><span lang="de"><b>Deutsch</b><sup>DE</sup>Alle Menschen sind frei und gleich an Würde und Rechten geboren. </span><span lang="es"><b>Español</b><sup>ES</sup>Todos los seres humanos nacen libres e iguales en dignidad y derechos. </span><span lang="pl"><b>Polski</b><sup>PL</sup>Wszyscy ludzie rodzą się wolni i równi pod względem swej godności i swych praw. </span><span lang="cs"><b>Čeština</b><sup>CS</sup>Všichni lidé rodí se svobodní a sobě rovní co do důstojnosti a práv. </span><span lang="hu"><b>Magyar</b><sup>HU</sup>Minden emberi lény szabadon születik és egyenlő méltósága és joga van. </span><span lang="ro"><b>Română</b><sup>RO</sup>Toate ființele umane se nasc libere și egale în demnitate și în drepturi. </span><span lang="tr"><b>Türkçe</b><sup>TR</sup>Bütün insanlar hür, haysiyet ve haklar bakımından eşit doğarlar. </span><span lang="lv"><b>Latviešu</b><sup>LV</sup>Visi cilvēki piedzimst brīvi un vienlīdzīgi savā pašcieņā un tiesībās. </span><span lang="ru"><b>Русский</b><sup>RU</sup>Все люди рождаются свободными и равными в своем достоинстве и правах. </span><span lang="uk"><b>Українська</b><sup>UK</sup>Всі люди народжуються вільними і рівними у своїй гідності та правах. </span><span lang="bg"><b>Български</b><sup>BG</sup>Всички хора се раждат свободни и равни по достойнство и права. </span><span lang="sr"><b>Српски</b><sup>SR</sup>Сва људска бића рађају се слободна и једнака у достојанству и правима.</span></p>
@@ -406,12 +406,12 @@ Slant:    0 / −10°</span></div>
 </section>
 
 <section id="opentype" aria-labelledby="ot-h">
- <div class="sh"><span class="no">07</span><h2 id="ot-h">OpenType</h2><span class="ds">Off → on</span><span class="meta">Works in every modern app</span></div>
+ <div class="sh"><span class="no">07</span><div class="ht"><h2 id="ot-h">OpenType</h2><span class="meta">Works in every modern app</span></div><span class="ds">Off → on</span></div>
  <div class="g"><div class="ot"><div class="tg"><b>slnt</b><span>Slant axis, 0 to −10°</span></div><em style="font-variation-settings:'wght' 700,'slnt' 0">Italic</em><i>→</i><em class="lg" style="font-variation-settings:'wght' 700,'slnt' -10">Italic</em></div><div class="ot"><div class="tg"><b>ss01</b><span>Tucked capital accents</span></div><em>ẤN ĐỘ · KHỔ</em><i>→</i><em class="lg" style="font-feature-settings:'ss01'">ẤN ĐỘ · KHỔ</em></div><div class="ot"><div class="tg"><b>case</b><span>Punctuation for capitals</span></div><em>(HÀ-NỘI)</em><i>→</i><em class="lg" style="font-feature-settings:'case'">(HÀ-NỘI)</em></div><div class="ot"><div class="tg"><b>locl</b><span>Bulgarian letterforms</span></div><em class="lg">вгдзийк</em><i>→</i><em lang="bg" class="lg">вгдзийк</em></div><div class="ot"><div class="tg"><b>liga</b><span>The studio mark</span></div><em style="font-variant-ligatures:none;text-transform:none">:zen: :ZEN:</em><i>→</i><em class="lg">:zen: :ZEN:</em></div><div class="ot"><div class="tg"><b>figures</b><span>Fractions, Roman, circled, super</span></div><em class="lg">1/2 8 (7) x2</em><i>→</i><em class="lg">½ Ⅷ ⑦ x²</em></div></div>
 </section>
 
 <section id="playground" aria-labelledby="pg-h">
- <div class="sh"><span class="no">08</span><h2 id="pg-h">Playground</h2><span class="ds">Drag or swipe to spin</span><span class="meta">Posters set in ZenDS</span></div>
+ <div class="sh"><span class="no">08</span><div class="ht"><h2 id="pg-h">Playground</h2><span class="meta">Posters set in ZenDS</span></div><span class="ds">Drag or swipe to spin</span></div>
  <div class="g">
  <div class="car" id="car" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Posters set in ZenDS"><div class="ring" id="ring"><figure class="card" style="--i:0"><img src="../play/p1.webp" alt="ZenDS Typeface poster, Default and Rounded, coral" width="900" height="900" draggable="false"></figure><figure class="card" style="--i:1"><img src="../play/p2.webp" alt="Bánh mì poster in ZenDS Rounded with a photo of four baguettes" width="900" height="900" draggable="false"></figure><figure class="card" style="--i:2"><img src="../play/p3.webp" alt="Bánh mì advert: Les saveurs de la culture culinaire Vietnamienne" width="900" height="900" draggable="false"></figure><figure class="card" style="--i:3"><img src="../play/p4.webp" alt="Coral poster filled with the ZenDS alphabet and symbols" width="900" height="900" draggable="false"></figure><figure class="card" style="--i:4"><img src="../play/p5.webp" alt="ZenDS Weather poster: HCM City 32–36°C over a sun drawing" width="900" height="900" draggable="false"></figure><figure class="card" style="--i:5"><img src="../play/p6.webp" alt="ZenDS Airline ticket poster over a plane silhouette: SGN to HAN, flight VN254" width="900" height="900" draggable="false"></figure><figure class="card" style="--i:6"><img src="../play/p7.webp" alt="Cream poster in brown ZenDS: Bánh mì de M. Vu est désormais disponible à Paris" width="900" height="900" draggable="false"></figure><figure class="card" style="--i:7"><img src="../play/p8.webp" alt="Cream poster in coral ZenDS Rounded: Bánh mì de M. Vu est désormais disponible à Paris" width="900" height="900" draggable="false"></figure></div><i class="pr l" aria-hidden="true"></i><i class="pr r" aria-hidden="true"></i></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="lensdefs"></defs></svg>
@@ -420,8 +420,8 @@ Slant:    0 / −10°</span></div>
 </section>
 
 <section class="lic" id="licence" aria-labelledby="lc-h">
- <div class="sh"><span class="no">09</span><h2 id="lc-h">Licence</h2><span class="ds">ZenDS Complete</span><span class="meta">One-time payment
-Every use, every user</span></div>
+ <div class="sh"><span class="no">09</span><div class="ht"><h2 id="lc-h">Licence</h2><span class="meta">One-time payment
+Every use, every user</span></div><span class="ds">ZenDS Complete</span></div>
  <div class="g">
   <div class="amt rule"><span>$79</span></div>
   <div class="lmeta"><span>USD</span><span>One-time</span><span>Both families · 16 styles</span><span>Free updates forever</span></div>
@@ -435,7 +435,7 @@ Every use, every user</span></div>
 </section>
 
 <section id="faq" aria-labelledby="fq-h">
- <div class="sh"><span class="no">10</span><h2 id="fq-h">FAQ</h2><span class="ds">The licence in plain words</span></div>
+ <div class="sh"><span class="no">10</span><div class="ht"><h2 id="fq-h">FAQ</h2></div><span class="ds">The licence in plain words</span></div>
  <div class="g"><div class="faq">
   <details><summary><span class="n">01</span><span class="t">What can I do with the licence?</span></summary><p>Anything except redistribute the fonts. Use them in print, logos, packaging, websites, PDFs, apps, games, video and broadcast, for your own projects and for client work, with no limits on projects, print runs or page views.</p></details>
   <details><summary><span class="n">02</span><span class="t">How many people can use it?</span></summary><p>Everyone in your organisation, on as many computers as you need. There is one price for a freelancer and for a company.</p></details>
