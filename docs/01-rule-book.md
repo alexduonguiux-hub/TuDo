@@ -1382,3 +1382,9 @@ phần nét nằm trên bụng.
 ### R53b — ð: thanh dốc hơn (2026-12-19)
 Designer: "cho thanh xéo nghiêng xíu nữa để khi bold không mất nét". Thanh ð −22° → **−34°** (gần vuông góc nét lên ở
 chỗ cắt), giữ dài 0.56 W_o, dày 0.9 E, luật cách bụng ≥ 15 px. Ở Bold, đầu nét lên phía trên thanh không còn bị thanh che.
+
+### R26b — LICENSE.txt trong zip (2026-12-19)
+Designer: "thêm LICENSE.txt vào zip, giữ Installable". File `LICENSE.txt` (gốc repo) song ngữ Việt / Anh, cùng nội dung
+R26 (all rights reserved, cấm dùng / sao chép / sửa / phân phối khi chưa có văn bản cho phép), ghi rõ v0.300 là bản thử
+gửi riêng để góp ý. Cờ nhúng giữ **fsType 0 (Installable)**; LICENSE ghi rõ cờ nhúng không tự cấp quyền dùng font.
+Mọi zip phát hành kèm LICENSE.txt ở thư mục gốc của gói.

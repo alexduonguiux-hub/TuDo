@@ -1,0 +1,40 @@
+ZenDS · ZenDS Rounded — v0.300
+© 2026 Đìzai Studio. All rights reserved.
+
+──────────────────────────────────────────────
+TIẾNG VIỆT
+──────────────────────────────────────────────
+Phần mềm font này (gồm mọi file OTF, TTF, WOFF2 và variable của ZenDS và ZenDS Rounded,
+mọi weight, chữ đứng và chữ nghiêng) thuộc quyền sở hữu của Đìzai Studio.
+
+Bạn KHÔNG được sử dụng, sao chép, chỉnh sửa, chuyển đổi định dạng, phân phối, bán lại
+hoặc chia sẻ phần mềm font này khi chưa có sự cho phép bằng văn bản của Đìzai Studio.
+
+Bản này là bản thử nghiệm (v0.300), gửi riêng để xem và góp ý. Việc nhận được file không
+có nghĩa là được cấp quyền sử dụng.
+
+Font được đặt cờ nhúng "Installable": khi đã được Đìzai Studio cấp quyền sử dụng, bạn có
+thể nhúng font vào tài liệu (PDF, file thiết kế) để người khác xem và in đúng chữ. Cờ nhúng
+này không tự cấp quyền sử dụng font.
+
+Để xin quyền sử dụng, vui lòng liên hệ Đìzai Studio.
+
+──────────────────────────────────────────────
+ENGLISH
+──────────────────────────────────────────────
+This font software (all OTF, TTF, WOFF2 and variable files of ZenDS and ZenDS Rounded,
+all weights, upright and italic) is the property of Đìzai Studio.
+
+You may NOT use, copy, modify, convert, distribute, resell or share this font software
+without prior written permission from Đìzai Studio.
+
+This is a pre-release build (v0.300), shared privately for review. Receiving these files
+does not grant any licence to use them.
+
+The fonts carry the "Installable" embedding flag: once Đìzai Studio has granted you a
+licence, you may embed the fonts in documents (PDF, design files) so that others can view
+and print them as intended. The embedding flag does not by itself grant any licence.
+
+To request a licence, please contact Đìzai Studio.
+
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
