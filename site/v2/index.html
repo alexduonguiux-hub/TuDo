@@ -17,7 +17,7 @@
    XL fit     the line fills the 12 columns (hero, footer)
    KEYLINES: everything starts on one of four edges — K1 col 1 · K2 col 4 · K3 col 7 · K4 col 10.
    Press G to show the grid.                                                     */
-:root{color-scheme:light;--ink:#9c4234;--paper:#fffef9;--mute:#ab5e52;--hair:rgba(156,66,52,.28);--tint:rgba(156,66,52,.12);
+:root{color-scheme:light;--ink:#9c4234;--paper:#fffef9;--mute:#c48a80;--hair:rgba(156,66,52,.28);--tint:rgba(156,66,52,.12);
  --d:"ZenDS",Impact,"Arial Narrow",sans-serif;--r:"ZenDS Rounded","ZenDS",Impact,sans-serif;
  --m:clamp(16px,2.5vw,40px);--gut:clamp(12px,1.4vw,24px);--u:8px;
  --S:clamp(15px,1.2vw,18px);--M:clamp(28px,3.4vw,52px);--L:clamp(64px,10vw,170px);
@@ -55,17 +55,33 @@ p{margin:0}
 .top .buy.solid{background:var(--ink);color:var(--paper)}
 .top .buy.solid:hover{background:#84372b;border-color:#84372b}
 @media(max-width:960px){.top nav{gap:0 12px}}
-@media(max-width:800px){.top nav{display:none}.top .logo{grid-column:1/8}.top .buy{grid-column:8/13}}
+.mbtn{display:none}
+@media(max-width:800px){
+ .top .logo{grid-column:1/7}
+ .mbtn{display:block;grid-column:7/10;justify-self:start;background:none;border:0;padding:8px 0;font:inherit;font-weight:700;color:var(--ink);cursor:pointer}
+ .mbtn span:last-child{display:none}.top.open .mbtn span:first-child{display:none}.top.open .mbtn span:last-child{display:inline}
+ .top .buy{grid-column:10/13}
+ .top nav{position:fixed;left:0;right:0;top:48px;height:calc(100dvh - 48px);margin:0;padding:calc(var(--u)*2) var(--m) var(--m);background:var(--paper);display:flex;flex-direction:column;justify-content:flex-start;gap:0;overflow-y:auto;white-space:normal;counter-reset:mn;
+  visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .25s,transform .25s,visibility 0s .25s}
+ .top.open nav{visibility:visible;opacity:1;transform:none;transition:opacity .25s,transform .25s}
+ .top nav a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--gut);align-items:baseline;padding:12px 0;border-top:1px solid var(--hair);color:var(--ink);font-size:var(--M);line-height:1;font-weight:600;letter-spacing:0;counter-increment:mn}
+ .top nav a:last-child{border-bottom:1px solid var(--hair)}
+ .top nav a::before,.top nav a.on::before{content:counter(mn,decimal-leading-zero);position:static;font-size:var(--S);font-weight:500;letter-spacing:.03em;color:var(--mute)}
+ .top nav a.on::before{content:"→ " counter(mn,decimal-leading-zero);color:var(--ink)}
+ body.mopen{overflow:hidden}
+}
 
 /* section head: number + name left, descriptor right, hairline over the whole width */
 section{padding:calc(var(--u)*14) 0 calc(var(--u)*6)}
-.sh{border-top:1px solid;padding-top:10px;margin:0 var(--m) calc(var(--u)*5);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);row-gap:12px;align-items:start}
+.sh{border-top:1px solid;padding-top:10px;margin:0 var(--m) calc(var(--u)*5);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);row-gap:2px;align-items:start}
+.sh .box{margin-top:12px}
 .sh .no{grid-column:1/4}
 .sh h2{grid-column:4/7;margin:0;font:inherit;font-weight:700}
 .sh .ds{grid-column:7/13}
 .sh .meta{grid-column:4/7;color:var(--mute);white-space:pre}
 .sh .box{grid-column:7/13;justify-self:start}
-@media(max-width:700px){.sh .no{grid-column:1/4}.sh h2,.sh .meta,.sh .ds,.sh .box{grid-column:4/13}}
+@media(max-width:900px){.sh .no{grid-column:1/7}.sh h2,.sh .meta,.sh .ds,.sh .box{grid-column:7/13}}
+@media(max-width:600px){.sh .ds,.sh .box,.sh .meta{grid-column:1/13}.sh .ds{margin-top:10px}}
 
 /* segmented controls and buttons (unchanged behaviour) */
 .box{display:inline-flex;background:var(--tint);padding:3px;gap:2px;position:relative;isolation:isolate}
@@ -109,8 +125,8 @@ section{padding:calc(var(--u)*14) 0 calc(var(--u)*6)}
 .cols>div{grid-column:span 3}
 .cols p+p{margin-top:8px}
 .cols .btn{margin-top:4px}
-@media(max-width:900px){.h2row .a{grid-column:1/7}.h2row .c{grid-column:7/13;grid-row:1}.h2row .b{grid-column:1/13;grid-row:2;margin-top:16px}.h3row .big{grid-column:1/13}.cols>div{grid-column:span 6}}
-@media(max-width:600px){.hero{min-height:0}.hero .meta>*{grid-column:span 6}.cols>div{grid-column:1/13}}
+@media(max-width:900px){.h2row .a{grid-column:1/7}.h2row .c{grid-column:7/13;grid-row:1}.h2row .b{grid-column:1/13;grid-row:2;margin-top:16px}.h3row .big{grid-column:1/13}.cols>div{grid-column:span 6}.hero .meta>*{grid-column:span 6}}
+@media(max-width:600px){.hero{min-height:0}.cols>div{grid-column:1/13}}
 
 /* ── tester ── */
 .ctrls{grid-column:1/13;display:flex;flex-wrap:wrap;gap:8px}
@@ -138,7 +154,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:22px;background:var(--ink);
 .srow .tx{border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
 .srow .tx span{transition:transform .3s}
 .srow:hover .tx span{transform:translateX(12px)}
-@media(max-width:600px){.srow .nm{grid-column:1/13;margin-bottom:12px}.srow .tx{grid-column:1/13}}
+@media(max-width:900px){.srow .nm{grid-column:1/13;margin-bottom:12px}.srow .tx{grid-column:1/13}}
 
 /* ── glyphs: same layout and interaction as before ── */
 #glyphs .gx{margin:0 var(--m)}
@@ -166,7 +182,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:22px;background:var(--ink);
 .fam .f{grid-column:span 6;display:flex;flex-direction:column;gap:calc(var(--u)*2)}
 .fam .f .L{letter-spacing:0;text-transform:uppercase}
 .fam .f .say{text-transform:none;letter-spacing:0;font-size:var(--M);line-height:1;font-weight:500;max-width:14em}
-@media(max-width:700px){.fam .f{grid-column:1/13;margin-bottom:40px}}
+@media(max-width:600px){.fam .f{grid-column:1/13;margin-bottom:40px}}
 
 /* ── vietnamese: stacked lines, flush left, tight leading ── */
 #vq{grid-column:1/13}
@@ -181,7 +197,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:22px;background:var(--ink);
 .stk b{display:block;color:var(--mute);margin-bottom:10px}
 .stk span{font-size:clamp(26px,3vw,52px);font-weight:700;line-height:1.3;letter-spacing:.02em;white-space:nowrap}
 .vnote{grid-column:7/13;margin-top:calc(var(--u)*5);text-transform:none;letter-spacing:0;font-size:17px;line-height:1.3;font-weight:400}
-@media(max-width:900px){.stk{grid-template-columns:repeat(3,minmax(0,1fr))}.vrow cite{grid-column:1/13;justify-self:start;text-align:left;margin-top:12px}.vlow{grid-column:1/13}.vnote{grid-column:1/13}}
+@media(max-width:900px){.stk{grid-template-columns:repeat(2,minmax(0,1fr))}.vrow cite{grid-column:1/13;justify-self:start;text-align:left;margin-top:12px}.vlow{grid-column:1/13}.vnote{grid-column:1/13}}
 @media(max-width:600px){.stk{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* ── languages: a big range, then one running list ── */
@@ -205,7 +221,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:22px;background:var(--ink);
 .ot i{display:none}
 .ot em:last-of-type{grid-column:7/13}
 .ot em:last-of-type::before{content:"→ ";color:var(--mute)}
-@media(max-width:800px){.ot .tg{grid-column:1/13;margin-bottom:8px}.ot em:first-of-type{grid-column:1/7}.ot em:last-of-type{grid-column:7/13}}
+@media(max-width:900px){.ot .tg{grid-column:1/13;margin-bottom:8px}.ot em:first-of-type{grid-column:1/7}.ot em:last-of-type{grid-column:7/13}}
 
 /* ── playground: the posters line the inside of a cylinder, you stand at its centre.
    x on screen = R·tan θ, so cards grow toward the edges and the band bows out top and bottom.
@@ -239,7 +255,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:22px;background:var(--ink);
 .lic .acts{grid-column:1/13;display:grid;grid-template-columns:subgrid;margin-top:calc(var(--u)*5)}
 .lic .acts .btn{grid-column:span 6}
 .lic .note{grid-column:1/7;color:var(--mute);margin-top:14px}
-@media(max-width:900px){.lic li{grid-column:span 6}}
+@media(max-width:900px){.lic li{grid-column:span 6}.lmeta{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:8px}}
 @media(max-width:600px){.lic li,.lic .acts .btn{grid-column:1/13}.lic .acts{row-gap:8px}.lic .note{grid-column:1/13}}
 
 /* ── faq ── */
@@ -256,6 +272,8 @@ details p{display:grid;margin:0 0 18px;padding-left:calc((100% - 11*var(--gut))/
 details[open] p{animation:fd .3s ease}
 @keyframes fd{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 summary:hover .t{padding-left:6px;transition:padding .2s}
+@media(max-width:900px){summary .n{grid-column:1/7}summary .t{grid-column:7/12}details p{padding-left:calc(50% + var(--gut)/2);max-width:none}}
+@media(max-width:600px){summary .n{grid-column:1/13;margin-bottom:6px}summary .t{grid-column:1/12}summary::after{grid-row:2}details p{padding-left:0}}
 
 /* ── footer: two text columns, then the wordmark across the full grid ── */
 footer{padding:calc(var(--u)*12) 0 var(--m)}
@@ -273,6 +291,7 @@ footer .base>:last-child{grid-column:7/13}
 .gridov.on{display:grid}
 .gridov i{background:rgba(156,66,52,.06);border-left:1px solid rgba(156,66,52,.18)}
 .gridov i:nth-child(3n+1){border-left:1px solid rgba(156,66,52,.7)}
+@media(max-width:900px){.gridov i:nth-child(3n+1){border-left-color:rgba(156,66,52,.18)}.gridov i:nth-child(6n+1){border-left-color:rgba(156,66,52,.7)}}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:var(--paper);padding:10px 16px;font-weight:600;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;z-index:9}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
@@ -280,7 +299,8 @@ footer .base>:last-child{grid-column:7/13}
 <body>
 <header class="top g">
  <a class="logo" href="#top">ZenDS<small>Type</small></a>
- <nav aria-label="Sections"><a href="#tester">Tester</a><a href="#styles">Styles</a><a href="#glyphs">Glyphs</a><a href="#families">Families</a><a href="#vietnamese">Tiếng Việt</a><a href="#languages">Languages</a><a href="#opentype">OpenType</a><a href="#playground">Playground</a><a href="#licence">Licence</a><a href="#faq">FAQ</a></nav>
+ <nav id="snav" aria-label="Sections"><a href="#tester">Tester</a><a href="#styles">Styles</a><a href="#glyphs">Glyphs</a><a href="#families">Families</a><a href="#vietnamese">Tiếng Việt</a><a href="#languages">Languages</a><a href="#opentype">OpenType</a><a href="#playground">Playground</a><a href="#licence">Licence</a><a href="#faq">FAQ</a></nav>
+ <button class="mbtn" type="button" aria-expanded="false" aria-controls="snav"><span>Menu</span><span>Close</span></button>
  <a class="buy" href="#licence">Buy · $79</a>
 </header>
 
@@ -643,6 +663,14 @@ new IntersectionObserver(([e])=>b.classList.toggle('solid',!e.isIntersecting&&e.
  function build(){const W=car.clientWidth,H=car.clientHeight,w=Math.round(W*.15);if(!w||!H)return;const S=Math.round(w*.9);
   defs.innerHTML=filt('lensL',w,H,false,S)+filt('lensR',w,H,true,S);car.classList.add('lens')}
  let t;new ResizeObserver(()=>{clearTimeout(t);t=setTimeout(build,120)}).observe(car);build()})();
+</script>
+<script>
+(()=>{const h=document.querySelector('.top'),b=h.querySelector('.mbtn'),n=h.querySelector('nav');
+ const set=o=>{h.classList.toggle('open',o);document.body.classList.toggle('mopen',o);b.setAttribute('aria-expanded',o)};
+ b.addEventListener('click',()=>set(!h.classList.contains('open')));
+ n.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&h.classList.contains('open')){set(false);b.focus()}});
+ matchMedia('(min-width:801px)').addEventListener('change',e=>{if(e.matches)set(false)})})();
 </script>
 </body>
 </html>
