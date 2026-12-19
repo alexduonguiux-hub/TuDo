@@ -70,14 +70,66 @@ section{padding:clamp(28px,4vw,64px) var(--g);border-bottom:1.5px solid var(--li
 
 /* hero */
 .hero{min-height:100svh;display:flex;flex-direction:column;padding-top:var(--g)}
-.hero h1{margin:auto 0 0;font-weight:700}
-.hero .b{display:block;font-family:var(--d);text-transform:uppercase;line-height:.84;text-align:right;animation:wg 5s ease-in-out infinite alternate}
+.word{margin:auto 0 0;font-weight:700;cursor:crosshair;touch-action:pan-y;user-select:none}
+.word .fit{line-height:.8;padding-top:.04em}
+.word span span{display:inline-block;font-variation-settings:'wght' var(--w,700),'slnt' var(--s,0)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1.2fr);border-top:1.5px solid;margin-top:clamp(12px,1.6vw,22px)}
+.hgrid>div{padding:14px 20px 0 0}
+.hgrid>div+div{border-left:1.5px solid;padding-left:20px}
+.tp{font:400 clamp(64px,9vw,150px)/.8 var(--r);text-transform:uppercase;animation:wg 5s ease-in-out infinite alternate}
 @keyframes wg{from{font-variation-settings:'wght' 400}to{font-variation-settings:'wght' 700}}
-@media(prefers-reduced-motion:reduce){.hero .b{display:block;font-family:var(--d);text-transform:uppercase;line-height:.84;text-align:right;animation:none}}
-.hero .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1.5px solid;margin-top:clamp(16px,2vw,28px)}
+.axes div{display:grid;grid-template-columns:44px minmax(0,1fr) 48px;align-items:center;gap:10px;margin-bottom:10px}
+.axes i{height:1.5px;background:rgba(255,248,224,.3);position:relative}
+.axes s{position:absolute;left:0;top:-5px;width:4px;height:12px;background:var(--paper);transition:left .12s}
+.axes b{text-align:right;font-weight:600}
+.axes p{margin:4px 0 0;opacity:.6;font-size:14px}
+.hcta p{margin:0 0 14px;font-size:15px;opacity:.85;max-width:40ch}
+.hero .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1.5px solid;margin-top:clamp(16px,2vw,24px)}
 .hero .row div{padding:12px 12px 0 0}
-.hero .row b{display:block;font:700 clamp(30px,3.6vw,56px)/1 var(--d)}
-@media(max-width:600px){.hero{min-height:0}.hero .row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hero .row b{display:block;font:700 clamp(28px,3vw,48px)/1 var(--d)}
+@media(max-width:900px) and (min-width:601px){.hero{min-height:calc(100svh - 52px)}}
+@media(max-width:1000px){.hgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.hcta{grid-column:1/-1;border-left:0!important;padding-left:0!important;border-top:1.5px solid;margin-top:14px}}
+@media(max-width:600px){.hero{min-height:0}.hero .row{grid-template-columns:repeat(2,minmax(0,1fr))}.hgrid{grid-template-columns:minmax(0,1fr)}.hgrid>div+div{border-left:0;padding-left:0}}
+@media(prefers-reduced-motion:reduce){.tp{animation:none}.axes s{transition:none}}
+
+/* micro interactions */
+.btn{transition:background .2s,color .2s,transform .12s}
+.btn:active{transform:scale(.98)}
+.btn span:last-child{transition:transform .25s}
+.btn:hover span:last-child{transform:translateX(4px)}
+.btn:hover{opacity:1}
+.btn.solid:hover{background:transparent;color:var(--ink)}
+.inv .btn.solid:hover,.hero .btn.solid:hover{background:transparent;color:var(--paper)}
+.hero .btn.solid{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.box>*{transition:background .18s}
+.box button:not([aria-pressed=true]):hover{background:rgba(127,127,127,.15)}
+.srow{cursor:pointer;transition:padding .25s}
+.srow .tx{transition:transform .3s}
+.srow:hover .tx{transform:translateX(12px)}
+.srow .nm::after{content:"Try in tester →";display:block;margin-top:4px;font-size:12px;opacity:0;transition:opacity .2s}
+.srow:hover .nm::after{opacity:.7}
+.langs span{transition:background .2s,color .2s,box-shadow .2s}
+.langs span:hover{background:var(--ink);color:var(--paper);box-shadow:0 0 0 .06em var(--ink)}
+.feats div{transition:background .2s}
+.feats div:hover{background:rgba(13,13,13,.05)}
+.feats div em{transition:opacity .2s}
+.feats div:hover em[data-off]{font-feature-settings:normal!important;font-variation-settings:'wght' 700!important}
+.feats div em[data-off]::after{content:attr(data-off);display:block;font:500 12px/1.4 var(--t);opacity:0;transition:opacity .2s}
+.feats div:hover em[data-off]::after{opacity:.6}
+summary::after{transition:transform .25s}
+details[open] summary::after{content:"+";transform:rotate(45deg)}
+details[open] p{animation:fd .3s ease}
+@keyframes fd{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+summary:hover{padding-left:6px;transition:padding .2s}
+.grp button{transition:transform .12s}
+.grp button:hover{transform:scale(1.12)}
+#gch.pop{animation:pop .22s ease}
+@keyframes pop{from{opacity:.3;transform:translateY(4px)}to{opacity:1;transform:none}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:var(--paper);padding:10px 16px;font:600 16px/1 var(--d);text-transform:uppercase;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;z-index:9}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.idx a{transition:color .2s,padding .2s}
+.idx a:hover{color:var(--ink);padding-left:4px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 /* tester */
 .ctrls{display:flex;flex-wrap:wrap;gap:10px}
@@ -203,9 +255,21 @@ footer .row{display:flex;justify-content:space-between;gap:12px;margin-bottom:12
 </aside>
 
 <main>
-<section class="hero inv" id="top" aria-label="ZenDS">
- <div class="sh z" style="margin:0"><span><span class="lg">:ZEN:</span> ZenDS type family</span><span>Đìzai Studio</span></div>
- <h1><span class="fit a">ZenDS</span><span class="b">Type</span></h1>
+<section class="hero inv" id="top" aria-label="ZenDS Type">
+ <div class="sh z" style="margin:0"><span><span class="lg">:ZEN:</span> ZenDS type family</span><span>Đìzai Studio · 2026</span></div>
+ <h1 class="word" id="word" aria-label="ZenDS"><span class="fit" id="wfit"><span>Z</span><span>E</span><span>N</span><span>D</span><span>S</span></span></h1>
+ <div class="hgrid">
+  <div class="tp">Type</div>
+  <div class="axes z" aria-hidden="true">
+   <div><span>wght</span><i><s id="ax-w"></s></i><b id="ax-wv">700</b></div>
+   <div><span>slnt</span><i><s id="ax-s"></s></i><b id="ax-sv">0°</b></div>
+   <p>Move across the letters</p>
+  </div>
+  <div class="hcta">
+   <p>A condensed display typeface in two families, square and rounded, one variable file each, with full Vietnamese, Latin and Cyrillic.</p>
+   <a class="btn solid" href="#licence"><span>Buy the family</span><span class="ar">$79 →</span></a>
+  </div>
+ </div>
  <div class="row z">
   <div><b>2</b>families</div><div><b>16</b>styles</div><div><b>881</b>glyphs</div><div><b>400–700</b>weight axis</div>
  </div>
@@ -283,9 +347,9 @@ TRỜI TRONG XANH</textarea>
 <section id="opentype" aria-labelledby="ot-h">
  <div class="sh"><h2 class="gh" id="ot-h">OpenType</h2><p class="z">Features that work in every modern app</p></div>
  <div class="feats">
-  <div><em style="font-variation-settings:'wght' 700,'slnt' -10">Italic</em><b>slnt axis</b><span>Slant 0 to −10° in the same file</span></div>
-  <div><em style="font-feature-settings:'ss01'">ẤN ĐỘ</em><b>ss01</b><span>Tucked capital accents</span></div>
-  <div><em style="font-feature-settings:'case'">(HÀ-NỘI)</em><b>case</b><span>Punctuation raised for capitals</span></div>
+  <div><em style="font-variation-settings:'wght' 700,'slnt' -10" data-off="Hover: upright">Italic</em><b>slnt axis</b><span>Slant 0 to −10° in the same file</span></div>
+  <div><em style="font-feature-settings:'ss01'" data-off="Hover: ss01 off">ẤN ĐỘ</em><b>ss01</b><span>Tucked capital accents</span></div>
+  <div><em style="font-feature-settings:'case'" data-off="Hover: case off">(HÀ-NỘI)</em><b>case</b><span>Punctuation raised for capitals</span></div>
   <div><em lang="bg">вгдзийк</em><b>locl BGR</b><span>Bulgarian letterforms</span></div>
   <div><em class="lg">:zen: :ZEN:</em><b>liga</b><span>Type :zen: or :ZEN: for the studio mark, lowercase or capital</span></div>
   <div><em>½ ⅔ Ⅷ ⑦ x²</em><b>Figures</b><span>Fractions, Roman, circled, super and subscript</span></div>
@@ -324,12 +388,15 @@ TRỜI TRONG XANH</textarea>
 </footer>
 </main>
 </div>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
 {
 const $=id=>document.getElementById(id);
 const pr=(a,b,v)=>{$(a).setAttribute('aria-pressed',v);$(b).setAttribute('aria-pressed',!v)};
-function fit(){for(const el of document.querySelectorAll('.fit')){const p=el.parentElement,cs=getComputedStyle(p);const w=p.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);el.style.animation='none';const v=el.style.fontVariationSettings;if(el.classList.contains('b'))el.style.fontVariationSettings="'wght' 700";el.style.fontSize='100px';el.style.fontSize=(100*w/el.getBoundingClientRect().width*0.995)+'px';el.style.animation='';el.style.fontVariationSettings=v}const a=document.querySelector('.hero .a'),b=document.querySelector('.hero .b');if(a&&b)b.style.fontSize=a.style.fontSize}
+function fit(){for(const el of document.querySelectorAll('.fit')){const p=el.parentElement,cs=getComputedStyle(p);const w=p.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);el.style.animation='none';const v=el.style.fontVariationSettings;if(el.classList.contains('b'))el.style.fontVariationSettings="'wght' 700";el.style.fontSize='100px';el.style.fontSize=(100*w/el.getBoundingClientRect().width*0.995)+'px';el.style.animation='';el.style.fontVariationSettings=v}capHero()}
+/* the hero never grows past one screen: shrink ZENDS until everything fits */
+function capHero(){const h=document.querySelector('.hero'),wf=$('wfit');if(!h||!wf||innerWidth<=600)return;const mb=document.querySelector('.mbar');const avail=innerHeight-(mb&&mb.offsetParent?mb.offsetHeight:0);for(let i=0;i<3;i++){const last=h.lastElementChild.getBoundingClientRect(),top=h.getBoundingClientRect().top;const need=last.bottom-top+parseFloat(getComputedStyle(h).paddingBottom);const over=need-avail;if(over<=0)break;const fs=parseFloat(wf.style.fontSize);wf.style.fontSize=Math.max(60,fs-over/0.84-1)+'px'}}
 const fro=new ResizeObserver(fit);fro.observe(document.body);document.fonts.ready.then(fit);
 
 /* section index follows scroll */
@@ -412,6 +479,43 @@ $('gf-d').onclick=()=>{gx.style.setProperty('--gf','var(--d)');pr('gf-d','gf-r',
 $('gf-r').onclick=()=>{gx.style.setProperty('--gf','var(--r)');pr('gf-d','gf-r',false)};
 $('gw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;gx.style.setProperty('--gw',b.dataset.w);[...$('gw').children].forEach(x=>x.setAttribute('aria-pressed',x===b))});
 sel=[...gr.querySelectorAll('button')].find(b=>b.textContent==='Đ');if(sel){sel.setAttribute('aria-pressed','true');showG(sel)}
+
+/* hero: letters respond to the pointer */
+{
+const word=$('word'),L=[...word.querySelectorAll('span span')];
+const cur=L.map(()=>({w:700,s:0})),tgt=L.map(()=>({w:700,s:0}));
+const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let raf=0,last=0,auto=!red;
+function aim(x){const r=word.getBoundingClientRect(),R=r.width*.32;
+ L.forEach((el,i)=>{const b=el.getBoundingClientRect(),c=b.left+b.width/2,d=x-c,k=Math.max(0,1-Math.abs(d)/R);
+  tgt[i].w=700-300*k*k*(3-2*k);tgt[i].s=Math.max(-10,Math.min(0,-d/R*10*k))});
+ const p=Math.max(0,Math.min(1,(x-r.left)/r.width));go()}
+function rest(){tgt.forEach(t=>{t.w=700;t.s=0});go()}
+function go(){if(!raf)raf=requestAnimationFrame(tick)}
+function tick(){raf=0;let moving=false,mw=700,ms=0,md=1e9;
+ L.forEach((el,i)=>{const c=cur[i],t=tgt[i];c.w+=(t.w-c.w)*.18;c.s+=(t.s-c.s)*.18;
+  if(Math.abs(t.w-c.w)>.5||Math.abs(t.s-c.s)>.05)moving=true;
+  el.style.setProperty('--w',c.w.toFixed(1));el.style.setProperty('--s',c.s.toFixed(2));
+  if(c.w<mw){mw=c.w;ms=c.s}});
+ $('ax-wv').textContent=Math.round(mw);$('ax-sv').textContent=ms.toFixed(1).replace('-','−').replace('−0.0','0.0')+'°';
+ $('ax-w').style.left=((mw-400)/300*100)+'%';$('ax-s').style.left=(-ms/10*100)+'%';
+ if(moving)go()}
+word.addEventListener('pointermove',e=>{auto=false;last=performance.now();aim(e.clientX)});
+word.addEventListener('pointerleave',()=>{last=performance.now();rest()});
+/* idle sweep so touch screens and first visits see the axis move */
+function sweep(t){if(auto||performance.now()-last>4000){const r=word.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){aim(r.left+r.width*(.5+.62*Math.sin(t/1400)))}}requestAnimationFrame(sweep)}
+if(!red)requestAnimationFrame(sweep);else{$('ax-wv').textContent=700}
+tick();
+}
+
+/* style rows load into the tester */
+$('wts').addEventListener('click',e=>{const r=e.target.closest('.srow');if(!r)return;const i=[...$('wts').children].indexOf(r);const w=W[i%4][1],it=i>3;
+ st.w=w;st.s=it?10:0;st.fam=sf;$('wg').value=w;$('sl').value=st.s;paint();$('tester').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+
+/* glyph: pop on change, copy on click */
+let tmr=0;const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tmr);tmr=setTimeout(()=>t.classList.remove('on'),1400)};
+new MutationObserver(()=>{const g=$('gch');g.classList.remove('pop');void g.offsetWidth;g.classList.add('pop')}).observe($('gch'),{childList:true,characterData:true,subtree:true});
+$('groups').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;navigator.clipboard?.writeText(b.textContent).then(()=>toast('Copied '+b.textContent),()=>{})});
 }
 </script>
 </body>
