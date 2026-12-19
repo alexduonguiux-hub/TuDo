@@ -558,15 +558,20 @@ def g_L(P):
 
 
 def g_M(P):
-    """R47 (Figma 2575:17164 / 2623:85): rộng 203, hai thân V. Hai chéo loe dần xuống: đầu trên rộng 36 (Bold) mọc từ
-    mép trong thân, đáy chung rộng 36.19 trên đường chân giữa chữ; mép trong hai chéo dốc hơn, gặp nhau thành nách ở
-    y 157.76 (sâu 118.24 tính từ chân, co theo nét). Bản Figma lệch tâm 0.4 px → dựng đối xứng quanh W / 2."""
+    """R53 (Figma 2575:17164, 19/12): rộng 203, hai thân V. Hai chéo là dải song song bề ngang 36 (Bold), mép trên
+    mọc từ góc trong-trên của thân; hai mép dưới gặp đường chân thành đáy phẳng rộng đúng một nét chéo, giữa chữ.
+    Mép trên hai chéo gặp nhau thành nách (Bold y 197.76, sâu 78.24 tính từ chân). Độ dốc giải theo weight để đáy
+    luôn rộng đúng một nét: k = (c − V + w/2) / 276."""
     V, d = P.V, P.d
     W = 203 - 2 * d; c = W / 2
-    wb = slant_w(P, 36.19, 63.5, 276); s = wb / 36.19
-    a = 36 * s; yk = 276 - 118.24 * s
-    vee = path(poly((V - a, 0), (V, 0), (c, yk), (W - V, 0), (W - V + a, 0), (c + wb / 2, 276), (c - wb / 2, 276)))
-    return U(path(rect(0, 0, V, 276)), path(rect(W - V, 0, W, 276)), vee)
+    w = 36.0
+    for _ in range(4):                       # bề ngang chéo phụ thuộc độ dốc, độ dốc phụ thuộc bề ngang
+        k = (c - V + w / 2) / 276
+        w = slant_w(P, 36, 276 * k, 276) if P.w != 700 else 36.0
+    k = (c - V + w / 2) / 276; yk = (c - V) / k
+    left = path(poly((V - w, 0), (V, 0), (V + k * 276, 276), (V - w + k * 276, 276)))
+    right = path(poly((W - V, 0), (W - V + w, 0), (W - V + w - k * 276, 276), (W - V - k * 276, 276)))
+    return U(path(rect(0, 0, V, 276)), path(rect(W - V, 0, W, 276)), left, right)
 
 
 def g_N(P):
@@ -661,22 +666,28 @@ def g_V(P):
     return U(para(0, 27, 276, 78 + e / 2 + ov / 2 - w / 2, w), para(0, 129 + e, 276, 78 + e / 2 - ov / 2 + w / 2, w))
 
 
+def _Wshape(P, y0, y1):
+    """R53 (Figma 2575:17164, 19/12): W / w cùng một phép dựng, rộng 223 (Bold), cao y0 → y1.
+    Nhóm Figma xoay 180° → W là M lật dọc. Chéo ngoài bề ngang 56: tâm trên 28 → tâm chân 68 (phải đối xứng quanh
+    111.5). Chéo trong là dải song song bề ngang 36, mép dưới mọc từ góc trong-dưới của chéo ngoài (96 / 127 trên
+    đường chân); hai mép trên gặp nhau ở đỉnh thành mặt phẳng rộng đúng một nét chéo, giữa chữ — cùng luật M (R53).
+    Bold: nách cao 127.70 trên đường chân (W), 96.24 (w)."""
+    h = y1 - y0; c = 111.5
+    w = slant_w(P, 56, 40, h)
+    xa = 68 + w / 2                                  # góc trong-trên của chéo ngoài trái
+    wi = 36.0
+    for _ in range(4):
+        k = (c - xa + wi / 2) / h
+        wi = slant_w(P, 36, k * h, h) if P.w != 700 else 36.0
+    k = (c - xa + wi / 2) / h
+    t, b = y1, y0                                    # nhóm Figma xoay 180°: W là M lật dọc — đáy phẳng chéo trong ở ĐỈNH
+    inL = path(poly((xa - wi, t), (xa, t), (xa + k * h, b), (xa - wi + k * h, b)))
+    inR = path(poly((2 * c - xa, t), (2 * c - xa + wi, t), (2 * c - xa + wi - k * h, b), (2 * c - xa - k * h, b)))
+    return U(para(t, 68, b, 28, w), inL, inR, para(t, 2 * c - 68, b, 2 * c - 28, w))
+
+
 def g_W(P):
-    w = slant_w(P, 54, 40, 276); wi = slant_w(P, 32, 34, 276)
-    # R21h: đáy hai chéo chung mép (94 bên trái, 130 bên phải) — giữ mép chung, phần chồng co theo V/56
-    return U(para(0, 27, 276, 94 - w / 2, w), *_w_inner(wi, 0, 276), para(0, 197, 276, 130 + w / 2, w))
-
-
-W_IN_R = 1.40054   # R47 (Figma 2623:84 / 2623:98): đầu trên chéo trong W w rộng 1.40 × đáy → nách giữa nâng lên (W y 169.9, w 128.0)
-
-
-def _w_inner(wi, y0, y1, cx=112):
-    """hai chéo trong W / w thành một khối chữ λ ngược: mép ngoài như cũ (đỉnh chung cx ± wi/2 → đáy cx − 18 − wi /
-    cx + 18 + wi), mép trong từ đáy (cx ∓ 18) đi lên hướng tới điểm cx − wi/2 + W_IN_R·wi trên đỉnh, gặp nhau ở nách giữa"""
-    xt = cx - wi / 2 + W_IN_R * wi
-    yk = y1 - (y1 - y0) * 18 / (xt - cx + 18)
-    return (path(poly((cx - wi / 2, y0), (cx + wi / 2, y0), (cx + 18 + wi, y1), (cx + 18, y1), (cx, yk), (cx - 18, y1),
-                      (cx - 18 - wi, y1))),)
+    return _Wshape(P, 0, 276)
 
 
 def g_X(P):
@@ -1023,21 +1034,8 @@ def g_y(P):
 
 
 def g_w(P):
-    """R48 (Figma 2623:96): w hẹp 224 → 204. Chéo ngoài dốc 30 / 208 (trước 40), khối λ trong dời vào 10 (tâm 102,
-    nách 128.03). Khe chữ V giữa chéo ngoài và khối λ giữ độ sâu như w R47 (Bold y 118.05): khe là tam giác cắt từ
-    đỉnh chéo ngoài tới đỉnh khối λ, đáy khe trên mép khối λ ở độ sâu tính theo dựng R47 (chéo ngoài 40 / 208)."""
-    w = slant_w(P, 54, 30, 208); wi = slant_w(P, 32, 34, 208)
-    w0 = slant_w(P, 54, 40, 208)
-    body = U(para(3, 27, 211, 57, w), *_w_inner(wi, 3, 211, 102), para(3, 177, 211, 147, w))
-    # độ sâu khe theo dựng R47: mép phải chéo ngoài cũ (27 + w0/2, dốc 40/208) gặp mép trái chéo trong cũ (112 − wi/2 → 94 − wi)
-    a0, sa = 27 + w0 / 2, 40 / 208
-    b0, sb = 112 - wi / 2, (112 - wi / 2 - (94 - wi)) / 208
-    t = (b0 - a0) / (sa + sb)                              # độ sâu khe (từ đỉnh)
-    xk = (b0 - 10) - sb * t                                # đáy khe trên mép trái khối λ mới
-    xa, xb = 27 + w / 2, 102 - wi / 2
-    notchL = path(poly((xa, -20), (xa, 3), (xk, 3 + t), (xb, 3), (xb, -20)))
-    notchR = path(poly((204 - xb, -20), (204 - xb, 3), (204 - xk, 3 + t), (204 - xa, 3), (204 - xa, -20)))
-    return D(body, notchL, notchR)
+    """R53: w = W ở x-height (y 3 → 211), cùng bề ngang 223 và cùng phép dựng (thay R47 / R48 cũ)"""
+    return _Wshape(P, 3, 211)
 
 
 def g_x(P):

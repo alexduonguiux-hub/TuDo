@@ -1431,3 +1431,23 @@ Regular duy nhất không có italic". `tools/package.py` (chạy sau build + QA
    **"ZenDS Trial" / "ZenDS Rounded Trial"**, PS `ZenDSTrial-Regular` / `ZenDSRoundedTrial-Regular` (cả name table và CFF)
    để không trùng bản mua; name ID 13 "free for personal, non-commercial use only"; kèm TRIAL-LICENSE.txt song ngữ.
 Cờ nhúng giữ Installable (fsType 0) ở cả ba gói.
+
+## R53 — M, W, w: chéo trong là dải song song, đáy phẳng một nét (2026-12-19, thay phần M W w của R47 và R48 cũ)
+
+Designer (Figma 2575:17164, nhóm 2740:978 / 985 / 992): "update M", "update luôn W và w", "dựa trên nó update cho
+rounded luôn".
+
+**Luật chung:** chéo trong là **dải song song bề ngang 36** (Bold), không loe. Mép trên mọc đúng từ **góc
+trong-trên của nét bên cạnh** (thân M, chéo ngoài W w). Hai mép dưới gặp đường chân thành **đáy phẳng rộng đúng
+một nét chéo**, nằm giữa chữ. Weight khác: bề ngang chéo w = `slant_w` co theo F; độ dốc giải để đáy luôn rộng đúng
+một nét: **k = (c − x_góc + w/2) / h**; nách = (c − x_góc) / k.
+
+- **M**: hai thân V, rộng 203 (−2d). Bold: chéo từ (56, 0) / (147, 0), đáy 83.5–119.5, nách 101.5 / **y 197.76**
+  (R47: 157.76); mép dưới chéo gặp thân ở y 156.47. Nách theo weight: Regular 226.2 · Medium 216.8 · Semibold 207.7.
+- **W** (nhóm Figma xoay 180°: W là M lật dọc): rộng 223. Chéo ngoài bề ngang **56** (R47: 54), tâm trên 28 → tâm
+  chân 68, đối xứng quanh 111.5. Chéo trong mọc từ góc trong-dưới của chéo ngoài (96 / 127 trên đường chân), gặp nhau
+  ở **đỉnh** thành mặt phẳng 93.5–129.5; nách cao **127.70** trên đường chân; chéo trong gặp chéo ngoài ở cao 135.18.
+- **w**: đúng phép dựng W ở x-height (y 3 → 211), **cùng rộng 223** (bỏ w hẹp 204 và khe chữ V của R48 cũ).
+  Nách cao **96.24** trên đường chân.
+- Rounded dựng tự động từ cùng hình. Dẫn xuất tự dựng lại: М Cyrillic, Ŵ Ẁ Ẃ Ẅ ŵ ẁ ẃ ẅ. ™ giữ M nhỏ riêng (R14).
+- So Figma ở Bold: M, W, w khớp đúng từng điểm (0.00 px).

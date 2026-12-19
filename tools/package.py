@@ -12,7 +12,7 @@ from fontTools.ttLib import TTFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 F = os.path.join(ROOT, 'fonts')
-VER = '0.301'
+VER = '1.000'
 FAMS = [('ZenDS', 'ZenDS'), ('ZenDSRounded', 'ZenDS Rounded')]
 STYLES = ['Regular', 'Italic', 'Medium', 'MediumItalic', 'SemiBold', 'SemiBoldItalic', 'Bold', 'BoldItalic']
 SALE_LIC = ('© 2026 Đìzai Studio. All rights reserved. This font software is licensed under the Đìzai Studio EULA '
