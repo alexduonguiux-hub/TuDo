@@ -82,7 +82,7 @@ section{padding:clamp(40px,5vw,88px) var(--g) clamp(28px,4vw,64px)}
 .word{margin:auto 0 0;font-weight:700;cursor:crosshair;touch-action:pan-y;user-select:none}
 .word .fit{line-height:.8;padding-top:.04em}
 .word span span{display:inline-block;font-variation-settings:'wght' var(--w,700),'slnt' var(--s,0)}
-.hgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,3vw,48px);margin-top:clamp(16px,2vw,28px)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);margin-top:clamp(16px,2vw,28px)}
 .hgrid>div{padding:0}
 
 .tp{font:400 clamp(64px,9vw,150px)/.8 var(--r);text-transform:uppercase;animation:wg 5s ease-in-out infinite alternate}
@@ -97,7 +97,7 @@ section{padding:clamp(40px,5vw,88px) var(--g) clamp(28px,4vw,64px)}
 .hero .row div{padding:12px 12px 0 0}
 .hero .row b{display:block;font:700 clamp(28px,3vw,48px)/1 var(--d)}
 @media(max-width:900px) and (min-width:601px){.hero{min-height:calc(100svh - 52px)}}
-@media(max-width:1000px){.hgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.hcta{grid-column:1/-1;margin-top:4px}}
+@media(max-width:1000px) and (min-width:601px){.hgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media(max-width:600px){.hero{min-height:0}.hero .row{grid-template-columns:repeat(2,minmax(0,1fr))}.hgrid{grid-template-columns:minmax(0,1fr)}.hgrid>div+div{border-left:0;padding-left:0}}
 @media(prefers-reduced-motion:reduce){.tp{animation:none}.axes s{transition:none}}
 
@@ -283,7 +283,6 @@ footer .row{display:flex;justify-content:space-between;gap:12px;margin-bottom:12
  <div class="sh z" style="margin:0"><span><span class="lg">:ZEN:</span> ZenDS type family</span><span>Đìzai Studio · 2026</span></div>
  <h1 class="word" id="word" aria-label="ZenDS"><span class="fit" id="wfit"><span>Z</span><span>E</span><span>N</span><span>D</span><span>S</span></span></h1>
  <div class="hgrid">
-  <div class="tp">Type</div>
   <div class="axes z" aria-hidden="true">
    <div><span>wght</span><i><s id="ax-w"></s></i><b id="ax-wv">700</b></div>
    <div><span>slnt</span><i><s id="ax-s"></s></i><b id="ax-sv">0°</b></div>
