@@ -14,7 +14,9 @@
    S  label   14px caps            → meta, captions, column text
    M  medium  clamp(28,3.4vw,52)   → statements, list rows
    L  large   clamp(64,10vw,170)   → section words, numbers
-   XL fit     the line fills the 12 columns (hero, footer)                       */
+   XL fit     the line fills the 12 columns (hero, footer)
+   KEYLINES: everything starts on one of four edges — K1 col 1 · K2 col 4 · K3 col 7 · K4 col 10.
+   Press G to show the grid.                                                     */
 :root{color-scheme:light;--ink:#9c4234;--paper:#fffef9;--mute:#ab5e52;--hair:rgba(156,66,52,.28);--tint:rgba(156,66,52,.12);
  --d:"ZenDS",Impact,"Arial Narrow",sans-serif;--r:"ZenDS Rounded","ZenDS",Impact,sans-serif;
  --m:clamp(16px,2.5vw,40px);--gut:clamp(12px,1.4vw,24px);--u:8px;
@@ -55,12 +57,12 @@ p{margin:0}
 /* section head: number + name left, descriptor right, hairline over the whole width */
 section{padding:calc(var(--u)*14) 0 calc(var(--u)*6)}
 .sh{border-top:1px solid;padding-top:10px;margin:0 var(--m) calc(var(--u)*5);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);row-gap:12px;align-items:start}
-.sh .no{grid-column:1/2}
-.sh h2{grid-column:2/7;margin:0;font:inherit;font-weight:700}
-.sh .ds{grid-column:7/13;justify-self:end;text-align:right}
-.sh .meta{grid-column:2/7;color:var(--mute);white-space:pre}
-.sh .box{grid-column:7/13;justify-self:end}
-@media(max-width:700px){.sh .no{grid-column:1/3}.sh h2,.sh .meta{grid-column:3/13}.sh .ds,.sh .box{grid-column:3/13;justify-self:start;text-align:left}}
+.sh .no{grid-column:1/4}
+.sh h2{grid-column:4/7;margin:0;font:inherit;font-weight:700}
+.sh .ds{grid-column:7/13}
+.sh .meta{grid-column:4/7;color:var(--mute);white-space:pre}
+.sh .box{grid-column:7/13;justify-self:start}
+@media(max-width:700px){.sh .no{grid-column:1/4}.sh h2,.sh .meta,.sh .ds,.sh .box{grid-column:4/13}}
 
 /* segmented controls and buttons (unchanged behaviour) */
 .box{display:inline-flex;background:var(--tint);padding:3px;gap:2px;position:relative;isolation:isolate}
@@ -85,9 +87,7 @@ section{padding:calc(var(--u)*14) 0 calc(var(--u)*6)}
 /* ── hero (after the exhibition poster: one huge line, then the grid breaks it up) ── */
 .hero{min-height:calc(100svh - 48px);display:flex;flex-direction:column;padding:calc(var(--u)*2) 0 calc(var(--u)*3)}
 .hero .meta{row-gap:4px}
-.hero .meta>:nth-child(1){grid-column:1/3}
-.hero .meta>:nth-child(2){grid-column:7/10}   /* col 7: same edge as the axes block and the third text column */
-.hero .meta>:nth-child(3){grid-column:10/13;justify-self:end;text-align:right}
+.hero .meta>*{grid-column:span 3}
 .word{margin:auto 0 0;padding:0 var(--m);cursor:crosshair;touch-action:pan-y;user-select:none;font-weight:700}
 .word .fit{line-height:.8;padding-top:.04em}
 .word span span{display:inline-block;font-variation-settings:'wght' var(--w,700),'slnt' var(--s,0)}
@@ -95,7 +95,7 @@ section{padding:calc(var(--u)*14) 0 calc(var(--u)*6)}
 .h2row .big{font-weight:700;line-height:.8;letter-spacing:0;font-size:var(--hb,var(--L))}
 .h2row .a{grid-column:1/7}
 .h2row .b{grid-column:7/10;padding-top:.2em}
-.h2row .c{grid-column:10/13;justify-self:end}
+.h2row .c{grid-column:10/13}
 .h3row{margin-top:calc(var(--u)*1)}
 .h3row .big{grid-column:4/13}
 .axes>div{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:8px;margin-bottom:6px}
@@ -107,7 +107,7 @@ section{padding:calc(var(--u)*14) 0 calc(var(--u)*6)}
 .cols p+p{margin-top:8px}
 .cols .btn{margin-top:4px}
 @media(max-width:900px){.h2row .a{grid-column:1/7}.h2row .c{grid-column:7/13;grid-row:1}.h2row .b{grid-column:1/13;grid-row:2;margin-top:16px}.h3row .big{grid-column:1/13}.cols>div{grid-column:span 6}}
-@media(max-width:600px){.hero{min-height:0}.hero .meta>:nth-child(2){grid-column:1/13;grid-row:2}.cols>div{grid-column:1/13}}
+@media(max-width:600px){.hero{min-height:0}.hero .meta>*{grid-column:span 6}.cols>div{grid-column:1/13}}
 
 /* ── tester ── */
 .ctrls{grid-column:1/13;display:flex;flex-wrap:wrap;gap:8px}
@@ -128,9 +128,9 @@ input[type=range]::-moz-range-thumb{width:9px;height:22px;background:var(--ink);
 
 /* ── styles: a type-hierarchy sheet, every sample between its cap and base rules ── */
 .srow{grid-column:1/13;display:grid;grid-template-columns:subgrid;align-items:end;padding:calc(var(--u)*2) 0;cursor:pointer}
-.srow .nm{grid-column:1/3;align-self:start;padding-top:2px}
+.srow .nm{grid-column:1/4;align-self:start;padding-top:2px}
 .srow .nm span{display:block;color:var(--mute)}
-.srow .tx{grid-column:3/13;font-size:clamp(40px,6vw,104px);white-space:nowrap;overflow:clip;overflow-clip-margin:.2em;letter-spacing:0;text-transform:none}
+.srow .tx{grid-column:4/13;font-size:clamp(40px,6vw,104px);white-space:nowrap;overflow:clip;overflow-clip-margin:.2em;letter-spacing:0;text-transform:none}
 .srow .tx span{display:block;line-height:1;margin:-.155em 0;padding:0}
 .srow .tx{border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
 .srow .tx span{transition:transform .3s}
@@ -139,7 +139,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:22px;background:var(--ink);
 
 /* ── glyphs: same layout and interaction as before ── */
 #glyphs .gx{margin:0 var(--m)}
-.gx{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,48px);align-items:start;--gw:700;--gf:var(--d);text-transform:none;letter-spacing:0}
+.gx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--gut);align-items:start;--gw:700;--gf:var(--d);text-transform:none;letter-spacing:0}
 .gl{align-self:stretch}
 .gstick{position:sticky;top:64px}
 .gctl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;text-transform:uppercase;letter-spacing:.03em}
@@ -172,7 +172,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:22px;background:var(--ink);
 .q span{display:block}
 .vrow{grid-column:1/13;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);margin-top:calc(var(--u)*4);align-items:end}
 .vlow{grid-column:1/9;font-size:var(--M);line-height:1.12;font-weight:500;letter-spacing:0;text-transform:none}
-.vrow cite{grid-column:10/13;justify-self:end;text-align:right;font-style:normal;color:var(--mute)}
+.vrow cite{grid-column:10/13;font-style:normal;color:var(--mute)}
 .stk{grid-column:1/13;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:var(--gut);margin-top:calc(var(--u)*6);border-top:1px solid var(--hair)}
 .stk div{padding:10px 0 0}
 .stk b{display:block;color:var(--mute);margin-bottom:10px}
@@ -198,10 +198,11 @@ input[type=range]::-moz-range-thumb{width:9px;height:22px;background:var(--ink);
 .ot .tg b{display:block;font-weight:700;text-transform:lowercase;font-size:18px;letter-spacing:0}
 .ot .tg span{color:var(--mute)}
 .ot em,.ot i{text-transform:none;font-style:normal;font-weight:700;font-size:clamp(32px,3.6vw,60px);line-height:1.15;letter-spacing:0;white-space:nowrap}
-.ot em:first-of-type{grid-column:4/8;color:var(--mute);opacity:.6}
-.ot i{grid-column:8/9;color:var(--mute);justify-self:center}
-.ot em:last-of-type{grid-column:9/13}
-@media(max-width:800px){.ot .tg{grid-column:1/13;margin-bottom:8px}.ot em:first-of-type{grid-column:1/6}.ot i{grid-column:6/8}.ot em:last-of-type{grid-column:8/13}}
+.ot em:first-of-type{grid-column:4/7;color:var(--mute);opacity:.6}
+.ot i{display:none}
+.ot em:last-of-type{grid-column:7/13}
+.ot em:last-of-type::before{content:"→ ";color:var(--mute)}
+@media(max-width:800px){.ot .tg{grid-column:1/13;margin-bottom:8px}.ot em:first-of-type{grid-column:1/7}.ot em:last-of-type{grid-column:7/13}}
 
 /* ── playground carousel (unchanged) ── */
 .car{grid-column:1/13;--n:8;--cw:clamp(210px,24vw,400px);--r:calc(var(--cw)*1.38);perspective:calc(var(--cw)*4.2);height:calc(var(--cw)*1.4);display:grid;place-items:center;overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;outline-offset:-3px}
@@ -217,7 +218,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:22px;background:var(--ink);
 /* ── licence: the price as the headline number, rules at cap and base ── */
 .amt{grid-column:1/13;font-weight:700;font-size:clamp(160px,30vw,520px);letter-spacing:-.01em}
 .amt span{display:block;line-height:1;margin:-.155em 0}
-.lmeta{grid-column:1/13;display:flex;justify-content:space-between;margin:calc(var(--u)*4) 0 calc(var(--u)*5)}
+.lmeta{grid-column:1/13;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--gut);margin:calc(var(--u)*4) 0 calc(var(--u)*5)}
 .lic ul{grid-column:1/13;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:subgrid;row-gap:0}
 .lic li{grid-column:span 3;font-size:clamp(22px,2.3vw,36px);line-height:1;font-weight:600;letter-spacing:0;padding:12px 0;border-top:1px solid var(--hair)}
 .lic .acts{grid-column:1/13;display:grid;grid-template-columns:subgrid;margin-top:calc(var(--u)*5)}
@@ -232,11 +233,11 @@ details{border-top:1px solid var(--hair)}
 details:last-child{border-bottom:1px solid var(--hair)}
 summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);padding:14px 0;align-items:baseline;transition:padding .2s}
 summary::-webkit-details-marker{display:none}
-summary .n{grid-column:1/2;color:var(--mute)}
-summary .t{grid-column:2/12;font-size:var(--M);line-height:1;font-weight:600;letter-spacing:0;text-transform:none}
+summary .n{grid-column:1/4;color:var(--mute)}
+summary .t{grid-column:4/12;font-size:var(--M);line-height:1;font-weight:600;letter-spacing:0;text-transform:none}
 summary::after{content:"+";grid-column:12/13;justify-self:end;font-size:24px;transition:transform .25s}
 details[open] summary::after{transform:rotate(45deg)}
-details p{display:grid;margin:0 0 18px;padding-left:calc((100% - 11*var(--gut))/12 + var(--gut));max-width:calc(62ch + 9%);text-transform:none;letter-spacing:0;font-size:17px;line-height:1.3;font-weight:400}
+details p{display:grid;margin:0 0 18px;padding-left:calc((100% - 11*var(--gut))/4 + 3*var(--gut));max-width:calc(62ch + 9%);text-transform:none;letter-spacing:0;font-size:17px;line-height:1.3;font-weight:400}
 details[open] p{animation:fd .3s ease}
 @keyframes fd{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 summary:hover .t{padding-left:6px;transition:padding .2s}
@@ -250,9 +251,13 @@ footer .two a:hover{text-decoration:underline;text-underline-offset:.12em;text-d
 footer .wm{padding:0 var(--m);margin-top:calc(var(--u)*6)}
 footer .base{margin-top:12px}
 footer .base>:first-child{grid-column:1/7}
-footer .base>:last-child{grid-column:7/13;justify-self:end}
+footer .base>:last-child{grid-column:7/13}
 @media(max-width:600px){footer .two>div{grid-column:1/13}}
 
+.gridov{position:fixed;inset:0;z-index:20;pointer-events:none;display:none}
+.gridov.on{display:grid}
+.gridov i{background:rgba(156,66,52,.06);border-left:1px solid rgba(156,66,52,.18)}
+.gridov i:nth-child(3n+1){border-left:1px solid rgba(156,66,52,.7)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:var(--paper);padding:10px 16px;font-weight:600;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;z-index:9}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
@@ -266,7 +271,7 @@ footer .base>:last-child{grid-column:7/13;justify-self:end}
 
 <main>
 <section class="hero" id="top" aria-label="ZenDS Type">
- <div class="g meta"><span>(01)</span><span><span class="lg">:ZEN:</span> Đìzai Studio<br>Sài Gòn · 2026</span><span>Typeface<br>Version 0.301</span></div>
+ <div class="g meta"><span>(01)</span><span><span class="lg">:ZEN:</span> Đìzai Studio<br>Sài Gòn · 2026</span><span>Typeface<br>Version 0.301</span><span>Default + Rounded<br>400—700 · 0 to −10°</span></div>
  <h1 class="word" id="word" aria-label="ZenDS Type"><span class="fit" id="wfit"><span>Z</span><span>E</span><span>N</span><span>D</span><span>S</span><span>T</span><span>Y</span><span>P</span><span>E</span></span></h1>
  <div class="g h2row">
   <div class="a big">2026</div>
@@ -379,7 +384,7 @@ Slant:    0 / −10°</span></div>
 Every use, every user</span></div>
  <div class="g">
   <div class="amt rule"><span>$79</span></div>
-  <div class="lmeta"><span>USD</span><span>Both families · 16 styles</span><span>Free updates forever</span></div>
+  <div class="lmeta"><span>USD</span><span>One-time</span><span>Both families · 16 styles</span><span>Free updates forever</span></div>
   <ul>
    <li>Print, packaging, logos</li><li>Websites, unlimited views</li><li>PDFs, e-books, apps, games</li><li>Video, broadcast, social</li>
    <li>OTF, TTF, WOFF2</li><li>Variable font</li><li>Unlimited users</li><li>Free updates</li>
@@ -408,6 +413,7 @@ Every use, every user</span></div>
  <div class="g base"><span>© 2026 Đìzai Studio</span><span>Version 0.301</span></div>
 </footer>
 </main>
+<div class="g gridov" id="gridov" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div class="toast" id="toast" role="status"></div>
 <script>
 {
@@ -591,5 +597,6 @@ new ResizeObserver(placeMetrics).observe(document.querySelector('.gfig'));docume
   new ResizeObserver(()=>place(b,false)).observe(b)});
  document.fonts&&document.fonts.ready.then(()=>boxes.forEach(b=>b._k&&place(b,false)))})();
 </script>
+<script>addEventListener('keydown',e=>{if((e.key==='g'||e.key==='G')&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName))document.getElementById('gridov').classList.toggle('on')})</script>
 </body>
 </html>
