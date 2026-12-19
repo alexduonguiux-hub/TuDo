@@ -1400,3 +1400,17 @@ web, PDF / ebook, app / game, video / broadcast, logo / nhãn hiệu), **không 
 **cập nhật miễn phí mãi mãi**. Cấm: phát tán / bán lại file, đưa font vào sản phẩm bán lại tách được font, phát hành
 font phái sinh, gỡ bản quyền. Bản build để bán (khi bắt đầu bán): name ID 13 → "licensed under the Đìzai Studio EULA",
 zip thay LICENSE.txt bằng EULA.txt. Còn mở: nơi giải quyết tranh chấp (mục 9).
+
+### R26e — Ba gói phát hành (2026-12-19)
+Designer: "đóng gói các zip khác nhau: 1. bản đầy đủ cho Đìzai Studio dùng, 2. bản để bán, 3. bản Free Trial 1 weight
+Regular duy nhất không có italic". `tools/package.py` (chạy sau build + QA) → `proof/dist/`:
+1. **ZenDS-v0.300-Studio.zip** — hai họ × otf / ttf / woff2 (8 kiểu) + mọi file variable ([slnt,wght], [wght],
+   -Italic[wght]); review.html; LICENSE.txt + EULA.txt + TRIAL-LICENSE.txt để tham chiếu. Font giữ name ID 13 "all rights
+   reserved / not licensed" (R26c).
+2. **ZenDS-v0.300.zip** (bán) — hai họ × otf / ttf / woff2 (8 kiểu) + variable [slnt,wght] (bỏ hai file [wght] cũ cho người
+   mua đỡ rối); name ID 13 → "licensed under the Đìzai Studio EULA (EULA.txt): one-time purchase, all uses, unlimited users,
+   free updates"; kèm EULA.txt, CAI-DAT.txt.
+3. **ZenDS-v0.300-Trial.zip** — chỉ Regular chữ đứng của hai họ, otf + ttf (không woff2, không variable); đổi tên họ
+   **"ZenDS Trial" / "ZenDS Rounded Trial"**, PS `ZenDSTrial-Regular` / `ZenDSRoundedTrial-Regular` (cả name table và CFF)
+   để không trùng bản mua; name ID 13 "free for personal, non-commercial use only"; kèm TRIAL-LICENSE.txt song ngữ.
+Cờ nhúng giữ Installable (fsType 0) ở cả ba gói.
