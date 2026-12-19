@@ -443,8 +443,35 @@ def latin(P, G):
     put('Þ', U(R(0, 0, V, BASE), sh(I(G['P'].path, R(V - 26, -10, 400, 176)), 0, 50)), (S_, R_))
     put('þ', U(G['p'].path, R(0, 0, V, 180)), (S_, R_))
     W_o = ow
-    put('ð', U(o, C.para(116, W_o - V / 2, 0, 60 - d, C.slant_w(P, 56, 62, 116)),
-               C._rbar(96 - d, 44, 88, E, -20)), (R_, R_))
+    # R53 (2026-12-19, "ð lỗi nét" → "nét không đủ cong, thanh chéo dính vào thân"): nét lên của ð là thành phải
+    # bụng mọc tiếp lên rồi uốn cong sang trái (không phải nét xéo thẳng ghép vào vai). Đường tâm: Bézier bậc ba từ
+    # tâm thành phải (W_o − V/2, y 172 = xích đạo o), tiếp tuyến đứng, tới đỉnh (0.14 W_o, y 0), tiếp tuyến nghiêng
+    # 72° về trái (như Oswald / Roboto Condensed: đầu nét vươn qua phía trên bên trái bụng); dày V ở chân → 0.85 V ở đầu, đầu cắt vuông góc nét. Lòng o giữ nguyên (trừ lòng khỏi nét).
+    # Thanh: nghiêng −22°, dài 0.56 W_o, dày 0.9 E, tâm trên đường tâm nét; nâng dần tới khi cách bụng ≥ 0.5 B Regular.
+    geo_o = lambda Q: (0, 0, 94 + Q.V, 214, C.K2(0.6853), C.path(C.rect(Q.V, Q.B, 94, 214 - Q.B, 60)))
+    oo, oc = C.fring('o', P, geo_o); ob = o.bounds
+    ddx, ddy = ob[0] - oo.bounds[0], ob[1] - oo.bounds[1]; sil, cnt = sh(oo, ddx, ddy), sh(oc, ddx, ddy)
+    ys, xs, xe, ye = LCY + 107, W_o - V / 2, 0.14 * W_o, 0.0
+    a = math.radians(72); k1, k2 = 0.55 * (ys - ye), 0.40 * (ys - ye)
+    P0, P1, P2, P3 = (xs, ys), (xs, ys - k1), (xe + math.sin(a) * k2, ye + math.cos(a) * k2), (xe, ye)
+    N = 40; pts_l, pts_r = [], []
+    for n in range(N + 1):
+        t = n / N; mt = 1 - t
+        x = mt**3 * P0[0] + 3 * mt * mt * t * P1[0] + 3 * mt * t * t * P2[0] + t**3 * P3[0]
+        y = mt**3 * P0[1] + 3 * mt * mt * t * P1[1] + 3 * mt * t * t * P2[1] + t**3 * P3[1]
+        dx = 3 * mt * mt * (P1[0] - P0[0]) + 6 * mt * t * (P2[0] - P1[0]) + 3 * t * t * (P3[0] - P2[0])
+        dy = 3 * mt * mt * (P1[1] - P0[1]) + 6 * mt * t * (P2[1] - P1[1]) + 3 * t * t * (P3[1] - P2[1])
+        L = math.hypot(dx, dy); nx, ny = -dy / L, dx / L; hw = V * (1 - 0.15 * t) / 2
+        pts_l.append((x + nx * hw, y + ny * hw)); pts_r.append((x - nx * hw, y - ny * hw))
+        if n == 20: cmid = (x, y)
+    stem = D(C.path(C.poly(*(pts_l + pts_r[::-1]))), cnt)
+    def cl(yq):                                    # x đường tâm tại y (dò trên mẫu)
+        best = min(range(N + 1), key=lambda n: abs((pts_l[n][1] + pts_r[n][1]) / 2 - yq))
+        return (pts_l[best][0] + pts_r[best][0]) / 2
+    gp_ = 0.5 * C.P(400).B; Lb = 0.56 * W_o; tb = 0.9 * E
+    cy = 30.0
+    while cy > 6 and I(C._rbar(cl(cy), cy, Lb + 2 * gp_, tb + 2 * gp_, -22), sil).area > 0.5: cy -= 1
+    put('ð', U(o, stem, C._rbar(cl(cy), cy, Lb, tb, -22)), (R_, R_))
     out['Ð'] = G['Đ']
     put('Ŀ', U(G['L'].path, R(V + 20, 138 - V / 2, 2 * V + 20, 138 + V / 2)), (S_, 4))
     put('ŀ', U(G['l'].path, R(V + 20, 172 - V / 2, 2 * V + 20, 172 + V / 2)), (S_, S_))

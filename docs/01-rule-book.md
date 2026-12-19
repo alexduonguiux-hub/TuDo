@@ -1367,3 +1367,14 @@ thành "b có vòng" / ß → bỏ.
 - Tầng trên: vòng kín từ ascender (overshoot −68) xuống nóc bụng dưới, hẹp hơn 16 (R24h giữ: lòng cố định theo Regular).
 - Cạnh trái: hai vòng có cực trái ở x 0; đoạn thẳng dày V nối hai điểm cực → mép trái thẳng, góc trên / dưới là cung ¼ elip.
 - Lề trái = lề o (chữ tròn), lề phải giữ SB_R.
+
+### R53 — ð: nét lên cong, thanh không dính bụng (2026-12-19)
+Designer: "ð lỗi nét" → "vẫn lỗi" → "nét không đủ cong, thanh chéo dính vào thân". Bản cũ: nét xéo thẳng (para) dừng bằng ở
+y 116, góc phải lòi ra ngoài vai bụng; thanh −20° dày E đặt cố định ở y 44, chạm bụng. Đối chiếu Oswald, Roboto
+Condensed, Sofia Sans Extra Condensed, Inter: nét lên là thành phải bụng mọc tiếp rồi uốn sang trái, thanh cắt giữa
+phần nét nằm trên bụng.
+- **Nét lên**: dải dọc theo đường tâm Bézier bậc ba từ tâm thành phải bụng (W_o − V/2, xích đạo o), tiếp tuyến đứng,
+  tới đầu nét (0.14 W_o, đường hoa), tiếp tuyến nghiêng 72° sang trái; dày V ở chân → 0.85 V ở đầu, đầu cắt vuông góc nét.
+  Lòng o giữ nguyên (trừ lòng khỏi nét).
+- **Thanh**: nghiêng −22°, dài 0.56 W_o, dày 0.9 E, tâm nằm trên đường tâm nét; vị trí dò từ y 30 lên tới khi thanh
+  cách bụng ≥ 0.5 B Regular (15 px) ở mọi phía.
