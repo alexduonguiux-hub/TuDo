@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ZenDS typeface</title>
-<meta name="claude:search" content="Type specimen and sales page for ZenDS and ZenDS Rounded, a condensed display typeface by Đìzai Studio. Each section is set like a typographic poster in coral, cream, butter yellow and brick red, with all-caps condensed lettering, boxed on/off switches, rotated glyph walls and stepped lines. Visitors try the variable fonts live, browse weights, Vietnamese accents and the glyph set, then buy one licence or download a free trial.">
+<meta name="claude:search" content="Type specimen and sales page for ZenDS and ZenDS Rounded, a condensed display typeface by Đìzai Studio. Each section is set like a typographic poster in cream and coral with brick-red ink, with all-caps condensed lettering, boxed on/off switches, rotated glyph walls and stepped lines. Visitors try the variable fonts live, browse weights, Vietnamese accents and the glyph set, then buy one licence or download a free trial.">
 <meta name="description" content="ZenDS and ZenDS Rounded — a condensed display typeface family by Đìzai Studio. Variable weight 400–700 and italic, full Vietnamese, Latin and Cyrillic. One licence for every use.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,7 +12,7 @@
 <style>
 @font-face{font-family:"ZenDS";src:url("fonts/ZenDS-VF.woff2") format("woff2");font-weight:400 700;font-display:block}
 @font-face{font-family:"ZenDS Rounded";src:url("fonts/ZenDSRounded-VF.woff2") format("woff2");font-weight:400 700;font-display:block}
-:root{color-scheme:light;--coral:#f8573f;--cream:#fff8e0;--butter:#ffdc8c;--brick:#8e392e;
+:root{color-scheme:light;--coral:#f8573f;--cream:#fff8e0;--brick:#8e392e;
  --d:"ZenDS",Impact,"Arial Narrow",sans-serif;--r:"ZenDS Rounded","ZenDS",Impact,sans-serif;--t:Inter,system-ui,sans-serif;--g:max(4vw,16px)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:52px}
@@ -25,9 +25,8 @@ button{font:inherit;color:inherit}
 .poster{position:relative;padding:clamp(18px,2.4vw,32px) var(--g)}
 .c{display:flex;justify-content:space-between;gap:16px}
 .coral{background:var(--coral);color:var(--cream)}
-.butter{background:var(--butter);color:var(--brick)}
 .cream{background:var(--cream);color:var(--brick)}
-.brick{background:var(--brick);color:var(--butter)}
+.rule{border-top:1.5px solid var(--brick)}
 .box{display:inline-flex;border:1.5px solid currentColor}
 .box>*{display:flex;align-items:center;min-height:44px;padding:0 14px;background:none;border:0;border-left:1.5px solid currentColor;cursor:pointer;font-family:var(--d);font-weight:600;text-transform:uppercase;font-size:clamp(16px,1.5vw,20px);letter-spacing:.01em;text-decoration:none}
 .box>*:first-child{border-left:0}
@@ -35,8 +34,6 @@ button{font:inherit;color:inherit}
 .box [aria-pressed=true]{background:currentColor}
 .box [aria-pressed=true] i{color:var(--cream);font-style:normal}
 .coral .box [aria-pressed=true] i{color:var(--coral)}
-.butter .box [aria-pressed=true] i{color:var(--butter)}
-.brick .box [aria-pressed=true] i{color:var(--brick)}
 .box i{font-style:normal}
 .lg{text-transform:none;letter-spacing:0;font-variant-ligatures:common-ligatures}
 
@@ -98,13 +95,13 @@ input[type=range]::-moz-range-thumb{width:10px;height:24px;background:var(--cora
 .tabs button[aria-pressed=true]{opacity:1;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));border-top:1.5px solid;border-left:1.5px solid;max-height:520px;overflow:auto;align-content:start}
 .grid button{aspect-ratio:1;font:500 24px/1 var(--d);background:none;border:0;border-right:1.5px solid;border-bottom:1.5px solid;cursor:pointer;color:var(--brick)}
-.grid button:hover,.grid button[aria-pressed=true]{background:var(--brick);color:var(--butter)}
+.grid button:hover,.grid button[aria-pressed=true]{background:var(--coral);color:var(--cream)}
 
 /* weights */
 .wts{overflow:hidden;padding-top:.2em;margin-top:clamp(8px,2vw,24px);font-family:var(--d);text-transform:uppercase;line-height:.9;font-size:clamp(52px,9.4vw,150px)}
 .wts div{white-space:nowrap}
-.wts b{font-weight:inherit;color:var(--butter)}
-.wts small{font:600 clamp(14px,1.3vw,18px)/1 var(--d);vertical-align:top;margin-right:.6em;color:var(--cream);opacity:.8}
+.wts b{font-weight:inherit;color:var(--coral)}
+.wts small{font:600 clamp(14px,1.3vw,18px)/1 var(--d);vertical-align:top;margin-right:.6em}
 
 /* families */
 .fam{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
@@ -122,20 +119,20 @@ input[type=range]::-moz-range-thumb{width:10px;height:24px;background:var(--cora
 /* languages */
 .langs{font:700 clamp(40px,6.4vw,104px)/.98 var(--d);text-transform:uppercase;margin:clamp(24px,4vw,56px) 0}
 .langs span{white-space:nowrap}
-.langs span:nth-child(3n+2){font-weight:400;color:var(--cream)}
+.langs span:nth-child(3n+2){font-weight:400}
 .langs span:nth-child(3n){font-family:var(--r)}
 .langs em{font-style:normal;color:var(--coral);margin:0 .12em}
 .feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1.5px solid}
 @media(max-width:780px){.feats{grid-template-columns:minmax(0,1fr)}}
 .feats div{border-bottom:1.5px solid;padding:14px 16px 14px 0;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-.feats em{font:600 clamp(26px,2.6vw,36px)/1 var(--d);font-style:normal;color:var(--cream)}
+.feats em{font:600 clamp(26px,2.6vw,36px)/1 var(--d);font-style:normal;color:var(--coral)}
 
 /* licence */
 .lic .price{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-top:clamp(14px,2vw,24px)}
 .lic .amt{font:700 clamp(170px,30vw,440px)/.8 var(--d)}
 .lic .ln{overflow:hidden;padding-top:.12em;font-family:var(--d);font-weight:700;text-transform:uppercase;font-size:clamp(36px,5.8vw,92px);line-height:.92;margin-top:clamp(20px,3vw,40px)}
 .lic .ln div{white-space:nowrap}
-.lic .ln b{color:var(--butter);font-weight:inherit}
+.lic .ln b{color:var(--brick);font-weight:inherit}
 .lic .acts{display:flex;flex-wrap:wrap;gap:10px;margin:clamp(24px,3vw,40px) 0}
 .lic .acts .box{background:var(--cream);color:var(--coral)}
 .lic .acts .box.o{background:none;color:var(--cream)}
@@ -197,7 +194,7 @@ TRỜI TRONG XANH</textarea>
  <div class="box z tag"><span>881 glyphs</span></div><div class="box z tag2"><span>Latin * Tiếng Việt * Кириллица</span></div>
 </section>
 
-<section class="poster butter" id="glyphs" aria-label="Glyph set">
+<section class="poster" id="glyphs" aria-label="Glyph set">
  <div class="c z"><span>Glyph set</span><span>Hover or tap a glyph</span></div>
  <div class="gx">
   <div class="gbig" aria-live="polite"><div class="c z"><span id="gcode">U+0110</span><span>ZenDS Bold</span></div><div id="gch">Đ</div></div>
@@ -205,33 +202,33 @@ TRỜI TRONG XANH</textarea>
  </div>
 </section>
 
-<section class="poster coral" id="weights" aria-label="Weights and styles">
+<section class="poster rule" id="weights" aria-label="Weights and styles">
  <div class="c z"><span>Sixteen styles</span><div class="box" role="group" aria-label="Family for styles"><button id="s-d" aria-pressed="true"><i>Default</i></button><button id="s-r" aria-pressed="false"><i>Rounded</i></button></div></div>
  <div class="wts" id="wts"></div>
  <div class="c z" style="margin-top:28px"><span>Upright + italic, slant 0 to −10°</span><span>One variable file per family</span></div>
 </section>
 
-<section class="fam" id="families" aria-label="The two families">
+<section class="fam rule" id="families" aria-label="The two families">
  <div class="cream" style="font-family:var(--d)">
   <div class="c z"><span>Family 01</span><span>ZenDS</span></div>
   <div class="big"><span class="fit">Default</span></div>
   <div class="say">Square cuts. Straight talk. Built for signs, tickets and timetables.</div>
  </div>
- <div class="brick" style="font-family:var(--r)">
+ <div class="cream" style="font-family:var(--r);border-left:1.5px solid var(--brick)">
   <div class="c z"><span>Family 02</span><span>ZenDS Rounded</span></div>
   <div class="big"><span class="fit" style="font-family:var(--r)">Rounded</span></div>
   <div class="say">Soft corners on the same bones. Friendly on packaging, menus and screens.</div>
  </div>
 </section>
 
-<section class="poster vn" id="vietnamese" aria-label="Vietnamese">
+<section class="poster vn rule" id="vietnamese" aria-label="Vietnamese">
  <div class="z">134 Vietnamese letters * drawn, not assembled * one stroke system</div>
  <div class="box" role="group" aria-label="Tucked capital accents"><span>Tucked capital accent</span><button id="v-on" aria-pressed="false"><i>On</i></button><button id="v-off" aria-pressed="true"><i>Off</i></button></div>
  <div class="q" id="vq">Nguyễn Huệ<br>Thứ Bảy Ấm Áp<br>Phở Đỏ Ối Ớt</div>
  <p>Marks share the stroke of the letters, stacked accents sit to the right of the circumflex, and ơ and ư share one horn. Switch on stylistic set 1 to tuck capital accents down for tight headlines.</p>
 </section>
 
-<section class="poster brick" aria-label="Languages and OpenType">
+<section class="poster rule" aria-label="Languages and OpenType">
  <div class="c z"><span>Languages</span><span>Latin * Vietnamese * Cyrillic</span></div>
  <div class="langs"><span>Tiếng Việt</span><em>*</em> <span>English</span><em>*</em> <span>Français</span><em>*</em> <span>Deutsch</span><em>*</em> <span>Español</span><em>*</em> <span>Polski</span><em>*</em> <span>Čeština</span><em>*</em> <span>Magyar</span><em>*</em> <span>Română</span><em>*</em> <span>Türkçe</span><em>*</em> <span>Latviešu</span><em>*</em> <span>Русский</span><em>*</em> <span>Українська</span><em>*</em> <span lang="bg">Български</span><em>*</em> <span>Српски</span></div>
  <div class="c z" style="margin-bottom:12px"><span>OpenType</span><span>Features on board</span></div>
@@ -274,7 +271,7 @@ TRỜI TRONG XANH</textarea>
  </div>
 </section>
 
-<footer class="poster brick">
+<footer class="poster coral">
  <div class="c z" style="margin-bottom:14px"><span>© 2026 Đìzai Studio</span><span>hello@dizai.studio</span></div>
  <span class="fit">Đìzai Studio</span>
 </footer>
