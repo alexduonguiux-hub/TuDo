@@ -43,10 +43,10 @@ p{margin:0}
 .top{position:sticky;top:0;z-index:6;background:var(--paper);height:48px;align-items:center}
 .top .logo{grid-column:1/3;font-weight:700;font-size:20px;letter-spacing:0;text-decoration:none;white-space:nowrap}
 .top .logo small,.flogo small{font-size:inherit;font-weight:400;font-variation-settings:"wght" 400}
-.top nav{grid-column:3/11;display:flex;gap:0 18px;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
-.top nav a{text-decoration:none;color:var(--mute);transition:color .2s}
+.top nav{grid-column:3/11;display:flex;justify-content:safe center;gap:0 18px;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+.top nav a{position:relative;text-decoration:none;color:var(--mute);transition:color .2s}
 .top nav a:hover,.top nav a.on{color:var(--ink)}
-.top nav a.on::before{content:"→ "}
+.top nav a.on::before{content:"→";position:absolute;right:calc(100% + 3px)}
 .top .buy{grid-column:11/13;justify-self:end;text-decoration:none;font-weight:700}
 .top .buy:hover{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:800px){.top nav{display:none}.top .logo{grid-column:1/8}.top .buy{grid-column:8/13}}
