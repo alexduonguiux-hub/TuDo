@@ -571,13 +571,13 @@ def g_M(P):
 
 
 def g_N(P):
-    """R54 (Figma 2575:17164 / 2744:40, 19/12): chéo bề ngang 46 (Bold, R28: 36) nối góc trong trên-trái → góc trong
-    dưới-phải; nách y 130.07 / 145.93 (Bold). Cùng bề ngang chéo với M, W (R54)."""
+    """R54 (Figma 2575:17164 / 2744:133, 19/12): chéo bề ngang 43 (Bold, R28: 36) nối góc trong trên-trái → góc trong
+    dưới-phải; nách y 134.71 / 141.29 (Bold)."""
     V, d = P.V, P.d
     W = 153 - 2 * d
-    w = 46.0
+    w = 43.0
     for _ in range(4):
-        w = slant_w(P, 46, W - 2 * V + w, 276) if P.w != 700 else 46.0
+        w = slant_w(P, 43, W - 2 * V + w, 276) if P.w != 700 else 43.0
     return U(path(rect(0, 0, V, 276)), path(rect(W - V, 0, W, 276)),
              para(0, V - w / 2, 276, W - V + w / 2, w))
 
