@@ -307,6 +307,40 @@ footer .base>:last-child{grid-column:7/13}
 .kl i:nth-child(3n+1){border-left-color:rgba(156,66,52,.07)}
 .kl i:last-child{border-right:1px solid rgba(156,66,52,.07)}
 @media(max-width:900px){.kl i:nth-child(3n+1){border-left-color:rgba(156,66,52,.07)}.kl i:nth-child(6n+1){border-left-color:rgba(156,66,52,.07)}}
+
+/* ── scroll story: the page reads itself in order. Progress + current chapter in the header; each section
+   draws its rule and lifts its title as it arrives; the type does the telling (weights grow, accents land).
+   CSS scroll-driven animations only; without support (or with reduced motion) the page is static. ── */
+.top .cur{grid-column:7/10;grid-row:1;justify-self:start;display:flex;gap:12px;font-weight:400;white-space:nowrap;opacity:0;transition:opacity .3s}
+.top .cur.on{opacity:1}
+.top .cur b{font-weight:400;font-variant-numeric:tabular-nums}
+.top .prog{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--ink);transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
+@media(max-width:900px){.top .cur{display:none}}
+@property --rl{syntax:'<percentage>';inherits:false;initial-value:100%}
+@supports (animation-timeline:view()){
+ @media(prefers-reduced-motion:no-preference){
+  .top .prog{animation:prog linear both;animation-timeline:scroll(root)}
+  @keyframes prog{to{transform:scaleX(1)}}
+  .sh{border-top-color:transparent;background:linear-gradient(currentColor,currentColor) 0 0/var(--rl) 1px no-repeat;
+   animation:rule linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
+  @keyframes rule{from{--rl:0%}to{--rl:100%}}
+  .sh .no,.sh h2,.sh .ds,.sh .meta,.sh .box{animation:lift linear both;animation-timeline:view();animation-range:entry 30% cover 30%}
+  .sh h2{animation-range:entry 40% cover 32%}.sh .ds,.sh .box{animation-range:entry 55% cover 35%}
+  @keyframes lift{from{opacity:0;transform:translateY(.6em)}to{opacity:1;transform:none}}
+  .word span span{animation:drift linear both;animation-timeline:scroll(root);animation-range:0 90vh}
+  .word span span:nth-child(odd){--dy:-.10em}.word span span:nth-child(even){--dy:-.04em}
+  @keyframes drift{to{transform:translateY(var(--dy));opacity:.15}}
+  .srow .tx{animation:grow linear both;animation-timeline:view();animation-range:entry 20% cover 40%}
+  @keyframes grow{from{font-variation-settings:'wght' 400,'slnt' 0}to{font-variation-settings:'wght' var(--tw),'slnt' var(--ts)}}
+  .stk span{display:inline-block;animation:land linear both;animation-timeline:view();animation-range:entry 30% cover 35%}
+  .stk div:nth-child(2) span{animation-range:entry 40% cover 38%}.stk div:nth-child(3) span{animation-range:entry 50% cover 41%}
+  .stk div:nth-child(4) span{animation-range:entry 60% cover 44%}.stk div:nth-child(5) span{animation-range:entry 70% cover 47%}
+  .stk div:nth-child(6) span{animation-range:entry 80% cover 50%}
+  @keyframes land{from{opacity:0;transform:translateY(-.5em)}to{opacity:1;transform:none}}
+  .ltext span{animation:lift linear both;animation-timeline:view();animation-range:entry 0% cover 25%}
+  .lic li,.ot{animation:lift linear both;animation-timeline:view();animation-range:entry 10% cover 30%}
+ }
+}
 </style>
 </head>
 <body>
@@ -315,6 +349,8 @@ footer .base>:last-child{grid-column:7/13}
  <nav id="snav" aria-label="Sections"><a href="#tester">Tester</a><a href="#styles">Styles</a><a href="#glyphs">Glyphs</a><a href="#families">Families</a><a href="#vietnamese">Tiếng Việt</a><a href="#languages">Languages</a><a href="#opentype">OpenType</a><a href="#playground">Playground</a><a href="#licence">Licence</a><a href="#faq">FAQ</a></nav>
  <button class="mbtn" type="button" aria-expanded="false" aria-controls="snav"><span>Menu</span><span>Close</span></button>
  <a class="buy" href="#licence">Buy · $99</a>
+ <span class="cur" aria-hidden="true"><b id="cur-n"></b><span id="cur-t"></span></span>
+ <i class="prog" aria-hidden="true"></i>
 </header>
 
 <main>
@@ -512,7 +548,7 @@ function wts(){
  const out=[];
  for(const it of [0,1]) W.forEach(([n,w],i)=>{
   const name=it?(n==='Regular'?'Italic':n+' Italic'):n;
-  out.push(`<div class="srow"><div class="nm">${name}<span>${w}${it?' · −10°':''}</span></div><div class="tx" style="font-family:${famVar(sf)};font-variation-settings:'wght' ${w},'slnt' ${it?-10:0};font-weight:${w}"><span>${words[(i+it)%4]}</span></div></div>`);
+  out.push(`<div class="srow"><div class="nm">${name}<span>${w}${it?' · −10°':''}</span></div><div class="tx" style="font-family:${famVar(sf)};font-variation-settings:'wght' ${w},'slnt' ${it?-10:0};--tw:${w};--ts:${it?-10:0};font-weight:${w}"><span>${words[(i+it)%4]}</span></div></div>`);
  });
  $('wts').innerHTML=out.join('');pr('s-d','s-r',sf==='d');
 }
@@ -684,6 +720,15 @@ new IntersectionObserver(([e])=>b.classList.toggle('solid',!e.isIntersecting&&e.
  const enter=()=>{if(!hov.matches)return;clearTimeout(tm);set(true)},leave=()=>{if(!hov.matches)return;clearTimeout(tm);tm=setTimeout(()=>set(false),180)};
  [b,n].forEach(el=>{el.addEventListener('mouseenter',enter);el.addEventListener('mouseleave',leave)});
 })();
+</script>
+<script>
+/* current chapter in the header */
+(()=>{const n=document.getElementById('cur-n'),t=document.getElementById('cur-t'),c=n.parentElement;
+const secs=[...document.querySelectorAll('main section[aria-labelledby]')];
+const io=new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting)continue;const s=e.target,h=document.getElementById(s.getAttribute('aria-labelledby'));
+ n.textContent=(s.querySelector('.sh .no')||{}).textContent||'';t.textContent=h?h.textContent:'';c.classList.add('on')}},{rootMargin:'-45% 0px -50% 0px'});
+secs.forEach(s=>io.observe(s));
+new IntersectionObserver(([e])=>{if(e.isIntersecting)c.classList.remove('on')},{rootMargin:'-45% 0px -50% 0px'}).observe(document.querySelector('.hero'));})();
 </script>
 </body>
 </html>
