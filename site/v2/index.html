@@ -36,6 +36,7 @@ p{margin:0}
 .cap{line-height:1;margin:-.155em 0}
 /* guide rules at cap height and baseline, like a type-hierarchy sheet */
 .rule{border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+.rule>span{display:block;line-height:1;margin:-.155em 0}   /* inner span trimmed to cap height, so the rules sit on cap line and baseline */
 .fit{display:block;width:max-content;white-space:nowrap;font-weight:700;line-height:.84;font-size:20vw}
 .lg{text-transform:none;letter-spacing:0;font-variant-ligatures:common-ligatures}
 
@@ -335,8 +336,8 @@ Slant:    0 / −10°</span></div>
 <section class="fam" id="families" aria-labelledby="fm-h">
  <div class="sh"><span class="no">04</span><h2 id="fm-h">Families</h2><span class="ds">One skeleton, two ends</span><span class="meta">Square cut / Round cap</span></div>
  <div class="g">
-  <div class="f"><span class="mute">Family 01 · ZenDS</span><div class="L cap rule" style="font-family:var(--d)">Default</div><p class="say">Square cuts. Straight talk. Built for signs, tickets and timetables.</p></div>
-  <div class="f"><span class="mute">Family 02 · ZenDS Rounded</span><div class="L cap rule" style="font-family:var(--r)">Rounded</div><p class="say" style="font-family:var(--r)">Soft corners on the same bones. Friendly on packaging, menus and screens.</p></div>
+  <div class="f"><span class="mute">Family 01 · ZenDS</span><div class="L rule" style="font-family:var(--d)"><span>Default</span></div><p class="say">Square cuts. Straight talk. Built for signs, tickets and timetables.</p></div>
+  <div class="f"><span class="mute">Family 02 · ZenDS Rounded</span><div class="L rule" style="font-family:var(--r)"><span>Rounded</span></div><p class="say" style="font-family:var(--r)">Soft corners on the same bones. Friendly on packaging, menus and screens.</p></div>
  </div>
 </section>
 
