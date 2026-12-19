@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZenDS typeface</title>
+<meta name="claude:search" content="Cream and black type foundry product page for ZenDS and ZenDS Rounded, a condensed display typeface by Đìzai Studio. A fixed left column holds the name, specs, section index and buy buttons while specimens scroll on the right: a live type tester, sixteen styles, a glyph explorer with metric lines, Vietnamese accents, languages, OpenType features, licence and FAQ.">
+<meta name="description" content="ZenDS and ZenDS Rounded — a condensed display typeface family by Đìzai Studio. Variable weight 400–700 and italic, full Vietnamese, Latin and Cyrillic. One licence for every use.">
+<style>
+@font-face{font-family:"ZenDS";src:url("../fonts/ZenDS-VF.woff2") format("woff2");font-weight:400 700;font-display:block}
+@font-face{font-family:"ZenDS Rounded";src:url("../fonts/ZenDSRounded-VF.woff2") format("woff2");font-weight:400 700;font-display:block}
+:root{color-scheme:light;--ink:#9c4234;--paper:#fffef9;--mute:#ab5e52;--line:#9c4234;
+ --brick:var(--ink);--coral:var(--ink);--cream:var(--paper);--bgc:var(--paper);
+ --d:"ZenDS",Impact,"Arial Narrow",sans-serif;--r:"ZenDS Rounded","ZenDS",Impact,sans-serif;--t:"ZenDS Rounded","ZenDS",system-ui,sans-serif;--g:clamp(16px,2.4vw,40px);--side:clamp(260px,24vw,340px);--side-bg:#fffef9;--tone:rgba(156,66,52,.055)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.25 var(--t);letter-spacing:.012em;overflow-x:clip}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.z{font-family:var(--d);font-weight:600;text-transform:uppercase;letter-spacing:.01em;font-size:clamp(15px,1.3vw,18px);line-height:1.15}
+.inv{}
+.lg{text-transform:none;letter-spacing:0;font-variant-ligatures:common-ligatures}
+.fit{display:block;width:max-content;white-space:nowrap;font-family:var(--d);font-weight:700;text-transform:uppercase;line-height:.84;font-size:20vw}
+
+.box{display:inline-flex;background:rgba(156,66,52,.12);padding:3px;gap:2px}
+.box>*{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;background:none;border:0;cursor:pointer;font-family:var(--d);font-weight:600;text-transform:uppercase;font-size:clamp(16px,1.4vw,19px);letter-spacing:.01em;text-decoration:none}
+.box>span{color:var(--mute);padding-right:8px}
+
+.box>span{cursor:default}
+.box i{font-style:normal}
+.box button{color:var(--ink)}
+.box [aria-pressed=true]{background:var(--side-bg);color:var(--ink)}
+.box [aria-pressed=true] i{color:var(--ink)}
+.btn{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:0 18px;border:1.5px solid currentColor;font:600 clamp(18px,1.5vw,21px)/1 var(--d);text-transform:uppercase;text-decoration:none;letter-spacing:.01em}
+.btn.solid{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+.btn:hover{opacity:.85}
+
+/* layout: fixed spec column + scrolling specimen */
+.page{display:grid;grid-template-columns:var(--side) minmax(0,1fr)}
+aside{position:sticky;top:0;height:100vh;height:100svh;overflow:auto;background:var(--side-bg);padding:24px 20px;display:flex;flex-direction:column;gap:16px}
+aside .logo{font:700 36px/.9 var(--d);white-space:nowrap;text-transform:uppercase;text-decoration:none}
+aside .logo{display:block}
+aside .logo small{font-size:inherit;font-weight:400;font-variation-settings:"wght" 400}
+aside p{margin:0;font-size:15px}
+dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);row-gap:2px}
+dt,dd{margin:0;padding:2px 0;font-size:16px}
+dt{color:var(--mute);padding-right:12px}
+dd{text-align:right}
+.idx{display:flex;flex-direction:column}
+.idx a{display:flex;justify-content:space-between;text-decoration:none;padding:3px 0;color:var(--mute)}
+.idx a.on{color:var(--ink)}
+.idx a.on::after{content:"←"}
+aside .buy{margin-top:auto;display:flex;flex-direction:column;gap:8px}
+main{min-width:0}
+section{padding:clamp(40px,5vw,88px) var(--g) clamp(28px,4vw,64px)}
+.sh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 24px;margin-bottom:clamp(20px,3vw,40px)}
+.sh .gh{margin:0}
+.rh{--hs:clamp(20px,1.8vw,26px);display:grid;grid-template-columns:3.2em auto minmax(0,1fr);align-items:start;gap:8px 16px;border-top:1px solid;padding-top:10px}
+.rh .no{font:500 18px/1 var(--d);color:var(--mute);padding-top:calc((var(--hs) - 18px)*.155)}  /* đỉnh số = đỉnh chữ hoa tiêu đề */
+.rh h2{margin:0;font:600 var(--hs)/1 var(--d);text-transform:uppercase;letter-spacing:.01em}
+.rh>p,.rh>.box{justify-self:end;text-align:right}
+.rh>p{color:var(--mute)}
+.rh>p{max-width:46ch;font-size:16px;line-height:1.3}
+@media(max-width:700px){.rh{grid-template-columns:2.4em minmax(0,1fr)}.rh>p,.rh>.box{grid-column:1/-1;justify-self:start;text-align:left}}
+.sh p{margin:0;max-width:40ch;text-align:right}
+.mbar{display:none}
+@media(max-height:900px) and (min-width:901px){aside>p{display:none}dt,dd{padding:3px 0}.idx a{padding:1px 0}aside .btn{min-height:46px}}
+@media(max-width:900px){
+ .page{grid-template-columns:minmax(0,1fr)}
+ aside{display:none}
+ .mbar{display:flex;position:sticky;top:0;z-index:5;height:52px;align-items:center;justify-content:space-between;padding:0 var(--g);background:var(--side-bg);border-bottom:1px solid rgba(156,66,52,.12)}
+ .mbar a{text-decoration:none}
+ .mbar .mlogo{font-weight:700;font-size:22px;white-space:nowrap}
+ .mbar .mlogo small{font-size:inherit;font-weight:400;font-variation-settings:"wght" 400}
+ .sh p{text-align:left}
+}
+
+/* hero */
+.hero{min-height:100svh;display:flex;flex-direction:column;padding-top:var(--g)}
+.word{margin:auto 0 0;font-weight:700;cursor:crosshair;touch-action:pan-y;user-select:none}
+.word .fit{line-height:.8;padding-top:.04em}
+.word span span{display:inline-block;font-variation-settings:'wght' var(--w,700),'slnt' var(--s,0)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);margin-top:clamp(16px,2vw,28px)}
+.hgrid>div{padding:0}
+
+.tp{font:400 clamp(64px,9vw,150px)/.8 var(--r);text-transform:uppercase;animation:wg 5s ease-in-out infinite alternate}
+@keyframes wg{from{font-variation-settings:'wght' 400}to{font-variation-settings:'wght' 700}}
+.axes div{display:grid;grid-template-columns:44px minmax(0,1fr) 48px;align-items:center;gap:10px;margin-bottom:10px}
+.axes i{height:1.5px;background:rgba(156,66,52,.2);position:relative}
+.axes s{position:absolute;left:0;top:-5px;width:4px;height:12px;background:var(--ink);transition:left .12s}
+.axes b{text-align:right;font-weight:600}
+.axes p{margin:4px 0 0;opacity:.6;font-size:14px}
+.hcta p{margin:0 0 14px;font-size:15px;opacity:.85;max-width:40ch}
+.hero .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1.5px solid;margin-top:clamp(16px,2vw,24px)}
+.hero .row div{padding:12px 12px 0 0}
+.hero .row b{display:block;font:700 clamp(28px,3vw,48px)/1 var(--d)}
+@media(max-width:900px) and (min-width:601px){.hero{min-height:calc(100svh - 52px)}}
+@media(max-width:1000px) and (min-width:601px){.hgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:600px){.hero{min-height:0}.hero .row{grid-template-columns:repeat(2,minmax(0,1fr))}.hgrid{grid-template-columns:minmax(0,1fr)}.hgrid>div+div{border-left:0;padding-left:0}}
+@media(prefers-reduced-motion:reduce){.tp{animation:none}.axes s{transition:none}}
+
+/* micro interactions */
+.btn{transition:background .2s,color .2s,transform .12s}
+.btn:active{transform:scale(.98)}
+.btn span:last-child{transition:transform .25s}
+.btn:hover span:last-child{transform:translateX(4px)}
+.btn:hover{opacity:1}
+.btn.solid:hover{background:#84372b;border-color:#84372b;color:var(--paper)}
+.btn:not(.solid):hover{background:rgba(156,66,52,.08)}
+
+
+.box>*{transition:background .18s}
+.box{position:relative;isolation:isolate}
+.box>button{position:relative;z-index:1;transition:color .25s,background .18s}
+.box>b.knob{position:absolute;top:3px;bottom:3px;left:0;width:0;padding:0;margin:0;min-height:0;flex:none;background:var(--side-bg);z-index:0;pointer-events:none;transition:transform .38s cubic-bezier(.3,1.25,.4,1),width .38s cubic-bezier(.3,1.25,.4,1)}
+.box.k [aria-pressed=true]{background:none}
+.box.k button:active i{transform:scale(.94)}
+.box i{display:inline-block;transition:transform .15s}
+@media(prefers-reduced-motion:reduce){.box>b.knob{transition:none}}
+.box button:not([aria-pressed=true]):hover{background:rgba(156,66,52,.1)}
+.srow{cursor:pointer;transition:padding .25s}
+.srow .tx{transition:transform .3s}
+.srow:hover .tx{transform:translateX(12px)}
+.srow .nm::after{content:"Try in tester →";display:block;margin-top:4px;font-size:12px;opacity:0;transition:opacity .2s}
+.srow:hover .nm::after{opacity:.7}
+summary::after{transition:transform .25s}
+details[open] summary::after{content:"+";transform:rotate(45deg)}
+details[open] p{animation:fd .3s ease}
+@keyframes fd{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+summary:hover{padding-left:6px;transition:padding .2s}
+.grp button{transition:transform .12s}
+.grp button:hover{transform:scale(1.12)}
+#gch.pop{animation:pop .22s ease}
+#gch .bl{display:inline-block;width:0;height:0;vertical-align:baseline}
+@keyframes pop{from{opacity:.3;transform:translateY(4px)}to{opacity:1;transform:none}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:var(--paper);padding:10px 16px;font:600 16px/1 var(--d);text-transform:uppercase;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;z-index:9}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.idx a{transition:color .2s,padding .2s}
+.idx a:hover{color:var(--ink);padding-left:4px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* tester */
+.ctrls{display:flex;flex-wrap:wrap;gap:10px}
+.sl{display:flex;align-items:center;gap:12px;background:rgba(156,66,52,.12);padding:0 14px;min-height:50px}
+.sl label{color:var(--mute)}
+.sl label,.sl output{font-family:var(--d);font-weight:600;text-transform:uppercase;font-size:clamp(16px,1.4vw,19px);white-space:nowrap}
+.sl output{min-width:3ch;text-align:right}
+input[type=range]{-webkit-appearance:none;appearance:none;width:clamp(100px,10vw,160px);height:28px;background:none;margin:0;cursor:pointer;color:inherit}
+input[type=range]::-webkit-slider-runnable-track{height:1.5px;background:currentColor}
+input[type=range]::-moz-range-track{height:1.5px;background:currentColor}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:10px;height:24px;margin-top:-11px;background:var(--ink);border:0}
+input[type=range]::-moz-range-thumb{width:10px;height:24px;background:var(--ink);border:0;border-radius:0}
+@media(max-width:600px){.ctrls>*{width:100%}.ctrls .box>*{flex:1}.ctrls .box>span{flex:none}.sl input{flex:1;width:auto}}
+.presets{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:10px}
+.presets button{background:none;border:0;min-height:44px;padding:0 4px;cursor:pointer;color:var(--mute)}
+.presets button:hover{color:var(--ink)}
+.presets span{align-self:center;color:var(--mute)}
+#tt{display:block;width:100%;background:none;border:0;color:var(--ink);resize:none;overflow:hidden;padding:.32em 0 .22em;margin:clamp(12px,2vw,28px) 0 0;line-height:1.12;font-family:var(--d)}
+#tt:focus-visible{outline:0}
+
+/* glyph explorer (layout after foundry specimen pages: sticky preview + all groups listed) */
+.gh{font:700 clamp(64px,9vw,140px)/.85 var(--d);text-transform:uppercase;margin:0 0 clamp(20px,3vw,40px)}
+.gh sup{font-size:.22em;vertical-align:top;margin-left:.15em;position:relative;top:.25em}
+.gx{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,48px);align-items:start;--gw:700;--gf:var(--d)}
+.gl{align-self:stretch}
+.gstick{position:sticky;top:68px}
+.gctl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.gfig{--fs:clamp(180px,22vw,330px);position:relative;margin:0;height:calc(var(--fs)*1.2);display:flex;justify-content:center;overflow:hidden}
+.ml{position:absolute;left:0;right:0;top:calc(var(--fs)*(var(--y) + .02));border-top:1px solid color-mix(in srgb,var(--brick) 35%,transparent)}
+.ml span{position:absolute;left:0;bottom:3px;font:400 12px/1 var(--d);font-variation-settings:'wght' 400;text-transform:uppercase;letter-spacing:.02em;opacity:.7}
+#gch{position:relative;display:inline-block;font-size:var(--fs);line-height:1.12;margin-top:calc(var(--fs)*.02);font-family:var(--gf);font-variation-settings:'wght' var(--gw);color:var(--brick);border-inline:1px dashed color-mix(in srgb,var(--coral) 70%,transparent);height:calc(var(--fs)*1.12)}
+.ginfo{display:flex;justify-content:space-between;padding-top:10px}
+.grp+.grp{margin-top:28px}
+.grp h3{display:flex;justify-content:space-between;font:600 clamp(16px,1.4vw,19px)/1 var(--d);text-transform:uppercase;letter-spacing:.01em;color:var(--mute);padding-bottom:6px;margin:0 0 4px}
+.grp ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr))}
+.grp button{width:100%;aspect-ratio:1;background:none;border:0;cursor:pointer;color:var(--brick);font-size:28px;line-height:1;font-family:var(--gf);font-variation-settings:'wght' var(--gw)}
+.grp button:hover{background:color-mix(in srgb,var(--brick) 10%,transparent)}
+.grp button[aria-pressed=true]{background:var(--coral);color:var(--cream)}
+@media(max-width:780px){.gx{grid-template-columns:minmax(0,1fr)}.gl{position:sticky;top:52px;z-index:2;background:var(--cream);padding:8px 0 4px;align-self:start}.gstick{position:static}.gfig{--fs:110px}.gctl{margin-bottom:6px}.gctl .box>*{padding:0 10px;min-height:40px}.ginfo{padding-top:6px}}
+
+
+.gstick{top:24px}
+@media(max-width:780px){.gl{background:var(--paper)}}
+.ml{border-top-color:rgba(156,66,52,.2)}
+#gch{border-inline-color:rgba(156,66,52,.45)}
+.grp button:hover{background:rgba(156,66,52,.07)}
+.grp button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+
+/* styles */
+.srow{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:16px;align-items:center;padding:0}
+
+.srow .nm{font:600 clamp(15px,1.3vw,18px)/1.2 var(--d);text-transform:uppercase}
+.srow .nm span{display:block;color:var(--mute)}
+.srow .tx{font-size:clamp(38px,5.6vw,88px);line-height:1;white-space:nowrap;overflow-x:clip;overflow-y:visible;padding:.14em 0 .02em}
+@media(max-width:600px){.srow{grid-template-columns:minmax(0,1fr);gap:0}}
+
+/* families */
+.fam{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:0}
+.fam>div{padding:clamp(28px,4vw,56px) var(--g);display:flex;flex-direction:column;gap:14px}
+
+
+.fam .say{font-size:clamp(24px,2.6vw,38px);line-height:1.05;font-weight:600}
+@media(max-width:700px){.fam{grid-template-columns:minmax(0,1fr)}}
+
+/* vietnamese */
+.q{font:700 clamp(44px,7.2vw,120px)/1.06 var(--d);text-transform:uppercase;margin:0 0 clamp(20px,3vw,36px);padding-top:.2em}
+.vn>p{max-width:58ch;margin:0;font-size:17px}
+#vq *{font-feature-settings:inherit}
+.vn .q{font-size:clamp(34px,5.6vw,96px);line-height:1.12;margin:0;padding-top:.25em}
+.vrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end;margin:clamp(14px,2vw,24px) 0}
+.vlow{margin:0;font:500 clamp(22px,2.6vw,40px)/1.2 var(--d)}
+.vrow cite{font-style:normal;color:var(--mute);font-size:14px;text-align:right}
+.stk{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin-bottom:clamp(20px,3vw,32px)}
+.stk div{background:var(--tone);padding:10px 12px 14px;transition:background .2s,color .2s}
+.stk div:hover{background:var(--ink);color:var(--paper)}
+.stk b{display:block;font:600 13px/1 var(--d);opacity:.6;margin-bottom:6px}
+.stk span{font:700 clamp(30px,3.4vw,56px)/1.25 var(--d);letter-spacing:.02em;white-space:nowrap}
+@media(max-width:1000px){.stk{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.stk{grid-template-columns:repeat(2,minmax(0,1fr))}.vrow{grid-template-columns:1fr}.vrow cite{text-align:left}}
+
+/* languages */
+.langs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(20px,3vw,48px)}
+.langs div{padding:0 0 28px}
+.langs b{display:block;font:500 15px/1 var(--t);color:var(--mute);margin-bottom:8px}
+.langs p{margin:0;font:600 clamp(24px,2.3vw,36px)/1.08 var(--d);transition:font-variation-settings .4s}
+.langs div:first-child{grid-column:1/-1}
+.langs div:first-child p{font-size:clamp(40px,5.4vw,92px);line-height:1.02;font-weight:700;text-wrap:pretty}
+.src{color:var(--mute);font-size:15px;margin:8px 0 0}
+@media(max-width:1000px){.langs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.langs{grid-template-columns:minmax(0,1fr)}}
+
+/* opentype */
+.ot{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) auto minmax(0,1fr);gap:16px;align-items:end;padding:8px 0 10px}
+.ot+.ot{border-top:1px solid rgba(156,66,52,.1)}
+
+.ot .tg b{display:block;font:600 20px/1 var(--d);text-transform:lowercase}
+.ot .tg span{color:var(--mute);font-size:15px;line-height:1.2}
+.ot em{font:700 clamp(36px,4vw,64px)/1.15 var(--d);font-style:normal;white-space:nowrap;padding-right:.15em}
+.ot em:first-of-type{color:var(--mute);opacity:.55}
+.ot i{font:700 clamp(36px,4vw,64px)/1.15 var(--d);font-style:normal;color:var(--mute)}
+@media(max-width:700px){.ot{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}.ot .tg{grid-column:1/-1}}
+
+
+/* playground: perspective carousel */
+.car{--n:8;--cw:clamp(210px,24vw,400px);--r:calc(var(--cw)*1.38);perspective:calc(var(--cw)*4.2);height:calc(var(--cw)*1.4);display:grid;place-items:center;overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;outline-offset:-3px}
+.car.drag{cursor:grabbing}
+.ring{position:relative;width:var(--cw);height:var(--cw);transform-style:preserve-3d;transform:translateY(calc(var(--cw)*-.12)) translateZ(calc(var(--r)*-1)) rotateX(-6deg) rotateY(calc(var(--a,0)*1deg))}
+.card{position:absolute;inset:0;margin:0;transform:rotateY(calc(var(--i)*45deg)) translateZ(var(--r));backface-visibility:hidden;transition:filter .3s}
+.card img{display:block;width:100%;height:100%;pointer-events:none}
+.carctl{display:flex;justify-content:center;align-items:center;gap:20px;margin-top:8px;font:600 20px/1 var(--d)}
+.cb{background:var(--tone);border:0;width:52px;height:44px;cursor:pointer;font:700 24px/1 var(--d);color:var(--ink);transition:background .2s}
+.cb:hover{background:var(--side-bg)}
+@media(max-width:600px){.car{--cw:56vw;--r:calc(var(--cw)*1.3)}}
+
+/* licence */
+.lic .amt{font:700 clamp(150px,24vw,380px)/.8 var(--d);margin:0 0 clamp(20px,3vw,36px)}
+.lic ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+.lic li{font:600 clamp(22px,2.2vw,32px)/1.05 var(--d);text-transform:uppercase;padding:0 16px 0 0}
+@media(max-width:600px){.lic ul{grid-template-columns:minmax(0,1fr)}}
+.lic .acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:clamp(24px,3vw,40px)}
+@media(max-width:600px){.lic .acts{grid-template-columns:minmax(0,1fr)}}
+.lic .note{color:var(--mute);font-size:14px;margin:14px 0 0}
+
+/* faq */
+details+details{border-top:1px solid rgba(156,66,52,.1)}
+
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:14px 0;font:600 clamp(24px,2.4vw,34px)/1.1 var(--d)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+"}
+details[open] summary::after{content:"−"}
+details p{margin:0 0 16px;max-width:62ch}
+
+footer{padding:clamp(40px,5vw,88px) var(--g) var(--g)}
+footer .flogo small{font-size:inherit;font-weight:400;font-variation-settings:"wght" 400}
+footer .row{display:flex;justify-content:space-between;gap:12px;margin-bottom:12px}
+</style>
+</head>
+<body>
+<div class="mbar z"><a href="#top" class="mlogo">ZenDS<small>Type</small></a><a href="#licence">Buy · $79</a></div>
+<div class="page">
+<aside aria-label="About ZenDS">
+ <a class="logo" href="#top">ZenDS<small>Type</small></a>
+ <p>A condensed display typeface by Đìzai Studio. Two families on one skeleton, square or round ends, for posters, signage and screens.</p>
+ <dl>
+  <dt>Families</dt><dd>2</dd>
+  <dt>Styles</dt><dd>16</dd>
+  <dt>Weight</dt><dd>400–700</dd>
+  <dt>Italic</dt><dd>0 to −10°</dd>
+  <dt>Glyphs</dt><dd>881</dd>
+  <dt>Scripts</dt><dd>Latin, Tiếng Việt, Cyrillic</dd>
+  <dt>Formats</dt><dd>OTF, TTF, WOFF2, VF</dd>
+  <dt>Version</dt><dd>0.301 · 2026</dd>
+ </dl>
+ <nav class="idx z" aria-label="Sections">
+  <a href="#tester">Type tester</a><a href="#styles">Styles</a><a href="#glyphs">Glyphs</a><a href="#families">Families</a><a href="#vietnamese">Tiếng Việt</a><a href="#languages">Languages</a><a href="#opentype">OpenType</a><a href="#playground">Playground</a><a href="#licence">Licence</a><a href="#faq">FAQ</a>
+ </nav>
+ <div class="buy"><a class="btn solid" href="#licence"><span>Buy the family</span><span>$79</span></a><a class="btn" href="#trial"><span>Free trial</span><span>↓</span></a></div>
+</aside>
+
+<main>
+<section class="hero" id="top" aria-label="ZenDS Type">
+ <div class="sh z" style="margin:0"><span><span class="lg">:ZEN:</span> ZenDS type family</span><span>Đìzai Studio · 2026</span></div>
+ <h1 class="word" id="word" aria-label="ZenDS"><span class="fit" id="wfit"><span>Z</span><span>E</span><span>N</span><span>D</span><span>S</span></span></h1>
+ <div class="hgrid">
+  <div class="axes z" aria-hidden="true">
+   <div><span>wght</span><i><s id="ax-w"></s></i><b id="ax-wv">700</b></div>
+   <div><span>slnt</span><i><s id="ax-s"></s></i><b id="ax-sv">0°</b></div>
+   <p>Move across the letters</p>
+  </div>
+  <div class="hcta">
+   <p>A condensed display typeface in two families, square and rounded, one variable file each, with full Vietnamese, Latin and Cyrillic.</p>
+   <a class="btn solid" href="#licence"><span>Buy the family</span><span class="ar">$79 →</span></a>
+  </div>
+ </div>
+</section>
+
+<section id="tester" aria-labelledby="tt-h">
+ <div class="sh rh"><span class="no">01</span><h2 id="tt-h">Type tester</h2><p>Type anything, drag the weight, flip the switches</p></div>
+ <div class="ctrls">
+  <div class="box" role="group" aria-label="Family"><span>Family</span><button id="f-d" aria-pressed="true"><i>Default</i></button><button id="f-r" aria-pressed="false"><i>Rounded</i></button></div>
+  <div class="box" role="group" aria-label="Tucked capital accents"><span>Tucked accent</span><button id="ss-on" aria-pressed="false"><i>On</i></button><button id="ss-off" aria-pressed="true"><i>Off</i></button></div>
+  <div class="box" role="group" aria-label="Case"><span>Case</span><button id="c-u" aria-pressed="false"><i>Caps</i></button><button id="c-n" aria-pressed="true"><i>As typed</i></button></div>
+  <div class="sl"><label for="wg">Weight</label><input id="wg" type="range" min="400" max="700" step="1" value="700"><output id="wg-o">700</output></div>
+  <div class="sl"><label for="sl">Slant</label><input id="sl" type="range" min="0" max="10" step="0.5" value="0"><output id="sl-o">0°</output></div>
+  <div class="sl"><label for="sz">Size</label><input id="sz" type="range" min="24" max="260" step="1" value="140"><output id="sz-o">140</output></div>
+ </div>
+ <div class="presets z" id="presets"></div>
+ <textarea id="tt" spellcheck="false" aria-label="Type tester text" rows="2">MỘT SÁNG
+TRỜI TRONG XANH</textarea>
+</section>
+
+<section id="styles" aria-labelledby="st-h">
+ <div class="sh rh"><span class="no">02</span><h2 id="st-h">Styles</h2><div class="box" role="group" aria-label="Family for styles"><button id="s-d" aria-pressed="true"><i>Default</i></button><button id="s-r" aria-pressed="false"><i>Rounded</i></button></div></div>
+ <div id="wts"></div>
+</section>
+
+<section id="glyphs" aria-labelledby="gl-h">
+ <div class="sh rh"><span class="no">03</span><h2 id="gl-h">Glyphs</h2><p>Hover to preview, tap to pin. Lines show the real metrics of the font.</p></div>
+ <div class="gx">
+  <div class="gl">
+   <div class="gstick">
+    <div class="gctl">
+     <div class="box" role="group" aria-label="Glyph family"><button id="gf-d" aria-pressed="true"><i>Default</i></button><button id="gf-r" aria-pressed="false"><i>Rounded</i></button></div>
+     <div class="box" role="group" aria-label="Glyph weight" id="gw"><button data-w="400" aria-pressed="false"><i>400</i></button><button data-w="500" aria-pressed="false"><i>500</i></button><button data-w="600" aria-pressed="false"><i>600</i></button><button data-w="700" aria-pressed="true"><i>700</i></button></div>
+    </div>
+    <figure class="gfig" aria-live="polite">
+     <div class="ml" data-v="0" style="--y:.905"><span>Baseline 0</span></div>
+     <div class="ml" data-v="520" style="--y:.385"><span>x-height 520</span></div>
+     <div class="ml" data-v="690" style="--y:.215"><span>Cap height 690</span></div>
+     <div class="ml" data-v="-178" style="--y:1.083"><span>Descender −178</span></div>
+     <span id="gch"><span id="gtx">Đ</span><i class="bl" aria-hidden="true"></i></span>
+    </figure>
+    <div class="ginfo z"><span id="gcode">U+0110</span><span id="ggrp">Vietnamese</span></div>
+   </div>
+  </div>
+  <div class="gr" id="groups"></div>
+ </div>
+</section>
+
+
+
+<section class="fam" id="families" aria-label="The two families">
+ <div style="font-family:var(--d)">
+  <div class="sh z" style="margin:0"><span>Family 01</span><span>ZenDS</span></div>
+  <div><span class="fit">Default</span></div>
+  <div class="say">Square cuts. Straight talk. Built for signs, tickets and timetables.</div>
+ </div>
+ <div class="rd" style="font-family:var(--r)">
+  <div class="sh z" style="margin:0"><span>Family 02</span><span>ZenDS Rounded</span></div>
+  <div><span class="fit" style="font-family:var(--r)">Rounded</span></div>
+  <div class="say">Soft corners on the same bones. Friendly on packaging, menus and screens.</div>
+ </div>
+</section>
+
+<section class="vn" id="vietnamese" aria-labelledby="vn-h">
+ <div class="sh rh"><span class="no">04</span><h2 id="vn-h">Tiếng Việt</h2><div class="box" role="group" aria-label="Tucked capital accents"><span>Tucked accent</span><button id="v-on" aria-pressed="false"><i>On</i></button><button id="v-off" aria-pressed="true"><i>Off</i></button></div></div>
+ <div id="vq">
+ <blockquote class="q">Trăm năm trong cõi người ta,<br>chữ tài chữ mệnh khéo là ghét nhau.</blockquote>
+ <div class="vrow"><p class="vlow">Trải qua một cuộc bể dâu,<br>những điều trông thấy mà đau đớn lòng.</p><cite class="z">Nguyễn Du · Truyện Kiều · 1820</cite></div>
+ <div class="stk" aria-label="Stacked capital accents"><div><b>â</b><span>ẤẦẨẪẬ</span></div><div><b>ă</b><span>ẮẰẲẴẶ</span></div><div><b>ê</b><span>ẾỀỂỄỆ</span></div><div><b>ô</b><span>ỐỒỔỖỘ</span></div><div><b>ơ</b><span>ỚỜỞỠỢ</span></div><div><b>ư</b><span>ỨỪỬỮỰ</span></div></div>
+ </div>
+ <p>All 134 Vietnamese letters are drawn, not assembled. Marks share the stroke of the letters, stacked accents sit to the right of the circumflex, and ơ and ư share one horn. Switch on stylistic set 1 to tuck capital accents down for tight headlines: watch the row of stacked capitals above.</p>
+</section>
+
+<section id="languages" aria-labelledby="lg-h">
+ <div class="sh rh"><span class="no">05</span><h2 id="lg-h">Languages</h2><p>Latin, Vietnamese and Cyrillic, with Bulgarian local forms</p></div>
+ <div class="langs"><div lang="vi"><b>Tiếng Việt</b><p>Tất cả mọi người sinh ra đều được tự do và bình đẳng về nhân phẩm và quyền.</p></div><div lang="en"><b>English</b><p>All human beings are born free and equal in dignity and rights.</p></div><div lang="fr"><b>Français</b><p>Tous les êtres humains naissent libres et égaux en dignité et en droits.</p></div><div lang="de"><b>Deutsch</b><p>Alle Menschen sind frei und gleich an Würde und Rechten geboren.</p></div><div lang="es"><b>Español</b><p>Todos los seres humanos nacen libres e iguales en dignidad y derechos.</p></div><div lang="pl"><b>Polski</b><p>Wszyscy ludzie rodzą się wolni i równi pod względem swej godności i swych praw.</p></div><div lang="cs"><b>Čeština</b><p>Všichni lidé rodí se svobodní a sobě rovní co do důstojnosti a práv.</p></div><div lang="hu"><b>Magyar</b><p>Minden emberi lény szabadon születik és egyenlő méltósága és joga van.</p></div><div lang="ro"><b>Română</b><p>Toate ființele umane se nasc libere și egale în demnitate și în drepturi.</p></div><div lang="tr"><b>Türkçe</b><p>Bütün insanlar hür, haysiyet ve haklar bakımından eşit doğarlar.</p></div><div lang="lv"><b>Latviešu</b><p>Visi cilvēki piedzimst brīvi un vienlīdzīgi savā pašcieņā un tiesībās.</p></div><div lang="ru"><b>Русский</b><p>Все люди рождаются свободными и равными в своем достоинстве и правах.</p></div><div lang="uk"><b>Українська</b><p>Всі люди народжуються вільними і рівними у своїй гідності та правах.</p></div><div lang="bg"><b>Български</b><p>Всички хора се раждат свободни и равни по достойнство и права.</p></div><div lang="sr"><b>Српски</b><p>Сва људска бића рађају се слободна и једнака у достојанству и правима.</p></div></div>
+ <p class="src">Article 1, Universal Declaration of Human Rights, in fifteen of the languages ZenDS covers.</p>
+</section>
+
+<section id="opentype" aria-labelledby="ot-h">
+ <div class="sh rh"><span class="no">06</span><h2 id="ot-h">OpenType</h2><p>Features that work in every modern app</p></div>
+ <div class="ots"><div class="ot"><div class="tg"><b>slnt</b><span>Slant axis, 0 to −10° in the same file</span></div><em style="font-variation-settings:'wght' 700,'slnt' 0">Italic</em><i>→</i><em class="lg" style="font-variation-settings:'wght' 700,'slnt' -10">Italic</em></div><div class="ot"><div class="tg"><b>ss01</b><span>Tucked capital accents</span></div><em style="">ẤN ĐỘ · KHỔ</em><i>→</i><em class="lg" style="font-feature-settings:'ss01'">ẤN ĐỘ · KHỔ</em></div><div class="ot"><div class="tg"><b>case</b><span>Punctuation raised for capitals</span></div><em style="">(HÀ-NỘI)</em><i>→</i><em class="lg" style="font-feature-settings:'case'">(HÀ-NỘI)</em></div><div class="ot"><div class="tg"><b>locl</b><span>Bulgarian letterforms</span></div><em style="">вгдзийк</em><i>→</i><em lang="bg" class="lg" style="">вгдзийк</em></div><div class="ot"><div class="tg"><b>liga</b><span>The studio mark, lowercase or capital</span></div><em style="font-variant-ligatures:none">:zen: :ZEN:</em><i>→</i><em class="lg" style="">:zen: :ZEN:</em></div><div class="ot"><div class="tg"><b>figures</b><span>Fractions, Roman, circled, super and subscript</span></div><em>1/2 8 (7) x2</em><i>→</i><em>½ Ⅷ ⑦ x²</em></div></div>
+</section>
+
+<section id="playground" aria-labelledby="pg-h">
+ <div class="sh rh"><span class="no">07</span><h2 id="pg-h">Playground</h2><p>Posters set in ZenDS. Drag or swipe to spin, or use the arrows.</p></div>
+ <div class="car" id="car" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Posters set in ZenDS"><div class="ring" id="ring"><figure class="card" style="--i:0"><img src="../play/p1.webp" alt="ZenDS Typeface poster, Default and Rounded, coral" width="900" height="900" loading="lazy" draggable="false"></figure><figure class="card" style="--i:1"><img src="../play/p2.webp" alt="Bánh mì poster in ZenDS Rounded with a photo of four baguettes" width="900" height="900" loading="lazy" draggable="false"></figure><figure class="card" style="--i:2"><img src="../play/p3.webp" alt="Bánh mì advert: Les saveurs de la culture culinaire Vietnamienne" width="900" height="900" loading="lazy" draggable="false"></figure><figure class="card" style="--i:3"><img src="../play/p4.webp" alt="Coral poster filled with the ZenDS alphabet and symbols" width="900" height="900" loading="lazy" draggable="false"></figure><figure class="card" style="--i:4"><img src="../play/p5.webp" alt="ZenDS Weather poster: HCM City 32–36°C over a sun drawing" width="900" height="900" loading="lazy" draggable="false"></figure><figure class="card" style="--i:5"><img src="../play/p6.webp" alt="ZenDS Airline ticket poster over a plane silhouette: SGN to HAN, flight VN254" width="900" height="900" loading="lazy" draggable="false"></figure><figure class="card" style="--i:6"><img src="../play/p7.webp" alt="Cream poster in brown ZenDS: Bánh mì de M. Vu est désormais disponible à Paris" width="900" height="900" loading="lazy" draggable="false"></figure><figure class="card" style="--i:7"><img src="../play/p8.webp" alt="Cream poster in coral ZenDS Rounded: Bánh mì de M. Vu est désormais disponible à Paris" width="900" height="900" loading="lazy" draggable="false"></figure></div></div>
+ <div class="carctl"><button class="cb" id="car-p" aria-label="Previous poster">←</button><span id="carn" aria-live="polite">01 / 08</span><button class="cb" id="car-n" aria-label="Next poster">→</button></div>
+</section>
+
+<section class="lic" id="licence" aria-labelledby="lc-h">
+ <div class="sh rh"><span class="no">08</span><h2 id="lc-h">Licence</h2><p>ZenDS Complete · one-time payment</p></div>
+ <div class="amt">$79</div>
+ <ul>
+  <li>Both families, all 16 styles</li><li>OTF, TTF, WOFF2, variable</li>
+  <li>Print, packaging, logos</li><li>Websites, unlimited views</li>
+  <li>PDFs, e-books, apps, games</li><li>Video, broadcast, social</li>
+  <li>Unlimited users</li><li>Free updates forever</li>
+ </ul>
+ <div class="acts"><a class="btn solid" href="mailto:hello@dizai.studio?subject=ZenDS%20licence"><span>Buy licence</span><span>$79</span></a><a class="btn" id="trial" href="../ZenDS-v0.301-Trial.zip"><span>Free trial · Regular</span><span>283 KB</span></a></div>
+ <p class="note">Placeholder price. Orders: hello@dizai.studio. The trial is for personal, non-commercial use.</p>
+</section>
+
+<section id="faq" aria-labelledby="fq-h">
+ <div class="sh rh"><span class="no">09</span><h2 id="fq-h">FAQ</h2><p>The licence in plain words</p></div>
+ <div>
+  <details><summary>What can I do with the licence?</summary><p>Anything except redistribute the fonts. Use them in print, logos, packaging, websites, PDFs, apps, games, video and broadcast, for your own projects and for client work, with no limits on projects, print runs or page views.</p></details>
+  <details><summary>How many people can use it?</summary><p>Everyone in your organisation, on as many computers as you need. There is one price for a freelancer and for a company.</p></details>
+  <details><summary>Can my client use the fonts?</summary><p>You may send your client designs and PDFs with the fonts embedded. If the client wants to install the fonts and edit the work themselves, they need their own licence.</p></details>
+  <details><summary>Do I get updates?</summary><p>Yes, every future update of ZenDS and ZenDS Rounded is free, including new glyphs and styles.</p></details>
+  <details><summary>What is not allowed?</summary><p>Sharing or reselling the font files, putting them in templates, mock-ups or logo makers that others can extract the fonts from, and releasing modified versions of the fonts.</p></details>
+  <details><summary>Can I trademark a logo made with ZenDS?</summary><p>Yes. You can register a trademark for a logo or lettering made with the fonts. The typeface itself stays the property of Đìzai Studio.</p></details>
+  <details><summary>Which file should I install?</summary><p>On a computer, install one variable file per family; it holds every weight and the italic. Or install the static OTF set instead, not both. On the web, use the WOFF2 files.</p></details>
+ </div>
+</section>
+
+<footer>
+ <div class="row z"><span>© 2026 Đìzai Studio</span><span>hello@dizai.studio</span></div>
+ <span class="fit flogo" aria-label="ZenDS Type">ZenDS<small>Type</small></span>
+</footer>
+</main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const pr=(a,b,v)=>{$(a).setAttribute('aria-pressed',v);$(b).setAttribute('aria-pressed',!v)};
+function fit(){for(const el of document.querySelectorAll('.fit')){const p=el.parentElement,cs=getComputedStyle(p);const w=p.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);el.style.animation='none';const v=el.style.fontVariationSettings;if(el.classList.contains('b'))el.style.fontVariationSettings="'wght' 700";el.style.fontSize='100px';el.style.fontSize=(100*w/el.getBoundingClientRect().width*0.995)+'px';el.style.animation='';el.style.fontVariationSettings=v}capHero()}
+/* the hero never grows past one screen: shrink ZENDS until everything fits */
+function capHero(){const h=document.querySelector('.hero'),wf=$('wfit');if(!h||!wf||innerWidth<=600)return;const mb=document.querySelector('.mbar');const avail=innerHeight-(mb&&mb.offsetParent?mb.offsetHeight:0);for(let i=0;i<3;i++){const last=h.lastElementChild.getBoundingClientRect(),top=h.getBoundingClientRect().top;const need=last.bottom-top+parseFloat(getComputedStyle(h).paddingBottom);const over=need-avail;if(over<=0)break;const fs=parseFloat(wf.style.fontSize);wf.style.fontSize=Math.max(60,fs-over/0.84-1)+'px'}}
+const fro=new ResizeObserver(fit);fro.observe(document.body);document.fonts.ready.then(fit);
+
+/* section index follows scroll */
+const links=[...document.querySelectorAll('.idx a')];
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))},{rootMargin:'-40% 0px -55% 0px'});
+links.forEach(a=>{const t=document.querySelector(a.hash);if(t)io.observe(t)});
+
+/* tester */
+const st={fam:'d',w:700,s:0,z:innerWidth<640?64:140,ss:false,up:false};
+$('sz').value=st.z;
+const tt=$('tt');
+const famVar=f=>f==='d'?'var(--d)':'var(--r)';
+function grow(){tt.style.height='auto';tt.style.height=tt.scrollHeight+'px'}
+function paint(){
+ tt.style.fontFamily=famVar(st.fam);tt.style.fontSize=st.z+'px';
+ tt.style.fontVariationSettings=`'wght' ${st.w},'slnt' ${-st.s}`;tt.style.fontWeight=st.w;
+ tt.style.fontFeatureSettings=st.ss?"'ss01'":'normal';tt.style.textTransform=st.up?'uppercase':'none';
+ $('wg-o').textContent=st.w;$('sl-o').textContent=st.s+'°';$('sz-o').textContent=st.z;
+ pr('f-d','f-r',st.fam==='d');pr('ss-on','ss-off',st.ss);pr('c-u','c-n',st.up);grow();
+}
+$('wg').addEventListener('input',e=>{st.w=+e.target.value;paint()});
+$('sl').addEventListener('input',e=>{st.s=+e.target.value;paint()});
+$('sz').addEventListener('input',e=>{st.z=+e.target.value;paint()});
+$('f-d').onclick=()=>{st.fam='d';paint()};$('f-r').onclick=()=>{st.fam='r';paint()};
+$('ss-on').onclick=()=>{st.ss=true;paint()};$('ss-off').onclick=()=>{st.ss=false;paint()};
+$('c-u').onclick=()=>{st.up=true;paint()};$('c-n').onclick=()=>{st.up=false;paint()};
+tt.addEventListener('input',grow);
+const presets=[
+ ['Morning','MỘT SÁNG\nTRỜI TRONG XANH'],
+ ['Stacked accents','NGUYỄN TUYẾT\nẤN ĐỘ · KHỔNG LỒ'],
+ ['Sentence','Chữ đẹp là chữ đọc được từ bên kia đường.'],
+ ['Pangram','The quick brown fox jumps over the lazy dog'],
+ ['Кириллица','Съешь же ещё этих мягких французских булок'],
+ ['Figures','0123456789\n½ ⅔ ⅞ Ⅷ ⑦ № 42 ₫']];
+$('presets').innerHTML=presets.map((p,i)=>(i?'<span>*</span>':'')+`<button type="button" data-i="${i}">${p[0]}</button>`).join('');
+$('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tt.value=presets[+b.dataset.i][1];grow()});
+paint();document.fonts.ready.then(grow);
+
+/* styles */
+const W=[['Regular',400],['Medium',500],['SemiBold',600],['Bold',700]];
+const words=['Mưa rào chiều thứ Bảy','Đèn neon sáng phố cũ','Phố đông người qua lại','Gió đổi hướng về khuya'];
+let sf='d';
+function wts(){
+ const out=[];
+ for(const it of [0,1]) W.forEach(([n,w],i)=>{
+  const name=it?(n==='Regular'?'Italic':n+' Italic'):n;
+  out.push(`<div class="srow"><div class="nm">${name}<span>${w}${it?' · −10°':''}</span></div><div class="tx" style="font-family:${famVar(sf)};font-variation-settings:'wght' ${w},'slnt' ${it?-10:0};font-weight:${w}">${words[(i+it)%4]}</div></div>`);
+ });
+ $('wts').innerHTML=out.join('');pr('s-d','s-r',sf==='d');
+}
+$('s-d').onclick=()=>{sf='d';wts()};$('s-r').onclick=()=>{sf='r';wts()};
+wts();
+
+/* vietnamese switch */
+const vs=v=>{$('vq').style.fontFeatureSettings=v?"'ss01'":'normal';pr('v-on','v-off',v)};
+$('v-on').onclick=()=>vs(true);$('v-off').onclick=()=>vs(false);
+
+const ALL=[...`!"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_\`abcdefghijklmnopqrstuvwxyz{|}~¡¢£¤¥¦§¨©ª«¬®¯°±²³´µ¶·¸¹º»¼½¾¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿĀāĂăĄąĆćĈĉĊċČčĎďĐđĒēĔĕĖėĘęĚěĜĝĞğĠġĢģĤĥĦħĨĩĪīĬĭĮįİıĲĳĴĵĶķĸĹĺĻļĽľĿŀŁłŃńŅņŇňŊŋŌōŎŏŐőŒœŔŕŖŗŘřŚśŜŝŞşŠšŢţŤťŦŧŨũŪūŬŭŮůŰűŲųŴŵŶŷŸŹźŻżŽžſƠơƯưȘșȚțȷˆˇ˘˙˚˛˜˝ЀЁЂЃЄЅІЇЈЉЊЋЌЍЎЏАБВГДЕЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯабвгдежзийклмнопрстуфхцчшщъыьэюяѐёђѓєѕіїјљњћќѝўџҐґẀẁẂẃẄẅẞẠạẢảẤấẦầẨẩẪẫẬậẮắẰằẲẳẴẵẶặẸẹẺẻẼẽẾếỀềỂểỄễỆệỈỉỊịỌọỎỏỐốỒồỔổỖỗỘộỚớỜờỞởỠỡỢợỤụỦủỨứỪừỬửỮữỰựỲỳỴỵỶỷỸỹ–—‘’‚“”„•…‰‹›⁄⁰ⁱ⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾ⁿ₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎ₐₑₒₓₕₖₗₘₙₚₛₜ₫€№™⅐⅑⅒⅓⅔⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞⅟ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩⅪⅫⅬⅭⅮⅯⅰⅱⅲⅳⅴⅵⅶⅷⅸⅹⅺⅻⅼⅽⅾⅿↃↄ↉←↑→↓↔↕↖↗↘↙−∞≠①②③④⑤⑥⑦⑧⑨⑴⑵⑶⑷⑸⑹⑺⑻⑼⒈⒉⒊⒋⒌⒍⒎⒏⒐⓪⓵⓶⓷⓸⓹⓺⓻⓼⓽⓿`];
+const VN=/[Ạ-ỹƠơƯưĐđĂăÂâÊêÔô]|[ÀÁÃÈÉÌÍÒÓÕÙÚÝàáãèéìíòóõùúýĨĩŨũ]/;
+const groups=[
+ ['Basic Latin',c=>/[A-Za-z]/.test(c)&&c.charCodeAt(0)<128],
+ ['Vietnamese',c=>VN.test(c)],
+ ['Latin Extended',c=>/\p{L}/u.test(c)&&!/\p{Script=Cyrillic}/u.test(c)],
+ ['Cyrillic',c=>/\p{Script=Cyrillic}/u.test(c)],
+ ['Figures',c=>/\p{N}/u.test(c)],
+ ['Punctuation',c=>/\p{P}/u.test(c)],
+ ['Symbols & marks',c=>true]];
+const esc=c=>c.replace(/[&<>"']/g,m=>'&#'+m.charCodeAt(0)+';');
+const bins=groups.map(()=>[]);
+for(const c of ALL){const i=groups.findIndex(g=>g[1](c));bins[i].push(c)}
+$('groups').innerHTML=groups.map((g,i)=>bins[i].length?`<div class="grp"><h3><span>${g[0]}</span><span>${bins[i].length}</span></h3><ul>${bins[i].map(c=>`<li><button type="button" data-g="${i}" aria-label="${esc(c)}">${esc(c)}</button></li>`).join('')}</ul></div>`:'').join('');
+let sel=null;
+function showG(b){$('gtx').textContent=b.textContent;$('gcode').textContent='U+'+b.textContent.codePointAt(0).toString(16).toUpperCase().padStart(4,'0');$('ggrp').textContent=groups[+b.dataset.g][0]}
+const gr=$('groups');
+gr.addEventListener('mouseover',e=>{const b=e.target.closest('button');if(b)showG(b)});
+gr.addEventListener('mouseleave',()=>{if(sel)showG(sel)});
+gr.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(sel)sel.setAttribute('aria-pressed','false');sel=b;b.setAttribute('aria-pressed','true');showG(b)});
+const gx=document.querySelector('.gx');
+$('gf-d').onclick=()=>{gx.style.setProperty('--gf','var(--d)');pr('gf-d','gf-r',true)};
+$('gf-r').onclick=()=>{gx.style.setProperty('--gf','var(--r)');pr('gf-d','gf-r',false)};
+$('gw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;gx.style.setProperty('--gw',b.dataset.w);[...$('gw').children].forEach(x=>x.setAttribute('aria-pressed',x===b))});
+sel=[...gr.querySelectorAll('button')].find(b=>b.textContent==='Đ');if(sel){sel.setAttribute('aria-pressed','true');showG(sel)}
+
+/* hero: letters respond to the pointer */
+{
+const word=$('word'),L=[...word.querySelectorAll('span span')];
+const cur=L.map(()=>({w:700,s:0})),tgt=L.map(()=>({w:700,s:0}));
+const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let raf=0,last=0,auto=!red;
+function aim(x){const r=word.getBoundingClientRect(),R=r.width*.32;
+ L.forEach((el,i)=>{const b=el.getBoundingClientRect(),c=b.left+b.width/2,d=x-c,k=Math.max(0,1-Math.abs(d)/R);
+  tgt[i].w=700-300*k*k*(3-2*k);tgt[i].s=Math.max(-10,Math.min(0,-d/R*10*k))});
+ const p=Math.max(0,Math.min(1,(x-r.left)/r.width));go()}
+function rest(){tgt.forEach(t=>{t.w=700;t.s=0});go()}
+function go(){if(!raf)raf=requestAnimationFrame(tick)}
+function tick(){raf=0;let moving=false,mw=700,ms=0,md=1e9;
+ L.forEach((el,i)=>{const c=cur[i],t=tgt[i];c.w+=(t.w-c.w)*.18;c.s+=(t.s-c.s)*.18;
+  if(Math.abs(t.w-c.w)>.5||Math.abs(t.s-c.s)>.05)moving=true;
+  el.style.setProperty('--w',c.w.toFixed(1));el.style.setProperty('--s',c.s.toFixed(2));
+  if(c.w<mw){mw=c.w;ms=c.s}});
+ $('ax-wv').textContent=Math.round(mw);$('ax-sv').textContent=ms.toFixed(1).replace('-','−').replace('−0.0','0.0')+'°';
+ $('ax-w').style.left=((mw-400)/300*100)+'%';$('ax-s').style.left=(-ms/10*100)+'%';
+ if(moving)go()}
+word.addEventListener('pointermove',e=>{auto=false;last=performance.now();aim(e.clientX)});
+word.addEventListener('pointerleave',()=>{last=performance.now();rest()});
+/* idle sweep so touch screens and first visits see the axis move */
+function sweep(t){if(auto||performance.now()-last>4000){const r=word.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){aim(r.left+r.width*(.5+.62*Math.sin(t/1400)))}}requestAnimationFrame(sweep)}
+if(!red)requestAnimationFrame(sweep);else{$('ax-wv').textContent=700}
+tick();
+}
+
+/* style rows load into the tester */
+$('wts').addEventListener('click',e=>{const r=e.target.closest('.srow');if(!r)return;const i=[...$('wts').children].indexOf(r);const w=W[i%4][1],it=i>3;
+ st.w=w;st.s=it?10:0;st.fam=sf;$('wg').value=w;$('sl').value=st.s;paint();glide($('tester'))});
+
+/* glyph: pop on change, copy on click */
+let tmr=0;const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tmr);tmr=setTimeout(()=>t.classList.remove('on'),1400)};
+new MutationObserver(()=>{const g=$('gch');g.classList.remove('pop');void g.offsetWidth;g.classList.add('pop')}).observe($('gch'),{childList:true,characterData:true,subtree:true});
+$('groups').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;navigator.clipboard?.writeText(b.textContent).then(()=>toast('Copied '+b.textContent),()=>{})});
+}
+
+/* in-page links glide instead of jumping */
+(function(){let raf=0;const stop=()=>cancelAnimationFrame(raf);
+['wheel','touchstart','keydown'].forEach(e=>addEventListener(e,stop,{passive:true}));
+function glide(el){stop();const mb=document.querySelector('.mbar');const off=mb&&mb.offsetParent?mb.offsetHeight:0;
+ const y0=scrollY,y1=Math.max(0,Math.min(el.getBoundingClientRect().top+scrollY-off,document.documentElement.scrollHeight-innerHeight)),d=y1-y0;
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches||Math.abs(d)<2){scrollTo(0,y1);return}
+ const T=Math.min(1100,Math.max(450,Math.abs(d)*.25)),t0=performance.now();
+ const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+ const step=n=>{const t=Math.min(1,(n-t0)/T);scrollTo(0,y0+d*ease(t));if(t<1)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
+window.glide=glide;
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.metaKey||e.ctrlKey)return;const id=a.getAttribute('href').slice(1);const el=id?document.getElementById(id):document.body;if(!el)return;e.preventDefault();glide(el);history.replaceState(null,'','#'+id)});
+})();
+
+/* metric lines follow the glyph's real baseline, measured, not estimated */
+function placeMetrics(){const fig=document.querySelector('.gfig'),bl=document.querySelector('#gch .bl');if(!fig||!bl)return;
+ const fs=parseFloat(getComputedStyle(document.getElementById('gch')).fontSize),y0=bl.getBoundingClientRect().top-fig.getBoundingClientRect().top-fig.clientTop;
+ for(const m of fig.querySelectorAll('.ml'))m.style.top=(y0-(+m.dataset.v)/1000*fs)+'px'}
+new ResizeObserver(placeMetrics).observe(document.querySelector('.gfig'));document.fonts.ready.then(placeMetrics);
+
+/* playground carousel: drag, arrows, keys, slow idle spin */
+(function(){const car=document.getElementById('car'),ring=document.getElementById('ring');if(!car)return;
+ const cards=[...ring.children],N=cards.length,step=360/N,red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let a=0,v=0,target=null,drag=null,hover=false,last=performance.now(),idle=0;
+ const front=()=>((Math.round(-a/step)%N)+N)%N;
+ function paint(){ring.style.setProperty('--a',a.toFixed(3));const f=front();
+  cards.forEach((c,i)=>{let d=Math.abs((((i*step+a)%360)+540)%360-180);c.style.filter=`brightness(${1-Math.min(d,180)/180*.45})`});
+  document.getElementById('carn').textContent=String(f+1).padStart(2,'0')+' / '+String(N).padStart(2,'0')}
+ function go(dir){const base=Math.round(a/step)*step;target=(target!==null?target:base)-dir*step;idle=0}
+ function tick(t){const dt=Math.min(50,t-last);last=t;idle+=dt;
+  if(drag){}else if(target!==null){a+=(target-a)*Math.min(1,dt/90);if(Math.abs(target-a)<.05){a=target;target=null}}
+  else if(Math.abs(v)>.01){a+=v*dt;v*=Math.pow(.94,dt/16);if(Math.abs(v)<.01){target=Math.round(a/step)*step}}
+  else if(!red&&!hover&&idle>1500){a-=dt*.006}
+  paint();requestAnimationFrame(tick)}
+ car.addEventListener('pointerdown',e=>{drag={x:e.clientX,a,t:e.timeStamp,px:e.clientX};target=null;v=0;car.setPointerCapture(e.pointerId);car.classList.add('drag')});
+ car.addEventListener('pointermove',e=>{if(!drag)return;const k=step/(car.querySelector('.card').offsetWidth*.9);a=drag.a+(e.clientX-drag.x)*k;const dt=e.timeStamp-drag.t;if(dt>0){v=(e.clientX-drag.px)*k/dt}drag.t=e.timeStamp;drag.px=e.clientX});
+ const up=()=>{if(!drag)return;drag=null;idle=0;car.classList.remove('drag');if(Math.abs(v)<.02){v=0;target=Math.round(a/step)*step}};
+ car.addEventListener('pointerup',up);car.addEventListener('pointercancel',up);
+ let wt=0;car.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();const k=step/(car.querySelector('.card').offsetWidth*.9);
+  target=null;v=0;a-=e.deltaX*k;idle=0;clearTimeout(wt);wt=setTimeout(()=>{target=Math.round(a/step)*step},140)},{passive:false});
+ car.addEventListener('pointerenter',()=>hover=true);car.addEventListener('pointerleave',()=>{hover=false});
+ document.getElementById('car-p').onclick=()=>go(-1);document.getElementById('car-n').onclick=()=>go(1);
+ car.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){go(-1);e.preventDefault()}if(e.key==='ArrowRight'){go(1);e.preventDefault()}});
+ paint();requestAnimationFrame(tick)})();
+</script>
+<script>
+(function(){const boxes=[...document.querySelectorAll('.box')];
+ function place(b,anim){const on=b.querySelector('[aria-pressed=true]'),k=b._k;if(!on||!on.offsetWidth){k.style.opacity=0;return}
+  if(!anim){k.style.transition='none'}k.style.opacity=1;k.style.width=on.offsetWidth+'px';k.style.transform=`translateX(${on.offsetLeft}px)`;
+  if(!anim){k.offsetWidth;k.style.transition=''}}
+ boxes.forEach(b=>{if(!b.querySelector('button'))return;const k=document.createElement('b');k.className='knob';k.setAttribute('aria-hidden','true');b.prepend(k);b._k=k;b.classList.add('k');place(b,false);
+  new MutationObserver(()=>place(b,true)).observe(b,{subtree:true,attributes:true,attributeFilter:['aria-pressed']});
+  new ResizeObserver(()=>place(b,false)).observe(b)});
+ document.fonts&&document.fonts.ready.then(()=>boxes.forEach(b=>b._k&&place(b,false)))})();
+</script>
+</body>
+</html>
