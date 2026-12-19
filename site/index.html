@@ -72,6 +72,8 @@ section{padding:clamp(40px,5vw,88px) var(--g) clamp(28px,4vw,64px)}
  aside{display:none}
  .mbar{display:flex;position:sticky;top:0;z-index:5;height:52px;align-items:center;justify-content:space-between;padding:0 var(--g);background:var(--side-bg);border-bottom:1px solid rgba(13,13,13,.12)}
  .mbar a{text-decoration:none}
+ .mbar .mlogo{font-weight:700;font-size:22px;white-space:nowrap}
+ .mbar .mlogo small{font-size:inherit;font-weight:500}
  .sh p{text-align:left}
 }
 
@@ -254,7 +256,7 @@ footer .row{display:flex;justify-content:space-between;gap:12px;margin-bottom:12
 </style>
 </head>
 <body>
-<div class="mbar z"><a href="#top">ZenDS</a><a href="#licence">Buy · $79</a></div>
+<div class="mbar z"><a href="#top" class="mlogo">ZenDS <small>Type</small></a><a href="#licence">Buy · $79</a></div>
 <div class="page">
 <aside aria-label="About ZenDS">
  <a class="logo" href="#top"><span class="fit">ZenDS <small>Type</small></span></a>
