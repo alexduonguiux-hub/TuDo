@@ -236,9 +236,9 @@ input[type=range]::-moz-range-thumb{width:10px;height:24px;background:var(--ink)
 
 
 /* playground: perspective carousel */
-.car{--n:8;--cw:clamp(210px,24vw,400px);--r:calc(var(--cw)*1.38);perspective:calc(var(--cw)*4.2);height:calc(var(--cw)*1.2);display:grid;place-items:center;overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;outline-offset:-3px}
+.car{--n:8;--cw:clamp(210px,24vw,400px);--r:calc(var(--cw)*1.38);perspective:calc(var(--cw)*4.2);height:calc(var(--cw)*1.4);display:grid;place-items:center;overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;outline-offset:-3px}
 .car.drag{cursor:grabbing}
-.ring{position:relative;width:var(--cw);height:var(--cw);transform-style:preserve-3d;transform:translateZ(calc(var(--r)*-1)) rotateX(-6deg) rotateY(calc(var(--a,0)*1deg))}
+.ring{position:relative;width:var(--cw);height:var(--cw);transform-style:preserve-3d;transform:translateY(calc(var(--cw)*-.12)) translateZ(calc(var(--r)*-1)) rotateX(-6deg) rotateY(calc(var(--a,0)*1deg))}
 .card{position:absolute;inset:0;margin:0;transform:rotateY(calc(var(--i)*45deg)) translateZ(var(--r));backface-visibility:hidden;transition:filter .3s}
 .card img{display:block;width:100%;height:100%;pointer-events:none}
 .carctl{display:flex;justify-content:center;align-items:center;gap:20px;margin-top:8px;font:600 20px/1 var(--d)}
@@ -387,7 +387,7 @@ TRỜI TRONG XANH</textarea>
 </section>
 
 <section id="playground" aria-labelledby="pg-h">
- <div class="sh rh"><span class="no">07</span><h2 id="pg-h">Playground</h2><p>Posters set in ZenDS. Drag to spin, or use the arrows.</p></div>
+ <div class="sh rh"><span class="no">07</span><h2 id="pg-h">Playground</h2><p>Posters set in ZenDS. Drag or swipe to spin, or use the arrows.</p></div>
  <div class="car" id="car" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Posters set in ZenDS"><div class="ring" id="ring"><figure class="card" style="--i:0"><img src="play/p1.webp" alt="ZenDS Typeface poster, Default and Rounded, coral" width="900" height="900" loading="lazy" draggable="false"></figure><figure class="card" style="--i:1"><img src="play/p2.webp" alt="Bánh mì poster in ZenDS Rounded with a photo of four baguettes" width="900" height="900" loading="lazy" draggable="false"></figure><figure class="card" style="--i:2"><img src="play/p3.webp" alt="Bánh mì advert: Les saveurs de la culture culinaire Vietnamienne" width="900" height="900" loading="lazy" draggable="false"></figure><figure class="card" style="--i:3"><img src="play/p4.webp" alt="Coral poster filled with the ZenDS alphabet and symbols" width="900" height="900" loading="lazy" draggable="false"></figure><figure class="card" style="--i:4"><img src="play/p5.webp" alt="ZenDS Weather poster: HCM City 32–36°C" width="900" height="900" loading="lazy" draggable="false"></figure><figure class="card" style="--i:5"><img src="play/p6.webp" alt="ZenDS Airline ticket poster: SGN to HAN, flight VN254" width="900" height="900" loading="lazy" draggable="false"></figure><figure class="card" style="--i:6"><img src="play/p7.webp" alt="Cream poster in brown ZenDS: Bánh mì de M. Vu est désormais disponible à Paris" width="900" height="900" loading="lazy" draggable="false"></figure><figure class="card" style="--i:7"><img src="play/p8.webp" alt="Cream poster in coral ZenDS Rounded: Bánh mì de M. Vu est désormais disponible à Paris" width="900" height="900" loading="lazy" draggable="false"></figure></div></div>
  <div class="carctl"><button class="cb" id="car-p" aria-label="Previous poster">←</button><span id="carn" aria-live="polite">01 / 08</span><button class="cb" id="car-n" aria-label="Next poster">→</button></div>
 </section>
@@ -591,6 +591,8 @@ new ResizeObserver(placeMetrics).observe(document.querySelector('.gfig'));docume
  car.addEventListener('pointermove',e=>{if(!drag)return;const k=step/(car.querySelector('.card').offsetWidth*.9);a=drag.a+(e.clientX-drag.x)*k;const dt=e.timeStamp-drag.t;if(dt>0){v=(e.clientX-drag.px)*k/dt}drag.t=e.timeStamp;drag.px=e.clientX});
  const up=()=>{if(!drag)return;drag=null;idle=0;car.classList.remove('drag');if(Math.abs(v)<.02){v=0;target=Math.round(a/step)*step}};
  car.addEventListener('pointerup',up);car.addEventListener('pointercancel',up);
+ let wt=0;car.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();const k=step/(car.querySelector('.card').offsetWidth*.9);
+  target=null;v=0;a-=e.deltaX*k;idle=0;clearTimeout(wt);wt=setTimeout(()=>{target=Math.round(a/step)*step},140)},{passive:false});
  car.addEventListener('pointerenter',()=>hover=true);car.addEventListener('pointerleave',()=>{hover=false});
  document.getElementById('car-p').onclick=()=>go(-1);document.getElementById('car-n').onclick=()=>go(1);
  car.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){go(-1);e.preventDefault()}if(e.key==='ArrowRight'){go(1);e.preventDefault()}});
