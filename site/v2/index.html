@@ -50,8 +50,10 @@ p{margin:0}
 .top nav a{position:relative;text-decoration:none;color:var(--mute);transition:color .2s}
 .top nav a:hover,.top nav a.on{color:var(--ink)}
 .top nav a.on::before{content:"→";position:absolute;right:calc(100% + 3px)}
-.top .buy{grid-column:11/13;justify-self:end;text-decoration:none;font-weight:700}
-.top .buy:hover{text-decoration:underline;text-underline-offset:3px}
+.top .buy{grid-column:11/13;justify-self:end;display:inline-flex;align-items:center;height:32px;padding:0 12px;border:1.5px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:700;white-space:nowrap;transition:background .3s,color .3s,border-color .3s}
+.top .buy:hover{background:rgba(156,66,52,.08)}
+.top .buy.solid{background:var(--ink);color:var(--paper)}
+.top .buy.solid:hover{background:#84372b;border-color:#84372b}
 @media(max-width:800px){.top nav{display:none}.top .logo{grid-column:1/8}.top .buy{grid-column:8/13}}
 
 /* section head: number + name left, descriptor right, hairline over the whole width */
@@ -609,5 +611,9 @@ new ResizeObserver(placeMetrics).observe(document.querySelector('.gfig'));docume
  document.fonts&&document.fonts.ready.then(()=>boxes.forEach(b=>b._k&&place(b,false)))})();
 </script>
 <script>addEventListener('keydown',e=>{if((e.key==='g'||e.key==='G')&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName))document.getElementById('gridov').classList.toggle('on')})</script>
+<script>
+(()=>{const b=document.querySelector('.top .buy'),h=document.querySelector('.hero .cols .btn');if(!b||!h)return;
+new IntersectionObserver(([e])=>b.classList.toggle('solid',!e.isIntersecting&&e.boundingClientRect.top<0)).observe(h)})();
+</script>
 </body>
 </html>
