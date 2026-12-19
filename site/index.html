@@ -4,304 +4,337 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ZenDS typeface</title>
-<meta name="claude:search" content="Landing page that sells the ZenDS typeface by Đìzai Studio, in two families: ZenDS and ZenDS Rounded. Visitors try the variable font in a live type tester with weight, slant and size controls, browse styles, Vietnamese and Cyrillic support, the glyph set and OpenType features, then buy a one-time licence or download a free trial. Warm grey and taupe poster look with condensed display type, like an independent foundry specimen site.">
+<meta name="claude:search" content="Type foundry specimen and sales page for ZenDS and ZenDS Rounded, a condensed display typeface by Đìzai Studio. Visitors try the variable fonts in a live type tester, see sample posters, compare the two families, browse the sixteen styles and the glyph set, then buy one licence or download a free trial. Poster-like look with full-width vermilion, black and taupe colour fields, giant condensed lettering and hairline rules.">
 <meta name="description" content="ZenDS and ZenDS Rounded — a condensed display typeface family by Đìzai Studio. Variable weight 400–700 and italic, full Vietnamese, Latin and Cyrillic. One licence for every use.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-@font-face{font-family:"ZenDS";src:url("fonts/ZenDS-VF.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
-@font-face{font-family:"ZenDS Rounded";src:url("fonts/ZenDSRounded-VF.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
-:root{color-scheme:light dark;
- --bg:light-dark(#d7d6d2,#16150f);--ink:light-dark(#1b1a16,#ecebe5);--taupe:light-dark(#8e8170,#b9aa90);
- --soft:light-dark(#c9c7c1,#23211b);--line:light-dark(#b4b1a9,#3a372f);--hot:light-dark(#e2451d,#ff6a3d);--card:light-dark(#e6e5e1,#1e1c16);
- --d:"ZenDS",Impact,"Arial Narrow",sans-serif;--r:"ZenDS Rounded","ZenDS",Impact,sans-serif;--t:Inter,system-ui,sans-serif}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@font-face{font-family:"ZenDS";src:url("fonts/ZenDS-VF.woff2") format("woff2");font-weight:400 700;font-display:block}
+@font-face{font-family:"ZenDS Rounded";src:url("fonts/ZenDSRounded-VF.woff2") format("woff2");font-weight:400 700;font-display:block}
+:root{color-scheme:light;--paper:#e6e4de;--ink:#141310;--red:#ff4a1c;--taupe:#8e8170;--stone:#cfcbc1;
+ --d:"ZenDS",Impact,"Arial Narrow",sans-serif;--r:"ZenDS Rounded","ZenDS",Impact,sans-serif;--t:Inter,system-ui,sans-serif;--g:max(5vw,16px)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--t);overflow-x:clip}
+html{scroll-padding-top:60px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--t);overflow-x:clip}
 a{color:inherit}
-img,svg{max-width:100%}
-.band{padding-block:clamp(36px,6vw,88px);padding-inline:max(5vw,16px)}
-.wrap{max-width:1240px;margin-inline:auto}
-h1,h2,h3{font-family:var(--d);font-weight:700;line-height:1.02;margin:0}
-h2{font-size:clamp(34px,5.4vw,60px);margin-bottom:.4em}
 p{margin:0 0 1em;max-width:62ch}
-.muted{color:color-mix(in srgb,var(--ink) 62%,transparent)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px/1 var(--t);text-decoration:none;border:2px solid var(--ink);cursor:pointer;background:none;color:var(--ink)}
-.btn.buy{background:var(--hot);border-color:var(--hot);color:#fff}
-.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+h2,h3{font-family:var(--d);font-weight:700;line-height:.95;margin:0}
+h2{font-size:clamp(44px,7vw,96px);margin-bottom:.35em}
+.band{padding:clamp(40px,7vw,104px) var(--g)}
+.wrap{max-width:1240px;margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;font:600 16px/1 var(--t);text-decoration:none;background:var(--ink);color:var(--paper);border:2px solid var(--ink);cursor:pointer}
+.btn.ghost{background:none;color:var(--ink)}
+.btn:hover{background:var(--red);border-color:var(--red);color:var(--ink)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.dark :focus-visible{outline-color:var(--red)}
 
 /* nav */
-nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:none}
-nav .logo{font:700 26px/1 var(--d);text-decoration:none;letter-spacing:.01em}
-nav .links{display:flex;gap:18px;flex:1;overflow-x:auto;white-space:nowrap}
-nav .links a{text-decoration:none;font-size:15px;padding:12px 0}
-nav .links a:hover{color:var(--hot)}
-nav .btn{min-height:40px;padding:0 16px;font-size:15px}
-@media(max-width:640px){nav .links{display:none}nav .wrap{justify-content:space-between}}
+nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:24px;height:56px;padding:0 var(--g);background:var(--ink);color:var(--paper)}
+nav .logo{font:700 28px/1 var(--d);text-decoration:none}
+nav .links{display:flex;gap:22px;flex:1;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+nav .links a{text-decoration:none;font-size:15px;padding:16px 0;opacity:.75}
+nav .links a:hover{opacity:1;color:var(--red)}
+nav .buy{display:flex;align-items:center;height:56px;margin-right:calc(-1*var(--g));padding:0 var(--g) 0 22px;background:var(--red);color:var(--ink);font:600 15px/1 var(--t);text-decoration:none;white-space:nowrap}
+@media(max-width:700px){nav .links{display:none}nav{justify-content:space-between}}
 
 /* hero */
-.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
-@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
-.poster{background:var(--soft);border-radius:6px;padding:clamp(18px,3vw,36px) clamp(14px,2.4vw,30px);color:var(--taupe);text-align:center;font-family:var(--d);line-height:.9;font-size:clamp(38px,6.6vw,92px);user-select:none}
-.poster div{white-space:nowrap}
-.poster .b{font-weight:700}
-.hero h1{font-size:clamp(72px,13vw,168px);line-height:.86;letter-spacing:-.005em}
-.hero h1 span{display:block;font-family:var(--r);font-weight:400;color:var(--taupe)}
-.hero .lead{font-size:clamp(17px,1.6vw,20px);margin:22px 0 26px}
-.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin:26px 0 0;padding:0;list-style:none}
-.facts li{font:600 15px/1.3 var(--t)}
-.facts b{display:block;font:700 clamp(30px,3.6vw,44px)/1 var(--d)}
-.cta{display:flex;flex-wrap:wrap;gap:12px}
+.hero{background:var(--red);padding:18px var(--g) clamp(28px,4vw,48px);min-height:calc(100svh - 56px);display:flex;flex-direction:column}
+.meta{display:flex;justify-content:space-between;gap:16px;font-size:14px;border-bottom:1.5px solid var(--ink);padding-bottom:12px}
+.fit{display:block;width:max-content;white-space:nowrap;line-height:.8;font-size:30vw}
+.hero h1{margin:auto 0 0;font-weight:700}
+.hero h1 .a{font-family:var(--d);padding-top:.06em}
+.hero h1 .b{font-family:var(--r);color:var(--paper);animation:wg 6s ease-in-out infinite alternate}
+@keyframes wg{from{font-variation-settings:'wght' 400}to{font-variation-settings:'wght' 700}}
+.hrow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end;border-top:1.5px solid var(--ink);padding-top:20px;margin-top:clamp(16px,2vw,28px)}
+.hrow p{font-size:clamp(17px,1.5vw,20px);margin:0}
+.cta{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+@media(max-width:760px){.hrow{grid-template-columns:minmax(0,1fr)}.cta{justify-content:flex-start}}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:24px 0 0;padding:0;list-style:none;border-top:1.5px solid var(--ink)}
+.facts li{padding:12px 12px 0 0;font-size:14px}
+.facts b{display:block;font:700 clamp(34px,4.6vw,64px)/1 var(--d)}
+@media(prefers-reduced-motion:reduce){.hero h1 .b{animation:none;font-variation-settings:'wght' 700}}
 
 /* tester */
-.tester{background:var(--ink);color:var(--bg)}
-.tester .muted{color:color-mix(in srgb,var(--bg) 65%,transparent)}
-.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px 22px;margin:6px 0 22px}
-.ctl label{display:flex;justify-content:space-between;font:500 14px/1.3 var(--t);margin-bottom:6px}
-.ctl output{font-variant-numeric:tabular-nums;color:var(--taupe)}
-input[type=range]{width:100%;height:44px;accent-color:var(--hot);background:none}
-.seg{display:flex;border:2px solid color-mix(in srgb,var(--bg) 40%,transparent);border-radius:999px;overflow:hidden}
-.seg button{flex:1;min-height:44px;border:0;background:none;color:inherit;font:600 15px/1 var(--t);cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--bg);color:var(--ink)}
-.ctl .tog,.tog{display:flex;justify-content:flex-start;align-items:center;gap:10px;min-height:44px;font:500 15px/1.2 var(--t);cursor:pointer}
-.tog input{width:22px;height:22px;accent-color:var(--hot)}
-#tt{width:100%;min-height:2.2em;border:0;border-top:1px solid color-mix(in srgb,var(--bg) 30%,transparent);border-bottom:1px solid color-mix(in srgb,var(--bg) 30%,transparent);background:none;color:var(--bg);font-family:var(--d);line-height:1.02;padding:.25em 0;resize:vertical;overflow-wrap:anywhere}
-.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.presets button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid color-mix(in srgb,var(--bg) 45%,transparent);background:none;color:inherit;font:500 14px/1 var(--t);cursor:pointer}
-.presets button:hover{border-color:var(--hot)}
+.dark{background:var(--ink);color:var(--paper)}
+.tb{display:grid;grid-template-columns:auto repeat(3,minmax(140px,1fr)) auto;border-block:1px solid #3d3a33}
+.tb>*{padding:12px 16px;border-right:1px solid #3d3a33;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.tb>*:first-child{padding-left:0}.tb>*:last-child{border-right:0;padding-right:0}
+.tb label{display:flex;justify-content:space-between;font-size:13px;color:#b9b5aa}
+.tb output{color:var(--paper)}
+@media(max-width:900px){.tb{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tb>*{border-right:0;border-bottom:1px solid #3d3a33;padding-inline:0 16px}.tb>*:first-child,.tb>*:last-child{grid-column:1/-1}.tb>*:last-child{border-bottom:0}}
+@media(max-width:600px){.tb{grid-template-columns:minmax(0,1fr)}.tb>*{padding-inline:0}.tg{justify-content:flex-start}.meta span:nth-child(2){display:none}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.seg{display:flex}
+.seg button{min-height:44px;padding:0 16px;font:600 15px/1 var(--t);background:none;color:inherit;border:1.5px solid currentColor;cursor:pointer;flex:1}
+.seg button+button{border-left:0}
+.seg button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:var(--ink)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:none;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:#5a564c}
+input[type=range]::-moz-range-track{height:2px;background:#5a564c}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:22px;margin-top:-10px;background:var(--red);border:0}
+input[type=range]::-moz-range-thumb{width:16px;height:22px;background:var(--red);border:0;border-radius:0}
+.tg{display:flex;gap:8px;flex-direction:row!important;flex-wrap:wrap}
+.tg button{min-height:44px;padding:0 14px;font:600 14px/1 var(--t);background:none;color:inherit;border:1.5px solid #5a564c;cursor:pointer}
+.tg button[aria-pressed=true]{border-color:var(--paper);background:var(--paper);color:var(--ink)}
+#tt{display:block;width:100%;min-height:2.3em;background:none;border:0;color:var(--paper);resize:vertical;padding:.25em 0;margin:clamp(20px,3vw,40px) 0;line-height:1.02;overflow:hidden;font-family:var(--d)}
+#tt:focus-visible{outline:0}
+.presets{display:flex;flex-wrap:wrap;gap:0 22px;border-top:1px solid #3d3a33;padding-top:14px}
+.presets button{background:none;border:0;color:#b9b5aa;font:500 15px/1 var(--t);min-height:44px;cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#5a564c}
+.presets button:hover{color:var(--red)}
+
+/* in use */
+.use{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,24px)}
+@media(max-width:860px){.use{grid-template-columns:minmax(0,1fr)}.po{aspect-ratio:auto;min-height:440px}}
+.po{aspect-ratio:3/4;display:flex;flex-direction:column;padding:clamp(18px,2.4vw,28px);overflow:hidden;font-family:var(--d);line-height:.88}
+.po small{font:500 12px/1.3 var(--t);display:flex;justify-content:space-between;gap:8px}
+.p1{background:var(--stone);color:var(--taupe);text-align:center;justify-content:center;font-size:clamp(40px,4.6vw,62px)}
+.p1 div{white-space:nowrap}
+.p2{background:var(--red);color:var(--ink)}
+.p2 .big{font-size:clamp(64px,7.2vw,100px);white-space:nowrap;font-weight:700;margin:auto 0 .1em}
+.p2 .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1.5px solid;padding-top:10px;margin-top:10px;font-size:clamp(26px,2.6vw,36px)}
+.p2 .row span{font:500 11px/1.4 var(--t);display:block}
+.p3{background:var(--ink);color:var(--paper);font-family:var(--r)}
+.p3 h3{font:700 clamp(64px,7.4vw,104px)/.85 var(--r);color:var(--red);margin:6px 0 auto}
+.p3 ul{list-style:none;margin:0;padding:0;font-size:clamp(24px,2.4vw,32px)}
+.p3 li{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #3d3a33;padding:8px 0 6px;font-weight:500}
+.note{font-size:13px;color:#6f6a5f;margin-top:12px}
 
 /* families */
-.fams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,36px)}
-@media(max-width:720px){.fams{grid-template-columns:minmax(0,1fr)}}
-.fam{background:var(--card);border-radius:6px;padding:clamp(20px,3vw,36px);display:flex;flex-direction:column}
-.fam .big{font-size:clamp(120px,19vw,250px);line-height:1.05;font-weight:700;margin:6px 0 .28em;color:var(--taupe)}
-.fam h3{font-size:clamp(30px,3.4vw,42px)}
-.fam .chars{font-size:clamp(26px,3.2vw,38px);line-height:1.15;overflow-wrap:anywhere;margin:14px 0 0}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media(max-width:760px){.split{grid-template-columns:minmax(0,1fr)}}
+.split>div{padding:clamp(32px,5vw,72px) var(--g)}
+.split .r{background:var(--taupe);font-family:var(--r)}
+.split .l{font-family:var(--d)}
+.split h3{font-size:clamp(32px,3.6vw,48px);font-family:inherit}
+.split .ag{font-size:clamp(160px,24vw,340px);line-height:1;font-weight:700;margin:.05em 0 .15em}
+.split p{font-family:var(--t);max-width:40ch}
+.wf div{font-size:clamp(30px,3.6vw,48px);line-height:1.15;border-top:1px solid color-mix(in srgb,var(--ink) 25%,transparent);padding:6px 0;white-space:nowrap;overflow:hidden;text-overflow:clip}
 
 /* styles */
-.styles{border-top:2px solid var(--ink)}
-.srow{display:grid;grid-template-columns:11em minmax(0,1fr);gap:16px;align-items:baseline;border-bottom:1px solid var(--line);padding:10px 0}
-.srow small{font:500 14px/1.3 var(--t)}
-.srow small span{display:block;color:color-mix(in srgb,var(--ink) 55%,transparent)}
-.srow div{font-size:clamp(30px,5vw,58px);line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:clip}
-@media(max-width:560px){.srow{grid-template-columns:minmax(0,1fr)}}
-.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:22px}
-.head .seg{border-color:var(--line);min-width:260px}
-.head .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:24px}
+.head h2{margin:0}
+.head .seg{color:var(--ink)}
+.srow{display:grid;grid-template-columns:140px minmax(0,1fr);gap:16px;align-items:baseline;border-top:1px solid var(--ink);padding:10px 0 6px}
+.srow small{font-size:13px;line-height:1.3}.srow small span{display:block;color:#6f6a5f}
+.srow div{font-size:clamp(34px,5.6vw,76px);line-height:1.08;white-space:nowrap;overflow:hidden}
+@media(max-width:600px){.srow{grid-template-columns:minmax(0,1fr);gap:0}}
 
 /* vietnamese */
-.viet{background:var(--taupe);color:#16140f}
-.viet .cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:26px}
-@media(max-width:720px){.viet .cmp{grid-template-columns:minmax(0,1fr)}}
-.viet .cmp div{font:700 clamp(44px,7vw,96px)/1 var(--d);border-top:2px solid #16140f;padding-top:14px}
-.viet .cmp small{display:block;font:500 14px/1.4 var(--t);margin-bottom:10px}
-.viet .quote{font:400 clamp(28px,4vw,52px)/1.12 var(--d);margin:0;max-width:24ch}
-
-/* languages + features */
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(20px,3vw,40px)}
-.langs{columns:2 180px;padding:0;margin:0;list-style:none}
-.langs li{break-inside:avoid;padding:8px 0;border-bottom:1px solid var(--line)}
-.langs b{font:700 24px/1.1 var(--d);display:block}
-.langs span{font-size:14px}
-.feat{display:grid;gap:0;border-top:2px solid var(--ink)}
-.feat div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
-.feat b{font:600 15px/1.3 var(--t)}
-.feat b span{display:block;font-weight:400;font-size:14px;color:color-mix(in srgb,var(--ink) 60%,transparent)}
-.feat em{font:400 clamp(26px,3vw,36px)/1.1 var(--d);font-style:normal;overflow-wrap:anywhere}
+.vn h2{color:var(--red)}
+.vn .q{font:400 clamp(40px,6.4vw,92px)/1.06 var(--d);margin:0 0 clamp(28px,4vw,56px);max-width:none}
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-top:1px solid #3d3a33}
+.cmp>div{padding:16px 0 0;font:700 clamp(48px,8.4vw,128px)/1.1 var(--d)}
+.cmp>div+div{border-left:1px solid #3d3a33;padding-left:clamp(14px,3vw,40px);color:var(--red)}
+.cmp small{display:block;font:500 14px/1.3 var(--t);color:#b9b5aa;margin-bottom:12px}
 
 /* glyphs */
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
-.tabs button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:none;color:inherit;font:500 15px/1 var(--t);cursor:pointer}
-.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.gbox{display:grid;grid-template-columns:minmax(0,1fr) clamp(180px,26vw,320px);gap:20px;align-items:start}
-@media(max-width:720px){.gbox{grid-template-columns:minmax(0,1fr)}.gbig{order:-1}}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
-.grid button{aspect-ratio:1;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:none;color:inherit;font:400 26px/1 var(--d);cursor:pointer;padding:0}
-.grid button:hover,.grid button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.gbig{background:var(--card);border-radius:6px;padding:18px;text-align:center;position:sticky;top:84px}
-.gbig div{font:700 clamp(140px,18vw,230px)/1.05 var(--d);color:var(--taupe);min-height:1.05em}
-.gbig small{font:500 14px/1.4 var(--t)}
+.gbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0;border:1px solid var(--ink)}
+@media(max-width:760px){.gbox{grid-template-columns:minmax(0,1fr)}}
+.gbig{background:var(--ink);color:var(--paper);display:flex;flex-direction:column;justify-content:space-between;padding:16px;min-height:300px}
+.gbig #gch{font:700 clamp(180px,22vw,320px)/1 var(--d);text-align:center;margin:auto 0}
+.gbig small{display:flex;justify-content:space-between;font-size:13px;color:#b9b5aa}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));max-height:540px;overflow:auto;align-content:start}
+.grid button{aspect-ratio:1;font:500 26px/1 var(--d);background:none;border:0;border-right:1px solid var(--stone);border-bottom:1px solid var(--stone);cursor:pointer;color:var(--ink)}
+.grid button:hover,.grid button[aria-pressed=true]{background:var(--red)}
+.tabs{display:flex;flex-wrap:wrap;gap:0 22px;margin-bottom:16px}
+.tabs button{background:none;border:0;font:600 15px/1 var(--t);min-height:44px;padding:0;cursor:pointer;color:#6f6a5f}
+.tabs button[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px;text-decoration-color:var(--red)}
 
-/* pricing */
-.price{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:stretch}
-@media(max-width:820px){.price{grid-template-columns:minmax(0,1fr)}}
-.plan{border-radius:6px;padding:clamp(22px,3.4vw,40px);display:flex;flex-direction:column;gap:14px}
-.plan.full{background:var(--ink);color:var(--bg)}
-.plan.trial{background:var(--card)}
-.plan h3{font-size:clamp(32px,3.8vw,46px)}
-.plan .amt{font:700 clamp(64px,9vw,112px)/.9 var(--d)}
-.plan .amt small{font:500 15px/1.3 var(--t);display:block;margin-top:8px}
-.plan ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:6px 22px}
-.plan li{padding:6px 0 6px 26px;position:relative;font-size:15px}
-.plan li::before{content:"";position:absolute;left:0;top:.75em;width:12px;height:12px;border-radius:50%;background:var(--hot)}
-.plan .btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:auto}
-.plan.full .btn:not(.buy){border-color:var(--bg);color:var(--bg)}
-.note{font-size:13px}
+/* specs */
+.specs{background:var(--stone)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px)}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+.specs h2{font-size:clamp(40px,5vw,64px)}
+.li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:12px;border-top:1px solid var(--ink);padding:12px 0;align-items:baseline}
+.li b{font-weight:600;font-size:15px}.li span{font-size:14px;color:#4d4940}
+.li em{font:500 clamp(26px,2.6vw,34px)/1 var(--d);font-style:normal}
+
+/* licence */
+.lic{background:var(--red)}
+.lic .top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;border-bottom:1.5px solid var(--ink);padding-bottom:20px}
+.lic .amt{font:700 clamp(120px,18vw,240px)/.8 var(--d)}
+.lic .amt small{display:block;font:500 14px/1.4 var(--t);margin-top:12px;text-align:right}
+@media(max-width:600px){.lic .top{grid-template-columns:minmax(0,1fr)}.lic .amt small{text-align:left}}
+.lic ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:760px){.lic ul{grid-template-columns:minmax(0,1fr)}}
+.lic li{border-bottom:1px solid color-mix(in srgb,var(--ink) 35%,transparent);padding:14px 16px 14px 0;font-size:16px}
+.lic .act{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:28px}
+.lic .act span{font-size:14px}
+.trial{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:center;margin-top:clamp(32px,5vw,56px);padding-top:20px;border-top:1.5px solid var(--ink)}
+.trial h3{font-size:clamp(32px,3.6vw,48px)}
+.trial p{margin:6px 0 0}
+@media(max-width:600px){.trial{grid-template-columns:minmax(0,1fr)}}
 
 /* faq */
-details{border-bottom:1px solid var(--line);padding:4px 0}
-summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font:700 clamp(22px,2.4vw,28px)/1.15 var(--d);list-style:none}
-summary::after{content:"+";margin-left:auto;padding-left:16px;font-family:var(--t);font-weight:400}
+details{border-top:1px solid var(--ink)}
+details:last-of-type{border-bottom:1px solid var(--ink)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:16px 0;font:700 clamp(24px,2.6vw,34px)/1.1 var(--d)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--red)}
 details[open] summary::after{content:"−"}
-details p{margin:4px 0 16px}
+details p{padding-bottom:12px}
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 48px}
+@media(max-width:860px){.faq{grid-template-columns:minmax(0,1fr)}}
 
-footer{background:var(--ink);color:var(--bg)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:end}
-footer .mark{font:700 clamp(64px,12vw,150px)/.85 var(--d);color:var(--taupe)}
-footer p{margin:0;font-size:14px}
+footer{background:var(--ink);color:var(--paper);padding:clamp(32px,5vw,64px) var(--g) 24px}
+footer .fit{color:var(--red);font-family:var(--d);font-weight:700;line-height:.78}
+footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid #3d3a33;padding-top:16px;margin-top:16px;font-size:14px;color:#b9b5aa}
 </style>
 </head>
 <body>
 
 <nav aria-label="Main">
- <div class="wrap">
-  <a class="logo" href="#top">ZenDS</a>
-  <div class="links"><a href="#tester">Type tester</a><a href="#families">Families</a><a href="#styles">Styles</a><a href="#vietnamese">Vietnamese</a><a href="#glyphs">Glyphs</a><a href="#features">Features</a><a href="#licence">Licence</a><a href="#faq">FAQ</a></div>
-  <a class="btn buy" href="#licence">Buy licence</a>
- </div>
+ <a class="logo" href="#top">ZenDS</a>
+ <div class="links"><a href="#tester">Try it</a><a href="#use">In use</a><a href="#families">Families</a><a href="#styles">Styles</a><a href="#vietnamese">Vietnamese</a><a href="#glyphs">Glyphs</a><a href="#faq">FAQ</a></div>
+ <a class="buy" href="#licence">Buy · $79</a>
 </nav>
 
-<header class="band" id="top">
- <div class="wrap hero">
-  <div>
-   <h1>ZenDS<span>Rounded</span></h1>
-   <p class="lead">A condensed display typeface by Đìzai Studio, built for posters, signage and screens that need to say a lot in a narrow space. Two families, one variable file each: weight 400–700 and an italic slant, with complete Vietnamese, Latin and Cyrillic.</p>
-   <div class="cta"><a class="btn buy" href="#licence">Buy the family</a><a class="btn" href="#trial">Free trial</a></div>
-   <ul class="facts">
-    <li><b>2</b>families</li><li><b>16</b>styles</li><li><b>881</b>glyphs</li><li><b>400–700</b>variable weight</li>
-   </ul>
-  </div>
-  <div class="poster" aria-label="ZenDS specimen poster">
-   <div class="b">HCM CITY</div>
-   <div>32 – 36°C</div>
-   <div>SAT 21.11</div>
-   <div>09:18:36</div>
-   <div>{HUMIDITY 78%}</div>
-   <div>↗ 12KM/H</div>
-   <div>(GMT+07)</div>
-  </div>
+<header class="hero" id="top">
+ <div class="meta"><span>Đìzai Studio</span><span>Condensed display typeface</span><span>v0.300 · 2026</span></div>
+ <h1><span class="fit a">ZenDS</span><span class="fit b">Rounded</span></h1>
+ <div class="hrow">
+  <p>A condensed display face for posters, signage and screens that need to say a lot in a narrow space. Two families, each in one variable file with weight 400–700 and italic, and complete Vietnamese, Latin and Cyrillic.</p>
+  <div class="cta"><a class="btn" href="#licence">Buy the family</a><a class="btn ghost" href="#trial">Free trial</a></div>
  </div>
+ <ul class="facts">
+  <li><b>2</b>families</li><li><b>16</b>styles</li><li><b>881</b>glyphs</li><li><b>400–700</b>weight axis</li>
+ </ul>
 </header>
 
-<section class="band tester" id="tester" aria-labelledby="tt-h">
+<section class="band dark" id="tester" aria-labelledby="tt-h">
  <div class="wrap">
-  <h2 id="tt-h">Type tester</h2>
-  <p class="muted">Type anything. Both families are live variable fonts: drag weight and slant, switch families, try the tucked capital accents.</p>
-  <div class="controls">
-   <div class="ctl"><label>Family</label><div class="seg" role="group" aria-label="Family"><button id="f-d" aria-pressed="true">ZenDS</button><button id="f-r" aria-pressed="false">Rounded</button></div></div>
-   <div class="ctl"><label for="wg">Weight <output id="wg-o">700</output></label><input id="wg" type="range" min="400" max="700" step="1" value="700"></div>
-   <div class="ctl"><label for="sl">Slant <output id="sl-o">0°</output></label><input id="sl" type="range" min="0" max="10" step="0.5" value="0"></div>
-   <div class="ctl"><label for="sz">Size <output id="sz-o">120px</output></label><input id="sz" type="range" min="24" max="220" step="1" value="120"></div>
-   <div class="ctl"><label class="tog" for="ss"><input id="ss" type="checkbox"> Tucked capital accents (ss01)</label><label class="tog" for="up"><input id="up" type="checkbox"> All caps</label></div>
+  <h2 id="tt-h">Try it</h2>
+  <div class="tb">
+   <div><div class="seg" role="group" aria-label="Family"><button id="f-d" aria-pressed="true">ZenDS</button><button id="f-r" aria-pressed="false">Rounded</button></div></div>
+   <div><label for="wg">Weight <output id="wg-o">700</output></label><input id="wg" type="range" min="400" max="700" step="1" value="700"></div>
+   <div><label for="sl">Slant <output id="sl-o">0°</output></label><input id="sl" type="range" min="0" max="10" step="0.5" value="0"></div>
+   <div><label for="sz">Size <output id="sz-o">160px</output></label><input id="sz" type="range" min="24" max="280" step="1" value="160"></div>
+   <div class="tg"><button id="ss" type="button" aria-pressed="false">Tucked accents</button><button id="up" type="button" aria-pressed="false">All caps</button></div>
   </div>
   <textarea id="tt" spellcheck="false" aria-label="Type tester text">TRĂM NĂM TRONG CÕI NGƯỜI TA</textarea>
   <div class="presets" id="presets"></div>
  </div>
 </section>
 
-<section class="band" id="families" aria-labelledby="fam-h">
+<section class="band" id="use" aria-labelledby="use-h">
  <div class="wrap">
-  <h2 id="fam-h">Two families, one skeleton</h2>
-  <p class="muted">ZenDS cuts every terminal square. ZenDS Rounded softens the same skeleton with round ends and corners. Metrics, spacing and kerning match, so the two swap freely in one layout.</p>
-  <div class="fams">
-   <div class="fam" style="font-family:var(--d)"><h3>ZenDS</h3><div class="big">Ag</div><p class="muted" style="font-family:var(--t)">Sharp, engineered, signage-like.</p><div class="chars">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789</div></div>
-   <div class="fam" style="font-family:var(--r)"><h3>ZenDS Rounded</h3><div class="big">Ag</div><p class="muted" style="font-family:var(--t)">Soft, friendly, made for screens and packaging.</p><div class="chars">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789</div></div>
+  <h2 id="use-h">In use</h2>
+  <div class="use">
+   <div class="po p1" aria-label="Weather poster in ZenDS">
+    <div style="font-weight:700">HCM CITY</div><div>32 – 36°C</div><div>SAT 21.11</div><div>09:18:36</div><div>{HUMIDITY 78%}</div><div>↗ 12KM/H</div><div>(GMT+07)</div>
+   </div>
+   <div class="po p2" aria-label="Boarding pass in ZenDS">
+    <small><span>Boarding pass</span><span>Economy</span></small>
+    <div class="big">SGN → HAN</div>
+    <div class="row"><div><span>Flight</span>VN254</div><div><span>Gate</span>12</div><div><span>Seat</span>27A</div></div>
+    <div class="row"><div><span>Boards</span>07:35</div><div><span>Date</span>21.11</div><div><span>Zone</span>3</div></div>
+   </div>
+   <div class="po p3" aria-label="Menu board in ZenDS Rounded">
+    <small><span>Quán số 9</span><span>Mở cửa 6:00 – 22:00</span></small>
+    <h3>Phở &amp; Cà phê</h3>
+    <ul><li><span>Phở bò tái</span><span>45.000₫</span></li><li><span>Bún chả</span><span>50.000₫</span></li><li><span>Bánh mì ốp la</span><span>30.000₫</span></li><li><span>Cà phê sữa đá</span><span>25.000₫</span></li></ul>
+   </div>
   </div>
+  <p class="note">Sample layouts set in the fonts on this page.</p>
  </div>
 </section>
 
-<section class="band" id="styles" aria-labelledby="st-h" style="padding-top:0">
- <div class="wrap">
-  <div class="head"><h2 id="st-h" style="margin:0">Sixteen styles</h2><div class="seg" role="group" aria-label="Family for styles"><button id="s-d" aria-pressed="true">ZenDS</button><button id="s-r" aria-pressed="false">ZenDS Rounded</button></div></div>
-  <div class="styles" id="srows"></div>
+<section class="split" id="families" aria-label="The two families">
+ <div class="l">
+  <h3>ZenDS</h3>
+  <div class="ag">Ag</div>
+  <p>Every terminal cut square. Sharp and engineered, at home on signs, posters and timetables.</p>
+  <div class="wf"><div style="font-weight:400">Sài Gòn 400</div><div style="font-weight:500">Sài Gòn 500</div><div style="font-weight:600">Sài Gòn 600</div><div style="font-weight:700">Sài Gòn 700</div></div>
+ </div>
+ <div class="r">
+  <h3>ZenDS Rounded</h3>
+  <div class="ag">Ag</div>
+  <p>The same skeleton with round ends and corners. Softer, for packaging, screens and food.</p>
+  <div class="wf"><div style="font-weight:400">Hà Nội 400</div><div style="font-weight:500">Hà Nội 500</div><div style="font-weight:600">Hà Nội 600</div><div style="font-weight:700">Hà Nội 700</div></div>
  </div>
 </section>
 
-<section class="band viet" id="vietnamese" aria-labelledby="vn-h">
+<section class="band" id="styles" aria-labelledby="st-h">
  <div class="wrap">
-  <h2 id="vn-h">Vietnamese, done properly</h2>
-  <p>Every one of the 134 Vietnamese letters is drawn, not assembled: marks share the stroke system of the letters, stacked accents sit to the right of the circumflex, and the horn of ơ and ư is one shared form. For tight headlines, stylistic set 1 tucks capital accents down so that stacked lines do not collide.</p>
-  <p class="quote">Trăm năm trong cõi người ta, chữ tài chữ mệnh khéo là ghét nhau.</p>
+  <div class="head"><h2 id="st-h">Sixteen styles</h2><div class="seg" role="group" aria-label="Family for styles"><button id="s-d" aria-pressed="true">ZenDS</button><button id="s-r" aria-pressed="false">Rounded</button></div></div>
+  <div id="srows"></div>
+ </div>
+</section>
+
+<section class="band dark vn" id="vietnamese" aria-labelledby="vn-h">
+ <div class="wrap">
+  <h2 id="vn-h">Vietnamese, drawn in</h2>
+  <p>All 134 Vietnamese letters are drawn, not assembled. Marks share the stroke of the letters, stacked accents sit to the right of the circumflex, and ơ and ư share one horn. Stylistic set 1 tucks capital accents down so tight headlines do not collide.</p>
+  <p class="q">Trăm năm trong cõi người ta, chữ tài chữ mệnh khéo là ghét nhau.</p>
   <div class="cmp">
-   <div><small>Default accents</small>ỀỂỄ ẤẦẨ<br>NGUYỄN</div>
-   <div style="font-feature-settings:'ss01'"><small>Stylistic set 1 — tucked capital accents</small>ỀỂỄ ẤẦẨ<br>NGUYỄN</div>
+   <div><small>Default accents</small>NGUYỄN<br>ẤN ĐỘ</div>
+   <div style="font-feature-settings:'ss01'"><small>Stylistic set 1, tucked accents</small>NGUYỄN<br>ẤN ĐỘ</div>
   </div>
  </div>
 </section>
 
-<section class="band" id="features" aria-labelledby="ft-h">
+<section class="band" id="glyphs" aria-labelledby="gl-h">
+ <div class="wrap">
+  <h2 id="gl-h">881 glyphs</h2>
+  <div class="tabs" id="gtabs" role="group" aria-label="Glyph groups"></div>
+  <div class="gbox">
+   <div class="gbig" aria-live="polite"><div id="gch">Đ</div><small><span id="gcode">U+0110</span><span>ZenDS Bold</span></small></div>
+   <div class="grid" id="grid"></div>
+  </div>
+ </div>
+</section>
+
+<section class="band specs" aria-label="Languages and OpenType">
  <div class="wrap cols">
   <div>
-   <h2 id="ft-h">Languages</h2>
-   <ul class="langs">
-    <li><b>Vietnamese</b><span>All 134 letters with tone marks</span></li>
-    <li><b>Western European</b><span>English, French, German, Spanish, Portuguese, Italian, Dutch, Nordic</span></li>
-    <li><b>Central European</b><span>Polish, Czech, Slovak, Hungarian, Romanian, Croatian, Slovenian</span></li>
-    <li><b>Turkish and Baltic</b><span>Turkish, Latvian, Lithuanian, Estonian</span></li>
-    <li><b lang="bg">Кирилица</b><span>Russian, Ukrainian, Belarusian, Serbian, Macedonian, Bulgarian with local forms</span></li>
-   </ul>
+   <h2>Languages</h2>
+   <div class="li"><b>Vietnamese</b><span>All 134 letters with tone marks</span></div>
+   <div class="li"><b>Western European</b><span>English, French, German, Spanish, Portuguese, Italian, Dutch, Nordic</span></div>
+   <div class="li"><b>Central European</b><span>Polish, Czech, Slovak, Hungarian, Romanian, Croatian, Slovenian</span></div>
+   <div class="li"><b>Turkish and Baltic</b><span>Turkish, Latvian, Lithuanian, Estonian</span></div>
+   <div class="li"><b>Cyrillic</b><span>Russian, Ukrainian, Belarusian, Serbian, Macedonian, Bulgarian with local forms</span></div>
   </div>
   <div>
    <h2>OpenType</h2>
-   <div class="feat">
-    <div><b>Variable axes<span>wght 400–700 · slnt 0 to −10°</span></b><em style="font-variation-settings:'wght' 700,'slnt' -10">Italic</em></div>
-    <div><b>ss01<span>Tucked capital accents</span></b><em style="font-feature-settings:'ss01'">ẤN ĐỘ</em></div>
-    <div><b>case<span>Case-sensitive punctuation</span></b><em style="font-feature-settings:'case'">(HÀ-NỘI)</em></div>
-    <div><b>locl BGR<span>Bulgarian letterforms</span></b><em lang="bg">вгдзийк</em></div>
-    <div><b>liga<span>Studio mark from :zen:</span></b><em>:zen:</em></div>
-    <div><b>Figures<span>Fractions, Roman, circled, super / subscript</span></b><em>½ ⅔ Ⅷ ⑦ x² H₂O</em></div>
-   </div>
+   <div class="li"><b>Italic axis <span>slant 0 to −10°</span></b><em style="font-variation-settings:'wght' 700,'slnt' -10">Italic</em></div>
+   <div class="li"><b>ss01 <span>tucked accents</span></b><em style="font-feature-settings:'ss01'">ẤN ĐỘ</em></div>
+   <div class="li"><b>case <span>capital punctuation</span></b><em style="font-feature-settings:'case'">(HÀ-NỘI)</em></div>
+   <div class="li"><b>locl <span>Bulgarian forms</span></b><em lang="bg">вгдзийк</em></div>
+   <div class="li"><b>liga <span>studio mark</span></b><em>:zen:</em></div>
+   <div class="li"><b>Figures <span>fractions, Roman, circled</span></b><em>½ ⅔ Ⅷ ⑦ x² H₂O</em></div>
   </div>
  </div>
 </section>
 
-<section class="band" id="glyphs" aria-labelledby="gl-h" style="padding-top:0">
+<section class="band lic" id="licence" aria-labelledby="lc-h">
  <div class="wrap">
-  <h2 id="gl-h">Glyph set</h2>
-  <div class="tabs" id="gtabs" role="group" aria-label="Glyph groups"></div>
-  <div class="gbox">
-   <div class="grid" id="grid"></div>
-   <div class="gbig" aria-live="polite"><div id="gch">Đ</div><small id="gcode">U+0110 · Latin capital letter D with stroke</small></div>
+  <div class="top">
+   <div><h2 id="lc-h">One licence.<br>Every use.</h2><p>ZenDS Complete: both families, every style, every format, for everything you make.</p></div>
+   <div class="amt">$79<small>One-time payment · placeholder price</small></div>
   </div>
- </div>
-</section>
-
-<section class="band" id="licence" aria-labelledby="lc-h" style="background:var(--soft)">
- <div class="wrap">
-  <h2 id="lc-h">One licence. Every use.</h2>
-  <div class="price">
-   <div class="plan full">
-    <h3>ZenDS Complete</h3>
-    <div class="amt">$79<small>One-time payment · price shown is a placeholder</small></div>
-    <ul>
-     <li>ZenDS and ZenDS Rounded, all 16 styles</li>
-     <li>Variable fonts: weight 400–700 + italic</li>
-     <li>OTF, TTF and WOFF2</li>
-     <li>Print, packaging, logos and branding</li>
-     <li>Websites, unlimited page views</li>
-     <li>PDFs, e-books, apps and games</li>
-     <li>Video, film, broadcast and social media</li>
-     <li>Unlimited users in your organisation</li>
-     <li>Free updates, forever</li>
-    </ul>
-    <div class="btns"><a class="btn buy" href="mailto:hello@dizai.studio?subject=ZenDS%20licence">Buy licence</a><span class="note">Orders: hello@dizai.studio</span></div>
-   </div>
-   <div class="plan trial" id="trial">
-    <h3>Free trial</h3>
-    <p>ZenDS Trial and ZenDS Rounded Trial in Regular, OTF and TTF. For personal, non-commercial use: sketches, pitches and testing.</p>
-    <div class="btns"><a class="btn" href="ZenDS-v0.300-Trial.zip">Download trial</a><span class="note">283 KB · includes TRIAL-LICENSE.txt</span></div>
-   </div>
+  <ul>
+   <li>ZenDS and ZenDS Rounded, all 16 styles</li>
+   <li>Variable fonts, weight 400–700 and italic</li>
+   <li>OTF, TTF and WOFF2</li>
+   <li>Print, packaging, logos and branding</li>
+   <li>Websites with unlimited page views</li>
+   <li>PDFs, e-books, apps and games</li>
+   <li>Video, film, broadcast and social</li>
+   <li>Unlimited users in your organisation</li>
+   <li>Free updates, forever</li>
+  </ul>
+  <div class="act"><a class="btn" href="mailto:hello@dizai.studio?subject=ZenDS%20licence">Buy licence</a><span>Orders: hello@dizai.studio</span></div>
+  <div class="trial" id="trial">
+   <div><h3>Free trial</h3><p>ZenDS Trial and ZenDS Rounded Trial, Regular, OTF and TTF. Personal, non-commercial use only.</p></div>
+   <a class="btn ghost" href="ZenDS-v0.300-Trial.zip">Download trial · 283 KB</a>
   </div>
  </div>
 </section>
 
 <section class="band" id="faq" aria-labelledby="fq-h">
- <div class="wrap">
+ <div class="wrap faq">
   <h2 id="fq-h">Questions</h2>
+  <div>
   <details><summary>What can I do with the licence?</summary><p>Anything except redistribute the fonts. Use them in print, logos, packaging, websites, PDFs, apps, games, video and broadcast, for your own projects and for client work, with no limits on projects, print runs or page views.</p></details>
   <details><summary>How many people can use it?</summary><p>Everyone in your organisation, on as many computers as you need. There is one price for a freelancer and for a company.</p></details>
   <details><summary>Can my client use the fonts?</summary><p>You may send your client designs and PDFs with the fonts embedded. If the client wants to install the fonts and edit the work themselves, they need their own licence.</p></details>
@@ -309,23 +342,27 @@ footer p{margin:0;font-size:14px}
   <details><summary>What is not allowed?</summary><p>Sharing or reselling the font files, putting them in templates, mock-ups or logo makers that others can extract the fonts from, and releasing modified versions of the fonts.</p></details>
   <details><summary>Can I trademark a logo made with ZenDS?</summary><p>Yes. You can register a trademark for a logo or lettering made with the fonts. The typeface itself stays the property of Đìzai Studio.</p></details>
   <details><summary>Which file should I install?</summary><p>On a computer, install one variable file per family; it holds every weight and the italic. Or install the static OTF set instead, not both. On the web, use the WOFF2 files.</p></details>
+  </div>
  </div>
 </section>
 
-<footer class="band">
- <div class="wrap">
-  <div class="mark">ZenDS</div>
-  <div><p>© 2026 Đìzai Studio. All rights reserved.</p><p>hello@dizai.studio · v0.300</p></div>
- </div>
+<footer>
+ <span class="fit">ZenDS</span>
+ <div class="row"><span>© 2026 Đìzai Studio. All rights reserved.</span><span>hello@dizai.studio · v0.300</span></div>
 </footer>
 
 <script>
 {
 const $=id=>document.getElementById(id);
-const st={fam:'d',w:700,s:0,z:120,ss:false,up:false};
-if(innerWidth<640){st.z=64;$("sz").value=64}
+/* fit giant words to their container width */
+function fit(){for(const el of document.querySelectorAll('.fit')){const p=el.parentElement,cs=getComputedStyle(p);const w=p.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);el.style.animation='none';el.style.fontVariationSettings="'wght' 700";el.style.fontSize='100px';el.style.fontSize=(100*w/el.getBoundingClientRect().width*0.99)+'px';el.style.animation='';el.style.fontVariationSettings=''}}
+const fro=new ResizeObserver(fit);fro.observe(document.body);document.fonts.ready.then(fit);
+
+const st={fam:'d',w:700,s:0,z:innerWidth<640?64:160,ss:false,up:false};
+$('sz').value=st.z;
 const tt=$('tt');
 const famVar=f=>f==='d'?'var(--d)':'var(--r)';
+function grow(){tt.style.height='auto';tt.style.height=tt.scrollHeight+'px'}
 function paint(){
  tt.style.fontFamily=famVar(st.fam);
  tt.style.fontSize=st.z+'px';
@@ -335,14 +372,17 @@ function paint(){
  tt.style.textTransform=st.up?'uppercase':'none';
  $('wg-o').textContent=st.w;$('sl-o').textContent=st.s+'°';$('sz-o').textContent=st.z+'px';
  $('f-d').setAttribute('aria-pressed',st.fam==='d');$('f-r').setAttribute('aria-pressed',st.fam==='r');
+ $('ss').setAttribute('aria-pressed',st.ss);$('up').setAttribute('aria-pressed',st.up);
+ grow();
 }
 $('wg').addEventListener('input',e=>{st.w=+e.target.value;paint()});
 $('sl').addEventListener('input',e=>{st.s=+e.target.value;paint()});
 $('sz').addEventListener('input',e=>{st.z=+e.target.value;paint()});
-$('ss').addEventListener('change',e=>{st.ss=e.target.checked;paint()});
-$('up').addEventListener('change',e=>{st.up=e.target.checked;paint()});
+$('ss').addEventListener('click',()=>{st.ss=!st.ss;paint()});
+$('up').addEventListener('click',()=>{st.up=!st.up;paint()});
 $('f-d').addEventListener('click',()=>{st.fam='d';paint()});
 $('f-r').addEventListener('click',()=>{st.fam='r';paint()});
+tt.addEventListener('input',grow);
 const presets=[
  ['Saigon','SÀI GÒN 32 – 36°C · 09:18'],
  ['Kiều','Trăm năm trong cõi người ta, chữ tài chữ mệnh khéo là ghét nhau.'],
@@ -352,18 +392,17 @@ const presets=[
  ['Кириллица','Съешь же ещё этих мягких французских булок'],
  ['Figures','0123456789 ½ ⅔ ⅞ Ⅷ ⑦ № 42 €45 ₫']];
 $('presets').innerHTML=presets.map((p,i)=>`<button type="button" data-i="${i}">${p[0]}</button>`).join('');
-$('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tt.value=presets[+b.dataset.i][1]});
-paint();
+$('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tt.value=presets[+b.dataset.i][1];grow()});
+paint();document.fonts.ready.then(grow);
 
-/* styles list */
 const W=[['Regular',400],['Medium',500],['SemiBold',600],['Bold',700]];
-const samples=['Saigon after the rain','Phở bò tái chín · 45.000₫','Đêm nay trăng sáng','NEON SIGNS ON NGUYỄN HUỆ'];
+const samples=['Saigon after the rain','Phở bò tái chín 45.000₫','Đêm nay trăng sáng','NEON ON NGUYỄN HUỆ'];
 let sf='d';
 function rows(){
  const out=[];
  for(const it of [0,1]) W.forEach(([n,w],i)=>{
   const name=it?(n==='Regular'?'Italic':n+' Italic'):n;
-  out.push(`<div class="srow"><small>${name}<span>${w}${it?' · slant −10°':''}</span></small><div style="font-family:${famVar(sf)};font-variation-settings:'wght' ${w},'slnt' ${it?-10:0};font-weight:${w}">${samples[(i+it)%4]}</div></div>`);
+  out.push(`<div class="srow"><small>${name}<span>${w}${it?' · −10°':''}</span></small><div style="font-family:${famVar(sf)};font-variation-settings:'wght' ${w},'slnt' ${it?-10:0};font-weight:${w}">${samples[(i+it)%4]}</div></div>`);
  });
  $('srows').innerHTML=out.join('');
  $('s-d').setAttribute('aria-pressed',sf==='d');$('s-r').setAttribute('aria-pressed',sf==='r');
@@ -372,7 +411,6 @@ $('s-d').addEventListener('click',()=>{sf='d';rows()});
 $('s-r').addEventListener('click',()=>{sf='r';rows()});
 rows();
 
-/* glyphs */
 const ALL=[...`!"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_\`abcdefghijklmnopqrstuvwxyz{|}~¡¢£¤¥¦§¨©ª«¬®¯°±²³´µ¶·¸¹º»¼½¾¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿĀāĂăĄąĆćĈĉĊċČčĎďĐđĒēĔĕĖėĘęĚěĜĝĞğĠġĢģĤĥĦħĨĩĪīĬĭĮįİıĲĳĴĵĶķĸĹĺĻļĽľĿŀŁłŃńŅņŇňŊŋŌōŎŏŐőŒœŔŕŖŗŘřŚśŜŝŞşŠšŢţŤťŦŧŨũŪūŬŭŮůŰűŲųŴŵŶŷŸŹźŻżŽžſƠơƯưȘșȚțȷˆˇ˘˙˚˛˜˝ЀЁЂЃЄЅІЇЈЉЊЋЌЍЎЏАБВГДЕЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯабвгдежзийклмнопрстуфхцчшщъыьэюяѐёђѓєѕіїјљњћќѝўџҐґẀẁẂẃẄẅẞẠạẢảẤấẦầẨẩẪẫẬậẮắẰằẲẳẴẵẶặẸẹẺẻẼẽẾếỀềỂểỄễỆệỈỉỊịỌọỎỏỐốỒồỔổỖỗỘộỚớỜờỞởỠỡỢợỤụỦủỨứỪừỬửỮữỰựỲỳỴỵỶỷỸỹ–—‘’‚“”„•…‰‹›⁄⁰ⁱ⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾ⁿ₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎ₐₑₒₓₕₖₗₘₙₚₛₜ₫€№™⅐⅑⅒⅓⅔⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞⅟ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩⅪⅫⅬⅭⅮⅯⅰⅱⅲⅳⅴⅵⅶⅷⅸⅹⅺⅻⅼⅽⅾⅿↃↄ↉←↑→↓↔↕↖↗↘↙−∞≠①②③④⑤⑥⑦⑧⑨⑴⑵⑶⑷⑸⑹⑺⑻⑼⒈⒉⒊⒋⒌⒍⒎⒏⒐⓪⓵⓶⓷⓸⓹⓺⓻⓼⓽⓿`];
 const VN=/[Ạ-ỹƠơƯưĐđĂăÂâÊêÔô]|[ÀÁÃÈÉÌÍÒÓÕÙÚÝàáãèéìíòóõùúýĨĩŨũ]/;
 const groups=[
@@ -385,14 +423,10 @@ const groups=[
  ['Symbols',c=>/\p{S}/u.test(c)&&!/\p{N}/u.test(c)]];
 let gi=0;
 $('gtabs').innerHTML=groups.map((g,i)=>`<button type="button" data-i="${i}">${g[0]}</button>`).join('');
-const names={};
-function showG(c){
- $('gch').textContent=c;
- $('gcode').textContent='U+'+c.codePointAt(0).toString(16).toUpperCase().padStart(4,'0');
-}
+const esc=c=>c.replace(/[&<>"']/g,m=>'&#'+m.charCodeAt(0)+';');
+function showG(c){$('gch').textContent=c;$('gcode').textContent='U+'+c.codePointAt(0).toString(16).toUpperCase().padStart(4,'0')}
 function grid(){
- const list=ALL.filter(groups[gi][1]);
- $('grid').innerHTML=list.map(c=>`<button type="button" aria-label="${c==='"'?'&quot;':c.replace('<','&lt;').replace('&','&amp;')}">${c.replace('&','&amp;').replace('<','&lt;').replace('>','&gt;')}</button>`).join('');
+ $('grid').innerHTML=ALL.filter(groups[gi][1]).map(c=>`<button type="button" aria-label="${esc(c)}">${esc(c)}</button>`).join('');
  [...$('gtabs').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===gi));
 }
 $('gtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;gi=+b.dataset.i;grid()});
