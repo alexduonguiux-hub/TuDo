@@ -655,7 +655,7 @@ new IntersectionObserver(([e])=>b.classList.toggle('solid',!e.isIntersecting&&e.
  if(!(CSS.supports('backdrop-filter','url(#x)')||CSS.supports('-webkit-backdrop-filter','url(#x)'))||!/Chrom/.test(navigator.userAgent))return;
  function map(w,h,right){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d'),im=g.createImageData(w,h),d=im.data;
   for(let y=0;y<h;y++)for(let x=0;x<w;x++){let u=x/w;if(right)u=1-u;const t=1-u,k=t*t*(3-2*t);/* 1 at outer edge, 0 inside */
-   const yy=(y-h/2)/(h/2);let dx=k*.9;if(right)dx=-dx;const dy=0;
+   const yy=(y-h/2)/(h/2);let dx=k*.3;if(right)dx=-dx;const dy=0;
    const i=(y*w+x)*4;d[i]=128+dx*127;d[i+1]=128+dy*127;d[i+2]=128;d[i+3]=255}
   g.putImageData(im,0,0);return c.toDataURL()}
  function filt(id,w,h,right,S){const ch=(n,sc,m)=>`<feDisplacementMap in="SourceGraphic" in2="m" scale="${sc}" xChannelSelector="R" yChannelSelector="G" result="d${n}"/><feColorMatrix in="d${n}" type="matrix" values="${m}" result="c${n}"/>`;
