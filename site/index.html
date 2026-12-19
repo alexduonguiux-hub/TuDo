@@ -42,7 +42,7 @@ button{font:inherit;color:inherit}
 .page{display:grid;grid-template-columns:var(--side) minmax(0,1fr)}
 aside{position:sticky;top:0;height:100vh;height:100svh;overflow:auto;border-right:1.5px solid var(--line);padding:24px 20px;display:flex;flex-direction:column;gap:16px}
 aside .logo{font:700 clamp(52px,5vw,72px)/.85 var(--d);text-transform:uppercase;text-decoration:none}
-aside .logo small{display:block;font-family:var(--r);font-weight:500}
+aside .logo small{display:block;font-weight:500}
 aside p{margin:0;font-size:15px}
 dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);border-top:1.5px solid}
 dt,dd{margin:0;padding:5px 0;border-bottom:1px solid rgba(13,13,13,.18);font-size:14px}
@@ -71,9 +71,9 @@ section{padding:clamp(28px,4vw,64px) var(--g);border-bottom:1.5px solid var(--li
 /* hero */
 .hero{min-height:100svh;display:flex;flex-direction:column;padding-top:var(--g)}
 .hero h1{margin:auto 0 0;font-weight:700}
-.hero .b{font-family:var(--r);animation:wg 5s ease-in-out infinite alternate}
+.hero .b{display:block;font-family:var(--d);text-transform:uppercase;line-height:.84;text-align:right;animation:wg 5s ease-in-out infinite alternate}
 @keyframes wg{from{font-variation-settings:'wght' 400}to{font-variation-settings:'wght' 700}}
-@media(prefers-reduced-motion:reduce){.hero .b{animation:none}}
+@media(prefers-reduced-motion:reduce){.hero .b{display:block;font-family:var(--d);text-transform:uppercase;line-height:.84;text-align:right;animation:none}}
 .hero .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1.5px solid;margin-top:clamp(16px,2vw,28px)}
 .hero .row div{padding:12px 12px 0 0}
 .hero .row b{display:block;font:700 clamp(30px,3.6vw,56px)/1 var(--d)}
@@ -184,7 +184,7 @@ footer .row{display:flex;justify-content:space-between;gap:12px;margin-bottom:12
 <div class="mbar z"><a href="#top">ZenDS</a><a href="#licence">Buy · $79</a></div>
 <div class="page">
 <aside aria-label="About ZenDS">
- <a class="logo" href="#top">ZenDS<small>Rounded</small></a>
+ <a class="logo" href="#top">ZenDS<small>Type</small></a>
  <p>A condensed display typeface by Đìzai Studio. Two families on one skeleton, square or round ends, for posters, signage and screens.</p>
  <dl>
   <dt>Families</dt><dd>2</dd>
@@ -205,7 +205,7 @@ footer .row{display:flex;justify-content:space-between;gap:12px;margin-bottom:12
 <main>
 <section class="hero inv" id="top" aria-label="ZenDS">
  <div class="sh z" style="margin:0"><span><span class="lg">:zen:</span> ZenDS type family</span><span>Đìzai Studio</span></div>
- <h1><span class="fit a">ZenDS</span><span class="fit b">Rounded</span></h1>
+ <h1><span class="fit a">ZenDS</span><span class="b">Type</span></h1>
  <div class="row z">
   <div><b>2</b>families</div><div><b>16</b>styles</div><div><b>881</b>glyphs</div><div><b>400–700</b>weight axis</div>
  </div>
@@ -329,7 +329,7 @@ TRỜI TRONG XANH</textarea>
 {
 const $=id=>document.getElementById(id);
 const pr=(a,b,v)=>{$(a).setAttribute('aria-pressed',v);$(b).setAttribute('aria-pressed',!v)};
-function fit(){for(const el of document.querySelectorAll('.fit')){const p=el.parentElement,cs=getComputedStyle(p);const w=p.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);el.style.animation='none';const v=el.style.fontVariationSettings;if(el.classList.contains('b'))el.style.fontVariationSettings="'wght' 700";el.style.fontSize='100px';el.style.fontSize=(100*w/el.getBoundingClientRect().width*0.995)+'px';el.style.animation='';el.style.fontVariationSettings=v}}
+function fit(){for(const el of document.querySelectorAll('.fit')){const p=el.parentElement,cs=getComputedStyle(p);const w=p.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);el.style.animation='none';const v=el.style.fontVariationSettings;if(el.classList.contains('b'))el.style.fontVariationSettings="'wght' 700";el.style.fontSize='100px';el.style.fontSize=(100*w/el.getBoundingClientRect().width*0.995)+'px';el.style.animation='';el.style.fontVariationSettings=v}const a=document.querySelector('.hero .a'),b=document.querySelector('.hero .b');if(a&&b)b.style.fontSize=a.style.fontSize}
 const fro=new ResizeObserver(fit);fro.observe(document.body);document.fonts.ready.then(fit);
 
 /* section index follows scroll */
