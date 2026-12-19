@@ -20,7 +20,7 @@
 :root{color-scheme:light;--ink:#9c4234;--paper:#fffef9;--mute:var(--ink);--hair:rgba(156,66,52,.28);--tint:rgba(156,66,52,.12);
  --d:"ZenDS",Impact,"Arial Narrow",sans-serif;--r:"ZenDS Rounded","ZenDS",Impact,sans-serif;
  --m:clamp(16px,2.5vw,40px);--gut:clamp(12px,1.4vw,24px);--u:8px;
- --S:clamp(15px,1.2vw,18px);--M:clamp(28px,3.4vw,52px);--L:clamp(64px,10vw,170px);
+ --S:clamp(15px,1.2vw,18px);--M:clamp(28px,3.4vw,52px);--L:clamp(64px,10vw,170px);--P:clamp(20px,1.9vw,28px);
  --side-bg:#fffef9;--paper2:#fffef9;--brick:var(--ink);--coral:var(--ink);--cream:var(--paper);--tone:rgba(156,66,52,.055)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:56px}
@@ -186,7 +186,7 @@ input[type=range]::-moz-range-thumb{width:9px;height:22px;background:var(--ink);
 /* ── families: two columns, like the two-column foot of a gallery poster ── */
 .fam .f{grid-column:span 6;display:flex;flex-direction:column;gap:calc(var(--u)*2)}
 .fam .f .L{letter-spacing:0;text-transform:uppercase}
-.fam .f .say{text-transform:none;letter-spacing:0;font-size:var(--M);line-height:1;font-weight:400;max-width:14em}
+.fam .f .say{text-transform:none;letter-spacing:0;font-size:var(--P);line-height:1.2;font-weight:400;max-width:24em}
 @media(max-width:600px){.fam .f{grid-column:1/13;margin-bottom:40px}}
 
 /* ── vietnamese: stacked lines, flush left, tight leading ── */
@@ -201,13 +201,13 @@ input[type=range]::-moz-range-thumb{width:9px;height:22px;background:var(--ink);
 .stk div{padding:10px 0 0}
 .stk b{display:block;color:var(--mute);margin-bottom:10px}
 .stk span{font-size:var(--M);font-weight:600;line-height:1.3;letter-spacing:.02em;white-space:nowrap}
-.vnote{grid-column:7/13;margin-top:calc(var(--u)*5);text-transform:none;letter-spacing:0;font-size:var(--M);line-height:1;font-weight:400;max-width:14em}
+.vnote{grid-column:7/13;margin-top:calc(var(--u)*5);text-transform:none;letter-spacing:0;font-size:var(--P);line-height:1.2;font-weight:400;max-width:24em;text-wrap:balance}
 @media(max-width:900px){.stk{grid-template-columns:repeat(2,minmax(0,1fr))}.vrow cite{grid-column:1/13;justify-self:start;text-align:left;margin-top:12px}.vlow{grid-column:1/13}.vnote{grid-column:1/13}}
 @media(max-width:600px){.stk{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* ── languages: a big range, then one running list ── */
 .lnum{grid-column:1/13;font-size:var(--L);line-height:.86;font-weight:600;letter-spacing:0;margin-bottom:calc(var(--u)*3)}
-.ltext{grid-column:1/13;font-size:var(--M);line-height:1;font-weight:400;letter-spacing:0;text-transform:none;text-wrap:pretty}
+.ltext{grid-column:1/13;font-size:var(--P);line-height:1.2;font-weight:400;letter-spacing:0;text-transform:none;text-wrap:pretty}
 .ltext span{transition:color .2s}
 .ltext b{font-weight:600}
 .ltext sup{font-size:.42em;vertical-align:.95em;font-weight:400;letter-spacing:.04em;margin:0 .25em 0 .1em;color:var(--mute)}
@@ -273,7 +273,7 @@ summary .n{grid-column:1/4;color:var(--mute)}
 summary .t{grid-column:4/12;font-size:var(--M);line-height:1;font-weight:400;letter-spacing:0;text-transform:none}
 summary::after{content:"";grid-column:12/13;justify-self:end;align-self:center;font-size:var(--M);width:.56em;height:.56em;background:linear-gradient(currentColor,currentColor) center/100% .09em no-repeat,linear-gradient(currentColor,currentColor) center/.09em 100% no-repeat;transition:transform .25s}
 details[open] summary::after{transform:rotate(45deg)}
-details p{display:grid;margin:0 0 18px;padding-left:calc((100% - 11*var(--gut))/4 + 3*var(--gut));max-width:calc((100% - 11*var(--gut))/4 + 3*var(--gut) + 30em);text-transform:none;letter-spacing:0;font-size:clamp(20px,1.9vw,28px);line-height:1.2;font-weight:400}
+details p{display:grid;margin:0 0 18px;padding-left:calc((100% - 11*var(--gut))/4 + 3*var(--gut));max-width:calc((100% - 11*var(--gut))/4 + 3*var(--gut) + 30em);text-transform:none;letter-spacing:0;font-size:var(--P);line-height:1.2;font-weight:400}
 details[open] p{animation:fd .3s ease}
 @keyframes fd{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 summary:hover .t{padding-left:6px;transition:padding .2s}
