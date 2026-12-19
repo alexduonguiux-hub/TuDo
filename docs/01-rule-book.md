@@ -1468,3 +1468,17 @@ Designer (Figma 2575:17164, nhóm 2744:13 M / 2744:34 W): "build lại M W và w
   trên-trái → góc trong dưới-phải; Bold nách y 134.71 (phải) / 141.29 (trái). Rộng 153 (−2d) như cũ. Dẫn xuất: Ñ Ń Ň Ņ Ŋ…, И Cyrillic (nếu dựng từ N).
 - **w**: giữ R53 (M lật dọc ở x-height, rộng 223).
 - So Figma ở Bold: M, N, W, w khớp đúng từng điểm (0.00 px).
+
+## R55 — M, W mới (2026-12-19, thay phần M W của R54; N giữ R54, w giữ R53)
+
+Designer: "update M", "update luôn W" (Figma 2575:17164). Toạ độ Figma, y tính từ đỉnh cap xuống.
+- **M** (nhóm 2744:213): rộng 203 (−2d), hai thân V. Mép ngoài hai chéo dốc **69.5 / 276** (R54: 63.5), gặp chân ở
+  c ∓ f/2 (đáy phẳng f = E, Bold 36), gặp mép trong thân ở Bold y 166.79. Mép trong chéo mọc đúng từ **góc trong trên
+  của thân (V, 0)** (R54: nóc thân kéo dài tới 66 / 137), dốc dx/dy **0.2612**; nách Bold **(101.5, 174.2)**.
+  Chéo không còn bề ngang riêng: bề dày chéo đi theo V (Regular nách y 214.8).
+- **W** (nhóm 2744:176, xoay 180° — đã lật lại): rộng **243** (R54: 223). Chéo ngoài bề ngang 56 (Bold), tâm trên 28 →
+  tâm chân **68** (R54: 58). Khối Λ giữa: đỉnh phẳng f = E, chéo bề ngang 46 (Bold, mép ngoài dốc 53.5 / 276); mép trong
+  mọc từ góc trong chân chéo ngoài (Bold 96 / 147), dốc **0.9195 × mép ngoài**; nách Bold **(121.5, 132.9)**; mép ngoài Λ
+  cắt mép trong chéo ngoài ở Bold y 140.21.
+- Figma lệch đối xứng ±0.4 px (nách M 101.77 / W 121.88): lấy trung bình, dựng đối xứng.
+- So Figma ở Bold: các điểm M, W khớp (≤ 0.4 px, chỉ phần lệch đối xứng).

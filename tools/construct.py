@@ -558,15 +558,15 @@ def g_L(P):
 
 
 def g_M(P):
-    """R54 (Figma 2575:17164 / 2744:13, 19/12): rộng 203, hai thân V. Hai chéo là một khối chữ V: mép dưới dốc
-    63.5 / 276, gặp đường chân ở c ∓ f/2 (đáy phẳng f = nét mảnh E, Bold 36); chéo bề ngang wd (Bold 46), mép trên
-    hai chéo gặp nhau thành nách (Bold y 154.30). Nóc thân kéo dài tới mép trên chéo (Bold 66 / 137)."""
+    """R55 (Figma 2575:17164 / 2744:213, 19/12): rộng 203, hai thân V. Hai chéo là một khối chữ V: mép ngoài dốc
+    69.5 / 276, gặp đường chân ở c ∓ f/2 (đáy phẳng f = nét mảnh E, Bold 36) và gặp mép trong thân ở Bold y 166.79.
+    Mép trong chéo mọc từ góc trong trên của thân (V, 0), dốc 0.2612 (dx/dy), hai mép gặp nhau thành nách (Bold y 174.2)."""
     V, d = P.V, P.d
-    W = 203 - 2 * d; c = W / 2; H = 276; kH = 63.5
-    wd = slant_w(P, 46, kH, H); f = P.E
-    xl = c - f / 2 - kH                               # mép dưới chéo trái trên đỉnh (trong thân)
-    yk = (c - (xl + wd)) / (kH / H)
-    vee = path(poly((xl, 0), (xl + wd, 0), (c, yk), (W - xl - wd, 0), (W - xl, 0), (c + f / 2, H), (c - f / 2, H)))
+    W = 203 - 2 * d; c = W / 2; H = 276; kH = 69.5; s = 45.5 / 174.2
+    f = P.E
+    xl = c - f / 2 - kH                               # mép ngoài chéo trái trên đỉnh (trong thân)
+    yk = (c - V) / s
+    vee = path(poly((xl, 0), (V, 0), (c, yk), (W - V, 0), (W - xl, 0), (c + f / 2, H), (c - f / 2, H)))
     return U(path(rect(0, 0, V, H)), path(rect(W - V, 0, W, H)), vee)
 
 
@@ -666,22 +666,22 @@ def g_V(P):
 
 
 def g_W(P):
-    """R54 (Figma 2575:17164 / 2744:34, 19/12): rộng 223. Chéo ngoài bề ngang 56 (Bold), tâm trên 28 → tâm chân 58
-    (phải đối xứng quanh 111.5). Hai chéo trong là một khối chữ Λ: đỉnh phẳng f = nét mảnh E (Bold 36) giữa chữ,
-    chéo bề ngang wd (Bold 46); mép trong chéo trong chạm đúng góc trong chân chéo ngoài (Bold 86 / 137). Nách giữa
-    (Bold y 144.45) là chỗ hai mép trong gặp nhau."""
-    H = 276; c = 111.5
-    w = slant_w(P, 56, 30, H); f = P.E
-    foot = 58 + w / 2                                   # góc trong chân chéo ngoài trái
+    """R55 (Figma 2575:17164 / 2744:176, nhóm xoay 180°, 19/12): rộng 243. Chéo ngoài bề ngang 56 (Bold), tâm trên
+    28 → tâm chân 68 (phải đối xứng quanh 121.5). Hai chéo trong là một khối chữ Λ: đỉnh phẳng f = nét mảnh E (Bold 36)
+    giữa chữ, chéo bề ngang wd (Bold 46, mép ngoài dốc 53.5 / 276); mép trong chéo trong mọc từ góc trong chân chéo
+    ngoài (Bold 96 / 147), dốc bằng 0.9195 mép ngoài, gặp nhau thành nách (Bold y 132.9)."""
+    H = 276; c = 121.5
+    w = slant_w(P, 56, 40, H); f = P.E
+    foot = 68 + w / 2                                   # góc trong chân chéo ngoài trái
     wd = 46.0
     for _ in range(4):
         kH = c - f / 2 + wd - foot
         wd = slant_w(P, 46, kH, H) if P.w != 700 else 46.0
     kH = c - f / 2 + wd - foot
-    yk = H - (c - foot) * H / kH
+    yk = H - (c - foot) / (0.9195 * kH / H)
     lam = path(poly((c - f / 2, 0), (c + f / 2, 0), (c + f / 2 + kH, H), (2 * c - foot, H), (c, yk), (foot, H),
                     (c - f / 2 - kH, H)))
-    return U(para(0, 28, H, 58, w), lam, para(0, 2 * c - 28, H, 2 * c - 58, w))
+    return U(para(0, 28, H, 68, w), lam, para(0, 2 * c - 28, H, 2 * c - 68, w))
 
 
 def _Wshape(P, y0, y1):
