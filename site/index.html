@@ -40,7 +40,7 @@ button{font:inherit;color:inherit}
 /* layout: fixed spec column + scrolling specimen */
 .page{display:grid;grid-template-columns:var(--side) minmax(0,1fr)}
 aside{position:sticky;top:0;height:100vh;height:100svh;overflow:auto;background:var(--side-bg);padding:24px 20px;display:flex;flex-direction:column;gap:16px}
-aside .logo{font:700 clamp(52px,5vw,72px)/.85 var(--d);text-transform:uppercase;text-decoration:none}
+aside .logo{font:700 36px/.9 var(--d);white-space:nowrap;text-transform:uppercase;text-decoration:none}
 aside .logo{display:block}
 aside .logo small{font-size:inherit;font-weight:400;font-variation-settings:"wght" 400}
 aside p{margin:0;font-size:15px}
@@ -260,7 +260,7 @@ footer .row{display:flex;justify-content:space-between;gap:12px;margin-bottom:12
 <div class="mbar z"><a href="#top" class="mlogo">ZenDS<small>Type</small></a><a href="#licence">Buy · $79</a></div>
 <div class="page">
 <aside aria-label="About ZenDS">
- <a class="logo" href="#top"><span class="fit">ZenDS<small>Type</small></span></a>
+ <a class="logo" href="#top">ZenDS<small>Type</small></a>
  <p>A condensed display typeface by Đìzai Studio. Two families on one skeleton, square or round ends, for posters, signage and screens.</p>
  <dl>
   <dt>Families</dt><dd>2</dd>
