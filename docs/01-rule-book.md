@@ -1360,6 +1360,13 @@ Góp ý: "UYỀN — kerning chỗ này hơi kì" → đồng ý "áp R16h cho c
   để YỀ = YE và bật ss01 không nhảy. Chữ có dấu cùng gốc theo kern của gốc (R16), chỉ nới khi dấu cách < 26 u.
 - Code `kern.py` (TIP_GAP, tip_pair, need(…, body)); QA Q8 (`qa.py`) dùng cùng sàn cho các cặp này.
 
+### R16i — vùng dấu của chữ thụt ss01 không tính lòng chữ (2026-12-19)
+QA v0.301 (S3, TC17): bật ss01 làm TŘ / TŔ (ZenDS Medium–Bold) và 6Ỷ (Rounded BoldItalic) giãn +10 u dù mực cách xa.
+- Lỗi: `ss01_mark` lấy đáy contour thấp nhất nằm trọn trên 300 u làm đáy vùng dấu. Lòng bụng R (đáy 340 u) cũng là contour
+  như vậy → cả nửa trên thân R bị coi là dấu, khe R16h 16 u thành 26 u, kern TŘ −15 → −5.
+- Luật: vùng dấu chỉ tính **contour ngoài** — contour nằm trong hộp một contour khác (lòng chữ, lòng vòng ˚) bị bỏ.
+  Đáy vùng dấu Ř.ss01 Medium 340 → 601 u; TŘ = TR (−15).
+
 ### R24h — в Bulgaria: lòng tầng trên không bít (2026-12-19)
 Designer gửi ảnh `uni0432.loclBGR` Bold hỏi "này đúng ký tự thật chưa". Hình ϐ (R24e) đúng dạng в Bulgaria
 (thân lên ascender, tầng trên nhỏ, bụng dưới cao x-height), nhưng lòng tầng trên co theo weight: Regular 43 × 37 px → Bold

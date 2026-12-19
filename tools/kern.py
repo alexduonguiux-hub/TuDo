@@ -117,12 +117,15 @@ def ss01_mark(path):
     """TC17 (designer 18/12: "kerning khi thụt chữ bị nhảy"): bản thụt — vùng dấu = từ đáy contour dấu thấp nhất (contour
     nằm trọn trên 300 u và không chạm chân) trở lên. Trước: cố định 440 → nửa trên thân (vai O, râu Ư) bị coi là dấu, ép
     khe 60 u → cặp ƯỢ giãn +35, ỢC mất kern."""
-    ys = []
+    # R16i (QA v0.301, S3 TŘ / TŔ / 6Ỷ +10): lòng chữ (contour nằm trong hộp một contour khác, vd lòng bụng R
+    # đáy 340 u) không phải dấu — trước đây bị tính, cả nửa trên thân R thành "vùng dấu" khe 26 u thay vì 16 u.
+    bbs = []
     for c in path.contours:
         b = pathops.Path(); pen = b.getPen()
         for op, pts in c.segments: getattr(pen, op)(*pts)
-        bb = b.bounds
-        if bb and bb[1] > 300: ys.append(bb[1])
+        if b.bounds: bbs.append(b.bounds)
+    inside = lambda a, o: a is not o and o[0] <= a[0] and o[1] <= a[1] and a[2] <= o[2] and a[3] <= o[3]
+    ys = [bb[1] for bb in bbs if bb[1] > 300 and not any(inside(bb, o) for o in bbs)]
     return (min(ys) - 1) if ys else 10 ** 6
 
 
