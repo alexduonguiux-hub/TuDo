@@ -1357,3 +1357,13 @@ Designer gửi ảnh `uni0432.loclBGR` Bold hỏi "này đúng ký tự thật c
 - Lòng tầng trên **cố định 43 × 37 px** (số Regular); riêng bề ngang Bold còn 38 px vì tầng trên không được rộng hơn bụng dưới.
 - Cao: đáy tầng trên hạ đúng phần hai nét ngang dày thêm (yj = B − B₄₀₀, Bold 17 px); nóc bụng dưới hạ theo, hai tầng vẫn chung một nét ngang B.
 - Ngang: tầng trên nới đúng phần nét đứng dày thêm (dx = −16 + V − V₄₀₀), không rộng hơn bụng dưới (dx ≤ 0).
+
+### R24i — в Bulgaria theo dạng chuẩn (2026-12-19)
+Designer: "cho mẫu ký tự đó ở font khác để so sánh" → "dựng lại cho giống". Đối chiếu locl BGR của Montserrat, Manrope,
+Commissioner, Unbounded và Sofia Sans (dạng Bulgaria mặc định): в là **hai vòng kín chồng nhau**, cạnh trái là một
+đường liền (viết một mạch), không có thân góc vuông, không có khấc chân. R24e (b + tầng trên, thân thẳng, khấc chân) đọc
+thành "b có vòng" / ß → bỏ.
+- Bụng dưới: vòng kín như o (ell4 κ 0.8446 / 0.5402, lòng viên thuốc), x-height (+ overshoot) tới chân.
+- Tầng trên: vòng kín từ ascender (overshoot −68) xuống nóc bụng dưới, hẹp hơn 16 (R24h giữ: lòng cố định theo Regular).
+- Cạnh trái: hai vòng có cực trái ở x 0; đoạn thẳng dày V nối hai điểm cực → mép trái thẳng, góc trên / dưới là cung ¼ elip.
+- Lề trái = lề o (chữ tròn), lề phải giữ SB_R.

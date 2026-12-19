@@ -277,11 +277,19 @@ def build(P, G, Glyph):
     kk = G['k'].path; mk = C._xf(kk, a=-1, e=V); off = -mk.bounds[0]
     LC('ж', U(sh(kk, off, 0), sh(mk, off, 0)), (SB_D, SB_D))                # ж = k + k lật, thân lên ascender
     # R24e: в = b + tầng trên lên ascender (ϐ) · г = s lật ngang (ƨ) · ю = thân lên ascender + thanh + o
-    # R24h: lòng tầng trên cố định theo Regular (43 × 37 px) — weight đậm hạ đáy tầng trên đúng phần hai nét ngang
-    # dày thêm (bụng dưới nhường lại), nới bề ngang đúng phần nét đứng dày thêm, không rộng hơn bụng dưới
-    P4 = C.P(400); yj = B - P4.B; dxu = min(0, -16 + (V - P4.V))
-    vb = U(R(0, -65, V, 183), C.notch(P, 0, 211, +1, -1), lcb('cyvbl', yj, 214, 0), lcb('cyvbu', -68, B + yj, dxu))
-    LC('в', sh(vb, 0, 65), (SB_S, SB_R))
+    # R24i: в Bulgaria theo dạng chuẩn (Montserrat, Manrope, Commissioner, Unbounded, Sofia Sans): không thân góc
+    # vuông, không khấc chân — hai vòng kín (tầng trên + bụng dưới) chồng nhau, cạnh trái là một đường liền: cung ¼
+    # elip ở góc trên / dưới (như o), đoạn thẳng nối hai điểm cực trái. R24h giữ: lòng tầng trên cố định theo Regular.
+    P4 = C.P(400)
+    def _vgeo(Q, lower):
+        yj_ = Q.B - P4.B; dx_ = 0 if lower else min(0, -16 + (Q.V - P4.V))
+        y0_, y1_ = (yj_, 214) if lower else (-68, Q.B + yj_)
+        return (0, y0_, 94 + Q.V + dx_, y1_, C.K2(0.8446, 0.5402),
+                path(rect(Q.V, y0_ + Q.B, 94 + dx_, y1_ - Q.B, 60)))
+    vl = C.oring('cyvbl2', P, lambda Q: _vgeo(Q, True)); vu = C.oring('cyvbu2', P, lambda Q: _vgeo(Q, False))
+    gl, gu = _vgeo(P, True), _vgeo(P, False)
+    vb = U(vl, vu, R(0, (gu[1] + gu[3]) / 2, V, (gl[1] + gl[3]) / 2))
+    LC('в', sh(vb, 0, 65), (G['o'].sb[0], SB_R))
     LC('г', mirror(G['s'].path), G['s'].sb)
     yc_ = 172
     LC('ю', U(R(0, 0, V, 276), R(V - 1, yc_ - B / 2, V + 28, yc_ + B / 2), sh(G['o'].path, V + 26, 0)), (SB_S, SB_R))
