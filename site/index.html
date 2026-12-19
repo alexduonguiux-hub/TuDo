@@ -510,13 +510,26 @@ tick();
 
 /* style rows load into the tester */
 $('wts').addEventListener('click',e=>{const r=e.target.closest('.srow');if(!r)return;const i=[...$('wts').children].indexOf(r);const w=W[i%4][1],it=i>3;
- st.w=w;st.s=it?10:0;st.fam=sf;$('wg').value=w;$('sl').value=st.s;paint();$('tester').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
+ st.w=w;st.s=it?10:0;st.fam=sf;$('wg').value=w;$('sl').value=st.s;paint();glide($('tester'))});
 
 /* glyph: pop on change, copy on click */
 let tmr=0;const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tmr);tmr=setTimeout(()=>t.classList.remove('on'),1400)};
 new MutationObserver(()=>{const g=$('gch');g.classList.remove('pop');void g.offsetWidth;g.classList.add('pop')}).observe($('gch'),{childList:true,characterData:true,subtree:true});
 $('groups').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;navigator.clipboard?.writeText(b.textContent).then(()=>toast('Copied '+b.textContent),()=>{})});
 }
+
+/* in-page links glide instead of jumping */
+(function(){let raf=0;const stop=()=>cancelAnimationFrame(raf);
+['wheel','touchstart','keydown'].forEach(e=>addEventListener(e,stop,{passive:true}));
+function glide(el){stop();const mb=document.querySelector('.mbar');const off=mb&&mb.offsetParent?mb.offsetHeight:0;
+ const y0=scrollY,y1=Math.max(0,Math.min(el.getBoundingClientRect().top+scrollY-off,document.documentElement.scrollHeight-innerHeight)),d=y1-y0;
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches||Math.abs(d)<2){scrollTo(0,y1);return}
+ const T=Math.min(1100,Math.max(450,Math.abs(d)*.25)),t0=performance.now();
+ const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+ const step=n=>{const t=Math.min(1,(n-t0)/T);scrollTo(0,y0+d*ease(t));if(t<1)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
+window.glide=glide;
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.metaKey||e.ctrlKey)return;const id=a.getAttribute('href').slice(1);const el=id?document.getElementById(id):document.body;if(!el)return;e.preventDefault();glide(el);history.replaceState(null,'','#'+id)});
+})();
 </script>
 </body>
 </html>
